@@ -147,21 +147,35 @@ def biathlon(p: Programme, debut, fin):
 
 
 # --------------------------------------------------------------------------- #
-# Football - ESPN (Ligue des champions, Ligue 1, Ligue 2)
+# Sports d'equipe - ESPN (Ligue des champions, Ligue 1, Ligue 2, Top 14, NBA)
 # --------------------------------------------------------------------------- #
 
-LIGUES = {"ldc": ("uefa.champions", "Ligue des champions"),
-          "ligue1": ("fra.1", "Ligue 1"),
-          "ligue2": ("fra.2", "Ligue 2")}
+# sport -> (chemin ESPN, nom affiche, decoupage des requetes)
+# ESPN refuse les plages de dates : on demande par mois (AAAAMM), ou par jour
+# pour la NBA (plus de 100 matchs par mois, la reponse serait tronquee).
+LIGUES = {"ldc": ("soccer/uefa.champions", "Ligue des champions", "mois"),
+          "ligue1": ("soccer/fra.1", "Ligue 1", "mois"),
+          "ligue2": ("soccer/fra.2", "Ligue 2", "mois"),
+          "top14": ("rugby/270559", "Top 14", "mois"),
+          "nba": ("basketball/nba", "NBA", "jour")}
+
+
+def periodes(debut, fin, decoupage):
+    if decoupage == "mois":
+        return mois_entre(debut, fin)
+    jours, d = [], debut - timedelta(days=1)
+    while d <= fin:
+        jours.append(f"{d:%Y%m%d}")
+        d += timedelta(days=1)
+    return jours
 
 
 def football(p: Programme, debut, fin, sport):
-    code, nom = LIGUES[sport]
+    code, nom, decoupage = LIGUES[sport]
     chaines, clair = p.diffuseur(sport)
     vus, equipes_vues = set(), set()
-    # ESPN refuse les plages de dates : une requete par mois (AAAAMM)
-    for m in mois_entre(debut, fin):
-        donnees = lire_json_url(f"{ESPN}/soccer/{code}/scoreboard?dates={m}") or {}
+    for periode in periodes(debut, fin, decoupage):
+        donnees = lire_json_url(f"{ESPN}/{code}/scoreboard?dates={periode}") or {}
         for ev in donnees.get("events", []):
             comp = (ev.get("competitions") or [{}])[0]
             eq = {c.get("homeAway"): c.get("team", {}).get("displayName", "?") for c in comp.get("competitors", [])}
@@ -175,7 +189,7 @@ def football(p: Programme, debut, fin, sport):
                       equipes=[dom, ext], cle=ev.get("id"))
     # liste complete des clubs pour les filtres de la page
     try:
-        t = lire_json_url(f"{ESPN}/soccer/{code}/teams") or {}
+        t = lire_json_url(f"{ESPN}/{code}/teams") or {}
         for e in t.get("sports", [{}])[0].get("leagues", [{}])[0].get("teams", []):
             equipes_vues.add(e["team"]["displayName"])
     except (urllib.error.URLError, KeyError, IndexError, TypeError):
@@ -308,9 +322,11 @@ SOURCES = [
     ("ldc", "Ligue des champions", lambda p, d, f: football(p, d, f, "ldc")),
     ("ligue1", "Ligue 1", lambda p, d, f: football(p, d, f, "ligue1")),
     ("ligue2", "Ligue 2", lambda p, d, f: football(p, d, f, "ligue2")),
+    ("top14", "Top 14", lambda p, d, f: football(p, d, f, "top14")),
+    ("nba", "NBA", lambda p, d, f: football(p, d, f, "nba")),
     ("tennis", "Tennis", tennis),
 ]
-SPORTS_MANUELS = {"ligue3", "handball", "cyclisme", "basket", "volley", "pingpong", "badminton"}
+SPORTS_MANUELS = {"ligue3", "rugby", "handball", "cyclisme", "basket", "volley", "pingpong", "badminton"}
 
 
 def main():

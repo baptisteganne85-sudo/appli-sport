@@ -6,19 +6,45 @@
     "ligue1": true,
     "ligue2": true,
     "ligue3": true,
+    "top14": true,
+    "rugby": true,
     "tennis": true,
     "cyclisme": true,
     "handball": true,
     "basket": true,
     "volley": true,
     "pingpong": true,
-    "badminton": true
+    "badminton": true,
+    "nba": true
   },
   "equipes": {
-    "ldc": ["Paris Saint-Germain", "Lens", "Lille", "Barcelona", "Real Madrid", "Bayern Munich", "Liverpool", "Manchester City", "Arsenal", "Internazionale", "Atlético Madrid"],
-    "ligue1": ["Paris Saint-Germain", "Marseille"],
-    "ligue2": ["Nantes"],
-    "ligue3": ["La Roche-sur-Yon"]
+    "ldc": [
+      "Paris Saint-Germain",
+      "Lens",
+      "Lille",
+      "Barcelona",
+      "Real Madrid",
+      "Bayern Munich",
+      "Liverpool",
+      "Manchester City",
+      "Arsenal",
+      "Internazionale",
+      "Atlético Madrid"
+    ],
+    "ligue1": [
+      "Paris Saint-Germain",
+      "Marseille"
+    ],
+    "ligue2": [
+      "Nantes"
+    ],
+    "ligue3": [
+      "La Roche-sur-Yon"
+    ],
+    "top14": [],
+    "nba": [
+      "San Antonio Spurs"
+    ]
   },
   "tennis": {
     "top10_atp": true,

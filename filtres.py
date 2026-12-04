@@ -7,8 +7,8 @@ from __future__ import annotations
 
 import unicodedata
 
-FOOT = {"ldc", "ligue1", "ligue2", "ligue3"}
-EQUIPES_DE_FRANCE = {"handball", "basket", "volley", "pingpong", "badminton"}
+CLUBS = {"ldc", "ligue1", "ligue2", "ligue3", "top14", "nba"}
+EQUIPES_DE_FRANCE = {"rugby", "handball", "basket", "volley", "pingpong", "badminton"}
 
 
 def norm(t: str) -> str:
@@ -50,7 +50,7 @@ def garder(e: dict, prefs: dict, listes: dict) -> bool:
     sport = e.get("sport")
     if not prefs.get("sports", {}).get(sport, True):
         return False
-    if sport in FOOT:
+    if sport in CLUBS:
         choix = {norm(x) for x in prefs.get("equipes", {}).get(sport, [])}
         return not choix or any(norm(eq) in choix for eq in e.get("equipes", []))
     if sport == "tennis":

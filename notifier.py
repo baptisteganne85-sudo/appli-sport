@@ -26,7 +26,7 @@ from filtres import a_suivre_tournoi, garder
 DOSSIER = Path(__file__).resolve().parent
 TZ = ZoneInfo("Europe/Paris")
 ICONES = {"f1": "🏎️", "biathlon": "🎯", "ldc": "⚽", "ligue1": "⚽", "ligue2": "⚽", "ligue3": "⚽",
-          "tennis": "🎾", "cyclisme": "🚴", "handball": "🤾", "basket": "🏀", "volley": "🏐",
+          "top14": "🏉", "rugby": "🏉", "nba": "🏀", "tennis": "🎾", "cyclisme": "🚴", "handball": "🤾", "basket": "🏀", "volley": "🏐",
           "pingpong": "🏓", "badminton": "🏸"}
 
 
