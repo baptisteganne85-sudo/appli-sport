@@ -1,26 +1,8 @@
 {
- "genere_le": "2026-12-04T09:01:11.860573+00:00",
- "debut": "2026-12-04T09:01:03.966002+00:00",
- "fin": "2026-12-25T09:01:03.966002+00:00",
+ "genere_le": "2026-12-04T09:34:47.502840+00:00",
+ "debut": "2026-12-04T09:34:42.865115+00:00",
+ "fin": "2026-12-25T09:34:42.865115+00:00",
  "evenements": [
-  {
-   "id": "f1:Abu Dhabi Grand Prix — Essais libres 1:2026-12-04T09:30:00+00:00",
-   "sport": "f1",
-   "competition": "Formule 1",
-   "type": "match",
-   "titre": "Abu Dhabi Grand Prix — Essais libres 1",
-   "debut_utc": "2026-12-04T09:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Canal+"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "circuit": "Yas Marina Circuit"
-   }
-  },
   {
    "id": "biathlon:Hochfilzen — Sprint Femmes 7,5 km:2026-12-04T10:25:00+00:00",
    "sport": "biathlon",
@@ -4302,10 +4284,10 @@
   "sports": {
    "f1": true,
    "biathlon": true,
-   "ldc": true,
-   "ligue1": true,
-   "ligue2": true,
-   "ligue3": true,
+   "ldc": false,
+   "ligue1": false,
+   "ligue2": false,
+   "ligue3": false,
    "top14": true,
    "rugby": true,
    "tennis": true,
