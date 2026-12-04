@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-04T08:31:03.154922+00:00",
- "debut": "2026-12-04T08:31:01.573283+00:00",
- "fin": "2026-12-25T08:31:01.573283+00:00",
+ "genere_le": "2026-12-04T08:45:23.876801+00:00",
+ "debut": "2026-12-04T08:45:18.119779+00:00",
+ "fin": "2026-12-25T08:45:18.119779+00:00",
  "evenements": [
   {
    "id": "f1:Abu Dhabi Grand Prix — Essais libres 1:2026-12-04T09:30:00+00:00",
@@ -211,6 +211,44 @@
    "details": {}
   },
   {
+   "id": "nba:401909450:2026-12-05T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Atlanta Hawks – Philadelphia 76ers",
+   "debut_utc": "2026-12-05T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Atlanta Hawks",
+    "Philadelphia 76ers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401909451:2026-12-05T02:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Dallas Mavericks – San Antonio Spurs",
+   "debut_utc": "2026-12-05T02:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Dallas Mavericks",
+    "San Antonio Spurs"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
    "id": "f1:Abu Dhabi Grand Prix — Essais libres 3:2026-12-05T10:30:00+00:00",
    "sport": "f1",
    "competition": "Formule 1",
@@ -286,6 +324,25 @@
    }
   },
   {
+   "id": "top14:604437:2026-12-05T13:30:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Stade Toulousain – Racing 92",
+   "debut_utc": "2026-12-05T13:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Stade Toulousain",
+    "Racing 92"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
    "id": "ligue3:Rouen – La Roche-sur-Yon:2026-12-05T13:45:00+00:00",
    "sport": "ligue3",
    "competition": "Ligue 3",
@@ -324,6 +381,82 @@
    "details": {
     "circuit": "Yas Marina Circuit"
    }
+  },
+  {
+   "id": "top14:604431:2026-12-05T15:35:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Perpignan – Clermont Auvergne",
+   "debut_utc": "2026-12-05T15:35:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Perpignan",
+    "Clermont Auvergne"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "top14:604432:2026-12-05T15:35:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Vannes – Bayonne",
+   "debut_utc": "2026-12-05T15:35:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Vannes",
+    "Bayonne"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "top14:604433:2026-12-05T15:35:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Castres Olympique – Lyon",
+   "debut_utc": "2026-12-05T15:35:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Castres Olympique",
+    "Lyon"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "top14:604434:2026-12-05T15:35:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Montpellier Herault – La Rochelle",
+   "debut_utc": "2026-12-05T15:35:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Montpellier Herault",
+    "La Rochelle"
+   ],
+   "joueurs": [],
+   "details": {}
   },
   {
    "id": "ligue1:401876384:2026-12-05T16:15:00+00:00",
@@ -462,6 +595,63 @@
    "details": {}
   },
   {
+   "id": "top14:604435:2026-12-05T20:00:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Pau – Stade Francais Paris",
+   "debut_utc": "2026-12-05T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Pau",
+    "Stade Francais Paris"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401909452:2026-12-06T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Detroit Pistons – Boston Celtics",
+   "debut_utc": "2026-12-06T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Detroit Pistons",
+    "Boston Celtics"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401909453:2026-12-06T03:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Portland Trail Blazers – Memphis Grizzlies",
+   "debut_utc": "2026-12-06T03:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Portland Trail Blazers",
+    "Memphis Grizzlies"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
    "id": "biathlon:Hochfilzen — Relais Femmes 4×6 km:2026-12-06T10:30:00+00:00",
    "sport": "biathlon",
    "competition": "Coupe du monde de biathlon",
@@ -575,6 +765,158 @@
    "details": {}
   },
   {
+   "id": "top14:604436:2026-12-06T20:05:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Toulon – Bordeaux Begles",
+   "debut_utc": "2026-12-06T20:05:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Toulon",
+    "Bordeaux Begles"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937096:2026-12-06T20:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Houston Rockets – Phoenix Suns",
+   "debut_utc": "2026-12-06T20:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Houston Rockets",
+    "Phoenix Suns"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937097:2026-12-06T22:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Utah Jazz – Milwaukee Bucks",
+   "debut_utc": "2026-12-06T22:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Utah Jazz",
+    "Milwaukee Bucks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937098:2026-12-06T23:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Cleveland Cavaliers – Orlando Magic",
+   "debut_utc": "2026-12-06T23:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Cleveland Cavaliers",
+    "Orlando Magic"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937099:2026-12-06T23:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "New York Knicks – Washington Wizards",
+   "debut_utc": "2026-12-06T23:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "New York Knicks",
+    "Washington Wizards"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937100:2026-12-07T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Minnesota Timberwolves – LA Clippers",
+   "debut_utc": "2026-12-07T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Minnesota Timberwolves",
+    "LA Clippers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937101:2026-12-07T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Oklahoma City Thunder – Los Angeles Lakers",
+   "debut_utc": "2026-12-07T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Oklahoma City Thunder",
+    "Los Angeles Lakers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937102:2026-12-07T02:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Denver Nuggets – Sacramento Kings",
+   "debut_utc": "2026-12-07T02:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Denver Nuggets",
+    "Sacramento Kings"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
    "id": "handball:France – Îles Féroé:2026-12-07T19:30:00+00:00",
    "sport": "handball",
    "competition": "Euro féminin 2026",
@@ -611,6 +953,120 @@
    "equipes": [
     "Rodez Aveyron",
     "Stade de Reims"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937103:2026-12-08T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Indiana Pacers – Miami Heat",
+   "debut_utc": "2026-12-08T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Indiana Pacers",
+    "Miami Heat"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937104:2026-12-08T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Toronto Raptors – Charlotte Hornets",
+   "debut_utc": "2026-12-08T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Toronto Raptors",
+    "Charlotte Hornets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937105:2026-12-08T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Chicago Bulls – Brooklyn Nets",
+   "debut_utc": "2026-12-08T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Chicago Bulls",
+    "Brooklyn Nets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937106:2026-12-08T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "New Orleans Pelicans – Golden State Warriors",
+   "debut_utc": "2026-12-08T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "New Orleans Pelicans",
+    "Golden State Warriors"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937079:2026-12-08T05:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "TBD – TBD",
+   "debut_utc": "2026-12-08T05:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "TBD",
+    "TBD"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937080:2026-12-08T05:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "TBD – TBD",
+   "debut_utc": "2026-12-08T05:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "TBD",
+    "TBD"
    ],
    "joueurs": [],
    "details": {}
@@ -999,6 +1455,215 @@
    }
   },
   {
+   "id": "nba:401937107:2026-12-11T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Charlotte Hornets – New York Knicks",
+   "debut_utc": "2026-12-11T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Charlotte Hornets",
+    "New York Knicks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937108:2026-12-11T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Orlando Magic – Chicago Bulls",
+   "debut_utc": "2026-12-11T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Orlando Magic",
+    "Chicago Bulls"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937109:2026-12-11T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Washington Wizards – Indiana Pacers",
+   "debut_utc": "2026-12-11T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Washington Wizards",
+    "Indiana Pacers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937110:2026-12-11T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Brooklyn Nets – New Orleans Pelicans",
+   "debut_utc": "2026-12-11T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Brooklyn Nets",
+    "New Orleans Pelicans"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937111:2026-12-11T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Miami Heat – Cleveland Cavaliers",
+   "debut_utc": "2026-12-11T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Miami Heat",
+    "Cleveland Cavaliers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937112:2026-12-11T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Milwaukee Bucks – Toronto Raptors",
+   "debut_utc": "2026-12-11T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Milwaukee Bucks",
+    "Toronto Raptors"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937113:2026-12-11T02:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Phoenix Suns – Oklahoma City Thunder",
+   "debut_utc": "2026-12-11T02:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Phoenix Suns",
+    "Oklahoma City Thunder"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937114:2026-12-11T03:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Golden State Warriors – Denver Nuggets",
+   "debut_utc": "2026-12-11T03:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Golden State Warriors",
+    "Denver Nuggets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937115:2026-12-11T03:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Los Angeles Lakers – Utah Jazz",
+   "debut_utc": "2026-12-11T03:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Los Angeles Lakers",
+    "Utah Jazz"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937116:2026-12-11T03:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Sacramento Kings – Minnesota Timberwolves",
+   "debut_utc": "2026-12-11T03:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Sacramento Kings",
+    "Minnesota Timberwolves"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937117:2026-12-11T03:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "LA Clippers – Houston Rockets",
+   "debut_utc": "2026-12-11T03:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "LA Clippers",
+    "Houston Rockets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
    "id": "biathlon:Le Grand-Bornand — Sprint Hommes 10 km:2026-12-11T13:15:00+00:00",
    "sport": "biathlon",
    "competition": "Coupe du monde de biathlon",
@@ -1127,6 +1792,25 @@
    "equipes": [
     "AJ Auxerre",
     "Toulouse"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401909456:2026-12-12T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "TBD – TBD",
+   "debut_utc": "2026-12-12T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "TBD",
+    "TBD"
    ],
    "joueurs": [],
    "details": {}
@@ -1344,6 +2028,158 @@
    "details": {}
   },
   {
+   "id": "nba:401910090:2026-12-12T22:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Memphis Grizzlies – Milwaukee Bucks",
+   "debut_utc": "2026-12-12T22:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Memphis Grizzlies",
+    "Milwaukee Bucks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910091:2026-12-13T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Washington Wizards – Charlotte Hornets",
+   "debut_utc": "2026-12-13T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Washington Wizards",
+    "Charlotte Hornets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910092:2026-12-13T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Philadelphia 76ers – Orlando Magic",
+   "debut_utc": "2026-12-13T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Philadelphia 76ers",
+    "Orlando Magic"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910093:2026-12-13T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Cleveland Cavaliers – Golden State Warriors",
+   "debut_utc": "2026-12-13T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Cleveland Cavaliers",
+    "Golden State Warriors"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910094:2026-12-13T01:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Miami Heat – New York Knicks",
+   "debut_utc": "2026-12-13T01:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Miami Heat",
+    "New York Knicks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910095:2026-12-13T02:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Phoenix Suns – Minnesota Timberwolves",
+   "debut_utc": "2026-12-13T02:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Phoenix Suns",
+    "Minnesota Timberwolves"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910096:2026-12-13T02:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Utah Jazz – Denver Nuggets",
+   "debut_utc": "2026-12-13T02:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Utah Jazz",
+    "Denver Nuggets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910097:2026-12-13T03:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Portland Trail Blazers – Atlanta Hawks",
+   "debut_utc": "2026-12-13T03:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Portland Trail Blazers",
+    "Atlanta Hawks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
    "id": "biathlon:Le Grand-Bornand — Mass Start Femmes 12,5 km:2026-12-13T11:15:00+00:00",
    "sport": "biathlon",
    "competition": "Coupe du monde de biathlon",
@@ -1439,6 +2275,120 @@
    "details": {}
   },
   {
+   "id": "nba:401910098:2026-12-13T20:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Brooklyn Nets – Boston Celtics",
+   "debut_utc": "2026-12-13T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Brooklyn Nets",
+    "Boston Celtics"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910099:2026-12-13T20:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Oklahoma City Thunder – Toronto Raptors",
+   "debut_utc": "2026-12-13T20:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Oklahoma City Thunder",
+    "Toronto Raptors"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910100:2026-12-13T22:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Indiana Pacers – Detroit Pistons",
+   "debut_utc": "2026-12-13T22:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Indiana Pacers",
+    "Detroit Pistons"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910101:2026-12-13T23:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Chicago Bulls – Houston Rockets",
+   "debut_utc": "2026-12-13T23:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Chicago Bulls",
+    "Houston Rockets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910102:2026-12-14T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "San Antonio Spurs – LA Clippers",
+   "debut_utc": "2026-12-14T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "San Antonio Spurs",
+    "LA Clippers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910103:2026-12-14T02:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Sacramento Kings – New Orleans Pelicans",
+   "debut_utc": "2026-12-14T02:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Sacramento Kings",
+    "New Orleans Pelicans"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
    "id": "ligue2:401876665:2026-12-14T19:45:00+00:00",
    "sport": "ligue2",
    "competition": "Ligue 2",
@@ -1453,6 +2403,1716 @@
    "equipes": [
     "Sochaux",
     "Montpellier"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910104:2026-12-15T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Charlotte Hornets – Toronto Raptors",
+   "debut_utc": "2026-12-15T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Charlotte Hornets",
+    "Toronto Raptors"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910105:2026-12-15T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Detroit Pistons – Brooklyn Nets",
+   "debut_utc": "2026-12-15T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Detroit Pistons",
+    "Brooklyn Nets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910106:2026-12-15T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Orlando Magic – Philadelphia 76ers",
+   "debut_utc": "2026-12-15T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Orlando Magic",
+    "Philadelphia 76ers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910107:2026-12-15T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Boston Celtics – Washington Wizards",
+   "debut_utc": "2026-12-15T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Boston Celtics",
+    "Washington Wizards"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910108:2026-12-15T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Chicago Bulls – Miami Heat",
+   "debut_utc": "2026-12-15T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Chicago Bulls",
+    "Miami Heat"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910109:2026-12-15T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Dallas Mavericks – Milwaukee Bucks",
+   "debut_utc": "2026-12-15T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Dallas Mavericks",
+    "Milwaukee Bucks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910110:2026-12-15T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Memphis Grizzlies – Golden State Warriors",
+   "debut_utc": "2026-12-15T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Memphis Grizzlies",
+    "Golden State Warriors"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910111:2026-12-15T01:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Houston Rockets – New York Knicks",
+   "debut_utc": "2026-12-15T01:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Houston Rockets",
+    "New York Knicks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910112:2026-12-15T02:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Phoenix Suns – Atlanta Hawks",
+   "debut_utc": "2026-12-15T02:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Phoenix Suns",
+    "Atlanta Hawks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910113:2026-12-15T02:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Utah Jazz – Minnesota Timberwolves",
+   "debut_utc": "2026-12-15T02:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Utah Jazz",
+    "Minnesota Timberwolves"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910114:2026-12-15T03:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Los Angeles Lakers – New Orleans Pelicans",
+   "debut_utc": "2026-12-15T03:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Los Angeles Lakers",
+    "New Orleans Pelicans"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910115:2026-12-16T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Cleveland Cavaliers – San Antonio Spurs",
+   "debut_utc": "2026-12-16T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Cleveland Cavaliers",
+    "San Antonio Spurs"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910116:2026-12-16T04:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Portland Trail Blazers – Denver Nuggets",
+   "debut_utc": "2026-12-16T04:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Portland Trail Blazers",
+    "Denver Nuggets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910117:2026-12-17T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Boston Celtics – Washington Wizards",
+   "debut_utc": "2026-12-17T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Boston Celtics",
+    "Washington Wizards"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910118:2026-12-17T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Charlotte Hornets – LA Clippers",
+   "debut_utc": "2026-12-17T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Charlotte Hornets",
+    "LA Clippers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910119:2026-12-17T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Detroit Pistons – Phoenix Suns",
+   "debut_utc": "2026-12-17T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Detroit Pistons",
+    "Phoenix Suns"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910120:2026-12-17T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Indiana Pacers – Golden State Warriors",
+   "debut_utc": "2026-12-17T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Indiana Pacers",
+    "Golden State Warriors"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910121:2026-12-17T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Orlando Magic – Cleveland Cavaliers",
+   "debut_utc": "2026-12-17T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Orlando Magic",
+    "Cleveland Cavaliers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910122:2026-12-17T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Brooklyn Nets – Dallas Mavericks",
+   "debut_utc": "2026-12-17T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Brooklyn Nets",
+    "Dallas Mavericks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910123:2026-12-17T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Toronto Raptors – San Antonio Spurs",
+   "debut_utc": "2026-12-17T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Toronto Raptors",
+    "San Antonio Spurs"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910124:2026-12-17T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Chicago Bulls – Utah Jazz",
+   "debut_utc": "2026-12-17T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Chicago Bulls",
+    "Utah Jazz"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910125:2026-12-17T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Memphis Grizzlies – Miami Heat",
+   "debut_utc": "2026-12-17T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Memphis Grizzlies",
+    "Miami Heat"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910126:2026-12-17T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "New Orleans Pelicans – New York Knicks",
+   "debut_utc": "2026-12-17T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "New Orleans Pelicans",
+    "New York Knicks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910127:2026-12-17T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Oklahoma City Thunder – Sacramento Kings",
+   "debut_utc": "2026-12-17T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Oklahoma City Thunder",
+    "Sacramento Kings"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910128:2026-12-17T01:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Houston Rockets – Milwaukee Bucks",
+   "debut_utc": "2026-12-17T01:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Houston Rockets",
+    "Milwaukee Bucks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910129:2026-12-17T02:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Minnesota Timberwolves – Los Angeles Lakers",
+   "debut_utc": "2026-12-17T02:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Minnesota Timberwolves",
+    "Los Angeles Lakers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910130:2026-12-18T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Indiana Pacers – Portland Trail Blazers",
+   "debut_utc": "2026-12-18T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Indiana Pacers",
+    "Portland Trail Blazers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910131:2026-12-18T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Philadelphia 76ers – Dallas Mavericks",
+   "debut_utc": "2026-12-18T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Philadelphia 76ers",
+    "Dallas Mavericks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910132:2026-12-18T02:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Denver Nuggets – Atlanta Hawks",
+   "debut_utc": "2026-12-18T02:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Denver Nuggets",
+    "Atlanta Hawks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910133:2026-12-19T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Charlotte Hornets – Oklahoma City Thunder",
+   "debut_utc": "2026-12-19T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Charlotte Hornets",
+    "Oklahoma City Thunder"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910134:2026-12-19T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Miami Heat – LA Clippers",
+   "debut_utc": "2026-12-19T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Miami Heat",
+    "LA Clippers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910135:2026-12-19T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Washington Wizards – New York Knicks",
+   "debut_utc": "2026-12-19T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Washington Wizards",
+    "New York Knicks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910136:2026-12-19T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Boston Celtics – Utah Jazz",
+   "debut_utc": "2026-12-19T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Boston Celtics",
+    "Utah Jazz"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910137:2026-12-19T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Brooklyn Nets – Orlando Magic",
+   "debut_utc": "2026-12-19T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Brooklyn Nets",
+    "Orlando Magic"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910138:2026-12-19T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Detroit Pistons – Cleveland Cavaliers",
+   "debut_utc": "2026-12-19T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Detroit Pistons",
+    "Cleveland Cavaliers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910139:2026-12-19T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Toronto Raptors – Golden State Warriors",
+   "debut_utc": "2026-12-19T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Toronto Raptors",
+    "Golden State Warriors"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910140:2026-12-19T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Memphis Grizzlies – Houston Rockets",
+   "debut_utc": "2026-12-19T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Memphis Grizzlies",
+    "Houston Rockets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910141:2026-12-19T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Milwaukee Bucks – Phoenix Suns",
+   "debut_utc": "2026-12-19T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Milwaukee Bucks",
+    "Phoenix Suns"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910142:2026-12-19T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Minnesota Timberwolves – Los Angeles Lakers",
+   "debut_utc": "2026-12-19T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Minnesota Timberwolves",
+    "Los Angeles Lakers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910143:2026-12-19T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "New Orleans Pelicans – Sacramento Kings",
+   "debut_utc": "2026-12-19T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "New Orleans Pelicans",
+    "Sacramento Kings"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910144:2026-12-19T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "San Antonio Spurs – Chicago Bulls",
+   "debut_utc": "2026-12-19T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "San Antonio Spurs",
+    "Chicago Bulls"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "top14:604442:2026-12-19T13:30:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Lyon – Toulon",
+   "debut_utc": "2026-12-19T13:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Lyon",
+    "Toulon"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "top14:604438:2026-12-19T15:35:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Bayonne – Perpignan",
+   "debut_utc": "2026-12-19T15:35:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Bayonne",
+    "Perpignan"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "top14:604440:2026-12-19T15:35:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Clermont Auvergne – Montpellier Herault",
+   "debut_utc": "2026-12-19T15:35:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Clermont Auvergne",
+    "Montpellier Herault"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "top14:604441:2026-12-19T15:35:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "La Rochelle – Castres Olympique",
+   "debut_utc": "2026-12-19T15:35:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "La Rochelle",
+    "Castres Olympique"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "top14:604444:2026-12-19T15:35:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Racing 92 – Vannes",
+   "debut_utc": "2026-12-19T15:35:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Racing 92",
+    "Vannes"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "top14:604443:2026-12-19T20:00:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Stade Francais Paris – Stade Toulousain",
+   "debut_utc": "2026-12-19T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Stade Francais Paris",
+    "Stade Toulousain"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910145:2026-12-19T23:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Charlotte Hornets – Portland Trail Blazers",
+   "debut_utc": "2026-12-19T23:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Charlotte Hornets",
+    "Portland Trail Blazers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910146:2026-12-20T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Atlanta Hawks – Orlando Magic",
+   "debut_utc": "2026-12-20T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Atlanta Hawks",
+    "Orlando Magic"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910147:2026-12-20T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Dallas Mavericks – Chicago Bulls",
+   "debut_utc": "2026-12-20T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Dallas Mavericks",
+    "Chicago Bulls"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910148:2026-12-20T02:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Denver Nuggets – Los Angeles Lakers",
+   "debut_utc": "2026-12-20T02:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Denver Nuggets",
+    "Los Angeles Lakers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910149:2026-12-20T20:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Brooklyn Nets – Washington Wizards",
+   "debut_utc": "2026-12-20T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Brooklyn Nets",
+    "Washington Wizards"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "top14:604439:2026-12-20T20:05:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Bordeaux Begles – Pau",
+   "debut_utc": "2026-12-20T20:05:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Bordeaux Begles",
+    "Pau"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910150:2026-12-20T20:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Toronto Raptors – Houston Rockets",
+   "debut_utc": "2026-12-20T20:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Toronto Raptors",
+    "Houston Rockets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910151:2026-12-20T21:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Memphis Grizzlies – Phoenix Suns",
+   "debut_utc": "2026-12-20T21:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Memphis Grizzlies",
+    "Phoenix Suns"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910152:2026-12-20T23:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Cleveland Cavaliers – Utah Jazz",
+   "debut_utc": "2026-12-20T23:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Cleveland Cavaliers",
+    "Utah Jazz"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910153:2026-12-20T23:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Miami Heat – Sacramento Kings",
+   "debut_utc": "2026-12-20T23:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Miami Heat",
+    "Sacramento Kings"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910154:2026-12-21T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Atlanta Hawks – Oklahoma City Thunder",
+   "debut_utc": "2026-12-21T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Atlanta Hawks",
+    "Oklahoma City Thunder"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910155:2026-12-21T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "New Orleans Pelicans – San Antonio Spurs",
+   "debut_utc": "2026-12-21T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "New Orleans Pelicans",
+    "San Antonio Spurs"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910156:2026-12-21T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Boston Celtics – Detroit Pistons",
+   "debut_utc": "2026-12-21T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Boston Celtics",
+    "Detroit Pistons"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910157:2026-12-21T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Milwaukee Bucks – Golden State Warriors",
+   "debut_utc": "2026-12-21T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Milwaukee Bucks",
+    "Golden State Warriors"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910158:2026-12-21T03:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "LA Clippers – Indiana Pacers",
+   "debut_utc": "2026-12-21T03:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "LA Clippers",
+    "Indiana Pacers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910159:2026-12-22T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Charlotte Hornets – Philadelphia 76ers",
+   "debut_utc": "2026-12-22T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Charlotte Hornets",
+    "Philadelphia 76ers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910160:2026-12-22T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Cleveland Cavaliers – New York Knicks",
+   "debut_utc": "2026-12-22T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Cleveland Cavaliers",
+    "New York Knicks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910161:2026-12-22T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Orlando Magic – Sacramento Kings",
+   "debut_utc": "2026-12-22T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Orlando Magic",
+    "Sacramento Kings"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910162:2026-12-22T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Brooklyn Nets – Portland Trail Blazers",
+   "debut_utc": "2026-12-22T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Brooklyn Nets",
+    "Portland Trail Blazers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910163:2026-12-22T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Miami Heat – Chicago Bulls",
+   "debut_utc": "2026-12-22T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Miami Heat",
+    "Chicago Bulls"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910164:2026-12-22T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Minnesota Timberwolves – Phoenix Suns",
+   "debut_utc": "2026-12-22T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Minnesota Timberwolves",
+    "Phoenix Suns"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910165:2026-12-22T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "New Orleans Pelicans – Memphis Grizzlies",
+   "debut_utc": "2026-12-22T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "New Orleans Pelicans",
+    "Memphis Grizzlies"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910166:2026-12-22T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "San Antonio Spurs – Milwaukee Bucks",
+   "debut_utc": "2026-12-22T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "San Antonio Spurs",
+    "Milwaukee Bucks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910167:2026-12-22T03:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Los Angeles Lakers – Indiana Pacers",
+   "debut_utc": "2026-12-22T03:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Los Angeles Lakers",
+    "Indiana Pacers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910168:2026-12-22T03:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "LA Clippers – Denver Nuggets",
+   "debut_utc": "2026-12-22T03:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "LA Clippers",
+    "Denver Nuggets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910169:2026-12-23T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Washington Wizards – Toronto Raptors",
+   "debut_utc": "2026-12-23T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Washington Wizards",
+    "Toronto Raptors"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910170:2026-12-23T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Oklahoma City Thunder – Detroit Pistons",
+   "debut_utc": "2026-12-23T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Oklahoma City Thunder",
+    "Detroit Pistons"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910171:2026-12-23T03:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Golden State Warriors – Dallas Mavericks",
+   "debut_utc": "2026-12-23T03:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Golden State Warriors",
+    "Dallas Mavericks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910172:2026-12-24T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Atlanta Hawks – Detroit Pistons",
+   "debut_utc": "2026-12-24T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Atlanta Hawks",
+    "Detroit Pistons"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910173:2026-12-24T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Orlando Magic – Charlotte Hornets",
+   "debut_utc": "2026-12-24T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Orlando Magic",
+    "Charlotte Hornets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910174:2026-12-24T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Washington Wizards – Cleveland Cavaliers",
+   "debut_utc": "2026-12-24T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Washington Wizards",
+    "Cleveland Cavaliers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910175:2026-12-24T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Boston Celtics – Portland Trail Blazers",
+   "debut_utc": "2026-12-24T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Boston Celtics",
+    "Portland Trail Blazers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910176:2026-12-24T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Brooklyn Nets – San Antonio Spurs",
+   "debut_utc": "2026-12-24T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Brooklyn Nets",
+    "San Antonio Spurs"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910177:2026-12-24T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Miami Heat – Chicago Bulls",
+   "debut_utc": "2026-12-24T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Miami Heat",
+    "Chicago Bulls"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910178:2026-12-24T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "New York Knicks – Utah Jazz",
+   "debut_utc": "2026-12-24T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "New York Knicks",
+    "Utah Jazz"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910179:2026-12-24T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Philadelphia 76ers – Houston Rockets",
+   "debut_utc": "2026-12-24T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Philadelphia 76ers",
+    "Houston Rockets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910180:2026-12-24T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Memphis Grizzlies – Toronto Raptors",
+   "debut_utc": "2026-12-24T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Memphis Grizzlies",
+    "Toronto Raptors"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910181:2026-12-24T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Milwaukee Bucks – Minnesota Timberwolves",
+   "debut_utc": "2026-12-24T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Milwaukee Bucks",
+    "Minnesota Timberwolves"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910182:2026-12-24T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "New Orleans Pelicans – Oklahoma City Thunder",
+   "debut_utc": "2026-12-24T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "New Orleans Pelicans",
+    "Oklahoma City Thunder"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910183:2026-12-24T02:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Phoenix Suns – Indiana Pacers",
+   "debut_utc": "2026-12-24T02:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Phoenix Suns",
+    "Indiana Pacers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910184:2026-12-24T03:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Los Angeles Lakers – Denver Nuggets",
+   "debut_utc": "2026-12-24T03:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Los Angeles Lakers",
+    "Denver Nuggets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910185:2026-12-24T03:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Sacramento Kings – Dallas Mavericks",
+   "debut_utc": "2026-12-24T03:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Sacramento Kings",
+    "Dallas Mavericks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910186:2026-12-24T03:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "LA Clippers – Golden State Warriors",
+   "debut_utc": "2026-12-24T03:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "LA Clippers",
+    "Golden State Warriors"
    ],
    "joueurs": [],
    "details": {}
@@ -1537,6 +4197,56 @@
    "Stade de Reims",
    "Stade Laval"
   ],
+  "top14": [
+   "Bayonne",
+   "Bordeaux Begles",
+   "Castres Olympique",
+   "Clermont Auvergne",
+   "La Rochelle",
+   "Lyon",
+   "Montpellier Herault",
+   "Oyonnax",
+   "Pau",
+   "Perpignan",
+   "Racing 92",
+   "Stade Francais Paris",
+   "Stade Toulousain",
+   "Toulon",
+   "Vannes"
+  ],
+  "nba": [
+   "Atlanta Hawks",
+   "Boston Celtics",
+   "Brooklyn Nets",
+   "Charlotte Hornets",
+   "Chicago Bulls",
+   "Cleveland Cavaliers",
+   "Dallas Mavericks",
+   "Denver Nuggets",
+   "Detroit Pistons",
+   "Golden State Warriors",
+   "Houston Rockets",
+   "Indiana Pacers",
+   "LA Clippers",
+   "Los Angeles Lakers",
+   "Memphis Grizzlies",
+   "Miami Heat",
+   "Milwaukee Bucks",
+   "Minnesota Timberwolves",
+   "New Orleans Pelicans",
+   "New York Knicks",
+   "Oklahoma City Thunder",
+   "Orlando Magic",
+   "Philadelphia 76ers",
+   "Phoenix Suns",
+   "Portland Trail Blazers",
+   "Sacramento Kings",
+   "San Antonio Spurs",
+   "TBD",
+   "Toronto Raptors",
+   "Utah Jazz",
+   "Washington Wizards"
+  ],
   "tennis_top_atp": [
    "Alexander Zverev",
    "Jannik Sinner",
@@ -1596,13 +4306,16 @@
    "ligue1": true,
    "ligue2": true,
    "ligue3": true,
+   "top14": true,
+   "rugby": true,
    "tennis": true,
    "cyclisme": true,
    "handball": true,
    "basket": true,
    "volley": true,
    "pingpong": true,
-   "badminton": true
+   "badminton": true,
+   "nba": true
   },
   "equipes": {
    "ldc": [
@@ -1627,6 +4340,10 @@
    ],
    "ligue3": [
     "La Roche-sur-Yon"
+   ],
+   "top14": [],
+   "nba": [
+    "San Antonio Spurs"
    ]
   },
   "tennis": {
