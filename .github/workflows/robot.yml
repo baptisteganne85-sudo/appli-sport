@@ -1,14 +1,14 @@
-# Robot de l'appli sport : toutes les 10 minutes
+# Robot de l'appli sport : une fois par heure (cron-job.org + secours GitHub)
 #  1. recupere les reglages envoyes par la page (preferences.json)
 #  2. met a jour evenements.json (si plus de 3 h depuis la derniere fois)
-#  3. envoie les notifications ntfy des evenements qui arrivent
+#  3. programme chez ntfy les notifications de l'heure qui vient
 #  4. enregistre les changements dans le depot
 name: Robot sport
 
 on:
   schedule:
-    # minutes decalees : les heures rondes sont les plus chargees chez GitHub
-    - cron: "4,14,24,34,44,54 * * * *"
+    # secours : un passage par heure (le reveil principal est cron-job.org)
+    - cron: "37 * * * *"
   workflow_dispatch: {}   # bouton "Run workflow" pour lancer a la main
 
 permissions:
