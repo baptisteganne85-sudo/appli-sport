@@ -465,7 +465,7 @@ async function envoyerReglages(){
     const r = await fetch("https://ntfy.sh/", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({topic: code + "-reglages", message: texte})});
     if(!r.ok) throw new Error("HTTP " + r.status);
     try{ localStorage.setItem("dernierEnvoi", texte); }catch(e){}
-    majStatut("✓ Enregistré : tes notifications suivront d'ici 10 minutes environ.");
+    majStatut("✓ Enregistré : tes notifications suivront d'ici une heure environ.");
   }catch(e){ majStatut("Envoi impossible pour l'instant (connexion ?). Réessaie en modifiant un réglage."); }
 }
 addEventListener("pagehide", () => { if(minuteur){ clearTimeout(minuteur); envoyerReglages(); } });
