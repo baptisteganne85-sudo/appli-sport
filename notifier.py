@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from filtres import a_suivre_tournoi, garder
+from filtres import a_suivre_tournoi, garder_notif
 
 DOSSIER = Path(__file__).resolve().parent
 TZ = ZoneInfo("Europe/Paris")
@@ -62,7 +62,7 @@ def main():
     nb = 0
 
     for e in donnees.get("evenements", []):
-        if e["id"] in envoyes or not garder(e, prefs, listes):
+        if e["id"] in envoyes or not garder_notif(e, prefs, listes):
             continue
         debut = datetime.fromisoformat(e["debut_utc"])
         icone = ICONES.get(e["sport"], "")

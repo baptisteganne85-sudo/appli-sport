@@ -61,3 +61,14 @@ def garder(e: dict, prefs: dict, listes: dict) -> bool:
         genre = (e.get("details") or {}).get("genre", "")
         return prefs.get("equipes_de_france", {}).get(genre, True)
     return True
+
+
+def garder_notif(e: dict, prefs: dict, listes: dict) -> bool:
+    """Pour les notifications : une cloche activee ou coupee a la main dans la
+    page (preferences > alertes) l'emporte sur les filtres."""
+    a = prefs.get("alertes", {}) or {}
+    if e.get("id") in (a.get("retirees") or []):
+        return False
+    if e.get("id") in (a.get("ajoutees") or []):
+        return True
+    return garder(e, prefs, listes)

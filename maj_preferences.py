@@ -22,10 +22,10 @@ F_PREFS = DOSSIER / "preferences.json"
 F_DERNIER = DOSSIER / "reglages_appliques.txt"
 
 
-def liste_textes(v, maxi=200):
+def liste_textes(v, maxi=200, long_max=80):
     if not isinstance(v, list):
         return None
-    return [str(x)[:80] for x in v if isinstance(x, (str, int, float))][:maxi]
+    return [str(x)[:long_max] for x in v if isinstance(x, (str, int, float))][:maxi]
 
 
 def nettoyer(recu: dict, actuel: dict) -> dict:
@@ -53,6 +53,12 @@ def nettoyer(recu: dict, actuel: dict) -> dict:
         for k in ("hommes", "femmes"):
             if isinstance(e.get(k), bool):
                 p.setdefault("equipes_de_france", {})[k] = e[k]
+    a = recu.get("alertes")
+    if isinstance(a, dict):
+        for k in ("ajoutees", "retirees"):
+            l = liste_textes(a.get(k), 300, 200)
+            if l is not None:
+                p.setdefault("alertes", {})[k] = l
     n = recu.get("notifications")
     if isinstance(n, dict):
         if n.get("minutes_avant") in (15, 30, 60):

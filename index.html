@@ -2,93 +2,105 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ma semaine sport">
+<meta name="theme-color" content="#0E1013">
 <title>Ma semaine sport</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: programme télé du sportif, net et rapide à lire
-   IDEA: la page "sport" d'un magazine télé, heures en grand, chaînes en pastilles
-   PICTURE: le programme lui-même, jour par jour
-   COLOUR+TYPE: blanc / encre noire, accent bleu électrique; Barlow Condensed + Inter
-   LAYOUT: bandeau titre + filtres rapides, programme pleine largeur, réglages dans un panneau caché */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1014);--ink:light-dark(#111318,#eef0f4);--mute:light-dark(#5d6370,#9aa1ad);--line:light-dark(#e3e5ea,#262a33);--acc:light-dark(#1f4fff,#7d9bff);--panel:light-dark(#f4f5f8,#171a21)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Nocturne · Menthe — sombre par défaut, clair au choix ou selon le téléphone */
+:root,[data-theme=sombre]{color-scheme:dark;--bg:#0E1013;--surface:#171A1F;--line:#262A31;--row:#1E2228;--ink:#F2F4F7;--mute:#9AA3AF;--sel-bg:#F2F4F7;--sel-fg:#0E1013;--off:#5B636E;--acc:#2EE6A8;--on-acc:#06231A;--acc-txt:#2EE6A8}
+[data-theme=clair]{color-scheme:light;--bg:#F5F6F8;--surface:#FFFFFF;--line:#E2E5EA;--row:#E7E9ED;--ink:#111318;--mute:#5F6672;--sel-bg:#111318;--sel-fg:#FFFFFF;--off:#A3A9B3;--acc:#087A55;--on-acc:#FFFFFF;--acc-txt:#087A55}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05}
-.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
-button,select,input{font:inherit;font-size:16px;color:inherit}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc-txt);outline-offset:2px}
+.cond{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.ico{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{border-bottom:4px solid var(--ink);padding:22px 0 12px}
-header .row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
-h1{font-size:clamp(34px,7vw,50px);margin:0;text-transform:uppercase}
-#periode{margin:4px 0 0;color:var(--mute);font-size:14px}
-.icones{display:flex;gap:6px;flex:none}
-.ico{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer}
-.ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.filtres{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
-.filtres::-webkit-scrollbar{display:none}
-.puce{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
-.puce[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+header{padding:calc(env(safe-area-inset-top) + 18px) 0 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#surtitre{margin:0;font-size:13px;color:var(--mute)}
+h1{margin:2px 0 0;font-size:34px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.vue{padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
+.vue[hidden]{display:none}
 </style>
-<header>
-  <div class="wrap">
-    <div class="row">
-      <div>
-        <h1>Ma semaine sport</h1>
-        <p id="periode">Chargement…</p>
-      </div>
-      <div class="icones">
-        <button class="ico" id="bRafraichir" aria-label="Actualiser"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button>
-        <button class="ico" id="bReglages" aria-label="Réglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-      </div>
-    </div>
-    <div class="filtres" id="filtres" role="toolbar" aria-label="Filtrer par sport"></div>
+<header><div class="wrap">
+  <div><p id="surtitre">…</p><h1 class="cond" id="titre">Ma semaine sport</h1></div>
+  <div style="display:flex;gap:8px">
+    <button class="ico" id="bTheme" aria-label="Changer de mode"><svg class="i" viewBox="0 0 24 24" id="iTheme"></svg></button>
+    <button class="ico" id="bRafraichir" aria-label="Actualiser"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button>
   </div>
-</header>
+</div></header>
 
 <style>
-main{padding:4px 0 48px}
-.jour{font-size:22px;text-transform:uppercase;margin:26px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
-.ev{display:grid;grid-template-columns:76px 1fr;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
-.ev .h{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:28px;line-height:1;white-space:nowrap}
-.ev .h.petit{font-size:17px;line-height:1.3;color:var(--mute);text-transform:uppercase}
-.ev .titre{font-weight:600}
-.ev .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:13px;color:var(--mute)}
-.ev .plus{font-size:13px;color:var(--mute);margin-top:4px}
-.sport{font-weight:600;color:var(--acc)}
-.ch{padding:2px 8px;border-radius:6px;font-weight:600;color:#fff;background:#444;white-space:nowrap}
-.ch.canal{background:#111}.ch.equipe{background:#d4122e}.ch.euro{background:#00205b}.ch.bein{background:#5c2d91}.ch.l1{background:#0a7d46}.ch.ftv{background:#1e5bd8}.ch.tf1{background:#0b3d91}
-.clair{padding:2px 8px;border-radius:6px;border:1px solid currentColor;white-space:nowrap}
-.tournoi{background:var(--panel);border-radius:12px;padding:12px;border-bottom:0;margin-top:8px}
-.vide,.erreur{padding:32px 0;color:var(--mute)}
-.note{font-size:13px;color:var(--mute);margin-top:28px}
+.hero{margin-top:14px;padding:16px 18px;border-radius:22px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.hero .haut{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+.hero .lab{font-weight:600;color:var(--acc-txt);text-transform:uppercase;letter-spacing:.06em}
+.hero .corps{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.hero .corps>div{flex:1;min-width:0}
+.hero .t{margin:0;font-size:20px;font-weight:600;line-height:1.2}
+.hero .s{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.hero .cpt{margin:0;flex:none;font-size:clamp(30px,9vw,40px);line-height:.9;color:var(--acc-txt);text-align:right;white-space:nowrap}
+.hero .cpt small{display:block;font:500 12px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.hero .actions{display:flex;gap:8px}
+.bt{min-height:44px;border-radius:14px;border:1px solid var(--line);background:transparent;font-size:15px;padding:0 16px}
+.bt.plein{flex:1;border:0;background:var(--acc);color:var(--on-acc);font-weight:600}
+.jours{display:flex;gap:8px;overflow-x:auto;padding:14px 0 2px;scrollbar-width:none;scroll-snap-type:x proximity}
+.jours::-webkit-scrollbar,.sports::-webkit-scrollbar{display:none}
+.jour{flex:0 0 calc((100% - 32px)/5);min-height:58px;border-radius:14px;border:1px solid var(--line);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;color:var(--mute);scroll-snap-align:start}
+.jour b{font-size:17px;color:var(--ink)}
+.jour .pts{display:flex;gap:2px;height:4px}.jour .pts i{width:4px;height:4px;border-radius:2px;background:var(--mute)}
+.jour[aria-pressed=true]{background:var(--sel-bg);border-color:var(--sel-bg);color:var(--sel-fg)}
+.jour[aria-pressed=true] b{color:var(--sel-fg)}.jour[aria-pressed=true] .pts i{background:var(--sel-fg)}
+.jour.vide{opacity:.45}
+.sports{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.puce{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.puce i{width:8px;height:8px;border-radius:4px}
+.puce[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.liste{margin-top:6px}
+.ev{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--row)}
+.ev .h{width:54px;flex:none;font-size:24px;line-height:1;white-space:nowrap}
+.ev .h.petit{font-size:15px;color:var(--mute);text-transform:uppercase}
+.ev .barre{width:4px;align-self:stretch;min-height:36px;flex:none;border-radius:2px}
+.ev .txt{flex:1;min-width:0}
+.ev .ti{margin:0;font-size:15px;font-weight:600;line-height:1.3}
+.ev .me{margin:2px 0 0;font-size:12px;color:var(--mute)}
+.ev .me b{font-weight:600;color:var(--acc-txt)}
+.cloche{width:44px;height:44px;flex:none;border:0;border-radius:12px;background:transparent;color:var(--off);display:grid;place-items:center}
+.cloche[aria-pressed=true]{color:var(--acc-txt)}
+.cloche[aria-pressed=true] path:first-child{fill:currentColor;fill-opacity:.18}
+.ev.tournoi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0}
+.vide-msg{color:var(--mute);padding:28px 0;font-size:15px}
+.pied{font-size:12px;color:var(--mute);margin-top:22px}
 </style>
-<main><div class="wrap">
-  <div id="programme"></div>
-  <p class="note" id="note"></p>
+<main class="vue" id="vProgramme"><div class="wrap">
+  <section class="hero" id="hero" aria-label="Prochain rendez-vous" hidden></section>
+  <div class="jours" id="jours" role="toolbar" aria-label="Choisir un jour"></div>
+  <div class="sports" id="sports" role="toolbar" aria-label="Filtrer par sport"></div>
+  <div class="liste" id="liste"></div>
+  <p class="pied" id="pied"></p>
 </div></main>
 
 <style>
-#panneau{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:10}
-#panneau[hidden]{display:none}
-.tete{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:1}
-.tete .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:12px}
-.tete h2{font-size:28px;margin:0;text-transform:uppercase}
+.page-tete{margin:18px 0 4px}
+.page-tete p{margin:4px 0 0;font-size:14px;color:var(--mute)}
 details.bloc{border-bottom:1px solid var(--line)}
-details.bloc summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer;font-weight:600}
+details.bloc summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:58px;cursor:pointer;font-weight:600}
 details.bloc summary::-webkit-details-marker{display:none}
+details.bloc summary .pastille{width:10px;height:10px;border-radius:5px;flex:none}
 details.bloc summary .nom{flex:1}
-details.bloc summary .resume{font-size:13px;color:var(--mute);font-weight:400}
+.resume{font-size:13px;color:var(--mute);font-weight:400}
 .contenu{padding:0 0 16px}
 .inter{position:relative;width:48px;height:28px;flex:none}
 .inter input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
@@ -96,94 +108,126 @@ details.bloc summary .resume{font-size:13px;color:var(--mute);font-weight:400}
 .inter span::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px #0004}
 .inter input:checked+span{background:var(--acc)}
 .inter input:checked+span::after{transform:translateX(20px)}
-.inter input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.inter input:focus-visible+span{outline:3px solid var(--acc-txt);outline-offset:2px}
 .ligne{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
 .choix{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.choix label{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;cursor:pointer}
+.choix label{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;cursor:pointer;position:relative}
 .choix input{position:absolute;opacity:0;width:1px;height:1px}
-.choix label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.choix label:has(input:focus-visible){outline:3px solid var(--acc)}
+.choix label:has(input:checked){background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.choix label:has(input:focus-visible){outline:3px solid var(--acc-txt)}
 .aide{font-size:13px;color:var(--mute);margin:6px 0 0}
 .ajout{display:flex;gap:8px;margin-top:10px}
-.ajout input,select.s{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px}
-.btn{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:600;cursor:pointer}
-.btn.plein{background:var(--ink);color:var(--bg)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;padding:20px 0 40px}
-#msg{font-size:14px;color:var(--acc);min-height:20px}
-.onglets{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:14px 0 6px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
-.onglets button{min-height:40px;border:0;border-radius:999px;background:transparent;font-weight:600;cursor:pointer}
-.onglets button[aria-selected=true]{background:var(--ink);color:var(--bg)}
-.explic{font-size:14px;color:var(--mute);margin:6px 0 4px}
-.copie{background:none;border:0;padding:6px 0;color:var(--acc);font-weight:600;cursor:pointer;font-size:14px;text-decoration:underline}
-[data-mode-seul]{display:none}
-#panneau[data-mode=affichage] [data-mode-seul=affichage],#panneau[data-mode=notif] [data-mode-seul=notif]{display:block}
+.champ,select.champ{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:8px 12px;font-size:16px}
+.lien{background:none;border:0;padding:8px 0;color:var(--acc-txt);font-weight:600;font-size:14px;text-decoration:underline}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.seg button{min-height:40px;border:0;border-radius:999px;background:transparent;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}
+.statut{font-size:14px;color:var(--acc-txt);min-height:20px;margin:10px 0}
+.carte{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px}
+.carte h2{margin:0 0 6px;font-size:16px}
 </style>
-<section id="panneau" hidden data-mode="affichage" aria-labelledby="titreReglages">
-  <div class="tete"><div class="wrap">
-    <h2 id="titreReglages">Réglages</h2>
-    <button class="btn plein" id="bFermer">Terminé</button>
-  </div></div>
-  <div class="wrap">
-    <div class="onglets" role="tablist" aria-label="Type de réglages">
-      <button role="tab" id="ongAff" data-mode="affichage" aria-selected="true">Affichage</button>
-      <button role="tab" id="ongNotif" data-mode="notif" aria-selected="false">Notifications</button>
+<section class="vue" id="vSports" hidden><div class="wrap">
+  <div class="page-tete"><p>Ce qui apparaît dans le programme, sur cet appareil.</p></div>
+  <button class="lien" id="bCopierDepuisNotif">Reprendre les choix des alertes</button>
+  <div id="blocsSports"></div>
+</div></section>
+
+<section class="vue" id="vAlertes" hidden><div class="wrap">
+  <div class="page-tete"><p>Ce qui déclenche une notification sur ton téléphone. Enregistré automatiquement.</p></div>
+  <p class="statut" id="statutAlertes" role="status"></p>
+  <button class="lien" id="bCopierDepuisAff">Reprendre les choix de « Mes sports »</button>
+  <div id="blocsAlertes"></div>
+  <details class="bloc"><summary><span class="nom">Moment des alertes</span></summary><div class="contenu">
+    <div class="ligne"><label for="minutes">Avant un match</label><select class="champ" id="minutes" style="flex:0 1 180px"><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 heure</option></select></div>
+    <div class="ligne"><label for="joursTournoi">Début d'un tournoi de tennis</label><select class="champ" id="joursTournoi" style="flex:0 1 180px"><option value="3">3 jours avant</option><option value="7">7 jours avant</option></select></div>
+  </div></details>
+</div></section>
+
+<section class="vue" id="vReglages" hidden><div class="wrap">
+  <div class="carte"><h2>Apparence</h2>
+    <div class="seg" id="segTheme" role="group" aria-label="Apparence">
+      <button data-theme-choix="auto">Auto</button><button data-theme-choix="clair">Clair</button><button data-theme-choix="sombre">Sombre</button>
     </div>
-    <p class="explic" data-mode-seul="affichage">Ce qui apparaît dans le programme, sur cet appareil.</p>
-    <p class="explic" data-mode-seul="notif">Ce qui déclenche une alerte sur ton téléphone. Envoyé au robot quand tu appuies sur « Terminé ».</p>
-    <button class="copie" data-mode-seul="affichage" id="bCopierDepuisNotif">Reprendre les choix des notifications</button>
-    <button class="copie" data-mode-seul="notif" id="bCopierDepuisAff">Reprendre les choix de l'affichage</button>
-    <div id="blocs"></div>
-    <details class="bloc" data-mode-seul="affichage"><summary><span class="nom">Période affichée</span></summary>
-      <div class="contenu">
-        <div class="ligne"><label for="jours">Afficher les</label>
-          <select class="s" id="jours" style="flex:0 1 200px"><option value="7">7 prochains jours</option><option value="14">14 prochains jours</option><option value="21">21 prochains jours</option></select></div>
-      </div>
-    </details>
-    <details class="bloc" data-mode-seul="notif"><summary><span class="nom">Moment des alertes</span></summary>
-      <div class="contenu">
-        <div class="ligne"><label for="minutes">Prévenir avant un match</label>
-          <select class="s" id="minutes" style="flex:0 1 200px"><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 heure</option></select></div>
-        <div class="ligne"><label for="joursTournoi">Annoncer un tournoi de tennis</label>
-          <select class="s" id="joursTournoi" style="flex:0 1 200px"><option value="3">3 jours avant</option><option value="7">7 jours avant</option></select></div>
-      </div>
-    </details>
-    <details class="bloc" id="blocCode" data-mode-seul="notif"><summary><span class="nom">Lien avec les notifications<br><span class="resume" id="resumeCode"></span></span></summary>
-      <div class="contenu">
-        <p class="aide">Une fois le code de ton canal ntfy saisi (celui auquel tu es abonné dans l'appli ntfy), tes réglages sont envoyés au robot quand tu appuies sur « Terminé ». Les notifications les suivent sous 10 minutes environ.</p>
-        <div class="ajout"><input id="code" placeholder="appli-sport-…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Code du canal ntfy"><button class="btn" id="bCode">Enregistrer</button></div>
-      </div>
-    </details>
-    <p id="msg" role="status"></p>
-    <div class="actions">
-      <button class="btn" id="bReset">Revenir aux réglages enregistrés</button>
-    </div>
+    <p class="aide">« Auto » suit le réglage clair ou sombre du téléphone.</p>
   </div>
-</section>
+  <div class="carte"><h2>Programme</h2>
+    <div class="ligne"><label for="joursSel">Jours affichés</label><select class="champ" id="joursSel" style="flex:0 1 180px"><option value="7">7 jours</option><option value="14">14 jours</option><option value="21">21 jours</option></select></div>
+  </div>
+  <div class="carte"><h2>Lien avec les notifications</h2>
+    <p class="aide" id="resumeCode"></p>
+    <div class="ajout"><input class="champ" id="code" placeholder="appli-sport-…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Code du canal ntfy"><button class="bt" id="bCode">Enregistrer</button></div>
+    <p class="aide">Le code de ton canal ntfy (celui auquel tu es abonné dans l'appli ntfy). Il reste sur cet appareil.</p>
+  </div>
+  <div class="carte"><h2>Revenir en arrière</h2>
+    <button class="lien" id="bResetSports">Rétablir « Mes sports » d'origine</button><br>
+    <button class="lien" id="bResetAlertes">Rétablir les alertes enregistrées</button>
+  </div>
+  <p class="statut" id="statutReglages" role="status"></p>
+  <p class="pied" id="infoRobot"></p>
+</div></section>
+
+<style>
+nav.bas{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:8px 8px calc(env(safe-area-inset-bottom) + 14px);z-index:5}
+nav.bas .in{max-width:560px;margin:0 auto;display:flex;justify-content:space-around}
+nav.bas button{min-width:68px;min-height:48px;border:0;background:transparent;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px}
+nav.bas svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.bas button[aria-current=page]{color:var(--acc-txt);font-weight:600}
+</style>
+<nav class="bas" aria-label="Navigation"><div class="in">
+  <button data-vue="vProgramme" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Programme</button>
+  <button data-vue="vSports"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Mes sports</button>
+  <button data-vue="vAlertes"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>Alertes</button>
+  <button data-vue="vReglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Réglages</button>
+</div></nav>
 
 <script>
 {
 const TZ = "Europe/Paris";
 const SPORTS = [
-  ["f1","Formule 1","🏎️"],["biathlon","Biathlon","🎯"],["ldc","Ligue des champions","⚽"],["ligue1","Ligue 1","⚽"],
-  ["ligue2","Ligue 2","⚽"],["ligue3","Ligue 3","⚽"],["top14","Top 14","🏉"],["rugby","XV de France","🏉"],["nba","NBA","🏀"],["tennis","Tennis","🎾"],["cyclisme","Cyclisme","🚴"],
-  ["handball","Handball","🤾"],["basket","Basket","🏀"],["volley","Volley","🏐"],["pingpong","Ping-pong","🏓"],["badminton","Badminton","🏸"]];
-const NOM = Object.fromEntries(SPORTS.map(s => [s[0], s[1]]));
-const FOOT = ["ldc","ligue1","ligue2","ligue3","top14","nba"], EDF = ["rugby","handball","basket","volley","pingpong","badminton"];
+  ["f1","Formule 1"],["biathlon","Biathlon"],["ldc","Ligue des champions"],["ligue1","Ligue 1"],["ligue2","Ligue 2"],["ligue3","Ligue 3"],
+  ["top14","Top 14"],["rugby","XV de France"],["nba","NBA"],["tennis","Tennis"],["cyclisme","Cyclisme"],
+  ["handball","Handball"],["basket","Basket"],["volley","Volley"],["pingpong","Ping-pong"],["badminton","Badminton"]];
+const NOM = Object.fromEntries(SPORTS);
+const CLUBS = ["ldc","ligue1","ligue2","ligue3","top14","nba"], EDF = ["rugby","handball","basket","volley","pingpong","badminton"];
+// familles pour les filtres rapides, avec leur couleur (même teinte que la barre de chaque match)
+const FAMILLES = {f1:["F1","#E5484D"], foot:["Foot","#22A06B"], rugby:["Rugby","#14B8A6"], nba:["NBA","#8B5CF6"], biathlon:["Biathlon","#3B8BEB"],
+  tennis:["Tennis","#D4B106"], cyclisme:["Cyclisme","#EC4899"], edf:["Bleus","#F08C2E"]};
+const famille = s => ["ldc","ligue1","ligue2","ligue3"].includes(s) ? "foot" : ["top14","rugby"].includes(s) ? "rugby" : EDF.includes(s) ? "edf" : s;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s||"").normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[-.]/g," ").replace(/\s+/g," ").trim();
 const fHeure = new Intl.DateTimeFormat("fr-FR",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
 const fJour = new Intl.DateTimeFormat("fr-FR",{timeZone:TZ,weekday:"long",day:"numeric",month:"long"});
+const fJourCourt = new Intl.DateTimeFormat("fr-FR",{timeZone:TZ,weekday:"short"});
+const fNum = new Intl.DateTimeFormat("fr-FR",{timeZone:TZ,day:"numeric"});
 const fCle = new Intl.DateTimeFormat("fr-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"});
-const clone = o => JSON.parse(JSON.stringify(o));
+const clone = o => JSON.parse(JSON.stringify(o ?? {}));
+const maj = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+const CLOCHE = `<svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>`;
 
-let donnees = null, prefsServeur = null, prefs = null, prefsNotif = null, mode = "affichage", vue = "tous", jours = 7;
-const P = () => mode === "notif" ? prefsNotif : prefs;   // réglages en cours de modification
+let donnees = null, prefsServeur = null, prefs = null, prefsNotif = null, mode = "sports";
+let jours = 7, jourChoisi = null, familleChoisie = "tout", vueActive = "vProgramme";
 
-/* ---------- préférences : serveur (preferences.json) + version locale ---------- */
-function lireLocal(cle){ try{ return JSON.parse(localStorage.getItem(cle)||"null"); }catch(e){ return null; } }
-function sauverLocal(){ try{ localStorage.setItem("prefsSport", JSON.stringify(prefs)); localStorage.setItem("prefsNotif", JSON.stringify(prefsNotif)); localStorage.setItem("joursSport", String(jours)); }catch(e){} }
-function lireJours(){ try{ return +(localStorage.getItem("joursSport")||7); }catch(e){ return 7; } }
+/* ---------- stockage local ---------- */
+const lire = (k, def) => { try{ const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); }catch(e){ return def; } };
+const ecrire = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+const lireTexte = k => { try{ return localStorage.getItem(k) || ""; }catch(e){ return ""; } };
+function sauver(){ ecrire("prefsSport", prefs); ecrire("prefsNotif", prefsNotif); ecrire("joursSport", jours); }
+
+/* ---------- thème ---------- */
+function appliquerTheme(){
+  const choix = lire("themeSport", "auto");
+  const sombre = choix === "sombre" || (choix === "auto" && !matchMedia("(prefers-color-scheme: light)").matches);
+  document.documentElement.dataset.theme = sombre ? "sombre" : "clair";
+  document.querySelector('meta[name=theme-color]').content = sombre ? "#0E1013" : "#F5F6F8";
+  $("iTheme").innerHTML = sombre ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' : '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>';
+  $("bTheme").setAttribute("aria-label", sombre ? "Passer en mode clair" : "Passer en mode sombre");
+  for(const b of document.querySelectorAll("[data-theme-choix]")) b.setAttribute("aria-pressed", String(b.dataset.themeChoix === choix));
+}
+matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", appliquerTheme);
+$("bTheme").addEventListener("click", () => { ecrire("themeSport", document.documentElement.dataset.theme === "sombre" ? "clair" : "sombre"); appliquerTheme(); });
+$("segTheme").addEventListener("click", ev => { const b = ev.target.closest("[data-theme-choix]"); if(b){ ecrire("themeSport", b.dataset.themeChoix); appliquerTheme(); } });
+appliquerTheme();
 
 /* ---------- filtres (mêmes règles que filtres.py) ---------- */
 function joueurSuivi(j, pr){
@@ -202,187 +246,245 @@ function aSuivreTournoi(pr){
 }
 function garder(e, pr){
   if(pr.sports?.[e.sport] === false) return false;
-  if(FOOT.includes(e.sport)){ const c = (pr.equipes?.[e.sport]||[]).map(norm); return !c.length || e.equipes.some(x => c.includes(norm(x))); }
+  if(CLUBS.includes(e.sport)){ const c = (pr.equipes?.[e.sport]||[]).map(norm); return !c.length || e.equipes.some(x => c.includes(norm(x))); }
   if(e.sport === "tennis") return e.type === "tournoi" ? pr.tennis?.annonce_tournois !== false : e.joueurs.some(j => joueurSuivi(j, pr));
   if(EDF.includes(e.sport)) return pr.equipes_de_france?.[e.details?.genre] !== false;
   return true;
 }
+function alerteActive(e){
+  const a = prefsNotif.alertes || {};
+  if((a.retirees||[]).includes(e.id)) return false;
+  if((a.ajoutees||[]).includes(e.id)) return true;
+  return garder(e, prefsNotif);
+}
+function basculerAlerte(id){
+  const e = donnees.evenements.find(x => x.id === id); if(!e) return;
+  const voulu = !alerteActive(e);
+  prefsNotif.alertes ??= {}; const a = prefsNotif.alertes;
+  a.ajoutees = (a.ajoutees||[]).filter(x => x !== id); a.retirees = (a.retirees||[]).filter(x => x !== id);
+  if(voulu !== garder(e, prefsNotif)) (voulu ? a.ajoutees : a.retirees).push(id);
+  // on oublie les matchs passés pour garder une liste courte
+  const ids = new Set(donnees.evenements.map(x => x.id));
+  a.ajoutees = a.ajoutees.filter(x => ids.has(x)); a.retirees = a.retirees.filter(x => ids.has(x));
+  sauver(); afficherProgramme(); planifierEnvoi();
+}
 
-/* ---------- affichage du programme ---------- */
-const classeChaine = c => /canal/i.test(c)?"canal":/équipe|equipe/i.test(c)?"equipe":/euro/i.test(c)?"euro":/bein/i.test(c)?"bein":/ligue 1/i.test(c)?"l1":/france ?tv|france [0-9]/i.test(c)?"ftv":/tf1/i.test(c)?"tf1":"";
+/* ---------- programme ---------- */
+const court = c => c.replace("La Chaîne L'Équipe", "L'Équipe");
+const classeChaine = c => /canal/i.test(c)?"#111":/équipe|equipe/i.test(c)?"#D4122E":/euro/i.test(c)?"#00205B":/bein/i.test(c)?"#5C2D91":/ligue 1/i.test(c)?"#0A7D46":/france ?tv/i.test(c)?"#1E5BD8":/tf1/i.test(c)?"#0B3D91":"#444";
+function compteRebours(d){
+  const min = Math.round((d - Date.now())/60000);
+  if(min < 60) return [`${Math.max(min,0)} min`, "avant le début"];
+  if(min < 24*60){ const h = Math.floor(min/60), m = min%60; return [`${h}h${m ? String(m).padStart(2,"0") : ""}`, "avant le début"]; }
+  const j = Math.round(min/1440); return [`${j} j`, j > 1 ? "avant le début" : "avant le début"];
+}
+function quand(d){
+  const k = fCle.format(d), auj = fCle.format(new Date()), dem = fCle.format(new Date(Date.now() + 864e5));
+  return k === auj ? "Aujourd'hui" : k === dem ? "Demain" : maj(fJourCourt.format(d).replace(".","")) + " " + fNum.format(d);
+}
+function evenementsAffiches(){
+  const debut = new Date(), fin = new Date(+debut + jours*864e5), auj = fCle.format(debut);
+  return donnees.evenements.map(e => ({...e, date:new Date(e.debut_utc)}))
+    .filter(e => (e.heure_connue === false || e.type === "tournoi" ? fCle.format(e.date) >= auj : e.date >= debut) && e.date < fin)
+    .filter(e => garder(e, prefs));
+}
+function afficherProgramme(){
+  const evts = evenementsAffiches();
+  const debut = new Date(), auj = fCle.format(debut), demain = fCle.format(new Date(+debut + 864e5));
+  // jours
+  const liste = Array.from({length:jours}, (_, i) => new Date(+debut + i*864e5));
+  if(!jourChoisi || !liste.some(d => fCle.format(d) === jourChoisi)) jourChoisi = auj;
+  const parJour = {}; evts.forEach(e => { const k = fCle.format(e.date); parJour[k] = (parJour[k]||0) + 1; });
+  $("jours").innerHTML = liste.map(d => { const k = fCle.format(d), n = parJour[k]||0;
+    return `<button class="jour${n?"":" vide"}" data-jour="${k}" aria-pressed="${k===jourChoisi}" aria-label="${esc(fJour.format(d))}, ${n} événement${n>1?"s":""}">
+      <span>${esc(maj(fJourCourt.format(d).replace(".","")))}</span><b>${esc(fNum.format(d))}</b><span class="pts">${"<i></i>".repeat(Math.min(n,3))}</span></button>`; }).join("");
+  // titre
+  const dChoisi = liste.find(d => fCle.format(d) === jourChoisi);
+  $("surtitre").textContent = maj(fJour.format(dChoisi));
+  $("titre").textContent = jourChoisi === auj ? "Aujourd'hui" : jourChoisi === demain ? "Demain" : maj(fJourCourt.format(dChoisi).replace(".","")) + " " + fNum.format(dChoisi);
+  // filtres sport (familles présentes sur la période)
+  const fams = [...new Set(evts.map(e => famille(e.sport)))].filter(f => FAMILLES[f]);
+  if(familleChoisie !== "tout" && !fams.includes(familleChoisie)) familleChoisie = "tout";
+  $("sports").innerHTML = [`<button class="puce" data-fam="tout" aria-pressed="${familleChoisie==="tout"}">Tout</button>`]
+    .concat(fams.map(f => `<button class="puce" data-fam="${f}" aria-pressed="${familleChoisie===f}"><i style="background:${FAMILLES[f][1]}"></i>${esc(FAMILLES[f][0])}</button>`)).join("");
+  // prochain rendez-vous : le prochain match avec alerte, sinon le prochain match
+  const futurs = evts.filter(e => e.type !== "tournoi" && e.heure_connue !== false && e.date > debut);
+  const prochain = futurs.find(alerteActive) || futurs[0];
+  if(prochain){
+    const [n, u] = compteRebours(prochain.date), actif = alerteActive(prochain);
+    $("hero").hidden = false;
+    $("hero").innerHTML = `<div class="haut"><span class="lab">Prochain rendez-vous</span><span style="color:var(--mute)">${esc(NOM[prochain.sport]||"")}</span></div>
+      <div class="corps"><div><p class="t">${esc(prochain.titre)}</p><p class="s">${esc(quand(prochain.date))} ${esc(fHeure.format(prochain.date))} · ${esc(prochain.diffuseurs.map(court).join(" / "))}</p></div>
+      <p class="cpt cond">${esc(n)}<small>${esc(u)}</small></p></div>
+      <div class="actions"><button class="bt plein" data-alerte="${esc(prochain.id)}" aria-pressed="${actif}">${actif ? "Alerte activée" : "Activer l'alerte"}</button>
+      <button class="bt" data-voir="${fCle.format(prochain.date)}">Voir le jour</button></div>`;
+  } else $("hero").hidden = true;
+  // liste du jour
+  const duJour = evts.filter(e => fCle.format(e.date) === jourChoisi && (familleChoisie === "tout" || famille(e.sport) === familleChoisie));
+  $("liste").innerHTML = duJour.length ? duJour.map(carte).join("") :
+    `<p class="vide-msg">${familleChoisie === "tout" ? "Rien de prévu ce jour-là parmi tes sports." : "Rien pour ce sport ce jour-là."}</p>`;
+  const mj = new Date(donnees.genere_le), m = Math.round((Date.now() - mj)/60000);
+  const err = (donnees.erreurs||[]).length ? ` Sources indisponibles : ${donnees.erreurs.map(x => x.split(" :")[0]).join(", ")}.` : "";
+  $("pied").textContent = `Programme mis à jour ${m < 60 ? `il y a ${m} min` : `le ${fJour.format(mj)} à ${fHeure.format(mj)}`}.${err}`;
+  $("infoRobot").textContent = $("pied").textContent;
+}
 function carte(e){
-  const chaines = e.diffuseurs.map(c => `<span class="ch ${classeChaine(c)}">${esc(c)}</span>`).join("") + (e.en_clair ? `<span class="clair">en clair</span>` : "");
-  const meta = `<div class="meta"><span class="sport">${esc(NOM[e.sport]||e.sport)}</span>${e.competition && e.competition !== NOM[e.sport] ? `<span>${esc(e.competition)}</span>` : ""}${chaines}</div>`;
+  const coul = FAMILLES[famille(e.sport)]?.[1] || "var(--mute)";
+  const chaines = esc(e.diffuseurs.map(court).join(" / ")) + (e.en_clair ? " · <b>en clair</b>" : "");
+  const libelle = esc((e.competition || NOM[e.sport] || e.sport).replace("Coupe du monde de biathlon", "Biathlon"));
+  const actif = alerteActive(e);
+  const cloche = `<button class="cloche" data-alerte="${esc(e.id)}" aria-pressed="${actif}" aria-label="${actif ? "Couper" : "Activer"} l'alerte : ${esc(e.titre)}">${CLOCHE}</button>`;
   if(e.type === "tournoi"){
     const suivre = aSuivreTournoi(prefs);
-    return `<div class="ev tournoi"><div class="h petit">Début</div><div><div class="titre">${esc(e.titre)}</div>${meta}
-      <div class="plus">${esc(e.details?.niveau||"")}${e.details?.fin ? ` · jusqu'au ${esc(fJour.format(new Date(e.details.fin+"T12:00:00Z")))}` : ""}</div>
-      ${suivre.length ? `<div class="plus">À suivre : ${esc(suivre.slice(0,14).join(", "))}</div>` : ""}</div></div>`;
+    return `<div class="ev tournoi"><span class="barre" style="background:${coul}"></span><div class="txt"><p class="ti">${esc(e.titre)}</p>
+      <p class="me">${esc(e.details?.niveau||"")} · ${chaines}</p>${suivre.length ? `<p class="me">À suivre : ${esc(suivre.slice(0,12).join(", "))}</p>` : ""}</div>${cloche}</div>`;
   }
-  const h = e.heure_connue === false ? `<div class="h petit">Journée</div>` : `<div class="h">${esc(fHeure.format(e.date))}</div>`;
-  const plus = [e.details?.tour, e.details?.tableau, e.details?.note].filter(Boolean).join(" · ");
-  return `<div class="ev">${h}<div><div class="titre">${esc(e.titre)}</div>${meta}${plus ? `<div class="plus">${esc(plus)}</div>` : ""}</div></div>`;
+  const h = e.heure_connue === false ? `<span class="h petit cond">Journée</span>` : `<span class="h cond">${esc(fHeure.format(e.date))}</span>`;
+  const note = [e.details?.tour, e.details?.note].filter(Boolean).join(" · ");
+  return `<div class="ev">${h}<span class="barre" style="background:${coul}"></span><div class="txt"><p class="ti">${esc(e.titre)}</p>
+    <p class="me">${libelle} · ${chaines}</p>${note ? `<p class="me">${esc(note)}</p>` : ""}</div>${cloche}</div>`;
 }
-function groupeVue(s){ return ["top14","rugby"].includes(s) ? "rugby" : s === "nba" ? "nba" : FOOT.includes(s) ? "foot" : EDF.includes(s) ? "edf" : s; }
-function afficher(){
-  const debut = new Date(), fin = new Date(+debut + jours*864e5);
-  const jourDebut = fCle.format(debut);
-  $("periode").textContent = `Du ${fJour.format(debut)} au ${fJour.format(fin)} · heure de Paris`;
-  const evts = donnees.evenements.map(e => ({...e, date:new Date(e.debut_utc)}))
-    .filter(e => (e.heure_connue === false || e.type === "tournoi" ? fCle.format(e.date) >= jourDebut : e.date >= debut) && e.date < fin)
-    .filter(e => garder(e, prefs));
-  // puces de filtre rapide
-  const presentes = [...new Set(evts.map(e => groupeVue(e.sport)))];
-  const libelles = {foot:"Foot", rugby:"Rugby", nba:"NBA", edf:"Équipes de France", f1:"F1", biathlon:"Biathlon", tennis:"Tennis", cyclisme:"Cyclisme"};
-  if(vue !== "tous" && !presentes.includes(vue)) vue = "tous";
-  $("filtres").innerHTML = [["tous","Tout"], ...presentes.map(g => [g, libelles[g]||g])]
-    .map(([g,l]) => `<button class="puce" data-vue="${g}" aria-pressed="${vue === g}">${esc(l)}</button>`).join("");
-  const visibles = evts.filter(e => vue === "tous" || groupeVue(e.sport) === vue);
-  if(!visibles.length){ $("programme").innerHTML = `<p class="vide">Aucun événement suivi sur la période. Ouvre les réglages (roue dentée) pour élargir tes choix.</p>`; return; }
-  let html = "", jour = "";
-  for(const e of visibles){
-    const cle = fCle.format(e.date);
-    if(cle !== jour){ jour = cle; const t = fJour.format(e.date); html += `<h2 class="jour">${esc(t[0].toUpperCase()+t.slice(1))}</h2>`; }
-    html += carte(e);
-  }
-  $("programme").innerHTML = html;
-}
-$("filtres").addEventListener("click", ev => { const b = ev.target.closest("[data-vue]"); if(b){ vue = b.dataset.vue; afficher(); } });
+$("jours").addEventListener("click", ev => { const b = ev.target.closest("[data-jour]"); if(b){ jourChoisi = b.dataset.jour; afficherProgramme(); } });
+$("sports").addEventListener("click", ev => { const b = ev.target.closest("[data-fam]"); if(b){ familleChoisie = b.dataset.fam; afficherProgramme(); } });
+$("vProgramme").addEventListener("click", ev => {
+  const a = ev.target.closest("[data-alerte]"); if(a){ basculerAlerte(a.dataset.alerte); return; }
+  const v = ev.target.closest("[data-voir]"); if(v){ jourChoisi = v.dataset.voir; familleChoisie = "tout"; afficherProgramme(); }
+});
 
-/* ---------- panneau de réglages ---------- */
+/* ---------- navigation ---------- */
+function montrer(vue){
+  vueActive = vue;
+  for(const s of document.querySelectorAll(".vue")) s.hidden = s.id !== vue;
+  for(const b of document.querySelectorAll("nav.bas [data-vue]")) b.toggleAttribute("aria-current", b.dataset.vue === vue), b.dataset.vue === vue && b.setAttribute("aria-current","page");
+  if(vue === "vProgramme") afficherProgramme();
+  else if(vue === "vSports"){ $("surtitre").textContent = "Ce que tu vois"; $("titre").textContent = "Mes sports"; construireBlocs("sports"); }
+  else if(vue === "vAlertes"){ $("surtitre").textContent = "Ce qui te prévient"; $("titre").textContent = "Alertes"; construireBlocs("alertes"); majStatut(); }
+  else { $("surtitre").textContent = "Appli et notifications"; $("titre").textContent = "Réglages"; majCode(); $("joursSel").value = String(jours); }
+  scrollTo(0, 0);
+}
+document.querySelector("nav.bas").addEventListener("click", ev => { const b = ev.target.closest("[data-vue]"); if(b) montrer(b.dataset.vue); });
+
+/* ---------- réglages par sport (Mes sports = affichage, Alertes = notifications) ---------- */
+const P = () => mode === "alertes" ? prefsNotif : prefs;
 function inter(id, coche, label){ return `<span class="inter"><input type="checkbox" id="${id}" ${coche?"checked":""} aria-label="${esc(label)}"><span></span></span>`; }
 function resume(s){
-  if(P().sports?.[s] === false) return "Désactivé";
-  if(FOOT.includes(s)){ const n = (P().equipes?.[s]||[]).length; return n ? `${n} club${n>1?"s":""} suivi${n>1?"s":""}` : "Tous les matchs"; }
-  if(s === "tennis"){ const t = P().tennis||{}; return [t.top10_atp&&"Top 10 H", t.top10_wta&&"Top 10 F", t.francais&&"Français", (t.joueurs||[]).length&&`+${t.joueurs.length}`].filter(Boolean).join(" · ") || "Aucun joueur"; }
-  if(EDF.includes(s)){ const e = P().equipes_de_france||{}; return e.hommes!==false && e.femmes!==false ? "Bleus et Bleues" : e.hommes!==false ? "Bleus" : e.femmes!==false ? "Bleues" : "Aucun"; }
+  const p = P();
+  if(p.sports?.[s] === false) return "Désactivé";
+  if(CLUBS.includes(s)){ const n = (p.equipes?.[s]||[]).length; return n ? `${n} équipe${n>1?"s":""} suivie${n>1?"s":""}` : "Tous les matchs"; }
+  if(s === "tennis"){ const t = p.tennis||{}; return [t.top10_atp&&"Top 10 H", t.top10_wta&&"Top 10 F", t.francais&&"Français", (t.joueurs||[]).length&&`+${t.joueurs.length}`].filter(Boolean).join(" · ") || "Aucun joueur"; }
+  if(EDF.includes(s)){ const e = p.equipes_de_france||{}; return e.hommes!==false && e.femmes!==false ? "Bleus et Bleues" : e.hommes!==false ? "Bleus" : e.femmes!==false ? "Bleues" : "Aucun"; }
   return "Tout";
 }
 function contenu(s){
-  const L = donnees.listes||{};
-  if(FOOT.includes(s)){
-    const choisis = (P().equipes?.[s]||[]).map(norm);
-    const clubs = [...new Set([...(L[s]||[]), ...(P().equipes?.[s]||[])])];
-    return `<p class="aide">Coche tes clubs. Aucun club coché = tous les matchs.</p>
-      <div class="choix" data-clubs="${s}">${clubs.map(c => `<label><input type="checkbox" value="${esc(c)}" ${choisis.includes(norm(c))?"checked":""}>${esc(c)}</label>`).join("") || `<span class="aide">Liste disponible après la prochaine mise à jour du robot.</span>`}</div>`;
+  const p = P(), L = donnees.listes||{}, pre = mode;
+  if(CLUBS.includes(s)){
+    const choisis = (p.equipes?.[s]||[]).map(norm), clubs = [...new Set([...(L[s]||[]), ...(p.equipes?.[s]||[])])];
+    return `<p class="aide">Coche tes équipes. Aucune cochée = tous les matchs.</p>
+      <div class="choix" data-clubs="${s}">${clubs.map(c => `<label><input type="checkbox" value="${esc(c)}" ${choisis.includes(norm(c))?"checked":""}>${esc(c)}</label>`).join("") || `<span class="aide">Liste disponible après la prochaine mise à jour.</span>`}</div>`;
   }
   if(s === "tennis"){
-    const t = P().tennis||{};
-    return `<div class="ligne"><span>Top 10 mondial hommes<br><span class="aide">${esc((L.tennis_top_atp||[]).join(", "))}</span></span>${inter("t_atp", t.top10_atp, "Top 10 hommes")}</div>
-      <div class="ligne"><span>Top 10 mondial femmes<br><span class="aide">${esc((L.tennis_top_wta||[]).join(", "))}</span></span>${inter("t_wta", t.top10_wta, "Top 10 femmes")}</div>
-      <div class="ligne"><span>Joueurs et joueuses français</span>${inter("t_fr", t.francais, "Joueurs français")}</div>
-      <div class="ligne"><span>Annoncer les tournois (Grand Chelem, Masters 1000, WTA 1000)</span>${inter("t_annonce", t.annonce_tournois !== false, "Annonce des tournois")}</div>
-      <p class="aide" style="margin-top:12px">Autres joueurs à suivre :</p>
+    const t = p.tennis||{};
+    return `<div class="ligne"><span>Top 10 hommes<br><span class="aide">${esc((L.tennis_top_atp||[]).join(", "))}</span></span>${inter(pre+"_t_atp", t.top10_atp, "Top 10 hommes")}</div>
+      <div class="ligne"><span>Top 10 femmes<br><span class="aide">${esc((L.tennis_top_wta||[]).join(", "))}</span></span>${inter(pre+"_t_wta", t.top10_wta, "Top 10 femmes")}</div>
+      <div class="ligne"><span>Joueurs et joueuses français</span>${inter(pre+"_t_fr", t.francais, "Français")}</div>
+      <div class="ligne"><span>Annoncer les tournois (Grand Chelem, 1000)</span>${inter(pre+"_t_annonce", t.annonce_tournois !== false, "Annonce des tournois")}</div>
+      <p class="aide" style="margin-top:10px">Autres joueurs :</p>
       <div class="choix" data-joueurs>${(t.joueurs||[]).map(j => `<label><input type="checkbox" value="${esc(j)}" checked>${esc(j)} ✕</label>`).join("")}</div>
-      <div class="ajout"><input id="nouveauJoueur" placeholder="Ex. Djokovic" aria-label="Ajouter un joueur"><button class="btn" id="bAjoutJoueur">Ajouter</button></div>`;
+      <div class="ajout"><input class="champ" data-nouveau placeholder="Ex. Djokovic" aria-label="Ajouter un joueur"><button class="bt" data-ajout>Ajouter</button></div>`;
   }
   if(EDF.includes(s)){
-    const e = P().equipes_de_france||{};
-    return `<p class="aide">Matchs des équipes de France${s === "rugby" ? " (Tournoi des Six Nations, tests, Coupe du monde)" : ""}. Réglage Bleus / Bleues commun à tous les sports d'équipe.</p>
-      <div class="ligne"><span>Les Bleus (hommes)</span>${inter(`edf_h_${s}`, e.hommes !== false, "Hommes")}</div>
-      <div class="ligne"><span>Les Bleues (femmes)</span>${inter(`edf_f_${s}`, e.femmes !== false, "Femmes")}</div>`;
+    const e = p.equipes_de_france||{};
+    return `<p class="aide">Réglage commun à toutes les équipes de France.</p>
+      <div class="ligne"><span>Les Bleus</span>${inter(`${pre}_edfh_${s}`, e.hommes !== false, "Hommes")}</div>
+      <div class="ligne"><span>Les Bleues</span>${inter(`${pre}_edff_${s}`, e.femmes !== false, "Femmes")}</div>`;
   }
-  if(s === "cyclisme") return `<p class="aide">Toutes les courses du World Tour, notification le matin de la course.</p>`;
-  return `<p class="aide">Toutes les séances, sans filtre.</p>`;
+  if(s === "cyclisme") return `<p class="aide">Courses du World Tour (sans horaire : alerte le matin de la course).</p>`;
+  return `<p class="aide">Toutes les séances.</p>`;
 }
-const ouverts = new Set();
-function construirePanneau(){
-  $("blocs").innerHTML = SPORTS.map(([s,n,i]) => `<details class="bloc" data-sport="${s}" ${ouverts.has(s)?"open":""}>
-    <summary><span aria-hidden="true">${i}</span><span class="nom">${esc(n)}<br><span class="resume">${esc(resume(s))}</span></span>${inter(`sp_${s}`, P().sports?.[s] !== false, "Activer "+n)}</summary>
+const ouverts = {sports:new Set(), alertes:new Set()};
+function construireBlocs(m){
+  mode = m;
+  const cont = $(m === "alertes" ? "blocsAlertes" : "blocsSports");
+  cont.innerHTML = SPORTS.map(([s,n]) => `<details class="bloc" data-sport="${s}" ${ouverts[m].has(s)?"open":""}>
+    <summary><span class="pastille" style="background:${FAMILLES[famille(s)]?.[1]||"var(--mute)"}"></span><span class="nom">${esc(n)}<br><span class="resume">${esc(resume(s))}</span></span>${inter(`${m}_sp_${s}`, P().sports?.[s] !== false, "Activer "+n)}</summary>
     <div class="contenu">${contenu(s)}</div></details>`).join("");
-  $("jours").value = String(jours);
-  $("minutes").value = String(prefsNotif.notifications?.minutes_avant ?? 30);
-  $("joursTournoi").value = String(prefsNotif.notifications?.jours_avant_tournoi ?? 7);
-  $("panneau").dataset.mode = mode;
-  for(const b of document.querySelectorAll(".onglets button")) b.setAttribute("aria-selected", String(b.dataset.mode === mode));
-  majCode();
+  if(m === "alertes"){ $("minutes").value = String(prefsNotif.notifications?.minutes_avant ?? 30); $("joursTournoi").value = String(prefsNotif.notifications?.jours_avant_tournoi ?? 7); }
 }
-function changer(){ sauverLocal(); afficher(); construirePanneau(); }
-$("blocs").addEventListener("toggle", ev => { const d = ev.target.closest?.("details"); if(d) d.open ? ouverts.add(d.dataset.sport) : ouverts.delete(d.dataset.sport); }, true);
-$("blocs").addEventListener("click", ev => { if(ev.target.closest(".inter")) ev.stopPropagation(); });
-$("blocs").addEventListener("change", ev => {
-  const el = ev.target, id = el.id || "", prefs = P();
-  prefs.sports ??= {}; prefs.equipes ??= {}; prefs.tennis ??= {}; prefs.equipes_de_france ??= {};
-  if(id.startsWith("sp_")) prefs.sports[id.slice(3)] = el.checked;
-  else if(el.closest("[data-clubs]")){ const s = el.closest("[data-clubs]").dataset.clubs;
-    prefs.equipes[s] = [...el.closest("[data-clubs]").querySelectorAll("input:checked")].map(i => i.value); }
-  else if(el.closest("[data-joueurs]")) prefs.tennis.joueurs = (prefs.tennis.joueurs||[]).filter(j => j !== el.value);
-  else if(id === "t_atp") prefs.tennis.top10_atp = el.checked;
-  else if(id === "t_wta") prefs.tennis.top10_wta = el.checked;
-  else if(id === "t_fr") prefs.tennis.francais = el.checked;
-  else if(id === "t_annonce") prefs.tennis.annonce_tournois = el.checked;
-  else if(id.startsWith("edf_h_")) prefs.equipes_de_france.hommes = el.checked;
-  else if(id.startsWith("edf_f_")) prefs.equipes_de_france.femmes = el.checked;
-  else return;
-  changer();
-});
-$("blocs").addEventListener("click", ev => {
-  if(ev.target.id !== "bAjoutJoueur") return;
-  const v = $("nouveauJoueur").value.trim(), prefs = P(); if(!v) return;
-  prefs.tennis ??= {}; prefs.tennis.joueurs = [...new Set([...(prefs.tennis.joueurs||[]), v])]; changer();
-});
-$("jours").addEventListener("change", () => { jours = +$("jours").value; changer(); });
-$("minutes").addEventListener("change", () => { prefsNotif.notifications ??= {}; prefsNotif.notifications.minutes_avant = +$("minutes").value; sauverLocal(); });
-$("joursTournoi").addEventListener("change", () => { prefsNotif.notifications ??= {}; prefsNotif.notifications.jours_avant_tournoi = +$("joursTournoi").value; sauverLocal(); });
-document.querySelector(".onglets").addEventListener("click", ev => { const b = ev.target.closest("[data-mode]"); if(b){ mode = b.dataset.mode; $("msg").textContent = ""; construirePanneau(); } });
-function copierFiltres(de, vers){ for(const k of ["sports","equipes","tennis","equipes_de_france"]) vers[k] = clone(de[k] ?? {}); }
-$("bCopierDepuisAff").addEventListener("click", () => { copierFiltres(prefs, prefsNotif); changer(); $("msg").textContent = "Les notifications reprennent tes choix d'affichage."; });
-$("bCopierDepuisNotif").addEventListener("click", () => { copierFiltres(prefsNotif, prefs); changer(); $("msg").textContent = "L'affichage reprend tes choix de notifications."; });
-$("bReglages").addEventListener("click", () => { mode = "affichage"; construirePanneau(); $("panneau").hidden = false; document.body.style.overflow = "hidden"; $("bFermer").focus(); });
-$("bFermer").addEventListener("click", () => { $("panneau").hidden = true; document.body.style.overflow = ""; $("msg").textContent = ""; envoyerReglages(); });
-$("bReset").addEventListener("click", () => {
-  if(mode === "notif"){ prefsNotif = clone(prefsServeur); try{ localStorage.removeItem("prefsNotif"); localStorage.removeItem("dernierEnvoi"); }catch(e){} }
-  else { prefs = clone(prefsServeur); try{ localStorage.removeItem("prefsSport"); }catch(e){} }
-  sauverLocal(); afficher(); construirePanneau(); $("msg").textContent = "Réglages enregistrés rétablis.";
-});
-/* ---------- synchro des réglages vers les notifications (canal ntfy privé) ---------- */
-function lireCode(){ try{ return localStorage.getItem("codeNtfy") || ""; }catch(e){ return ""; } }
-function majCode(){ const c = lireCode(); $("code").value = c; $("resumeCode").textContent = c ? "Activé : tes réglages suivent sur les notifications" : "À activer (une seule fois)"; }
+function brancher(cont, m){
+  cont.addEventListener("toggle", ev => { const d = ev.target.closest?.("details"); if(d) d.open ? ouverts[m].add(d.dataset.sport) : ouverts[m].delete(d.dataset.sport); }, true);
+  cont.addEventListener("click", ev => {
+    if(ev.target.closest(".inter")){ ev.stopPropagation(); return; }
+    const b = ev.target.closest("[data-ajout]"); if(!b) return;
+    mode = m; const champ = b.parentElement.querySelector("[data-nouveau]"), v = champ.value.trim(), p = P(); if(!v) return;
+    p.tennis ??= {}; p.tennis.joueurs = [...new Set([...(p.tennis.joueurs||[]), v])]; apresChangement(m);
+  });
+  cont.addEventListener("change", ev => {
+    mode = m; const el = ev.target, id = (el.id || "").replace(m + "_", ""), p = P();
+    p.sports ??= {}; p.equipes ??= {}; p.tennis ??= {}; p.equipes_de_france ??= {};
+    if(id.startsWith("sp_")) p.sports[id.slice(3)] = el.checked;
+    else if(el.closest("[data-clubs]")){ const box = el.closest("[data-clubs]"); p.equipes[box.dataset.clubs] = [...box.querySelectorAll("input:checked")].map(i => i.value); }
+    else if(el.closest("[data-joueurs]")) p.tennis.joueurs = (p.tennis.joueurs||[]).filter(j => j !== el.value);
+    else if(id === "t_atp") p.tennis.top10_atp = el.checked;
+    else if(id === "t_wta") p.tennis.top10_wta = el.checked;
+    else if(id === "t_fr") p.tennis.francais = el.checked;
+    else if(id === "t_annonce") p.tennis.annonce_tournois = el.checked;
+    else if(id.startsWith("edfh_")) p.equipes_de_france.hommes = el.checked;
+    else if(id.startsWith("edff_")) p.equipes_de_france.femmes = el.checked;
+    else return;
+    apresChangement(m);
+  });
+}
+function apresChangement(m){ sauver(); construireBlocs(m); if(m === "alertes") planifierEnvoi(); }
+brancher($("blocsSports"), "sports"); brancher($("blocsAlertes"), "alertes");
+$("minutes").addEventListener("change", () => { prefsNotif.notifications ??= {}; prefsNotif.notifications.minutes_avant = +$("minutes").value; sauver(); planifierEnvoi(); });
+$("joursTournoi").addEventListener("change", () => { prefsNotif.notifications ??= {}; prefsNotif.notifications.jours_avant_tournoi = +$("joursTournoi").value; sauver(); planifierEnvoi(); });
+const copierFiltres = (de, vers) => { for(const k of ["sports","equipes","tennis","equipes_de_france"]) vers[k] = clone(de[k]); };
+$("bCopierDepuisAff").addEventListener("click", () => { copierFiltres(prefs, prefsNotif); apresChangement("alertes"); });
+$("bCopierDepuisNotif").addEventListener("click", () => { copierFiltres(prefsNotif, prefs); apresChangement("sports"); });
+$("joursSel").addEventListener("change", () => { jours = +$("joursSel").value; sauver(); });
+$("bResetSports").addEventListener("click", () => { prefs = clone(prefsServeur); delete prefs.alertes; sauver(); $("statutReglages").textContent = "« Mes sports » rétabli."; });
+$("bResetAlertes").addEventListener("click", () => { prefsNotif = clone(prefsServeur); try{ localStorage.removeItem("dernierEnvoi"); }catch(e){} sauver(); $("statutReglages").textContent = "Alertes rétablies d'après les réglages enregistrés."; });
+
+/* ---------- synchro des alertes vers le robot (canal ntfy privé) ---------- */
+const lireCode = () => lireTexte("codeNtfy");
+function majCode(){ const c = lireCode(); $("code").value = c; $("resumeCode").textContent = c ? "Activé : tes alertes sont envoyées au robot automatiquement." : "À activer une seule fois pour que tes alertes suivent tes choix."; }
+function majStatut(texte){ $("statutAlertes").textContent = texte ?? (lireCode() ? "" : "Pour que ces choix s'appliquent, saisis ton code dans Réglages › Lien avec les notifications."); }
 $("bCode").addEventListener("click", () => {
   const c = $("code").value.trim();
-  if(!/^[A-Za-z0-9_-]{6,64}$/.test(c)){ $("msg").textContent = "Code invalide : copie-le depuis l'appli ntfy (lettres, chiffres et tirets)."; return; }
+  if(!/^[A-Za-z0-9_-]{6,64}$/.test(c)){ $("statutReglages").textContent = "Code invalide : copie-le depuis l'appli ntfy."; return; }
   try{ localStorage.setItem("codeNtfy", c); localStorage.removeItem("dernierEnvoi"); }catch(e){}
-  majCode(); $("msg").textContent = "Code enregistré. Tes réglages seront envoyés en appuyant sur « Terminé ».";
+  majCode(); $("statutReglages").textContent = "Code enregistré."; planifierEnvoi();
 });
+let minuteur = null;
+function planifierEnvoi(){ clearTimeout(minuteur); minuteur = setTimeout(envoyerReglages, 1500); }
 async function envoyerReglages(){
-  const code = lireCode(); if(!code || !prefsNotif) return;
+  const code = lireCode(); if(!code || !prefsNotif){ majStatut(); return; }
   const texte = JSON.stringify(prefsNotif);
-  let dernier = ""; try{ dernier = localStorage.getItem("dernierEnvoi") || ""; }catch(e){}
-  if(texte === dernier) return;
+  if(texte === lireTexte("dernierEnvoi")) return;
   try{
-    const r = await fetch("https://ntfy.sh/", {method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({topic: code + "-reglages", message: texte})});
+    const r = await fetch("https://ntfy.sh/", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({topic: code + "-reglages", message: texte})});
     if(!r.ok) throw new Error("HTTP " + r.status);
     try{ localStorage.setItem("dernierEnvoi", texte); }catch(e){}
-    $("note").textContent = "✓ Réglages envoyés : les notifications les suivront d'ici 10 minutes environ.";
-  }catch(e){
-    $("note").textContent = "Les réglages n'ont pas pu être envoyés aux notifications (pas de connexion ?). Rouvre puis referme les réglages pour réessayer.";
-  }
+    majStatut("✓ Enregistré : tes notifications suivront d'ici 10 minutes environ.");
+  }catch(e){ majStatut("Envoi impossible pour l'instant (connexion ?). Réessaie en modifiant un réglage."); }
 }
-{ // lien d'activation : …/appli-sport/#code=appli-sport-xxxx
-  const m = location.hash.match(/code=([A-Za-z0-9_-]{6,64})/);
-  if(m){ try{ localStorage.setItem("codeNtfy", m[1]); }catch(e){} history.replaceState(null, "", location.pathname); }
-}
+addEventListener("pagehide", () => { if(minuteur){ clearTimeout(minuteur); envoyerReglages(); } });
+{ const m = location.hash.match(/code=([A-Za-z0-9_-]{6,64})/); if(m){ try{ localStorage.setItem("codeNtfy", m[1]); }catch(e){} history.replaceState(null, "", location.pathname); } }
 
 /* ---------- chargement ---------- */
 async function charger(){
-  $("programme").innerHTML = `<p class="vide">Chargement du programme…</p>`;
+  $("liste").innerHTML = `<p class="vide-msg">Chargement du programme…</p>`;
   try{
-    const [r1, r2] = await Promise.all([fetch("evenements.json?t="+Date.now(), {cache:"no-store"}), fetch("preferences.json?t="+Date.now(), {cache:"no-store"})]);
+    const [r1, r2] = await Promise.all([fetch("evenements.json?v="+Date.now(), {cache:"no-store"}), fetch("preferences.json?v="+Date.now(), {cache:"no-store"})]);
     if(!r1.ok) throw new Error("HTTP "+r1.status);
     donnees = await r1.json();
     prefsServeur = r2.ok ? await r2.json() : (donnees.preferences || {});
-  }catch(e){
-    $("programme").innerHTML = `<p class="erreur">Le programme n'est pas encore disponible. Réessaie dans quelques minutes.</p>`; return;
-  }
-  prefs = lireLocal("prefsSport") || clone(prefsServeur);
-  // notifications : réglages locaux, sinon le dernier envoi au robot, sinon ceux du projet
-  prefsNotif = lireLocal("prefsNotif") || lireLocal("dernierEnvoi") || clone(prefsServeur);
-  jours = lireJours();
-  afficher();
-  const maj = new Date(donnees.genere_le), min = Math.round((Date.now() - maj)/60000);
-  const err = (donnees.erreurs||[]).length ? ` Sources indisponibles : ${donnees.erreurs.map(x => x.split(" :")[0]).join(", ")}.` : "";
-  $("note").textContent = `Programme mis à jour par le robot ${min < 60 ? `il y a ${min} min` : `le ${fJour.format(maj)} à ${fHeure.format(maj)}`}.${err}`;
+  }catch(e){ $("liste").innerHTML = `<p class="vide-msg">Le programme n'est pas disponible pour l'instant. Réessaie dans quelques minutes.</p>`; return; }
+  prefs = lire("prefsSport", null) || clone(prefsServeur);
+  const envoye = lireTexte("dernierEnvoi");
+  prefsNotif = lire("prefsNotif", null) || (envoye ? JSON.parse(envoye) : null) || clone(prefsServeur);
+  jours = +lire("joursSport", 7) || 7;
+  montrer(vueActive);
 }
 $("bRafraichir").addEventListener("click", charger);
 charger();
