@@ -1,27 +1,8 @@
 {
- "genere_le": "2026-12-04T19:01:08.373854+00:00",
- "debut": "2026-12-04T19:01:03.672643+00:00",
- "fin": "2026-12-25T19:01:03.672643+00:00",
+ "genere_le": "2026-12-04T20:01:08.360286+00:00",
+ "debut": "2026-12-04T20:01:01.122827+00:00",
+ "fin": "2026-12-25T20:01:01.122827+00:00",
  "evenements": [
-  {
-   "id": "ligue1:401876378:2026-12-04T19:45:00+00:00",
-   "sport": "ligue1",
-   "competition": "Ligue 1",
-   "type": "match",
-   "titre": "Toulouse – Paris Saint-Germain",
-   "debut_utc": "2026-12-04T19:45:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Ligue 1+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Toulouse",
-    "Paris Saint-Germain"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
   {
    "id": "nba:401909450:2026-12-05T00:00:00+00:00",
    "sport": "nba",
@@ -3944,6 +3925,25 @@
    "equipes": [
     "New York Knicks",
     "San Antonio Spurs"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401909098:2026-12-25T19:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Boston Celtics – Miami Heat",
+   "debut_utc": "2026-12-25T19:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Boston Celtics",
+    "Miami Heat"
    ],
    "joueurs": [],
    "details": {}
