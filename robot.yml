@@ -1,0 +1,56 @@
+# Robot de l'appli sport : toutes les 10 minutes
+#  1. met a jour evenements.json (si plus de 3 h depuis la derniere fois)
+#  2. envoie les notifications ntfy des evenements qui arrivent
+#  3. enregistre les changements dans le depot
+name: Robot sport
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}   # bouton "Run workflow" pour lancer a la main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: robot
+  cancel-in-progress: false
+
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Mettre a jour le programme (toutes les 3 h)
+        run: |
+          AGE=$(python -c "import json,datetime as d;g=json.load(open('evenements.json'))['genere_le'];print(int((d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(g)).total_seconds()//60))" 2>/dev/null || echo 9999)
+          echo "Age du programme : $AGE min"
+          if [ "$AGE" -ge 180 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python semaine_sport.py
+          else
+            echo "Programme recent, pas de mise a jour"
+          fi
+
+      - name: Envoyer les notifications
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python notifier.py
+
+      - name: Enregistrer les changements
+        run: |
+          git config user.name "robot-sport"
+          git config user.email "robot-sport@users.noreply.github.com"
+          git add evenements.json envoyes.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Rien de neuf"
+          else
+            git commit -m "Robot : mise a jour"
+            git pull --rebase
+            git push
+          fi

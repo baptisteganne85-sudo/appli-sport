@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma semaine sport</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: programme télé du sportif, net et rapide à lire
+   IDEA: la page "sport" d'un magazine télé, heures en grand, chaînes en pastilles
+   PICTURE: la liste du programme elle-même, jour par jour
+   COLOUR+TYPE: blanc / encre noire, accent bleu électrique; Barlow Condensed + Inter
+   LAYOUT: bandeau titre + réglages repliables, puis le programme pleine largeur */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1014);--ink:light-dark(#111318,#eef0f4);--mute:light-dark(#5d6370,#9aa1ad);--line:light-dark(#e3e5ea,#262a33);--acc:light-dark(#1f4fff,#7d9bff);--panel:light-dark(#f4f5f8,#171a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.t{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:4px solid var(--ink);padding:28px 0 18px}
+header .row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(36px,7vw,52px);margin:0;text-transform:uppercase;letter-spacing:.01em}
+#periode{margin:4px 0 0;color:var(--mute)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:600;cursor:pointer}
+.btn.plein{background:var(--ink);color:var(--bg)}
+.sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:13px}
+.src{padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.src.ok::before{content:"● ";color:#1a9e55}.src.ko::before{content:"● ";color:#d6342c}.src.att::before{content:"● ";color:var(--mute)}
+</style>
+<header>
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <h1>Ma semaine sport</h1>
+        <p id="periode">Chargement…</p>
+      </div>
+      <div class="actions">
+        <button class="btn plein" id="bRafraichir">Actualiser</button>
+                <button class="btn" id="bReglages" aria-expanded="false">Réglages</button>
+      </div>
+    </div>
+    <div class="sources" id="sources"></div>
+  </div>
+</header>
+
+<style>
+#reglages{background:var(--panel);border-bottom:1px solid var(--line)}
+#reglages .wrap{padding-block:20px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+#reglages h2{font-size:20px;margin:0 0 8px;text-transform:uppercase}
+label.c{display:flex;gap:10px;align-items:center;min-height:36px;cursor:pointer}
+label.c input{width:20px;height:20px;accent-color:var(--acc)}
+select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px}
+textarea{min-height:120px;resize:vertical}
+.aide{font-size:13px;color:var(--mute);margin:6px 0 0}
+</style>
+<section id="reglages" hidden>
+  <div class="wrap">
+    <div>
+      <h2>Sports</h2>
+      <label class="c"><input type="checkbox" id="sp_f1"> Formule 1</label>
+      <label class="c"><input type="checkbox" id="sp_biathlon"> Biathlon</label>
+      <label class="c"><input type="checkbox" id="sp_ldc"> Ligue des champions</label>
+      <h2 style="margin-top:14px">Période</h2>
+      <select id="jours"><option value="7">7 prochains jours</option><option value="14">14 prochains jours</option></select>
+    </div>
+    <div>
+      <h2>Clubs suivis</h2>
+      <p class="aide">La liste des clubs de Ligue des champions se règle dans le fichier <b>config.json</b> du projet GitHub (le robot l'utilise à chaque mise à jour).</p>
+    </div>
+  </div>
+</section>
+
+<style>
+main{padding:8px 0 48px}
+.jour{font-size:24px;text-transform:uppercase;margin:28px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.ev{display:grid;grid-template-columns:76px 1fr;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ev .h{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:28px;line-height:1;white-space:nowrap}
+.ev .titre{font-weight:600}
+.ev .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:13px;color:var(--mute)}
+.sport{font-weight:600;color:var(--acc)}
+.ch{padding:2px 8px;border-radius:6px;font-weight:600;color:#fff;background:#444;white-space:nowrap}
+.ch.canal{background:#111}.ch.equipe{background:#d4122e}.ch.euro{background:#00205b}
+.clair{padding:2px 8px;border-radius:6px;border:1px solid currentColor;white-space:nowrap}
+.vide,.erreur{padding:32px 0;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:28px}
+</style>
+<main><div class="wrap">
+  <div id="programme"></div>
+  <p class="note" id="note"></p>
+</div></main>
+
+<script>
+{
+const NOMS = { f1:"Formule 1", biathlon:"Biathlon", ligue_des_champions:"Ligue des champions" };
+const TZ = "Europe/Paris";
+const DEFAUT = { f1:true, biathlon:true, ligue_des_champions:true, jours:7 };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fHeure = new Intl.DateTimeFormat("fr-FR",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
+const fJour = new Intl.DateTimeFormat("fr-FR",{timeZone:TZ,weekday:"long",day:"numeric",month:"long"});
+const fCle = new Intl.DateTimeFormat("fr-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"});
+function lireReglages(){ try{ return {...DEFAUT, ...JSON.parse(localStorage.getItem("semaineSport2")||"{}")}; }catch(e){ return {...DEFAUT}; } }
+function sauverReglages(r){ try{ localStorage.setItem("semaineSport2", JSON.stringify(r)); }catch(e){} }
+
+const classeChaine = c => /canal/i.test(c) ? "canal" : /équipe|equipe/i.test(c) ? "equipe" : /euro/i.test(c) ? "euro" : "";
+function afficher(evts){
+  if(!evts.length){ $("programme").innerHTML = `<p class="vide">Aucun événement suivi sur la période.</p>`; return; }
+  let html = "", jour = "";
+  for(const e of evts){
+    const cle = fCle.format(e.date);
+    if(cle !== jour){ jour = cle; const t = fJour.format(e.date); html += `<h2 class="jour">${esc(t.charAt(0).toUpperCase()+t.slice(1))}</h2>`; }
+    html += `<div class="ev"><div class="h">${esc(fHeure.format(e.date))}</div><div>
+      <div class="titre">${esc(e.titre)}</div>
+      <div class="meta"><span class="sport">${esc(NOMS[e.sport]||e.sport)}</span>
+        ${(e.diffuseurs||[]).map(c => `<span class="ch ${classeChaine(c)}">${esc(c)}</span>`).join("")}
+        ${e.en_clair ? `<span class="clair">en clair</span>` : ""}</div></div></div>`;
+  }
+  $("programme").innerHTML = html;
+}
+
+async function charger(){
+  const reg = lireReglages();
+  const debut = new Date(), fin = new Date(+debut + reg.jours*864e5);
+  $("periode").textContent = `Du ${fJour.format(debut)} au ${fJour.format(fin)} · heure de Paris`;
+  $("programme").innerHTML = `<p class="vide">Chargement du programme…</p>`;
+  let donnees;
+  try{
+    const r = await fetch("evenements.json?t=" + Date.now(), {cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    donnees = await r.json();
+  }catch(e){
+    $("sources").innerHTML = `<span class="src ko">Programme pas encore disponible</span>`;
+    $("programme").innerHTML = `<p class="erreur">Le robot n'a pas encore préparé le programme. Réessaie dans quelques minutes.</p>`;
+    return;
+  }
+  const evts = (donnees.evenements||[]).map(e => ({...e, date: new Date(e.debut_utc)}))
+    .filter(e => reg[e.sport] !== false && e.date >= debut && e.date < fin).sort((a,b) => a.date - b.date);
+  const parSport = s => evts.filter(e => e.sport === s).length;
+  const erreurs = donnees.erreurs || [];
+  $("sources").innerHTML = Object.keys(NOMS).filter(s => reg[s]).map(s => {
+    const ko = erreurs.some(x => x.startsWith(NOMS[s]));
+    return `<span class="src ${ko ? "ko" : "ok"}">${esc(NOMS[s])} : ${ko ? "source indisponible" : parSport(s)}</span>`;
+  }).join("");
+  const maj = new Date(donnees.genere_le), min = Math.round((Date.now() - maj)/60000);
+  $("note").textContent = `Programme mis à jour par le robot ${min < 60 ? `il y a ${min} min` : `à ${fHeure.format(maj)} le ${fJour.format(maj)}`}.`;
+  afficher(evts);
+}
+
+function remplirReglages(){
+  const r = lireReglages();
+  $("sp_f1").checked = r.f1; $("sp_biathlon").checked = r.biathlon; $("sp_ldc").checked = r.ligue_des_champions;
+  $("jours").value = String(r.jours);
+}
+for(const id of ["sp_f1","sp_biathlon","sp_ldc","jours"])
+  $(id).addEventListener("change", () => {
+    sauverReglages({ f1:$("sp_f1").checked, biathlon:$("sp_biathlon").checked, ligue_des_champions:$("sp_ldc").checked, jours:+$("jours").value });
+    charger();
+  });
+$("bReglages").addEventListener("click", () => { const s = $("reglages"); s.hidden = !s.hidden; $("bReglages").setAttribute("aria-expanded", String(!s.hidden)); });
+$("bRafraichir").addEventListener("click", charger);
+remplirReglages();
+charger();
+}
+</script>
+</body>
+</html>

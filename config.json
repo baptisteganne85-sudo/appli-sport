@@ -1,0 +1,66 @@
+{
+  "fuseau_horaire": "Europe/Paris",
+  "jours_a_venir": 14,
+
+  "sports_actifs": ["f1", "biathlon", "ligue_des_champions"],
+
+  "ligue_des_champions": {
+    "toujours_les_clubs_francais": true,
+    "clubs_favoris": [
+      "Barcelona",
+      "Real Madrid",
+      "Bayern Munich",
+      "Liverpool",
+      "Manchester City",
+      "Arsenal",
+      "Inter Milan",
+      "Juventus",
+      "AC Milan",
+      "Atletico Madrid",
+      "Chelsea",
+      "Borussia Dortmund"
+    ],
+    "clubs_francais": [
+      "Paris Saint-Germain",
+      "Marseille",
+      "Monaco",
+      "AS Monaco",
+      "Lille",
+      "Lyon",
+      "Lens",
+      "Nice",
+      "Brest",
+      "Stade Brestois",
+      "Rennes",
+      "Strasbourg",
+      "Toulouse",
+      "Nantes",
+      "Reims",
+      "Auxerre",
+      "Angers",
+      "Le Havre",
+      "Lorient",
+      "Paris FC",
+      "Metz"
+    ]
+  },
+
+  "diffuseurs": {
+    "_note": "Droits TV en France, saison 2026-2027. A mettre a jour une fois par saison.",
+    "f1": {
+      "chaines": ["Canal+"],
+      "en_clair": false,
+      "droits_jusqu_a": "2029"
+    },
+    "biathlon": {
+      "chaines": ["La Chaîne L'Équipe", "Eurosport"],
+      "en_clair": true,
+      "droits_jusqu_a": "2030 (L'Équipe)"
+    },
+    "ligue_des_champions": {
+      "chaines": ["Canal+"],
+      "en_clair": false,
+      "droits_jusqu_a": "2031"
+    }
+  }
+}
