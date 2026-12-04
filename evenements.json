@@ -1,473 +1,1649 @@
 {
-  "genere_le": "2026-12-04T07:59:51.692848+00:00",
-  "debut": "2026-12-04T07:59:51.458360+00:00",
-  "fin": "2026-12-18T07:59:51.458360+00:00",
-  "evenements": [
-    {
-      "id": "f1:jolpica:2026-12-04T09:30:00+00:00:Abu Dhabi Grand Prix — Essais libres 1",
-      "sport": "f1",
-      "competition": "Formule 1",
-      "titre": "Abu Dhabi Grand Prix — Essais libres 1",
-      "debut_utc": "2026-12-04T09:30:00+00:00",
-      "diffuseurs": [
-        "Canal+"
-      ],
-      "en_clair": false,
-      "details": {
-        "circuit": "Yas Marina Circuit",
-        "session": "Essais libres 1",
-        "manche": "23"
-      },
-      "source": "jolpica",
-      "debut_local": "2026-12-04T10:30:00+01:00"
-    },
-    {
-      "id": "biathlon:calendrier:2026-12-04T10:25:00+00:00:Hochfilzen — Sprint Femmes 7,5 km",
-      "sport": "biathlon",
-      "competition": "Coupe du monde de biathlon",
-      "titre": "Hochfilzen — Sprint Femmes 7,5 km",
-      "debut_utc": "2026-12-04T10:25:00+00:00",
-      "diffuseurs": [
-        "La Chaîne L'Équipe",
-        "Eurosport"
-      ],
-      "en_clair": true,
-      "details": {
-        "lieu": "Hochfilzen"
-      },
-      "source": "calendrier",
-      "debut_local": "2026-12-04T11:25:00+01:00"
-    },
-    {
-      "id": "f1:jolpica:2026-12-04T13:00:00+00:00:Abu Dhabi Grand Prix — Essais libres 2",
-      "sport": "f1",
-      "competition": "Formule 1",
-      "titre": "Abu Dhabi Grand Prix — Essais libres 2",
-      "debut_utc": "2026-12-04T13:00:00+00:00",
-      "diffuseurs": [
-        "Canal+"
-      ],
-      "en_clair": false,
-      "details": {
-        "circuit": "Yas Marina Circuit",
-        "session": "Essais libres 2",
-        "manche": "23"
-      },
-      "source": "jolpica",
-      "debut_local": "2026-12-04T14:00:00+01:00"
-    },
-    {
-      "id": "biathlon:calendrier:2026-12-04T13:15:00+00:00:Hochfilzen — Sprint Hommes 10 km",
-      "sport": "biathlon",
-      "competition": "Coupe du monde de biathlon",
-      "titre": "Hochfilzen — Sprint Hommes 10 km",
-      "debut_utc": "2026-12-04T13:15:00+00:00",
-      "diffuseurs": [
-        "La Chaîne L'Équipe",
-        "Eurosport"
-      ],
-      "en_clair": true,
-      "details": {
-        "lieu": "Hochfilzen"
-      },
-      "source": "calendrier",
-      "debut_local": "2026-12-04T14:15:00+01:00"
-    },
-    {
-      "id": "f1:jolpica:2026-12-05T10:30:00+00:00:Abu Dhabi Grand Prix — Essais libres 3",
-      "sport": "f1",
-      "competition": "Formule 1",
-      "titre": "Abu Dhabi Grand Prix — Essais libres 3",
-      "debut_utc": "2026-12-05T10:30:00+00:00",
-      "diffuseurs": [
-        "Canal+"
-      ],
-      "en_clair": false,
-      "details": {
-        "circuit": "Yas Marina Circuit",
-        "session": "Essais libres 3",
-        "manche": "23"
-      },
-      "source": "jolpica",
-      "debut_local": "2026-12-05T11:30:00+01:00"
-    },
-    {
-      "id": "biathlon:calendrier:2026-12-05T11:15:00+00:00:Hochfilzen — Poursuite Femmes 10 km",
-      "sport": "biathlon",
-      "competition": "Coupe du monde de biathlon",
-      "titre": "Hochfilzen — Poursuite Femmes 10 km",
-      "debut_utc": "2026-12-05T11:15:00+00:00",
-      "diffuseurs": [
-        "La Chaîne L'Équipe",
-        "Eurosport"
-      ],
-      "en_clair": true,
-      "details": {
-        "lieu": "Hochfilzen"
-      },
-      "source": "calendrier",
-      "debut_local": "2026-12-05T12:15:00+01:00"
-    },
-    {
-      "id": "biathlon:calendrier:2026-12-05T13:30:00+00:00:Hochfilzen — Poursuite Hommes 12,5 km",
-      "sport": "biathlon",
-      "competition": "Coupe du monde de biathlon",
-      "titre": "Hochfilzen — Poursuite Hommes 12,5 km",
-      "debut_utc": "2026-12-05T13:30:00+00:00",
-      "diffuseurs": [
-        "La Chaîne L'Équipe",
-        "Eurosport"
-      ],
-      "en_clair": true,
-      "details": {
-        "lieu": "Hochfilzen"
-      },
-      "source": "calendrier",
-      "debut_local": "2026-12-05T14:30:00+01:00"
-    },
-    {
-      "id": "f1:jolpica:2026-12-05T14:00:00+00:00:Abu Dhabi Grand Prix — Qualifications",
-      "sport": "f1",
-      "competition": "Formule 1",
-      "titre": "Abu Dhabi Grand Prix — Qualifications",
-      "debut_utc": "2026-12-05T14:00:00+00:00",
-      "diffuseurs": [
-        "Canal+"
-      ],
-      "en_clair": false,
-      "details": {
-        "circuit": "Yas Marina Circuit",
-        "session": "Qualifications",
-        "manche": "23"
-      },
-      "source": "jolpica",
-      "debut_local": "2026-12-05T15:00:00+01:00"
-    },
-    {
-      "id": "biathlon:calendrier:2026-12-06T10:30:00+00:00:Hochfilzen — Relais Femmes 4×6 km",
-      "sport": "biathlon",
-      "competition": "Coupe du monde de biathlon",
-      "titre": "Hochfilzen — Relais Femmes 4×6 km",
-      "debut_utc": "2026-12-06T10:30:00+00:00",
-      "diffuseurs": [
-        "La Chaîne L'Équipe",
-        "Eurosport"
-      ],
-      "en_clair": true,
-      "details": {
-        "lieu": "Hochfilzen"
-      },
-      "source": "calendrier",
-      "debut_local": "2026-12-06T11:30:00+01:00"
-    },
-    {
-      "id": "f1:jolpica:2026-12-06T13:00:00+00:00:Abu Dhabi Grand Prix — Course",
-      "sport": "f1",
-      "competition": "Formule 1",
-      "titre": "Abu Dhabi Grand Prix — Course",
-      "debut_utc": "2026-12-06T13:00:00+00:00",
-      "diffuseurs": [
-        "Canal+"
-      ],
-      "en_clair": false,
-      "details": {
-        "circuit": "Yas Marina Circuit",
-        "session": "Course",
-        "manche": "23"
-      },
-      "source": "jolpica",
-      "debut_local": "2026-12-06T14:00:00+01:00"
-    },
-    {
-      "id": "biathlon:calendrier:2026-12-06T13:15:00+00:00:Hochfilzen — Relais Hommes 4×7,5 km",
-      "sport": "biathlon",
-      "competition": "Coupe du monde de biathlon",
-      "titre": "Hochfilzen — Relais Hommes 4×7,5 km",
-      "debut_utc": "2026-12-06T13:15:00+00:00",
-      "diffuseurs": [
-        "La Chaîne L'Équipe",
-        "Eurosport"
-      ],
-      "en_clair": true,
-      "details": {
-        "lieu": "Hochfilzen"
-      },
-      "source": "calendrier",
-      "debut_local": "2026-12-06T14:15:00+01:00"
-    },
-    {
-      "id": "ligue_des_champions:espn:2026-12-08T20:00:00+00:00:Aston Villa – Paris Saint-Germain",
-      "sport": "ligue_des_champions",
-      "competition": "Ligue des champions",
-      "titre": "Aston Villa – Paris Saint-Germain",
-      "debut_utc": "2026-12-08T20:00:00+00:00",
-      "diffuseurs": [
-        "Canal+"
-      ],
-      "en_clair": false,
-      "details": {
-        "domicile": "Aston Villa",
-        "exterieur": "Paris Saint-Germain",
-        "club_francais": true,
-        "espn_id": "401915286"
-      },
-      "source": "espn",
-      "debut_local": "2026-12-08T21:00:00+01:00"
-    },
-    {
-      "id": "ligue_des_champions:espn:2026-12-08T20:00:00+00:00:Barcelona – Manchester City",
-      "sport": "ligue_des_champions",
-      "competition": "Ligue des champions",
-      "titre": "Barcelona – Manchester City",
-      "debut_utc": "2026-12-08T20:00:00+00:00",
-      "diffuseurs": [
-        "Canal+"
-      ],
-      "en_clair": false,
-      "details": {
-        "domicile": "Barcelona",
-        "exterieur": "Manchester City",
-        "club_francais": false,
-        "espn_id": "401915285"
-      },
-      "source": "espn",
-      "debut_local": "2026-12-08T21:00:00+01:00"
-    },
-    {
-      "id": "ligue_des_champions:espn:2026-12-08T20:00:00+00:00:Bayern Munich – Slavia Prague",
-      "sport": "ligue_des_champions",
-      "competition": "Ligue des champions",
-      "titre": "Bayern Munich – Slavia Prague",
-      "debut_utc": "2026-12-08T20:00:00+00:00",
-      "diffuseurs": [
-        "Canal+"
-      ],
-      "en_clair": false,
-      "details": {
-        "domicile": "Bayern Munich",
-        "exterieur": "Slavia Prague",
-        "club_francais": false,
-        "espn_id": "401915284"
-      },
-      "source": "espn",
-      "debut_local": "2026-12-08T21:00:00+01:00"
-    },
-    {
-      "id": "ligue_des_champions:espn:2026-12-09T20:00:00+00:00:Arsenal – Real Madrid",
-      "sport": "ligue_des_champions",
-      "competition": "Ligue des champions",
-      "titre": "Arsenal – Real Madrid",
-      "debut_utc": "2026-12-09T20:00:00+00:00",
-      "diffuseurs": [
-        "Canal+"
-      ],
-      "en_clair": false,
-      "details": {
-        "domicile": "Arsenal",
-        "exterieur": "Real Madrid",
-        "club_francais": false,
-        "espn_id": "401915367"
-      },
-      "source": "espn",
-      "debut_local": "2026-12-09T21:00:00+01:00"
-    },
-    {
-      "id": "ligue_des_champions:espn:2026-12-09T20:00:00+00:00:Borussia Dortmund – Internazionale",
-      "sport": "ligue_des_champions",
-      "competition": "Ligue des champions",
-      "titre": "Borussia Dortmund – Internazionale",
-      "debut_utc": "2026-12-09T20:00:00+00:00",
-      "diffuseurs": [
-        "Canal+"
-      ],
-      "en_clair": false,
-      "details": {
-        "domicile": "Borussia Dortmund",
-        "exterieur": "Internazionale",
-        "club_francais": false,
-        "espn_id": "401915368"
-      },
-      "source": "espn",
-      "debut_local": "2026-12-09T21:00:00+01:00"
-    },
-    {
-      "id": "ligue_des_champions:espn:2026-12-09T20:00:00+00:00:Lens – Bodo/Glimt",
-      "sport": "ligue_des_champions",
-      "competition": "Ligue des champions",
-      "titre": "Lens – Bodo/Glimt",
-      "debut_utc": "2026-12-09T20:00:00+00:00",
-      "diffuseurs": [
-        "Canal+"
-      ],
-      "en_clair": false,
-      "details": {
-        "domicile": "Lens",
-        "exterieur": "Bodo/Glimt",
-        "club_francais": true,
-        "espn_id": "401915370"
-      },
-      "source": "espn",
-      "debut_local": "2026-12-09T21:00:00+01:00"
-    },
-    {
-      "id": "ligue_des_champions:espn:2026-12-09T20:00:00+00:00:Liverpool – FC Porto",
-      "sport": "ligue_des_champions",
-      "competition": "Ligue des champions",
-      "titre": "Liverpool – FC Porto",
-      "debut_utc": "2026-12-09T20:00:00+00:00",
-      "diffuseurs": [
-        "Canal+"
-      ],
-      "en_clair": false,
-      "details": {
-        "domicile": "Liverpool",
-        "exterieur": "FC Porto",
-        "club_francais": false,
-        "espn_id": "401915369"
-      },
-      "source": "espn",
-      "debut_local": "2026-12-09T21:00:00+01:00"
-    },
-    {
-      "id": "ligue_des_champions:espn:2026-12-09T20:00:00+00:00:PSV Eindhoven – Atlético Madrid",
-      "sport": "ligue_des_champions",
-      "competition": "Ligue des champions",
-      "titre": "PSV Eindhoven – Atlético Madrid",
-      "debut_utc": "2026-12-09T20:00:00+00:00",
-      "diffuseurs": [
-        "Canal+"
-      ],
-      "en_clair": false,
-      "details": {
-        "domicile": "PSV Eindhoven",
-        "exterieur": "Atlético Madrid",
-        "club_francais": false,
-        "espn_id": "401915366"
-      },
-      "source": "espn",
-      "debut_local": "2026-12-09T21:00:00+01:00"
-    },
-    {
-      "id": "ligue_des_champions:espn:2026-12-09T20:00:00+00:00:VfB Stuttgart – Lille",
-      "sport": "ligue_des_champions",
-      "competition": "Ligue des champions",
-      "titre": "VfB Stuttgart – Lille",
-      "debut_utc": "2026-12-09T20:00:00+00:00",
-      "diffuseurs": [
-        "Canal+"
-      ],
-      "en_clair": false,
-      "details": {
-        "domicile": "VfB Stuttgart",
-        "exterieur": "Lille",
-        "club_francais": true,
-        "espn_id": "401915365"
-      },
-      "source": "espn",
-      "debut_local": "2026-12-09T21:00:00+01:00"
-    },
-    {
-      "id": "biathlon:calendrier:2026-12-10T13:15:00+00:00:Le Grand-Bornand — Sprint Femmes 7,5 km",
-      "sport": "biathlon",
-      "competition": "Coupe du monde de biathlon",
-      "titre": "Le Grand-Bornand — Sprint Femmes 7,5 km",
-      "debut_utc": "2026-12-10T13:15:00+00:00",
-      "diffuseurs": [
-        "La Chaîne L'Équipe",
-        "Eurosport"
-      ],
-      "en_clair": true,
-      "details": {
-        "lieu": "Le Grand-Bornand"
-      },
-      "source": "calendrier",
-      "debut_local": "2026-12-10T14:15:00+01:00"
-    },
-    {
-      "id": "biathlon:calendrier:2026-12-11T13:15:00+00:00:Le Grand-Bornand — Sprint Hommes 10 km",
-      "sport": "biathlon",
-      "competition": "Coupe du monde de biathlon",
-      "titre": "Le Grand-Bornand — Sprint Hommes 10 km",
-      "debut_utc": "2026-12-11T13:15:00+00:00",
-      "diffuseurs": [
-        "La Chaîne L'Équipe",
-        "Eurosport"
-      ],
-      "en_clair": true,
-      "details": {
-        "lieu": "Le Grand-Bornand"
-      },
-      "source": "calendrier",
-      "debut_local": "2026-12-11T14:15:00+01:00"
-    },
-    {
-      "id": "biathlon:calendrier:2026-12-12T11:15:00+00:00:Le Grand-Bornand — Poursuite Femmes 10 km",
-      "sport": "biathlon",
-      "competition": "Coupe du monde de biathlon",
-      "titre": "Le Grand-Bornand — Poursuite Femmes 10 km",
-      "debut_utc": "2026-12-12T11:15:00+00:00",
-      "diffuseurs": [
-        "La Chaîne L'Équipe",
-        "Eurosport"
-      ],
-      "en_clair": true,
-      "details": {
-        "lieu": "Le Grand-Bornand"
-      },
-      "source": "calendrier",
-      "debut_local": "2026-12-12T12:15:00+01:00"
-    },
-    {
-      "id": "biathlon:calendrier:2026-12-12T13:45:00+00:00:Le Grand-Bornand — Poursuite Hommes 12,5 km",
-      "sport": "biathlon",
-      "competition": "Coupe du monde de biathlon",
-      "titre": "Le Grand-Bornand — Poursuite Hommes 12,5 km",
-      "debut_utc": "2026-12-12T13:45:00+00:00",
-      "diffuseurs": [
-        "La Chaîne L'Équipe",
-        "Eurosport"
-      ],
-      "en_clair": true,
-      "details": {
-        "lieu": "Le Grand-Bornand"
-      },
-      "source": "calendrier",
-      "debut_local": "2026-12-12T14:45:00+01:00"
-    },
-    {
-      "id": "biathlon:calendrier:2026-12-13T11:15:00+00:00:Le Grand-Bornand — Mass Start Femmes 12,5 km",
-      "sport": "biathlon",
-      "competition": "Coupe du monde de biathlon",
-      "titre": "Le Grand-Bornand — Mass Start Femmes 12,5 km",
-      "debut_utc": "2026-12-13T11:15:00+00:00",
-      "diffuseurs": [
-        "La Chaîne L'Équipe",
-        "Eurosport"
-      ],
-      "en_clair": true,
-      "details": {
-        "lieu": "Le Grand-Bornand"
-      },
-      "source": "calendrier",
-      "debut_local": "2026-12-13T12:15:00+01:00"
-    },
-    {
-      "id": "biathlon:calendrier:2026-12-13T13:45:00+00:00:Le Grand-Bornand — Mass Start Hommes 15 km",
-      "sport": "biathlon",
-      "competition": "Coupe du monde de biathlon",
-      "titre": "Le Grand-Bornand — Mass Start Hommes 15 km",
-      "debut_utc": "2026-12-13T13:45:00+00:00",
-      "diffuseurs": [
-        "La Chaîne L'Équipe",
-        "Eurosport"
-      ],
-      "en_clair": true,
-      "details": {
-        "lieu": "Le Grand-Bornand"
-      },
-      "source": "calendrier",
-      "debut_local": "2026-12-13T14:45:00+01:00"
-    }
+ "genere_le": "2026-12-04T08:31:03.154922+00:00",
+ "debut": "2026-12-04T08:31:01.573283+00:00",
+ "fin": "2026-12-25T08:31:01.573283+00:00",
+ "evenements": [
+  {
+   "id": "f1:Abu Dhabi Grand Prix — Essais libres 1:2026-12-04T09:30:00+00:00",
+   "sport": "f1",
+   "competition": "Formule 1",
+   "type": "match",
+   "titre": "Abu Dhabi Grand Prix — Essais libres 1",
+   "debut_utc": "2026-12-04T09:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "circuit": "Yas Marina Circuit"
+   }
+  },
+  {
+   "id": "biathlon:Hochfilzen — Sprint Femmes 7,5 km:2026-12-04T10:25:00+00:00",
+   "sport": "biathlon",
+   "competition": "Coupe du monde de biathlon",
+   "type": "course",
+   "titre": "Hochfilzen — Sprint Femmes 7,5 km",
+   "debut_utc": "2026-12-04T10:25:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe",
+    "Eurosport"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes"
+   }
+  },
+  {
+   "id": "f1:Abu Dhabi Grand Prix — Essais libres 2:2026-12-04T13:00:00+00:00",
+   "sport": "f1",
+   "competition": "Formule 1",
+   "type": "match",
+   "titre": "Abu Dhabi Grand Prix — Essais libres 2",
+   "debut_utc": "2026-12-04T13:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "circuit": "Yas Marina Circuit"
+   }
+  },
+  {
+   "id": "biathlon:Hochfilzen — Sprint Hommes 10 km:2026-12-04T13:15:00+00:00",
+   "sport": "biathlon",
+   "competition": "Coupe du monde de biathlon",
+   "type": "course",
+   "titre": "Hochfilzen — Sprint Hommes 10 km",
+   "debut_utc": "2026-12-04T13:15:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe",
+    "Eurosport"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes"
+   }
+  },
+  {
+   "id": "ligue2:401876682:2026-12-04T19:00:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Annecy – Stade Laval",
+   "debut_utc": "2026-12-04T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Annecy",
+    "Stade Laval"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue2:401876681:2026-12-04T19:00:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Boulogne – Pau",
+   "debut_utc": "2026-12-04T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Boulogne",
+    "Pau"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue2:401876680:2026-12-04T19:00:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Clermont Foot – Metz",
+   "debut_utc": "2026-12-04T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Clermont Foot",
+    "Metz"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue2:401876679:2026-12-04T19:00:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Dijon FCO – Sochaux",
+   "debut_utc": "2026-12-04T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Dijon FCO",
+    "Sochaux"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue2:401876677:2026-12-04T19:00:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Grenoble – Guingamp",
+   "debut_utc": "2026-12-04T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Grenoble",
+    "Guingamp"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue2:401876676:2026-12-04T19:00:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Montpellier – Nantes",
+   "debut_utc": "2026-12-04T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Montpellier",
+    "Nantes"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue1:401876378:2026-12-04T19:45:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "Toulouse – Paris Saint-Germain",
+   "debut_utc": "2026-12-04T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Toulouse",
+    "Paris Saint-Germain"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "f1:Abu Dhabi Grand Prix — Essais libres 3:2026-12-05T10:30:00+00:00",
+   "sport": "f1",
+   "competition": "Formule 1",
+   "type": "match",
+   "titre": "Abu Dhabi Grand Prix — Essais libres 3",
+   "debut_utc": "2026-12-05T10:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "circuit": "Yas Marina Circuit"
+   }
+  },
+  {
+   "id": "biathlon:Hochfilzen — Poursuite Femmes 10 km:2026-12-05T11:15:00+00:00",
+   "sport": "biathlon",
+   "competition": "Coupe du monde de biathlon",
+   "type": "course",
+   "titre": "Hochfilzen — Poursuite Femmes 10 km",
+   "debut_utc": "2026-12-05T11:15:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe",
+    "Eurosport"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes"
+   }
+  },
+  {
+   "id": "ligue2:401876678:2026-12-05T13:00:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Dunkerque – Red Star FC 93",
+   "debut_utc": "2026-12-05T13:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Dunkerque",
+    "Red Star FC 93"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "biathlon:Hochfilzen — Poursuite Hommes 12,5 km:2026-12-05T13:30:00+00:00",
+   "sport": "biathlon",
+   "competition": "Coupe du monde de biathlon",
+   "type": "course",
+   "titre": "Hochfilzen — Poursuite Hommes 12,5 km",
+   "debut_utc": "2026-12-05T13:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe",
+    "Eurosport"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes"
+   }
+  },
+  {
+   "id": "ligue3:Rouen – La Roche-sur-Yon:2026-12-05T13:45:00+00:00",
+   "sport": "ligue3",
+   "competition": "Ligue 3",
+   "type": "match",
+   "titre": "Rouen – La Roche-sur-Yon",
+   "debut_utc": "2026-12-05T13:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Rouen",
+    "La Roche-sur-Yon"
+   ],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "horaire à confirmer"
+   }
+  },
+  {
+   "id": "f1:Abu Dhabi Grand Prix — Qualifications:2026-12-05T14:00:00+00:00",
+   "sport": "f1",
+   "competition": "Formule 1",
+   "type": "match",
+   "titre": "Abu Dhabi Grand Prix — Qualifications",
+   "debut_utc": "2026-12-05T14:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "circuit": "Yas Marina Circuit"
+   }
+  },
+  {
+   "id": "ligue1:401876384:2026-12-05T16:15:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "Lille – AJ Auxerre",
+   "debut_utc": "2026-12-05T16:15:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Lille",
+    "AJ Auxerre"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "handball:France – Pologne:2026-12-05T17:00:00+00:00",
+   "sport": "handball",
+   "competition": "Euro féminin 2026",
+   "type": "match",
+   "titre": "France – Pologne",
+   "debut_utc": "2026-12-05T17:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "France",
+    "Pologne"
+   ],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "tour préliminaire"
+   }
+  },
+  {
+   "id": "ligue1:401876382:2026-12-05T19:45:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "AS Monaco – Angers",
+   "debut_utc": "2026-12-05T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "AS Monaco",
+    "Angers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue1:401876385:2026-12-05T19:45:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "Lens – Le Havre AC",
+   "debut_utc": "2026-12-05T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Lens",
+    "Le Havre AC"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue1:401876381:2026-12-05T19:45:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "Paris FC – Le Mans",
+   "debut_utc": "2026-12-05T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Paris FC",
+    "Le Mans"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue1:401876379:2026-12-05T19:45:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "Strasbourg – Lorient",
+   "debut_utc": "2026-12-05T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Strasbourg",
+    "Lorient"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue2:401876674:2026-12-05T19:45:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Saint-Étienne – AS Nancy Lorraine",
+   "debut_utc": "2026-12-05T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Saint-Étienne",
+    "AS Nancy Lorraine"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "biathlon:Hochfilzen — Relais Femmes 4×6 km:2026-12-06T10:30:00+00:00",
+   "sport": "biathlon",
+   "competition": "Coupe du monde de biathlon",
+   "type": "course",
+   "titre": "Hochfilzen — Relais Femmes 4×6 km",
+   "debut_utc": "2026-12-06T10:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe",
+    "Eurosport"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes"
+   }
+  },
+  {
+   "id": "f1:Abu Dhabi Grand Prix — Course:2026-12-06T13:00:00+00:00",
+   "sport": "f1",
+   "competition": "Formule 1",
+   "type": "match",
+   "titre": "Abu Dhabi Grand Prix — Course",
+   "debut_utc": "2026-12-06T13:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "circuit": "Yas Marina Circuit"
+   }
+  },
+  {
+   "id": "biathlon:Hochfilzen — Relais Hommes 4×7,5 km:2026-12-06T13:15:00+00:00",
+   "sport": "biathlon",
+   "competition": "Coupe du monde de biathlon",
+   "type": "course",
+   "titre": "Hochfilzen — Relais Hommes 4×7,5 km",
+   "debut_utc": "2026-12-06T13:15:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe",
+    "Eurosport"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes"
+   }
+  },
+  {
+   "id": "ligue1:401876377:2026-12-06T14:00:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "Troyes – Lyon",
+   "debut_utc": "2026-12-06T14:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Troyes",
+    "Lyon"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue1:401876380:2026-12-06T16:15:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "Stade Rennais – Brest",
+   "debut_utc": "2026-12-06T16:15:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Stade Rennais",
+    "Brest"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue1:401876383:2026-12-06T19:45:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "Marseille – Nice",
+   "debut_utc": "2026-12-06T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Marseille",
+    "Nice"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "handball:France – Îles Féroé:2026-12-07T19:30:00+00:00",
+   "sport": "handball",
+   "competition": "Euro féminin 2026",
+   "type": "match",
+   "titre": "France – Îles Féroé",
+   "debut_utc": "2026-12-07T19:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "France",
+    "Îles Féroé"
+   ],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "tour préliminaire"
+   }
+  },
+  {
+   "id": "ligue2:401876675:2026-12-07T19:45:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Rodez Aveyron – Stade de Reims",
+   "debut_utc": "2026-12-07T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Rodez Aveyron",
+    "Stade de Reims"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ldc:401915290:2026-12-08T17:45:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "Viking FK – Feyenoord Rotterdam",
+   "debut_utc": "2026-12-08T17:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Viking FK",
+    "Feyenoord Rotterdam"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ldc:401915372:2026-12-08T17:45:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "Villarreal – Sabah FK",
+   "debut_utc": "2026-12-08T17:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Villarreal",
+    "Sabah FK"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ldc:401915289:2026-12-08T20:00:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "AEK Athens – Galatasaray",
+   "debut_utc": "2026-12-08T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "AEK Athens",
+    "Galatasaray"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ldc:401915288:2026-12-08T20:00:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "AS Roma – Sporting CP",
+   "debut_utc": "2026-12-08T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "AS Roma",
+    "Sporting CP"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ldc:401915286:2026-12-08T20:00:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "Aston Villa – Paris Saint-Germain",
+   "debut_utc": "2026-12-08T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Aston Villa",
+    "Paris Saint-Germain"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ldc:401915285:2026-12-08T20:00:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "Barcelona – Manchester City",
+   "debut_utc": "2026-12-08T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Barcelona",
+    "Manchester City"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ldc:401915284:2026-12-08T20:00:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "Bayern Munich – Slavia Prague",
+   "debut_utc": "2026-12-08T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Bayern Munich",
+    "Slavia Prague"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ldc:401915371:2026-12-08T20:00:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "Manchester United – RB Leipzig",
+   "debut_utc": "2026-12-08T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Manchester United",
+    "RB Leipzig"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ldc:401915287:2026-12-08T20:00:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "Napoli – Club Brugge",
+   "debut_utc": "2026-12-08T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Napoli",
+    "Club Brugge"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ldc:401915283:2026-12-09T17:45:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "Real Betis – Como",
+   "debut_utc": "2026-12-09T17:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Real Betis",
+    "Como"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ldc:401915282:2026-12-09T17:45:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "Slovan Bratislava – Shakhtar Donetsk",
+   "debut_utc": "2026-12-09T17:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Slovan Bratislava",
+    "Shakhtar Donetsk"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "handball:Ukraine – France:2026-12-09T19:30:00+00:00",
+   "sport": "handball",
+   "competition": "Euro féminin 2026",
+   "type": "match",
+   "titre": "Ukraine – France",
+   "debut_utc": "2026-12-09T19:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Ukraine",
+    "France"
+   ],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "tour préliminaire"
+   }
+  },
+  {
+   "id": "ldc:401915367:2026-12-09T20:00:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "Arsenal – Real Madrid",
+   "debut_utc": "2026-12-09T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Arsenal",
+    "Real Madrid"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ldc:401915368:2026-12-09T20:00:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "Borussia Dortmund – Internazionale",
+   "debut_utc": "2026-12-09T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Borussia Dortmund",
+    "Internazionale"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ldc:401915281:2026-12-09T20:00:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "LASK Linz – Fenerbahce",
+   "debut_utc": "2026-12-09T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "LASK Linz",
+    "Fenerbahce"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ldc:401915370:2026-12-09T20:00:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "Lens – Bodo/Glimt",
+   "debut_utc": "2026-12-09T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Lens",
+    "Bodo/Glimt"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ldc:401915369:2026-12-09T20:00:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "Liverpool – FC Porto",
+   "debut_utc": "2026-12-09T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Liverpool",
+    "FC Porto"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ldc:401915366:2026-12-09T20:00:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "PSV Eindhoven – Atlético Madrid",
+   "debut_utc": "2026-12-09T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "PSV Eindhoven",
+    "Atlético Madrid"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ldc:401915365:2026-12-09T20:00:00+00:00",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "type": "match",
+   "titre": "VfB Stuttgart – Lille",
+   "debut_utc": "2026-12-09T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "VfB Stuttgart",
+    "Lille"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "biathlon:Le Grand-Bornand — Sprint Femmes 7,5 km:2026-12-10T13:15:00+00:00",
+   "sport": "biathlon",
+   "competition": "Coupe du monde de biathlon",
+   "type": "course",
+   "titre": "Le Grand-Bornand — Sprint Femmes 7,5 km",
+   "debut_utc": "2026-12-10T13:15:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe",
+    "Eurosport"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes"
+   }
+  },
+  {
+   "id": "biathlon:Le Grand-Bornand — Sprint Hommes 10 km:2026-12-11T13:15:00+00:00",
+   "sport": "biathlon",
+   "competition": "Coupe du monde de biathlon",
+   "type": "course",
+   "titre": "Le Grand-Bornand — Sprint Hommes 10 km",
+   "debut_utc": "2026-12-11T13:15:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe",
+    "Eurosport"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes"
+   }
+  },
+  {
+   "id": "ligue2:401876669:2026-12-11T19:00:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "AS Nancy Lorraine – Clermont Foot",
+   "debut_utc": "2026-12-11T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "AS Nancy Lorraine",
+    "Clermont Foot"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue2:401876673:2026-12-11T19:00:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Boulogne – Rodez Aveyron",
+   "debut_utc": "2026-12-11T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Boulogne",
+    "Rodez Aveyron"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue2:401876672:2026-12-11T19:00:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Guingamp – Dijon FCO",
+   "debut_utc": "2026-12-11T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Guingamp",
+    "Dijon FCO"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue2:401876668:2026-12-11T19:00:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Nantes – Annecy",
+   "debut_utc": "2026-12-11T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Nantes",
+    "Annecy"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue2:401876671:2026-12-11T19:00:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Stade Laval – Dunkerque",
+   "debut_utc": "2026-12-11T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Stade Laval",
+    "Dunkerque"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue1:401876375:2026-12-11T19:45:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "AJ Auxerre – Toulouse",
+   "debut_utc": "2026-12-11T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "AJ Auxerre",
+    "Toulouse"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "biathlon:Le Grand-Bornand — Poursuite Femmes 10 km:2026-12-12T11:15:00+00:00",
+   "sport": "biathlon",
+   "competition": "Coupe du monde de biathlon",
+   "type": "course",
+   "titre": "Le Grand-Bornand — Poursuite Femmes 10 km",
+   "debut_utc": "2026-12-12T11:15:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe",
+    "Eurosport"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes"
+   }
+  },
+  {
+   "id": "ligue2:401876667:2026-12-12T13:00:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Pau – Saint-Étienne",
+   "debut_utc": "2026-12-12T13:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Pau",
+    "Saint-Étienne"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue2:401876666:2026-12-12T13:00:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Red Star FC 93 – Grenoble",
+   "debut_utc": "2026-12-12T13:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Red Star FC 93",
+    "Grenoble"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "biathlon:Le Grand-Bornand — Poursuite Hommes 12,5 km:2026-12-12T13:45:00+00:00",
+   "sport": "biathlon",
+   "competition": "Coupe du monde de biathlon",
+   "type": "course",
+   "titre": "Le Grand-Bornand — Poursuite Hommes 12,5 km",
+   "debut_utc": "2026-12-12T13:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe",
+    "Eurosport"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes"
+   }
+  },
+  {
+   "id": "ligue3:La Roche-sur-Yon – Fleury 91:2026-12-12T13:45:00+00:00",
+   "sport": "ligue3",
+   "competition": "Ligue 3",
+   "type": "match",
+   "titre": "La Roche-sur-Yon – Fleury 91",
+   "debut_utc": "2026-12-12T13:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "La Roche-sur-Yon",
+    "Fleury 91"
+   ],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "horaire à confirmer"
+   }
+  },
+  {
+   "id": "ligue1:401876370:2026-12-12T16:15:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "Paris Saint-Germain – Paris FC",
+   "debut_utc": "2026-12-12T16:15:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Paris Saint-Germain",
+    "Paris FC"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue2:401876670:2026-12-12T19:00:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Metz – Stade de Reims",
+   "debut_utc": "2026-12-12T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Metz",
+    "Stade de Reims"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue1:401876376:2026-12-12T19:45:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "Angers – Strasbourg",
+   "debut_utc": "2026-12-12T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Angers",
+    "Strasbourg"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue1:401876374:2026-12-12T19:45:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "Brest – Troyes",
+   "debut_utc": "2026-12-12T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Brest",
+    "Troyes"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue1:401876373:2026-12-12T19:45:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "Le Havre AC – Le Mans",
+   "debut_utc": "2026-12-12T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Le Havre AC",
+    "Le Mans"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue1:401876371:2026-12-12T19:45:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "Nice – Lens",
+   "debut_utc": "2026-12-12T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Nice",
+    "Lens"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "biathlon:Le Grand-Bornand — Mass Start Femmes 12,5 km:2026-12-13T11:15:00+00:00",
+   "sport": "biathlon",
+   "competition": "Coupe du monde de biathlon",
+   "type": "course",
+   "titre": "Le Grand-Bornand — Mass Start Femmes 12,5 km",
+   "debut_utc": "2026-12-13T11:15:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe",
+    "Eurosport"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes"
+   }
+  },
+  {
+   "id": "biathlon:Le Grand-Bornand — Mass Start Hommes 15 km:2026-12-13T13:45:00+00:00",
+   "sport": "biathlon",
+   "competition": "Coupe du monde de biathlon",
+   "type": "course",
+   "titre": "Le Grand-Bornand — Mass Start Hommes 15 km",
+   "debut_utc": "2026-12-13T13:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe",
+    "Eurosport"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes"
+   }
+  },
+  {
+   "id": "ligue1:401876372:2026-12-13T14:00:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "Lorient – Lille",
+   "debut_utc": "2026-12-13T14:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Lorient",
+    "Lille"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue1:401876369:2026-12-13T16:15:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "Stade Rennais – AS Monaco",
+   "debut_utc": "2026-12-13T16:15:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Stade Rennais",
+    "AS Monaco"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue1:401876368:2026-12-13T19:45:00+00:00",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "type": "match",
+   "titre": "Lyon – Marseille",
+   "debut_utc": "2026-12-13T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Lyon",
+    "Marseille"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ligue2:401876665:2026-12-14T19:45:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Sochaux – Montpellier",
+   "debut_utc": "2026-12-14T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Sochaux",
+    "Montpellier"
+   ],
+   "joueurs": [],
+   "details": {}
+  }
+ ],
+ "listes": {
+  "ldc": [
+   "AEK Athens",
+   "Arsenal",
+   "AS Roma",
+   "Aston Villa",
+   "Atlético Madrid",
+   "Barcelona",
+   "Bayern Munich",
+   "Bodo/Glimt",
+   "Borussia Dortmund",
+   "Club Brugge",
+   "Como",
+   "FC Porto",
+   "Fenerbahce",
+   "Feyenoord Rotterdam",
+   "Galatasaray",
+   "Internazionale",
+   "LASK Linz",
+   "Lens",
+   "Lille",
+   "Liverpool",
+   "Manchester City",
+   "Manchester United",
+   "Napoli",
+   "Paris Saint-Germain",
+   "PSV Eindhoven",
+   "RB Leipzig",
+   "Real Betis",
+   "Real Madrid",
+   "Sabah FK",
+   "Shakhtar Donetsk",
+   "Slavia Prague",
+   "Slovan Bratislava",
+   "Sporting CP",
+   "VfB Stuttgart",
+   "Viking FK",
+   "Villarreal"
   ],
-  "erreurs": []
+  "ligue1": [
+   "AJ Auxerre",
+   "Angers",
+   "AS Monaco",
+   "Brest",
+   "Le Havre AC",
+   "Le Mans",
+   "Lens",
+   "Lille",
+   "Lorient",
+   "Lyon",
+   "Marseille",
+   "Nice",
+   "Paris FC",
+   "Paris Saint-Germain",
+   "Stade Rennais",
+   "Strasbourg",
+   "Toulouse",
+   "Troyes"
+  ],
+  "ligue2": [
+   "Annecy",
+   "AS Nancy Lorraine",
+   "Boulogne",
+   "Clermont Foot",
+   "Dijon FCO",
+   "Dunkerque",
+   "Grenoble",
+   "Guingamp",
+   "Metz",
+   "Montpellier",
+   "Nantes",
+   "Pau",
+   "Red Star FC 93",
+   "Rodez Aveyron",
+   "Saint-Étienne",
+   "Sochaux",
+   "Stade de Reims",
+   "Stade Laval"
+  ],
+  "tennis_top_atp": [
+   "Alexander Zverev",
+   "Jannik Sinner",
+   "Carlos Alcaraz",
+   "Ben Shelton",
+   "Daniil Medvedev",
+   "Arthur Fils",
+   "Flavio Cobolli",
+   "Frances Tiafoe",
+   "Taylor Fritz",
+   "Rafael Jodar"
+  ],
+  "tennis_francais_atp": [
+   "Arthur Fils",
+   "Luca Van Assche",
+   "Ugo Humbert",
+   "Quentin Halys",
+   "Arthur Gea",
+   "Arthur Rinderknech",
+   "Adrian Mannarino",
+   "Terence Atmane",
+   "Titouan Droguet",
+   "Kyrian Jacquet",
+   "Benjamin Bonzi"
+  ],
+  "tennis_top_wta": [
+   "Elena Rybakina",
+   "Mirra Andreeva",
+   "Aryna Sabalenka",
+   "Coco Gauff",
+   "Jessica Pegula",
+   "Elina Svitolina",
+   "Linda Noskova",
+   "Karolina Muchova",
+   "Iga Swiatek",
+   "Marta Kostyuk"
+  ],
+  "tennis_francais_wta": [
+   "Diane Parry",
+   "Fiona Ferro",
+   "Anna Blinkova"
+  ],
+  "ligue3": [
+   "Amiens",
+   "Bastia",
+   "Fleury 91",
+   "La Roche-sur-Yon",
+   "Le Puy",
+   "Rouen"
+  ]
+ },
+ "preferences": {
+  "sports": {
+   "f1": true,
+   "biathlon": true,
+   "ldc": true,
+   "ligue1": true,
+   "ligue2": true,
+   "ligue3": true,
+   "tennis": true,
+   "cyclisme": true,
+   "handball": true,
+   "basket": true,
+   "volley": true,
+   "pingpong": true,
+   "badminton": true
+  },
+  "equipes": {
+   "ldc": [
+    "Paris Saint-Germain",
+    "Lens",
+    "Lille",
+    "Barcelona",
+    "Real Madrid",
+    "Bayern Munich",
+    "Liverpool",
+    "Manchester City",
+    "Arsenal",
+    "Internazionale",
+    "Atlético Madrid"
+   ],
+   "ligue1": [
+    "Paris Saint-Germain",
+    "Marseille"
+   ],
+   "ligue2": [
+    "Nantes"
+   ],
+   "ligue3": [
+    "La Roche-sur-Yon"
+   ]
+  },
+  "tennis": {
+   "top10_atp": true,
+   "top10_wta": true,
+   "francais": true,
+   "joueurs": [],
+   "annonce_tournois": true
+  },
+  "equipes_de_france": {
+   "hommes": true,
+   "femmes": true
+  },
+  "notifications": {
+   "minutes_avant": 30,
+   "jours_avant_tournoi": 7
+  }
+ },
+ "erreurs": []
 }
