@@ -1,0 +1,38 @@
+{
+  "sports": {
+    "f1": true,
+    "biathlon": true,
+    "ldc": true,
+    "ligue1": true,
+    "ligue2": true,
+    "ligue3": true,
+    "tennis": true,
+    "cyclisme": true,
+    "handball": true,
+    "basket": true,
+    "volley": true,
+    "pingpong": true,
+    "badminton": true
+  },
+  "equipes": {
+    "ldc": ["Paris Saint-Germain", "Lens", "Lille", "Barcelona", "Real Madrid", "Bayern Munich", "Liverpool", "Manchester City", "Arsenal", "Internazionale", "Atlético Madrid"],
+    "ligue1": ["Paris Saint-Germain", "Marseille"],
+    "ligue2": ["Nantes"],
+    "ligue3": ["La Roche-sur-Yon"]
+  },
+  "tennis": {
+    "top10_atp": true,
+    "top10_wta": true,
+    "francais": true,
+    "joueurs": [],
+    "annonce_tournois": true
+  },
+  "equipes_de_france": {
+    "hommes": true,
+    "femmes": true
+  },
+  "notifications": {
+    "minutes_avant": 30,
+    "jours_avant_tournoi": 7
+  }
+}

@@ -1,0 +1,48 @@
+sport;competition;date;heure_paris;titre;equipes;genre;chaines;en_clair;note
+ligue3;Ligue 3;2026-12-05;14:45;Rouen – La Roche-sur-Yon;Rouen|La Roche-sur-Yon;hommes;Ligue 1+;0;horaire à confirmer
+ligue3;Ligue 3;2026-12-12;14:45;La Roche-sur-Yon – Fleury 91;La Roche-sur-Yon|Fleury 91;hommes;Ligue 1+;0;horaire à confirmer
+ligue3;Ligue 3;2027-01-16;14:45;La Roche-sur-Yon – Bastia;La Roche-sur-Yon|Bastia;hommes;Ligue 1+;0;horaire à confirmer
+ligue3;Ligue 3;2027-01-23;14:45;Le Puy – La Roche-sur-Yon;Le Puy|La Roche-sur-Yon;hommes;Ligue 1+;0;horaire à confirmer
+ligue3;Ligue 3;2027-01-30;14:45;La Roche-sur-Yon – Amiens;La Roche-sur-Yon|Amiens;hommes;Ligue 1+;0;horaire à confirmer
+handball;Euro féminin 2026;2026-12-05;18:00;France – Pologne;France|Pologne;femmes;beIN Sports;0;tour préliminaire
+handball;Euro féminin 2026;2026-12-07;20:30;France – Îles Féroé;France|Îles Féroé;femmes;beIN Sports;0;tour préliminaire
+handball;Euro féminin 2026;2026-12-09;20:30;Ukraine – France;Ukraine|France;femmes;beIN Sports;0;tour préliminaire
+handball;Mondial masculin 2027;2027-01-14;20:30;France – Koweït;France|Koweït;hommes;TF1|beIN Sports;1;horaire provisoire (20h30 ou 21h)
+handball;Mondial masculin 2027;2027-01-16;18:00;France – Brésil;France|Brésil;hommes;TF1|beIN Sports;1;horaire provisoire (18h ou 18h30)
+handball;Mondial masculin 2027;2027-01-18;20:30;Argentine – France;Argentine|France;hommes;TF1|beIN Sports;1;horaire provisoire (20h30 ou 21h)
+cyclisme;World Tour 2027;2027-01-19;;Tour Down Under (du 19 au 24 janvier);;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-01-31;;Cadel Evans Great Ocean Road Race;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-02-15;;Tour des Émirats arabes unis (du 15 au 21 février);;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-02-27;;Omloop Het Nieuwsblad;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-03-06;;Strade Bianche;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-03-07;;Paris-Nice (du 7 au 14 mars);;hommes;France TV|Eurosport;1;
+cyclisme;World Tour 2027;2027-03-08;;Tirreno-Adriatico (du 8 au 14 mars);;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-03-20;;Milan-San Remo;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-03-22;;Tour de Catalogne (du 22 au 28 mars);;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-03-24;;Classic Brugge-De Panne;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-03-26;;E3 Saxo Classic;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-03-28;;Gand-Wevelgem;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-03-31;;À travers la Flandre;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-04-04;;Tour des Flandres;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-04-05;;Tour du Pays basque (du 5 au 10 avril);;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-04-11;;Paris-Roubaix;;hommes;France TV|Eurosport;1;
+cyclisme;World Tour 2027;2027-04-18;;Amstel Gold Race;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-04-21;;Flèche Wallonne;;hommes;France TV|Eurosport;1;
+cyclisme;World Tour 2027;2027-04-25;;Liège-Bastogne-Liège;;hommes;France TV|Eurosport;1;
+cyclisme;World Tour 2027;2027-04-27;;Tour de Romandie (du 27 avril au 2 mai);;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-05-02;;Eschborn-Francfort;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-05-08;;Tour d'Italie (du 8 au 30 mai);;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-06-06;;Tour Auvergne-Rhône-Alpes (du 6 au 13 juin);;hommes;France TV|Eurosport;1;
+cyclisme;World Tour 2027;2027-06-13;;Copenhagen Sprint;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-06-16;;Tour de Suisse (du 16 au 20 juin);;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-07-02;;Tour de France (du 2 au 25 juillet);;hommes;France TV|Eurosport;1;
+cyclisme;World Tour 2027;2027-07-31;;Clasica San Sebastian;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-08-02;;Tour de Pologne (du 2 au 8 août);;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-08-15;;Hambourg Cyclassics;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-08-18;;Tour du Benelux (du 18 au 22 août);;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-08-22;;Bretagne Classic;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-09-04;;Tour d'Espagne (du 4 au 26 septembre);;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-09-10;;Grand Prix de Québec;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-09-12;;Grand Prix de Montréal;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-10-09;;Tour de Lombardie;;hommes;Eurosport;0;
+cyclisme;World Tour 2027;2027-10-12;;Tour du Guangxi (du 12 au 17 octobre);;hommes;Eurosport;0;

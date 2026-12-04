@@ -1,71 +1,59 @@
 #!/usr/bin/env python3
 """
-Appli sport - recupere les evenements des 7 prochains jours
-(F1, biathlon, Ligue des champions) et leur associe le diffuseur TV en France.
+Appli sport - le robot qui prepare le programme.
 
-Utilisation :
-    python semaine_sport.py              -> donnees en direct depuis les API
-    python semaine_sport.py --demo       -> donnees d'exemple (dossier exemples/), sans internet
-    python semaine_sport.py --jours 14   -> autre fenetre que 7 jours
+Recupere les evenements des prochains jours pour tous les sports suivis,
+leur associe le diffuseur TV en France et ecrit evenements.json.
 
-Resultat :
-    - affichage lisible dans le terminal, jour par jour, en heure de Paris
-    - fichier evenements.json (servira plus tard au serveur de notifications)
+Le robot recupere LARGE (tous les matchs de Ligue 1, Ligue 2, LdC...) :
+le filtrage par clubs / joueurs est fait ensuite par la page (affichage)
+et par notifier.py (notifications), a partir de preferences.json.
 
-Uniquement la bibliotheque standard de Python (3.9+). Sous Windows, installer
-une fois les fuseaux horaires :  pip install tzdata
+    python semaine_sport.py                  -> donnees reelles
+    python semaine_sport.py --cache DOSSIER  -> lit les reponses dans DOSSIER (tests)
+
+Uniquement la bibliotheque standard de Python (3.9+).
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import json
+import re
 import sys
+import unicodedata
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-
-try:
-    from zoneinfo import ZoneInfo
-except ImportError:  # Python < 3.9
-    sys.exit("Python 3.9 ou plus recent est necessaire.")
+from zoneinfo import ZoneInfo
 
 DOSSIER = Path(__file__).resolve().parent
-DOSSIER_EXEMPLES = DOSSIER / "exemples"
 USER_AGENT = "Mozilla/5.0 (appli-sport perso)"
-
-JOURS_FR = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
-MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
-           "août", "septembre", "octobre", "novembre", "décembre"]
+ESPN = "https://site.api.espn.com/apis/site/v2/sports"
+CACHE: Path | None = None
 
 
 # --------------------------------------------------------------------------- #
 # Outils
 # --------------------------------------------------------------------------- #
 
-def lire_json_url(url: str, nom_exemple: str | None, demo: bool):
-    """Telecharge un JSON, ou lit le fichier d'exemple en mode demo."""
-    if demo:
-        if not nom_exemple:
-            return None
-        chemin = DOSSIER_EXEMPLES / nom_exemple
-        if not chemin.exists():
-            return None
-        return json.loads(chemin.read_text(encoding="utf-8"))
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT,
-                                               "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=20) as rep:
+def lire_json_url(url: str):
+    if CACHE is not None:
+        nom = re.sub(r"[^A-Za-z0-9]+", "_", url.split("://", 1)[-1])[:150] + ".json"
+        chemin = CACHE / nom
+        return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else None
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=25) as rep:
         return json.loads(rep.read().decode("utf-8"))
 
 
-def parse_utc(texte: str) -> datetime | None:
-    """Accepte '2026-12-06T13:00:00Z', '2026-12-09T20:00Z', '2026-12-10T13:15:00+00:00'..."""
+def parse_utc(texte: str | None) -> datetime | None:
     if not texte:
         return None
-    t = texte.strip().replace("Z", "+00:00")
     try:
-        dt = datetime.fromisoformat(t)
+        dt = datetime.fromisoformat(texte.strip().replace("Z", "+00:00"))
     except ValueError:
         return None
     if dt.tzinfo is None:
@@ -73,233 +61,300 @@ def parse_utc(texte: str) -> datetime | None:
     return dt.astimezone(timezone.utc)
 
 
-def evenement(sport, competition, titre, debut_utc, config, source, details=None):
-    diff = config["diffuseurs"].get(sport, {})
-    return {
-        "id": f"{sport}:{source}:{debut_utc.isoformat()}:{titre}",
-        "sport": sport,
-        "competition": competition,
-        "titre": titre,
-        "debut_utc": debut_utc.isoformat(),
-        "diffuseurs": diff.get("chaines", ["Diffuseur inconnu"]),
-        "en_clair": diff.get("en_clair", False),
-        "details": details or {},
-        "source": source,
-    }
+def normaliser(nom: str) -> str:
+    nom = unicodedata.normalize("NFKD", nom or "")
+    nom = "".join(c for c in nom if not unicodedata.combining(c))
+    return " ".join(nom.lower().replace("-", " ").replace(".", "").split())
+
+
+def mois_entre(debut: datetime, fin: datetime) -> list[str]:
+    mois, d = [], debut.replace(day=1)
+    while d <= fin:
+        mois.append(f"{d:%Y%m}")
+        d = (d + timedelta(days=32)).replace(day=1)
+    return mois
+
+
+class Programme:
+    def __init__(self, config):
+        self.config = config
+        self.evenements: list[dict] = []
+        self.listes: dict[str, list] = {}
+
+    def ajouter(self, sport, competition, titre, debut_utc, chaines, en_clair,
+                heure_connue=True, type_="match", equipes=None, joueurs=None,
+                details=None, cle=None):
+        self.evenements.append({
+            "id": f"{sport}:{cle or titre}:{debut_utc.isoformat()}",
+            "sport": sport,
+            "competition": competition,
+            "type": type_,
+            "titre": titre,
+            "debut_utc": debut_utc.isoformat(),
+            "heure_connue": heure_connue,
+            "diffuseurs": chaines,
+            "en_clair": en_clair,
+            "equipes": equipes or [],
+            "joueurs": joueurs or [],
+            "details": details or {},
+        })
+
+    def diffuseur(self, sport):
+        d = self.config["diffuseurs"].get(sport, {})
+        return d.get("chaines", ["Diffuseur à vérifier"]), d.get("en_clair", False)
 
 
 # --------------------------------------------------------------------------- #
-# Formule 1 - API Jolpica (remplacante d'Ergast), gratuite, sans cle
+# Formule 1 - Jolpica
 # --------------------------------------------------------------------------- #
 
-SESSIONS_F1 = [
-    ("FirstPractice", "Essais libres 1"),
-    ("SecondPractice", "Essais libres 2"),
-    ("ThirdPractice", "Essais libres 3"),
-    ("SprintQualifying", "Qualifications sprint"),
-    ("SprintShootout", "Qualifications sprint"),
-    ("Sprint", "Sprint"),
-    ("Qualifying", "Qualifications"),
-]
+SESSIONS_F1 = [("FirstPractice", "Essais libres 1"), ("SecondPractice", "Essais libres 2"),
+               ("ThirdPractice", "Essais libres 3"), ("SprintQualifying", "Qualifications sprint"),
+               ("SprintShootout", "Qualifications sprint"), ("Sprint", "Sprint"),
+               ("Qualifying", "Qualifications")]
 
 
-def recuperer_f1(debut, fin, config, demo):
-    resultats = []
-    annees = sorted({debut.year, fin.year})
-    for annee in annees:
-        url = f"https://api.jolpi.ca/ergast/f1/{annee}.json?limit=100"
-        donnees = lire_json_url(url, f"f1_{annee}.json", demo)
-        if not donnees:
-            continue
-        courses = donnees.get("MRData", {}).get("RaceTable", {}).get("Races", [])
-        for gp in courses:
-            nom_gp = gp.get("raceName", "Grand Prix")
-            circuit = gp.get("Circuit", {}).get("circuitName", "")
-            sessions = []
-            for cle, libelle in SESSIONS_F1:
-                s = gp.get(cle)
-                if s and s.get("date") and s.get("time"):
-                    sessions.append((libelle, s["date"], s["time"]))
+def f1(p: Programme, debut, fin):
+    chaines, clair = p.diffuseur("f1")
+    for annee in sorted({debut.year, fin.year}):
+        donnees = lire_json_url(f"https://api.jolpi.ca/ergast/f1/{annee}.json?limit=100") or {}
+        for gp in donnees.get("MRData", {}).get("RaceTable", {}).get("Races", []):
+            sessions = [(l, gp[k]["date"], gp[k]["time"]) for k, l in SESSIONS_F1
+                        if gp.get(k, {}).get("date") and gp.get(k, {}).get("time")]
             if gp.get("date") and gp.get("time"):
                 sessions.append(("Course", gp["date"], gp["time"]))
             for libelle, d, h in sessions:
                 dt = parse_utc(f"{d}T{h}")
                 if dt and debut <= dt < fin:
-                    resultats.append(evenement(
-                        "f1", "Formule 1", f"{nom_gp} — {libelle}", dt, config, "jolpica",
-                        {"circuit": circuit, "session": libelle, "manche": gp.get("round")}))
-    return resultats
+                    p.ajouter("f1", "Formule 1", f"{gp.get('raceName', 'Grand Prix')} — {libelle}",
+                              dt, chaines, clair, details={"circuit": gp.get("Circuit", {}).get("circuitName")})
 
 
 # --------------------------------------------------------------------------- #
-# Biathlon - calendrier de la saison dans biathlon_calendrier.csv
-# (l'API de l'IBU demande desormais une autorisation : on tient le calendrier
-#  a jour a la main, une fois par saison, a partir du calendrier officiel)
+# Biathlon - calendrier de la saison (biathlon_calendrier.csv)
 # --------------------------------------------------------------------------- #
 
-def recuperer_biathlon(debut, fin, config, demo):
-    import csv
-    tz = ZoneInfo(config.get("fuseau_horaire", "Europe/Paris"))
-    fichier = DOSSIER / "biathlon_calendrier.csv"
-    resultats = []
-    with open(fichier, encoding="utf-8", newline="") as f:
-        for ligne in csv.DictReader(f, delimiter=";"):
-            local = datetime.fromisoformat(f"{ligne['date']}T{ligne['heure_paris']}").replace(tzinfo=tz)
-            dt = local.astimezone(timezone.utc)
+def biathlon(p: Programme, debut, fin):
+    tz = ZoneInfo(p.config.get("fuseau_horaire", "Europe/Paris"))
+    chaines, clair = p.diffuseur("biathlon")
+    with open(DOSSIER / "biathlon_calendrier.csv", encoding="utf-8", newline="") as f:
+        for l in csv.DictReader(f, delimiter=";"):
+            dt = datetime.fromisoformat(f"{l['date']}T{l['heure_paris']}").replace(tzinfo=tz).astimezone(timezone.utc)
             if debut <= dt < fin:
-                resultats.append(evenement(
-                    "biathlon", "Coupe du monde de biathlon",
-                    f"{ligne['lieu']} — {ligne['course']}", dt, config, "calendrier",
-                    {"lieu": ligne["lieu"]}))
-    return resultats
-
-
-def traduire_course_biathlon(texte: str) -> str:
-    rempl = [
-        ("Single Mixed Relay", "Relais simple mixte"), ("Mixed Relay", "Relais mixte"),
-        ("Short Individual", "Individuel court"), ("Individual", "Individuel"),
-        ("Mass Start", "Mass start"), ("Pursuit", "Poursuite"), ("Sprint", "Sprint"),
-        ("Relay", "Relais"), ("Women", "Femmes"), ("Men", "Hommes"),
-    ]
-    for en, fr in rempl:
-        texte = texte.replace(en, fr)
-    return texte
+                genre = "femmes" if "Femmes" in l["course"] else "hommes" if "Hommes" in l["course"] else "mixte"
+                p.ajouter("biathlon", "Coupe du monde de biathlon", f"{l['lieu']} — {l['course']}",
+                          dt, chaines, clair, type_="course", details={"genre": genre})
 
 
 # --------------------------------------------------------------------------- #
-# Ligue des champions - API non officielle d'ESPN, gratuite, sans cle
+# Football - ESPN (Ligue des champions, Ligue 1, Ligue 2)
 # --------------------------------------------------------------------------- #
 
-def normaliser(nom: str) -> str:
-    """Minuscules, sans accents ni ponctuation : 'Atlético Madrid' == 'atletico madrid'."""
-    import unicodedata
-    nom = unicodedata.normalize("NFKD", nom)
-    nom = "".join(c for c in nom if not unicodedata.combining(c))
-    return " ".join(nom.lower().replace("-", " ").replace(".", "").split())
+LIGUES = {"ldc": ("uefa.champions", "Ligue des champions"),
+          "ligue1": ("fra.1", "Ligue 1"),
+          "ligue2": ("fra.2", "Ligue 2")}
 
 
-def club_suivi(nom: str, config) -> tuple[bool, bool]:
-    """Renvoie (suivi, francais)."""
-    p = config.get("ligue_des_champions", {})
-    n = normaliser(nom)
-    francais = any(normaliser(c) == n for c in p.get("clubs_francais", []))
-    favori = any(normaliser(c) == n for c in p.get("clubs_favoris", []))
-    suivi = favori or (francais and p.get("toujours_les_clubs_francais", True))
-    return suivi, francais
-
-
-def recuperer_ldc(debut, fin, config, demo):
-    resultats = []
-    # ESPN refuse les plages de dates : on demande mois par mois (format AAAAMM)
-    mois, d = [], debut.replace(day=1)
-    while d <= fin:
-        mois.append(f"{d:%Y%m}")
-        d = (d + timedelta(days=32)).replace(day=1)
-    matchs, vus = [], set()
-    for m in mois:
-        url = ("https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/"
-               f"scoreboard?dates={m}")
-        donnees = lire_json_url(url, "ldc_scoreboard.json", demo) or {}
+def football(p: Programme, debut, fin, sport):
+    code, nom = LIGUES[sport]
+    chaines, clair = p.diffuseur(sport)
+    vus, equipes_vues = set(), set()
+    # ESPN refuse les plages de dates : une requete par mois (AAAAMM)
+    for m in mois_entre(debut, fin):
+        donnees = lire_json_url(f"{ESPN}/soccer/{code}/scoreboard?dates={m}") or {}
         for ev in donnees.get("events", []):
-            if ev.get("id") not in vus or ev.get("id") is None:
-                vus.add(ev.get("id"))
-                matchs.append(ev)
-    for ev in matchs:
-        dt = parse_utc(ev.get("date", ""))
-        if not dt or not (debut <= dt < fin):
-            continue
-        comp = (ev.get("competitions") or [{}])[0]
-        equipes = {c.get("homeAway"): c.get("team", {}).get("displayName", "?")
-                   for c in comp.get("competitors", [])}
-        dom, ext = equipes.get("home", "?"), equipes.get("away", "?")
-        suivis = [club_suivi(dom, config), club_suivi(ext, config)]
-        if not any(s for s, _ in suivis):
-            continue
-        resultats.append(evenement(
-            "ligue_des_champions", "Ligue des champions", f"{dom} – {ext}", dt, config,
-            "espn", {"domicile": dom, "exterieur": ext,
-                     "club_francais": any(f for _, f in suivis),
-                     "espn_id": ev.get("id")}))
-    return resultats
+            comp = (ev.get("competitions") or [{}])[0]
+            eq = {c.get("homeAway"): c.get("team", {}).get("displayName", "?") for c in comp.get("competitors", [])}
+            equipes_vues.update(v for v in eq.values() if v != "?")
+            dt = parse_utc(ev.get("date"))
+            if not dt or not (debut <= dt < fin) or ev.get("id") in vus:
+                continue
+            vus.add(ev.get("id"))
+            dom, ext = eq.get("home", "?"), eq.get("away", "?")
+            p.ajouter(sport, nom, f"{dom} – {ext}", dt, chaines, clair,
+                      equipes=[dom, ext], cle=ev.get("id"))
+    # liste complete des clubs pour les filtres de la page
+    try:
+        t = lire_json_url(f"{ESPN}/soccer/{code}/teams") or {}
+        for e in t.get("sports", [{}])[0].get("leagues", [{}])[0].get("teams", []):
+            equipes_vues.add(e["team"]["displayName"])
+    except (urllib.error.URLError, KeyError, IndexError, TypeError):
+        pass
+    p.listes[sport] = sorted(equipes_vues, key=normaliser)
+
+
+# --------------------------------------------------------------------------- #
+# Tennis - ESPN (Grand Chelem + Masters 1000 / WTA 1000)
+# --------------------------------------------------------------------------- #
+
+def niveau_tournoi(ev, circuit, cfg):
+    nom = ev.get("name", "")
+    if ev.get("major"):
+        return "Grand Chelem"
+    mots = cfg["mots_cles_masters_1000"] if circuit == "atp" else cfg["mots_cles_wta_1000"]
+    if any(normaliser(m) in normaliser(nom) for m in mots):
+        return "Masters 1000" if circuit == "atp" else "WTA 1000"
+    return None
+
+
+def chaines_tennis(ev, niveau, cfg):
+    for nom, ch in cfg["chaines_par_tournoi"].items():
+        if normaliser(nom) in normaliser(ev.get("name", "")):
+            return ch
+    return cfg["chaines_masters_1000"] if niveau == "Masters 1000" else cfg["chaines_wta_1000"]
+
+
+NOMS_FR_TOURNOIS = {"Australian Open": "Open d'Australie", "French Open": "Roland-Garros",
+                    "Roland Garros": "Roland-Garros", "US Open": "US Open", "Wimbledon": "Wimbledon"}
+
+
+def tennis(p: Programme, debut, fin):
+    cfg = p.config["tennis"]
+    top = cfg.get("classement_top", 10)
+    # classements : top 10 + joueurs francais (top 100)
+    for circuit in ("atp", "wta"):
+        r = lire_json_url(f"{ESPN}/tennis/{circuit}/rankings") or {}
+        rangs = (r.get("rankings") or [{}])[0].get("ranks", [])
+        def pays(a):
+            return a.get("flagAltText") or (a.get("flag") or {}).get("alt") or a.get("citizenship") or ""
+        p.listes[f"tennis_top_{circuit}"] = [x["athlete"]["displayName"] for x in rangs[:top] if x.get("athlete")]
+        p.listes[f"tennis_francais_{circuit}"] = [x["athlete"]["displayName"] for x in rangs[:100]
+                                                  if x.get("athlete") and pays(x["athlete"]) == "France"]
+
+    fin_annonces = fin + timedelta(days=8)   # on annonce les tournois une semaine a l'avance
+    vus_tournois, vus_matchs = set(), set()
+    for circuit in ("atp", "wta"):
+        for m in mois_entre(debut, fin_annonces):
+            donnees = lire_json_url(f"{ESPN}/tennis/{circuit}/scoreboard?dates={m}") or {}
+            for ev in donnees.get("events", []):
+                niveau = niveau_tournoi(ev, circuit, cfg)
+                if not niveau:
+                    continue
+                chaines = chaines_tennis(ev, niveau, cfg)
+                nom = NOMS_FR_TOURNOIS.get(ev.get("name"), ev.get("name"))
+                d_tournoi = parse_utc(ev.get("date"))
+                f_tournoi = parse_utc(ev.get("endDate"))
+                # 1) annonce du tournoi (une seule fois, meme s'il est ATP et WTA)
+                if d_tournoi and debut - timedelta(days=1) <= d_tournoi < fin_annonces and nom not in vus_tournois:
+                    vus_tournois.add(nom)
+                    jour_fin = (f_tournoi - timedelta(hours=6)) if f_tournoi else None
+                    p.ajouter("tennis", nom, f"{nom} — début du tournoi", d_tournoi, chaines, False,
+                              heure_connue=False, type_="tournoi", cle=f"tournoi-{nom}",
+                              details={"niveau": niveau, "fin": jour_fin.date().isoformat() if jour_fin else None})
+                # 2) matchs de simple deja programmes
+                for g in ev.get("groupings", []):
+                    slug = (g.get("grouping") or {}).get("slug", "")
+                    if "singles" not in slug:
+                        continue
+                    for match in g.get("competitions", []):
+                        dt = parse_utc(match.get("date") or match.get("startDate"))
+                        if not dt or not (debut <= dt < fin) or match.get("id") in vus_matchs:
+                            continue
+                        etat = (match.get("status") or {}).get("type", {}).get("name", "")
+                        if etat in ("STATUS_FINAL", "STATUS_RETIRED", "STATUS_WALKOVER"):
+                            continue
+                        vus_matchs.add(match.get("id"))
+                        joueurs = []
+                        for c in match.get("competitors", []):
+                            a = c.get("athlete") or {}
+                            joueurs.append({"nom": a.get("displayName", "?"),
+                                            "pays": (a.get("flag") or {}).get("alt", ""),
+                                            "circuit": circuit})
+                        if len(joueurs) < 2:
+                            continue
+                        tour = (match.get("round") or {}).get("displayName", "")
+                        titre = f"{joueurs[0]['nom']} – {joueurs[1]['nom']}"
+                        p.ajouter("tennis", nom, titre, dt, chaines, False, joueurs=joueurs,
+                                  cle=match.get("id"), details={"niveau": niveau, "tour": tour,
+                                                                "tableau": "Femmes" if circuit == "wta" else "Hommes"})
+
+
+# --------------------------------------------------------------------------- #
+# Calendrier saisi a la main (Ligue 3, handball, cyclisme, basket, volley...)
+# --------------------------------------------------------------------------- #
+
+def calendrier_manuel(p: Programme, debut, fin, sports_actifs):
+    tz = ZoneInfo(p.config.get("fuseau_horaire", "Europe/Paris"))
+    equipes_l3 = set()
+    with open(DOSSIER / "calendrier_manuel.csv", encoding="utf-8", newline="") as f:
+        for l in csv.DictReader(f, delimiter=";"):
+            sport = l["sport"].strip()
+            equipes = [e for e in l["equipes"].split("|") if e]
+            if sport == "ligue3":
+                equipes_l3.update(equipes)
+            if sport not in sports_actifs:
+                continue
+            heure = (l.get("heure_paris") or "").strip()
+            local = datetime.fromisoformat(f"{l['date']}T{heure or '00:00'}").replace(tzinfo=tz)
+            dt = local.astimezone(timezone.utc)
+            if not (debut - timedelta(hours=24) <= dt < fin):
+                continue
+            if heure and dt < debut:
+                continue
+            p.ajouter(sport, l["competition"], l["titre"], dt,
+                      [c for c in l["chaines"].split("|") if c], l["en_clair"].strip() == "1",
+                      heure_connue=bool(heure), type_="course" if sport == "cyclisme" else "match",
+                      equipes=equipes, details={"genre": l.get("genre", ""), "note": l.get("note", "")})
+    p.listes["ligue3"] = sorted(equipes_l3, key=normaliser)
 
 
 # --------------------------------------------------------------------------- #
 # Programme principal
 # --------------------------------------------------------------------------- #
 
-SOURCES = {
-    "f1": ("Formule 1", recuperer_f1),
-    "biathlon": ("Biathlon", recuperer_biathlon),
-    "ligue_des_champions": ("Ligue des champions", recuperer_ldc),
-}
-
-ICONES = {"f1": "🏎️", "biathlon": "🎯", "ligue_des_champions": "⚽"}
-
-
-def date_fr(dt: datetime) -> str:
-    return f"{JOURS_FR[dt.weekday()].capitalize()} {dt.day} {MOIS_FR[dt.month - 1]}"
+SOURCES = [
+    ("f1", "Formule 1", f1),
+    ("biathlon", "Biathlon", biathlon),
+    ("ldc", "Ligue des champions", lambda p, d, f: football(p, d, f, "ldc")),
+    ("ligue1", "Ligue 1", lambda p, d, f: football(p, d, f, "ligue1")),
+    ("ligue2", "Ligue 2", lambda p, d, f: football(p, d, f, "ligue2")),
+    ("tennis", "Tennis", tennis),
+]
+SPORTS_MANUELS = {"ligue3", "handball", "cyclisme", "basket", "volley", "pingpong", "badminton"}
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Evenements sportifs de la semaine + diffuseurs")
-    ap.add_argument("--demo", action="store_true", help="utiliser les donnees d'exemple")
-    ap.add_argument("--jours", type=int, help="nombre de jours a venir (defaut : config)")
-    ap.add_argument("--depuis", help="date de depart AAAA-MM-JJ (defaut : maintenant)")
-    ap.add_argument("--config", default=str(DOSSIER / "config.json"))
+    global CACHE
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cache", help="dossier de reponses enregistrees (tests)")
+    ap.add_argument("--depuis", help="date de depart AAAA-MM-JJ (tests)")
+    ap.add_argument("--jours", type=int)
     ap.add_argument("--sortie", default=str(DOSSIER / "evenements.json"))
     args = ap.parse_args()
+    CACHE = Path(args.cache) if args.cache else None
 
-    config = json.loads(Path(args.config).read_text(encoding="utf-8"))
-    try:
-        tz = ZoneInfo(config.get("fuseau_horaire", "Europe/Paris"))
-    except Exception:
-        sys.exit("Fuseau horaire introuvable. Sous Windows : pip install tzdata")
+    config = json.loads((DOSSIER / "config.json").read_text(encoding="utf-8"))
+    prefs = json.loads((DOSSIER / "preferences.json").read_text(encoding="utf-8"))
+    tz = ZoneInfo(config.get("fuseau_horaire", "Europe/Paris"))
+    debut = (datetime.fromisoformat(args.depuis).replace(tzinfo=tz).astimezone(timezone.utc)
+             if args.depuis else datetime.now(timezone.utc))
+    fin = debut + timedelta(days=args.jours or config.get("jours_a_venir", 21))
 
-    if args.depuis:
-        debut = datetime.fromisoformat(args.depuis).replace(tzinfo=tz).astimezone(timezone.utc)
-    else:
-        debut = datetime.now(timezone.utc)
-    fin = debut + timedelta(days=args.jours or config.get("jours_a_venir", 7))
-
-    tous, erreurs = [], []
-    for sport in config.get("sports_actifs", SOURCES.keys()):
-        if sport not in SOURCES:
-            continue
-        nom, fonction = SOURCES[sport]
+    p, erreurs = Programme(config), []
+    for cle, nom, fonction in SOURCES:
         try:
-            tous.extend(fonction(debut, fin, config, args.demo))
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as e:
-            # une source en panne ne doit pas bloquer les autres
-            erreurs.append(f"{nom} : source indisponible ({e})")
+            fonction(p, debut, fin)
+        except Exception as e:  # une source en panne ne bloque pas les autres
+            erreurs.append(f"{nom} : source indisponible ({type(e).__name__}: {e})")
+    try:
+        calendrier_manuel(p, debut, fin, SPORTS_MANUELS)
+    except Exception as e:
+        erreurs.append(f"Calendrier manuel : illisible ({e})")
 
-    tous.sort(key=lambda e: e["debut_utc"])
-    for e in tous:
-        e["debut_local"] = parse_utc(e["debut_utc"]).astimezone(tz).isoformat()
+    p.evenements.sort(key=lambda e: e["debut_utc"])
+    Path(args.sortie).write_text(json.dumps({
+        "genere_le": datetime.now(timezone.utc).isoformat(),
+        "debut": debut.isoformat(), "fin": fin.isoformat(),
+        "evenements": p.evenements, "listes": p.listes,
+        "preferences": prefs, "erreurs": erreurs,
+    }, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    # --- affichage ---
-    d_loc, f_loc = debut.astimezone(tz), fin.astimezone(tz)
-    print(f"\nÉvénements du {date_fr(d_loc).lower()} au {date_fr(f_loc).lower()}"
-          f"{'  [DONNÉES D EXEMPLE]' if args.demo else ''}\n")
-    jour_courant = None
-    for e in tous:
-        loc = datetime.fromisoformat(e["debut_local"])
-        if loc.date() != jour_courant:
-            jour_courant = loc.date()
-            print(f"── {date_fr(loc)} " + "─" * 30)
-        clair = " (en clair)" if e["en_clair"] else ""
-        print(f"  {loc:%H:%M}  {ICONES.get(e['sport'], '•')} {e['titre']}")
-        print(f"         📺 {' / '.join(e['diffuseurs'])}{clair}")
-    if not tous:
-        print("  Aucun événement suivi sur la période.")
+    par_sport = {}
+    for e in p.evenements:
+        par_sport[e["sport"]] = par_sport.get(e["sport"], 0) + 1
+    print(f"{len(p.evenements)} evenements :", par_sport)
     for err in erreurs:
-        print(f"\n⚠️  {err}")
-
-    Path(args.sortie).write_text(json.dumps(
-        {"genere_le": datetime.now(timezone.utc).isoformat(),
-         "debut": debut.isoformat(), "fin": fin.isoformat(),
-         "evenements": tous, "erreurs": erreurs},
-        ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\n{len(tous)} événement(s) enregistrés dans {Path(args.sortie).name}\n")
+        print("ATTENTION", err)
 
 
 if __name__ == "__main__":

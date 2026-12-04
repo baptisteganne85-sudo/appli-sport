@@ -3,22 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ma semaine sport">
 <title>Ma semaine sport</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: programme télé du sportif, net et rapide à lire
    IDEA: la page "sport" d'un magazine télé, heures en grand, chaînes en pastilles
-   PICTURE: la liste du programme elle-même, jour par jour
+   PICTURE: le programme lui-même, jour par jour
    COLOUR+TYPE: blanc / encre noire, accent bleu électrique; Barlow Condensed + Inter
-   LAYOUT: bandeau titre + réglages repliables, puis le programme pleine largeur */
+   LAYOUT: bandeau titre + filtres rapides, programme pleine largeur, réglages dans un panneau caché */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1014);--ink:light-dark(#111318,#eef0f4);--mute:light-dark(#5d6370,#9aa1ad);--line:light-dark(#e3e5ea,#262a33);--acc:light-dark(#1f4fff,#7d9bff);--panel:light-dark(#f4f5f8,#171a21)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.t{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05}
 .wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
-button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button,select,input{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -26,16 +28,17 @@ button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
 <body>
 
 <style>
-header{border-bottom:4px solid var(--ink);padding:28px 0 18px}
-header .row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
-h1{font-size:clamp(36px,7vw,52px);margin:0;text-transform:uppercase;letter-spacing:.01em}
-#periode{margin:4px 0 0;color:var(--mute)}
-.actions{display:flex;flex-wrap:wrap;gap:8px}
-.btn{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:600;cursor:pointer}
-.btn.plein{background:var(--ink);color:var(--bg)}
-.sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:13px}
-.src{padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
-.src.ok::before{content:"● ";color:#1a9e55}.src.ko::before{content:"● ";color:#d6342c}.src.att::before{content:"● ";color:var(--mute)}
+header{border-bottom:4px solid var(--ink);padding:22px 0 12px}
+header .row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+h1{font-size:clamp(34px,7vw,50px);margin:0;text-transform:uppercase}
+#periode{margin:4px 0 0;color:var(--mute);font-size:14px}
+.icones{display:flex;gap:6px;flex:none}
+.ico{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer}
+.ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.filtres{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.filtres::-webkit-scrollbar{display:none}
+.puce{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.puce[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <header>
   <div class="wrap">
@@ -44,53 +47,29 @@ h1{font-size:clamp(36px,7vw,52px);margin:0;text-transform:uppercase;letter-spaci
         <h1>Ma semaine sport</h1>
         <p id="periode">Chargement…</p>
       </div>
-      <div class="actions">
-        <button class="btn plein" id="bRafraichir">Actualiser</button>
-                <button class="btn" id="bReglages" aria-expanded="false">Réglages</button>
+      <div class="icones">
+        <button class="ico" id="bRafraichir" aria-label="Actualiser"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button>
+        <button class="ico" id="bReglages" aria-label="Réglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       </div>
     </div>
-    <div class="sources" id="sources"></div>
+    <div class="filtres" id="filtres" role="toolbar" aria-label="Filtrer par sport"></div>
   </div>
 </header>
 
 <style>
-#reglages{background:var(--panel);border-bottom:1px solid var(--line)}
-#reglages .wrap{padding-block:20px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-#reglages h2{font-size:20px;margin:0 0 8px;text-transform:uppercase}
-label.c{display:flex;gap:10px;align-items:center;min-height:36px;cursor:pointer}
-label.c input{width:20px;height:20px;accent-color:var(--acc)}
-select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px}
-textarea{min-height:120px;resize:vertical}
-.aide{font-size:13px;color:var(--mute);margin:6px 0 0}
-</style>
-<section id="reglages" hidden>
-  <div class="wrap">
-    <div>
-      <h2>Sports</h2>
-      <label class="c"><input type="checkbox" id="sp_f1"> Formule 1</label>
-      <label class="c"><input type="checkbox" id="sp_biathlon"> Biathlon</label>
-      <label class="c"><input type="checkbox" id="sp_ldc"> Ligue des champions</label>
-      <h2 style="margin-top:14px">Période</h2>
-      <select id="jours"><option value="7">7 prochains jours</option><option value="14">14 prochains jours</option></select>
-    </div>
-    <div>
-      <h2>Clubs suivis</h2>
-      <p class="aide">La liste des clubs de Ligue des champions se règle dans le fichier <b>config.json</b> du projet GitHub (le robot l'utilise à chaque mise à jour).</p>
-    </div>
-  </div>
-</section>
-
-<style>
-main{padding:8px 0 48px}
-.jour{font-size:24px;text-transform:uppercase;margin:28px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+main{padding:4px 0 48px}
+.jour{font-size:22px;text-transform:uppercase;margin:26px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
 .ev{display:grid;grid-template-columns:76px 1fr;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .ev .h{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:28px;line-height:1;white-space:nowrap}
+.ev .h.petit{font-size:17px;line-height:1.3;color:var(--mute);text-transform:uppercase}
 .ev .titre{font-weight:600}
 .ev .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:13px;color:var(--mute)}
+.ev .plus{font-size:13px;color:var(--mute);margin-top:4px}
 .sport{font-weight:600;color:var(--acc)}
 .ch{padding:2px 8px;border-radius:6px;font-weight:600;color:#fff;background:#444;white-space:nowrap}
-.ch.canal{background:#111}.ch.equipe{background:#d4122e}.ch.euro{background:#00205b}
+.ch.canal{background:#111}.ch.equipe{background:#d4122e}.ch.euro{background:#00205b}.ch.bein{background:#5c2d91}.ch.l1{background:#0a7d46}.ch.ftv{background:#1e5bd8}.ch.tf1{background:#0b3d91}
 .clair{padding:2px 8px;border-radius:6px;border:1px solid currentColor;white-space:nowrap}
+.tournoi{background:var(--panel);border-radius:12px;padding:12px;border-bottom:0;margin-top:8px}
 .vide,.erreur{padding:32px 0;color:var(--mute)}
 .note{font-size:13px;color:var(--mute);margin-top:28px}
 </style>
@@ -99,76 +78,254 @@ main{padding:8px 0 48px}
   <p class="note" id="note"></p>
 </div></main>
 
+<style>
+#panneau{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:10}
+#panneau[hidden]{display:none}
+.tete{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:1}
+.tete .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:12px}
+.tete h2{font-size:28px;margin:0;text-transform:uppercase}
+details.bloc{border-bottom:1px solid var(--line)}
+details.bloc summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer;font-weight:600}
+details.bloc summary::-webkit-details-marker{display:none}
+details.bloc summary .nom{flex:1}
+details.bloc summary .resume{font-size:13px;color:var(--mute);font-weight:400}
+.contenu{padding:0 0 16px}
+.inter{position:relative;width:48px;height:28px;flex:none}
+.inter input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.inter span{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:background .2s}
+.inter span::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px #0004}
+.inter input:checked+span{background:var(--acc)}
+.inter input:checked+span::after{transform:translateX(20px)}
+.inter input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.ligne{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.choix label{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;cursor:pointer}
+.choix input{position:absolute;opacity:0;width:1px;height:1px}
+.choix label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.choix label:has(input:focus-visible){outline:3px solid var(--acc)}
+.aide{font-size:13px;color:var(--mute);margin:6px 0 0}
+.ajout{display:flex;gap:8px;margin-top:10px}
+.ajout input,select.s{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:600;cursor:pointer}
+.btn.plein{background:var(--ink);color:var(--bg)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;padding:20px 0 40px}
+#msg{font-size:14px;color:var(--acc);min-height:20px}
+</style>
+<section id="panneau" hidden aria-labelledby="titreReglages">
+  <div class="tete"><div class="wrap">
+    <h2 id="titreReglages">Réglages</h2>
+    <button class="btn plein" id="bFermer">Terminé</button>
+  </div></div>
+  <div class="wrap">
+    <div id="blocs"></div>
+    <details class="bloc"><summary><span class="nom">Affichage et notifications</span></summary>
+      <div class="contenu">
+        <div class="ligne"><label for="jours">Période affichée</label>
+          <select class="s" id="jours" style="flex:0 1 200px"><option value="7">7 jours</option><option value="14">14 jours</option><option value="21">21 jours</option></select></div>
+        <div class="ligne"><label for="minutes">Prévenir avant un match</label>
+          <select class="s" id="minutes" style="flex:0 1 200px"><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 heure</option></select></div>
+        <div class="ligne"><label for="joursTournoi">Annoncer un tournoi de tennis</label>
+          <select class="s" id="joursTournoi" style="flex:0 1 200px"><option value="3">3 jours avant</option><option value="7">7 jours avant</option></select></div>
+      </div>
+    </details>
+    <p id="msg" role="status"></p>
+    <div class="actions">
+      <button class="btn plein" id="bNotif">Appliquer aussi aux notifications</button>
+      <button class="btn" id="bReset">Revenir aux réglages enregistrés</button>
+    </div>
+    <p class="aide" id="aideNotif">Tes choix s'appliquent tout de suite à cet affichage, sur cet appareil. Pour que les notifications suivent les mêmes choix, appuie sur « Appliquer aussi aux notifications » : tes réglages sont copiés et la page GitHub s'ouvre. Il suffit d'y tout sélectionner, de coller, puis de valider avec « Commit changes ».</p>
+  </div>
+</section>
+
 <script>
 {
-const NOMS = { f1:"Formule 1", biathlon:"Biathlon", ligue_des_champions:"Ligue des champions" };
+const DEPOT = "https://github.com/baptisteganne85-sudo/appli-sport";
 const TZ = "Europe/Paris";
-const DEFAUT = { f1:true, biathlon:true, ligue_des_champions:true, jours:7 };
+const SPORTS = [
+  ["f1","Formule 1","🏎️"],["biathlon","Biathlon","🎯"],["ldc","Ligue des champions","⚽"],["ligue1","Ligue 1","⚽"],
+  ["ligue2","Ligue 2","⚽"],["ligue3","Ligue 3","⚽"],["tennis","Tennis","🎾"],["cyclisme","Cyclisme","🚴"],
+  ["handball","Handball","🤾"],["basket","Basket","🏀"],["volley","Volley","🏐"],["pingpong","Ping-pong","🏓"],["badminton","Badminton","🏸"]];
+const NOM = Object.fromEntries(SPORTS.map(s => [s[0], s[1]]));
+const FOOT = ["ldc","ligue1","ligue2","ligue3"], EDF = ["handball","basket","volley","pingpong","badminton"];
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s||"").normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[-.]/g," ").replace(/\s+/g," ").trim();
 const fHeure = new Intl.DateTimeFormat("fr-FR",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
 const fJour = new Intl.DateTimeFormat("fr-FR",{timeZone:TZ,weekday:"long",day:"numeric",month:"long"});
 const fCle = new Intl.DateTimeFormat("fr-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"});
-function lireReglages(){ try{ return {...DEFAUT, ...JSON.parse(localStorage.getItem("semaineSport2")||"{}")}; }catch(e){ return {...DEFAUT}; } }
-function sauverReglages(r){ try{ localStorage.setItem("semaineSport2", JSON.stringify(r)); }catch(e){} }
+const clone = o => JSON.parse(JSON.stringify(o));
 
-const classeChaine = c => /canal/i.test(c) ? "canal" : /équipe|equipe/i.test(c) ? "equipe" : /euro/i.test(c) ? "euro" : "";
-function afficher(evts){
-  if(!evts.length){ $("programme").innerHTML = `<p class="vide">Aucun événement suivi sur la période.</p>`; return; }
+let donnees = null, prefsServeur = null, prefs = null, vue = "tous", jours = 7;
+
+/* ---------- préférences : serveur (preferences.json) + version locale ---------- */
+function lireLocal(){ try{ return JSON.parse(localStorage.getItem("prefsSport")||"null"); }catch(e){ return null; } }
+function sauverLocal(){ try{ localStorage.setItem("prefsSport", JSON.stringify(prefs)); localStorage.setItem("joursSport", String(jours)); }catch(e){} }
+function lireJours(){ try{ return +(localStorage.getItem("joursSport")||7); }catch(e){ return 7; } }
+
+/* ---------- filtres (mêmes règles que filtres.py) ---------- */
+function joueurSuivi(j){
+  const t = prefs.tennis||{}, L = donnees.listes||{}, n = norm(j.nom);
+  if(t.top10_atp && (L.tennis_top_atp||[]).some(x => norm(x) === n)) return true;
+  if(t.top10_wta && (L.tennis_top_wta||[]).some(x => norm(x) === n)) return true;
+  if(t.francais && j.pays === "France") return true;
+  return (t.joueurs||[]).some(x => norm(x) && (norm(x) === n || n.endsWith(" " + norm(x))));
+}
+function aSuivreTournoi(){
+  const t = prefs.tennis||{}, L = donnees.listes||{}, noms = [];
+  const ajoute = arr => arr.forEach(x => { if(!noms.includes(x)) noms.push(x); });
+  if(t.top10_atp) ajoute(L.tennis_top_atp||[]); if(t.francais) ajoute(L.tennis_francais_atp||[]);
+  if(t.top10_wta) ajoute(L.tennis_top_wta||[]); if(t.francais) ajoute(L.tennis_francais_wta||[]);
+  ajoute(t.joueurs||[]); return noms;
+}
+function garder(e){
+  if(prefs.sports?.[e.sport] === false) return false;
+  if(FOOT.includes(e.sport)){ const c = (prefs.equipes?.[e.sport]||[]).map(norm); return !c.length || e.equipes.some(x => c.includes(norm(x))); }
+  if(e.sport === "tennis") return e.type === "tournoi" ? prefs.tennis?.annonce_tournois !== false : e.joueurs.some(joueurSuivi);
+  if(EDF.includes(e.sport)) return prefs.equipes_de_france?.[e.details?.genre] !== false;
+  return true;
+}
+
+/* ---------- affichage du programme ---------- */
+const classeChaine = c => /canal/i.test(c)?"canal":/équipe|equipe/i.test(c)?"equipe":/euro/i.test(c)?"euro":/bein/i.test(c)?"bein":/ligue 1/i.test(c)?"l1":/france ?tv|france [0-9]/i.test(c)?"ftv":/tf1/i.test(c)?"tf1":"";
+function carte(e){
+  const chaines = e.diffuseurs.map(c => `<span class="ch ${classeChaine(c)}">${esc(c)}</span>`).join("") + (e.en_clair ? `<span class="clair">en clair</span>` : "");
+  const meta = `<div class="meta"><span class="sport">${esc(NOM[e.sport]||e.sport)}</span>${e.competition && e.competition !== NOM[e.sport] ? `<span>${esc(e.competition)}</span>` : ""}${chaines}</div>`;
+  if(e.type === "tournoi"){
+    const suivre = aSuivreTournoi();
+    return `<div class="ev tournoi"><div class="h petit">Début</div><div><div class="titre">${esc(e.titre)}</div>${meta}
+      <div class="plus">${esc(e.details?.niveau||"")}${e.details?.fin ? ` · jusqu'au ${esc(fJour.format(new Date(e.details.fin+"T12:00:00Z")))}` : ""}</div>
+      ${suivre.length ? `<div class="plus">À suivre : ${esc(suivre.slice(0,14).join(", "))}</div>` : ""}</div></div>`;
+  }
+  const h = e.heure_connue === false ? `<div class="h petit">Journée</div>` : `<div class="h">${esc(fHeure.format(e.date))}</div>`;
+  const plus = [e.details?.tour, e.details?.tableau, e.details?.note].filter(Boolean).join(" · ");
+  return `<div class="ev">${h}<div><div class="titre">${esc(e.titre)}</div>${meta}${plus ? `<div class="plus">${esc(plus)}</div>` : ""}</div></div>`;
+}
+function groupeVue(s){ return FOOT.includes(s) ? "foot" : EDF.includes(s) ? "edf" : s; }
+function afficher(){
+  const debut = new Date(), fin = new Date(+debut + jours*864e5);
+  const jourDebut = fCle.format(debut);
+  $("periode").textContent = `Du ${fJour.format(debut)} au ${fJour.format(fin)} · heure de Paris`;
+  const evts = donnees.evenements.map(e => ({...e, date:new Date(e.debut_utc)}))
+    .filter(e => (e.heure_connue === false || e.type === "tournoi" ? fCle.format(e.date) >= jourDebut : e.date >= debut) && e.date < fin)
+    .filter(garder);
+  // puces de filtre rapide
+  const presentes = [...new Set(evts.map(e => groupeVue(e.sport)))];
+  const libelles = {foot:"Foot", edf:"Équipes de France", f1:"F1", biathlon:"Biathlon", tennis:"Tennis", cyclisme:"Cyclisme"};
+  if(vue !== "tous" && !presentes.includes(vue)) vue = "tous";
+  $("filtres").innerHTML = [["tous","Tout"], ...presentes.map(g => [g, libelles[g]||g])]
+    .map(([g,l]) => `<button class="puce" data-vue="${g}" aria-pressed="${vue === g}">${esc(l)}</button>`).join("");
+  const visibles = evts.filter(e => vue === "tous" || groupeVue(e.sport) === vue);
+  if(!visibles.length){ $("programme").innerHTML = `<p class="vide">Aucun événement suivi sur la période. Ouvre les réglages (roue dentée) pour élargir tes choix.</p>`; return; }
   let html = "", jour = "";
-  for(const e of evts){
+  for(const e of visibles){
     const cle = fCle.format(e.date);
-    if(cle !== jour){ jour = cle; const t = fJour.format(e.date); html += `<h2 class="jour">${esc(t.charAt(0).toUpperCase()+t.slice(1))}</h2>`; }
-    html += `<div class="ev"><div class="h">${esc(fHeure.format(e.date))}</div><div>
-      <div class="titre">${esc(e.titre)}</div>
-      <div class="meta"><span class="sport">${esc(NOMS[e.sport]||e.sport)}</span>
-        ${(e.diffuseurs||[]).map(c => `<span class="ch ${classeChaine(c)}">${esc(c)}</span>`).join("")}
-        ${e.en_clair ? `<span class="clair">en clair</span>` : ""}</div></div></div>`;
+    if(cle !== jour){ jour = cle; const t = fJour.format(e.date); html += `<h2 class="jour">${esc(t[0].toUpperCase()+t.slice(1))}</h2>`; }
+    html += carte(e);
   }
   $("programme").innerHTML = html;
 }
+$("filtres").addEventListener("click", ev => { const b = ev.target.closest("[data-vue]"); if(b){ vue = b.dataset.vue; afficher(); } });
 
-async function charger(){
-  const reg = lireReglages();
-  const debut = new Date(), fin = new Date(+debut + reg.jours*864e5);
-  $("periode").textContent = `Du ${fJour.format(debut)} au ${fJour.format(fin)} · heure de Paris`;
-  $("programme").innerHTML = `<p class="vide">Chargement du programme…</p>`;
-  let donnees;
-  try{
-    const r = await fetch("evenements.json?t=" + Date.now(), {cache:"no-store"});
-    if(!r.ok) throw new Error("HTTP " + r.status);
-    donnees = await r.json();
-  }catch(e){
-    $("sources").innerHTML = `<span class="src ko">Programme pas encore disponible</span>`;
-    $("programme").innerHTML = `<p class="erreur">Le robot n'a pas encore préparé le programme. Réessaie dans quelques minutes.</p>`;
-    return;
+/* ---------- panneau de réglages ---------- */
+function inter(id, coche, label){ return `<span class="inter"><input type="checkbox" id="${id}" ${coche?"checked":""} aria-label="${esc(label)}"><span></span></span>`; }
+function resume(s){
+  if(prefs.sports?.[s] === false) return "Désactivé";
+  if(FOOT.includes(s)){ const n = (prefs.equipes?.[s]||[]).length; return n ? `${n} club${n>1?"s":""} suivi${n>1?"s":""}` : "Tous les matchs"; }
+  if(s === "tennis"){ const t = prefs.tennis||{}; return [t.top10_atp&&"Top 10 H", t.top10_wta&&"Top 10 F", t.francais&&"Français", (t.joueurs||[]).length&&`+${t.joueurs.length}`].filter(Boolean).join(" · ") || "Aucun joueur"; }
+  if(EDF.includes(s)){ const e = prefs.equipes_de_france||{}; return e.hommes!==false && e.femmes!==false ? "Bleus et Bleues" : e.hommes!==false ? "Bleus" : e.femmes!==false ? "Bleues" : "Aucun"; }
+  return "Tout";
+}
+function contenu(s){
+  const L = donnees.listes||{};
+  if(FOOT.includes(s)){
+    const choisis = (prefs.equipes?.[s]||[]).map(norm);
+    const clubs = [...new Set([...(L[s]||[]), ...(prefs.equipes?.[s]||[])])];
+    return `<p class="aide">Coche tes clubs. Aucun club coché = tous les matchs.</p>
+      <div class="choix" data-clubs="${s}">${clubs.map(c => `<label><input type="checkbox" value="${esc(c)}" ${choisis.includes(norm(c))?"checked":""}>${esc(c)}</label>`).join("") || `<span class="aide">Liste disponible après la prochaine mise à jour du robot.</span>`}</div>`;
   }
-  const evts = (donnees.evenements||[]).map(e => ({...e, date: new Date(e.debut_utc)}))
-    .filter(e => reg[e.sport] !== false && e.date >= debut && e.date < fin).sort((a,b) => a.date - b.date);
-  const parSport = s => evts.filter(e => e.sport === s).length;
-  const erreurs = donnees.erreurs || [];
-  $("sources").innerHTML = Object.keys(NOMS).filter(s => reg[s]).map(s => {
-    const ko = erreurs.some(x => x.startsWith(NOMS[s]));
-    return `<span class="src ${ko ? "ko" : "ok"}">${esc(NOMS[s])} : ${ko ? "source indisponible" : parSport(s)}</span>`;
-  }).join("");
-  const maj = new Date(donnees.genere_le), min = Math.round((Date.now() - maj)/60000);
-  $("note").textContent = `Programme mis à jour par le robot ${min < 60 ? `il y a ${min} min` : `à ${fHeure.format(maj)} le ${fJour.format(maj)}`}.`;
-  afficher(evts);
+  if(s === "tennis"){
+    const t = prefs.tennis||{};
+    return `<div class="ligne"><span>Top 10 mondial hommes<br><span class="aide">${esc((L.tennis_top_atp||[]).join(", "))}</span></span>${inter("t_atp", t.top10_atp, "Top 10 hommes")}</div>
+      <div class="ligne"><span>Top 10 mondial femmes<br><span class="aide">${esc((L.tennis_top_wta||[]).join(", "))}</span></span>${inter("t_wta", t.top10_wta, "Top 10 femmes")}</div>
+      <div class="ligne"><span>Joueurs et joueuses français</span>${inter("t_fr", t.francais, "Joueurs français")}</div>
+      <div class="ligne"><span>Annoncer les tournois (Grand Chelem, Masters 1000, WTA 1000)</span>${inter("t_annonce", t.annonce_tournois !== false, "Annonce des tournois")}</div>
+      <p class="aide" style="margin-top:12px">Autres joueurs à suivre :</p>
+      <div class="choix" data-joueurs>${(t.joueurs||[]).map(j => `<label><input type="checkbox" value="${esc(j)}" checked>${esc(j)} ✕</label>`).join("")}</div>
+      <div class="ajout"><input id="nouveauJoueur" placeholder="Ex. Djokovic" aria-label="Ajouter un joueur"><button class="btn" id="bAjoutJoueur">Ajouter</button></div>`;
+  }
+  if(EDF.includes(s)){
+    const e = prefs.equipes_de_france||{};
+    return `<p class="aide">Matchs des équipes de France (réglage commun à tous les sports d'équipe).</p>
+      <div class="ligne"><span>Les Bleus (hommes)</span>${inter(`edf_h_${s}`, e.hommes !== false, "Hommes")}</div>
+      <div class="ligne"><span>Les Bleues (femmes)</span>${inter(`edf_f_${s}`, e.femmes !== false, "Femmes")}</div>`;
+  }
+  if(s === "cyclisme") return `<p class="aide">Toutes les courses du World Tour, notification le matin de la course.</p>`;
+  return `<p class="aide">Toutes les séances, sans filtre.</p>`;
 }
+const ouverts = new Set();
+function construirePanneau(){
+  $("blocs").innerHTML = SPORTS.map(([s,n,i]) => `<details class="bloc" data-sport="${s}" ${ouverts.has(s)?"open":""}>
+    <summary><span aria-hidden="true">${i}</span><span class="nom">${esc(n)}<br><span class="resume">${esc(resume(s))}</span></span>${inter(`sp_${s}`, prefs.sports?.[s] !== false, "Activer "+n)}</summary>
+    <div class="contenu">${contenu(s)}</div></details>`).join("");
+  $("jours").value = String(jours);
+  $("minutes").value = String(prefs.notifications?.minutes_avant ?? 30);
+  $("joursTournoi").value = String(prefs.notifications?.jours_avant_tournoi ?? 7);
+}
+function changer(){ sauverLocal(); afficher(); construirePanneau(); }
+$("blocs").addEventListener("toggle", ev => { const d = ev.target.closest?.("details"); if(d) d.open ? ouverts.add(d.dataset.sport) : ouverts.delete(d.dataset.sport); }, true);
+$("blocs").addEventListener("click", ev => { if(ev.target.closest(".inter")) ev.stopPropagation(); });
+$("blocs").addEventListener("change", ev => {
+  const el = ev.target, id = el.id || "";
+  prefs.sports ??= {}; prefs.equipes ??= {}; prefs.tennis ??= {}; prefs.equipes_de_france ??= {};
+  if(id.startsWith("sp_")) prefs.sports[id.slice(3)] = el.checked;
+  else if(el.closest("[data-clubs]")){ const s = el.closest("[data-clubs]").dataset.clubs;
+    prefs.equipes[s] = [...el.closest("[data-clubs]").querySelectorAll("input:checked")].map(i => i.value); }
+  else if(el.closest("[data-joueurs]")) prefs.tennis.joueurs = (prefs.tennis.joueurs||[]).filter(j => j !== el.value);
+  else if(id === "t_atp") prefs.tennis.top10_atp = el.checked;
+  else if(id === "t_wta") prefs.tennis.top10_wta = el.checked;
+  else if(id === "t_fr") prefs.tennis.francais = el.checked;
+  else if(id === "t_annonce") prefs.tennis.annonce_tournois = el.checked;
+  else if(id.startsWith("edf_h_")) prefs.equipes_de_france.hommes = el.checked;
+  else if(id.startsWith("edf_f_")) prefs.equipes_de_france.femmes = el.checked;
+  else return;
+  changer();
+});
+$("blocs").addEventListener("click", ev => {
+  if(ev.target.id !== "bAjoutJoueur") return;
+  const v = $("nouveauJoueur").value.trim(); if(!v) return;
+  prefs.tennis ??= {}; prefs.tennis.joueurs = [...new Set([...(prefs.tennis.joueurs||[]), v])]; changer();
+});
+$("jours").addEventListener("change", () => { jours = +$("jours").value; changer(); });
+$("minutes").addEventListener("change", () => { prefs.notifications ??= {}; prefs.notifications.minutes_avant = +$("minutes").value; sauverLocal(); });
+$("joursTournoi").addEventListener("change", () => { prefs.notifications ??= {}; prefs.notifications.jours_avant_tournoi = +$("joursTournoi").value; sauverLocal(); });
+$("bReglages").addEventListener("click", () => { construirePanneau(); $("panneau").hidden = false; document.body.style.overflow = "hidden"; $("bFermer").focus(); });
+$("bFermer").addEventListener("click", () => { $("panneau").hidden = true; document.body.style.overflow = ""; $("msg").textContent = ""; });
+$("bReset").addEventListener("click", () => { prefs = clone(prefsServeur); try{ localStorage.removeItem("prefsSport"); }catch(e){} afficher(); construirePanneau(); $("msg").textContent = "Réglages enregistrés rétablis."; });
+$("bNotif").addEventListener("click", async () => {
+  const texte = JSON.stringify(prefs, null, 2);
+  try{ await navigator.clipboard.writeText(texte); $("msg").textContent = "Réglages copiés. Sur GitHub : tout sélectionner, coller, puis « Commit changes »."; }
+  catch(e){ $("msg").textContent = "Copie impossible sur cet appareil : demande à Claude de mettre à jour tes notifications."; return; }
+  window.open(`${DEPOT}/edit/main/preferences.json`, "_blank");
+});
 
-function remplirReglages(){
-  const r = lireReglages();
-  $("sp_f1").checked = r.f1; $("sp_biathlon").checked = r.biathlon; $("sp_ldc").checked = r.ligue_des_champions;
-  $("jours").value = String(r.jours);
+/* ---------- chargement ---------- */
+async function charger(){
+  $("programme").innerHTML = `<p class="vide">Chargement du programme…</p>`;
+  try{
+    const [r1, r2] = await Promise.all([fetch("evenements.json?t="+Date.now(), {cache:"no-store"}), fetch("preferences.json?t="+Date.now(), {cache:"no-store"})]);
+    if(!r1.ok) throw new Error("HTTP "+r1.status);
+    donnees = await r1.json();
+    prefsServeur = r2.ok ? await r2.json() : (donnees.preferences || {});
+  }catch(e){
+    $("programme").innerHTML = `<p class="erreur">Le programme n'est pas encore disponible. Réessaie dans quelques minutes.</p>`; return;
+  }
+  prefs = lireLocal() || clone(prefsServeur); jours = lireJours();
+  afficher();
+  const maj = new Date(donnees.genere_le), min = Math.round((Date.now() - maj)/60000);
+  const err = (donnees.erreurs||[]).length ? ` Sources indisponibles : ${donnees.erreurs.map(x => x.split(" :")[0]).join(", ")}.` : "";
+  $("note").textContent = `Programme mis à jour par le robot ${min < 60 ? `il y a ${min} min` : `le ${fJour.format(maj)} à ${fHeure.format(maj)}`}.${err}`;
 }
-for(const id of ["sp_f1","sp_biathlon","sp_ldc","jours"])
-  $(id).addEventListener("change", () => {
-    sauverReglages({ f1:$("sp_f1").checked, biathlon:$("sp_biathlon").checked, ligue_des_champions:$("sp_ldc").checked, jours:+$("jours").value });
-    charger();
-  });
-$("bReglages").addEventListener("click", () => { const s = $("reglages"); s.hidden = !s.hidden; $("bReglages").setAttribute("aria-expanded", String(!s.hidden)); });
 $("bRafraichir").addEventListener("click", charger);
-remplirReglages();
 charger();
 }
 </script>

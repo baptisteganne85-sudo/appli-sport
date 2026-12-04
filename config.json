@@ -1,66 +1,29 @@
 {
   "fuseau_horaire": "Europe/Paris",
-  "jours_a_venir": 14,
+  "jours_a_venir": 21,
 
-  "sports_actifs": ["f1", "biathlon", "ligue_des_champions"],
-
-  "ligue_des_champions": {
-    "toujours_les_clubs_francais": true,
-    "clubs_favoris": [
-      "Barcelona",
-      "Real Madrid",
-      "Bayern Munich",
-      "Liverpool",
-      "Manchester City",
-      "Arsenal",
-      "Internazionale",
-      "Juventus",
-      "AC Milan",
-      "Atletico Madrid",
-      "Chelsea",
-      "Borussia Dortmund"
-    ],
-    "clubs_francais": [
-      "Paris Saint-Germain",
-      "Marseille",
-      "Monaco",
-      "AS Monaco",
-      "Lille",
-      "Lyon",
-      "Lens",
-      "Nice",
-      "Brest",
-      "Stade Brestois",
-      "Rennes",
-      "Strasbourg",
-      "Toulouse",
-      "Nantes",
-      "Reims",
-      "Auxerre",
-      "Angers",
-      "Le Havre",
-      "Lorient",
-      "Paris FC",
-      "Metz"
-    ]
+  "_note": "Droits TV en France, saison 2026-2027. A mettre a jour une fois par saison. Les filtres (clubs, joueurs) sont dans preferences.json.",
+  "diffuseurs": {
+    "f1":       { "chaines": ["Canal+"], "en_clair": false },
+    "biathlon": { "chaines": ["La Chaîne L'Équipe", "Eurosport"], "en_clair": true },
+    "ldc":      { "chaines": ["Canal+"], "en_clair": false },
+    "ligue1":   { "chaines": ["Ligue 1+"], "en_clair": false },
+    "ligue2":   { "chaines": ["beIN Sports"], "en_clair": false },
+    "ligue3":   { "chaines": ["Ligue 1+"], "en_clair": false }
   },
 
-  "diffuseurs": {
-    "_note": "Droits TV en France, saison 2026-2027. A mettre a jour une fois par saison.",
-    "f1": {
-      "chaines": ["Canal+"],
-      "en_clair": false,
-      "droits_jusqu_a": "2029"
+  "tennis": {
+    "classement_top": 10,
+    "chaines_par_tournoi": {
+      "Australian Open": ["Eurosport"],
+      "Roland Garros": ["France TV"],
+      "French Open": ["France TV"],
+      "Wimbledon": ["beIN Sports"],
+      "US Open": ["Eurosport"]
     },
-    "biathlon": {
-      "chaines": ["La Chaîne L'Équipe", "Eurosport"],
-      "en_clair": true,
-      "droits_jusqu_a": "2030 (L'Équipe)"
-    },
-    "ligue_des_champions": {
-      "chaines": ["Canal+"],
-      "en_clair": false,
-      "droits_jusqu_a": "2031"
-    }
+    "chaines_masters_1000": ["Eurosport"],
+    "chaines_wta_1000": ["beIN Sports"],
+    "mots_cles_masters_1000": ["Indian Wells", "BNP Paribas Open", "Miami", "Monte-Carlo", "Monte Carlo", "Madrid", "Internazionali", "Rome", "Canada", "National Bank Open", "Canadian Open", "Cincinnati", "Shanghai", "Paris Masters", "Rolex Paris"],
+    "mots_cles_wta_1000": ["Qatar", "Doha", "Dubai", "Indian Wells", "BNP Paribas Open", "Miami", "Madrid", "Internazionali", "Rome", "Canada", "National Bank Open", "Canadian Open", "Cincinnati", "China Open", "Beijing", "Wuhan"]
   }
 }

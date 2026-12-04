@@ -1,0 +1,63 @@
+"""
+Filtres de l'appli sport (memes regles que dans la page index.html).
+Decide si un evenement interesse l'utilisateur, d'apres preferences.json.
+"""
+
+from __future__ import annotations
+
+import unicodedata
+
+FOOT = {"ldc", "ligue1", "ligue2", "ligue3"}
+EQUIPES_DE_FRANCE = {"handball", "basket", "volley", "pingpong", "badminton"}
+
+
+def norm(t: str) -> str:
+    t = unicodedata.normalize("NFKD", t or "")
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return " ".join(t.lower().replace("-", " ").replace(".", "").split())
+
+
+def joueur_suivi(j: dict, prefs: dict, listes: dict) -> bool:
+    t = prefs.get("tennis", {})
+    nom = norm(j.get("nom", ""))
+    if t.get("top10_atp") and nom in {norm(x) for x in listes.get("tennis_top_atp", [])}:
+        return True
+    if t.get("top10_wta") and nom in {norm(x) for x in listes.get("tennis_top_wta", [])}:
+        return True
+    if t.get("francais") and j.get("pays") == "France":
+        return True
+    # joueurs ajoutes a la main : nom complet ou nom de famille
+    return any(norm(x) and (norm(x) == nom or nom.endswith(" " + norm(x))) for x in t.get("joueurs", []))
+
+
+def a_suivre_tournoi(prefs: dict, listes: dict) -> list[str]:
+    """Joueurs a suivre, affiches dans l'annonce d'un tournoi."""
+    t = prefs.get("tennis", {})
+    noms: list[str] = []
+    if t.get("top10_atp"):
+        noms += listes.get("tennis_top_atp", [])
+    if t.get("francais"):
+        noms += [n for n in listes.get("tennis_francais_atp", []) if n not in noms]
+    if t.get("top10_wta"):
+        noms += listes.get("tennis_top_wta", [])
+    if t.get("francais"):
+        noms += [n for n in listes.get("tennis_francais_wta", []) if n not in noms]
+    noms += [n for n in t.get("joueurs", []) if n not in noms]
+    return noms
+
+
+def garder(e: dict, prefs: dict, listes: dict) -> bool:
+    sport = e.get("sport")
+    if not prefs.get("sports", {}).get(sport, True):
+        return False
+    if sport in FOOT:
+        choix = {norm(x) for x in prefs.get("equipes", {}).get(sport, [])}
+        return not choix or any(norm(eq) in choix for eq in e.get("equipes", []))
+    if sport == "tennis":
+        if e.get("type") == "tournoi":
+            return bool(prefs.get("tennis", {}).get("annonce_tournois", True))
+        return any(joueur_suivi(j, prefs, listes) for j in e.get("joueurs", []))
+    if sport in EQUIPES_DE_FRANCE:
+        genre = (e.get("details") or {}).get("genre", "")
+        return prefs.get("equipes_de_france", {}).get(genre, True)
+    return True
