@@ -1,27 +1,8 @@
 {
- "genere_le": "2026-12-04T13:01:05.801607+00:00",
- "debut": "2026-12-04T13:01:02.500287+00:00",
- "fin": "2026-12-25T13:01:02.500287+00:00",
+ "genere_le": "2026-12-04T14:01:09.549980+00:00",
+ "debut": "2026-12-04T14:01:03.897536+00:00",
+ "fin": "2026-12-25T14:01:03.897536+00:00",
  "evenements": [
-  {
-   "id": "biathlon:Hochfilzen — Sprint Hommes 10 km:2026-12-04T13:15:00+00:00",
-   "sport": "biathlon",
-   "competition": "Coupe du monde de biathlon",
-   "type": "course",
-   "titre": "Hochfilzen — Sprint Hommes 10 km",
-   "debut_utc": "2026-12-04T13:15:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "La Chaîne L'Équipe",
-    "Eurosport"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "hommes"
-   }
-  },
   {
    "id": "ligue2:401876682:2026-12-04T19:00:00+00:00",
    "sport": "ligue2",
