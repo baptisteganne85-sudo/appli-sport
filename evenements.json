@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-04T21:01:06.189664+00:00",
- "debut": "2026-12-04T21:01:01.965770+00:00",
- "fin": "2026-12-25T21:01:01.965770+00:00",
+ "genere_le": "2026-12-04T22:01:02.930804+00:00",
+ "debut": "2026-12-04T22:00:58.597891+00:00",
+ "fin": "2026-12-25T22:00:58.597891+00:00",
  "evenements": [
   {
    "id": "nba:401909450:2026-12-05T00:00:00+00:00",
@@ -3944,6 +3944,25 @@
    "equipes": [
     "Boston Celtics",
     "Miami Heat"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401909099:2026-12-25T22:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Los Angeles Lakers – Philadelphia 76ers",
+   "debut_utc": "2026-12-25T22:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Los Angeles Lakers",
+    "Philadelphia 76ers"
    ],
    "joueurs": [],
    "details": {}
