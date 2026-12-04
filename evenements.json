@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-04T08:45:23.876801+00:00",
- "debut": "2026-12-04T08:45:18.119779+00:00",
- "fin": "2026-12-25T08:45:18.119779+00:00",
+ "genere_le": "2026-12-04T08:59:59.740978+00:00",
+ "debut": "2026-12-04T08:59:55.761671+00:00",
+ "fin": "2026-12-25T08:59:55.761671+00:00",
  "evenements": [
   {
    "id": "f1:Abu Dhabi Grand Prix — Essais libres 1:2026-12-04T09:30:00+00:00",
@@ -4319,17 +4319,15 @@
   },
   "equipes": {
    "ldc": [
-    "Paris Saint-Germain",
+    "Arsenal",
+    "Atlético Madrid",
+    "Barcelona",
+    "Bayern Munich",
     "Lens",
     "Lille",
-    "Barcelona",
-    "Real Madrid",
-    "Bayern Munich",
-    "Liverpool",
     "Manchester City",
-    "Arsenal",
-    "Internazionale",
-    "Atlético Madrid"
+    "Paris Saint-Germain",
+    "Real Madrid"
    ],
    "ligue1": [
     "Paris Saint-Germain",
@@ -4341,9 +4339,14 @@
    "ligue3": [
     "La Roche-sur-Yon"
    ],
-   "top14": [],
+   "top14": [
+    "Bordeaux Begles",
+    "La Rochelle",
+    "Stade Toulousain"
+   ],
    "nba": [
-    "San Antonio Spurs"
+    "San Antonio Spurs",
+    "Toronto Raptors"
    ]
   },
   "tennis": {
