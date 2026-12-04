@@ -376,7 +376,8 @@ async function charger(){
     $("programme").innerHTML = `<p class="erreur">Le programme n'est pas encore disponible. Réessaie dans quelques minutes.</p>`; return;
   }
   prefs = lireLocal("prefsSport") || clone(prefsServeur);
-  prefsNotif = lireLocal("prefsNotif") || clone(prefsServeur);
+  // notifications : réglages locaux, sinon le dernier envoi au robot, sinon ceux du projet
+  prefsNotif = lireLocal("prefsNotif") || lireLocal("dernierEnvoi") || clone(prefsServeur);
   jours = lireJours();
   afficher();
   const maj = new Date(donnees.genere_le), min = Math.round((Date.now() - maj)/60000);
