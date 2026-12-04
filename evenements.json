@@ -1,26 +1,8 @@
 {
- "genere_le": "2026-12-04T12:01:06.346166+00:00",
- "debut": "2026-12-04T12:01:03.588478+00:00",
- "fin": "2026-12-25T12:01:03.588478+00:00",
+ "genere_le": "2026-12-04T13:01:05.801607+00:00",
+ "debut": "2026-12-04T13:01:02.500287+00:00",
+ "fin": "2026-12-25T13:01:02.500287+00:00",
  "evenements": [
-  {
-   "id": "f1:Abu Dhabi Grand Prix — Essais libres 2:2026-12-04T13:00:00+00:00",
-   "sport": "f1",
-   "competition": "Formule 1",
-   "type": "match",
-   "titre": "Abu Dhabi Grand Prix — Essais libres 2",
-   "debut_utc": "2026-12-04T13:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Canal+"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "circuit": "Yas Marina Circuit"
-   }
-  },
   {
    "id": "biathlon:Hochfilzen — Sprint Hommes 10 km:2026-12-04T13:15:00+00:00",
    "sport": "biathlon",
