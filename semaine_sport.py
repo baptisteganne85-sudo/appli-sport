@@ -132,46 +132,25 @@ def recuperer_f1(debut, fin, config, demo):
 
 
 # --------------------------------------------------------------------------- #
-# Biathlon - centre de donnees officiel IBU (biathlonresults.com), non documente
+# Biathlon - calendrier de la saison dans biathlon_calendrier.csv
+# (l'API de l'IBU demande desormais une autorisation : on tient le calendrier
+#  a jour a la main, une fois par saison, a partir du calendrier officiel)
 # --------------------------------------------------------------------------- #
 
-IBU_API = "https://www.biathlonresults.com/modules/sportapi/api"
-
-
-def saison_ibu(dt: datetime) -> str:
-    """Saison 2026-2027 -> '2627'. Une saison commence en novembre."""
-    a = dt.year if dt.month >= 7 else dt.year - 1
-    return f"{a % 100:02d}{(a + 1) % 100:02d}"
-
-
 def recuperer_biathlon(debut, fin, config, demo):
+    import csv
+    tz = ZoneInfo(config.get("fuseau_horaire", "Europe/Paris"))
+    fichier = DOSSIER / "biathlon_calendrier.csv"
     resultats = []
-    saisons = sorted({saison_ibu(debut), saison_ibu(fin)})
-    for saison in saisons:
-        # Level=1 : Coupe du monde (championnats du monde inclus)
-        etapes = lire_json_url(f"{IBU_API}/Events?SeasonId={saison}&Level=1",
-                               f"biathlon_etapes_{saison}.json", demo) or []
-        for etape in etapes:
-            d_etape = parse_utc(etape.get("StartDate", ""))
-            f_etape = parse_utc(etape.get("EndDate", ""))
-            if not d_etape or not f_etape:
-                continue
-            # on ne garde que les etapes qui chevauchent la fenetre
-            if f_etape + timedelta(days=1) < debut or d_etape > fin:
-                continue
-            event_id = etape.get("EventId")
-            lieu = etape.get("ShortDescription") or etape.get("Organizer") or ""
-            courses = lire_json_url(f"{IBU_API}/Competitions?EventId={event_id}",
-                                    f"biathlon_courses_{event_id}.json", demo) or []
-            for c in courses:
-                dt = parse_utc(c.get("StartTime", ""))
-                if not dt or not (debut <= dt < fin):
-                    continue
-                libelle = traduire_course_biathlon(c.get("ShortDescription")
-                                                   or c.get("Description") or "Course")
+    with open(fichier, encoding="utf-8", newline="") as f:
+        for ligne in csv.DictReader(f, delimiter=";"):
+            local = datetime.fromisoformat(f"{ligne['date']}T{ligne['heure_paris']}").replace(tzinfo=tz)
+            dt = local.astimezone(timezone.utc)
+            if debut <= dt < fin:
                 resultats.append(evenement(
-                    "biathlon", "Coupe du monde de biathlon", f"{lieu} — {libelle}",
-                    dt, config, "ibu", {"lieu": lieu, "course_id": c.get("RaceId")}))
+                    "biathlon", "Coupe du monde de biathlon",
+                    f"{ligne['lieu']} — {ligne['course']}", dt, config, "calendrier",
+                    {"lieu": ligne["lieu"]}))
     return resultats
 
 
@@ -192,7 +171,11 @@ def traduire_course_biathlon(texte: str) -> str:
 # --------------------------------------------------------------------------- #
 
 def normaliser(nom: str) -> str:
-    return nom.lower().replace("-", " ").replace(".", "").strip()
+    """Minuscules, sans accents ni ponctuation : 'Atlético Madrid' == 'atletico madrid'."""
+    import unicodedata
+    nom = unicodedata.normalize("NFKD", nom)
+    nom = "".join(c for c in nom if not unicodedata.combining(c))
+    return " ".join(nom.lower().replace("-", " ").replace(".", "").split())
 
 
 def club_suivi(nom: str, config) -> tuple[bool, bool]:
@@ -207,11 +190,21 @@ def club_suivi(nom: str, config) -> tuple[bool, bool]:
 
 def recuperer_ldc(debut, fin, config, demo):
     resultats = []
-    plage = f"{debut:%Y%m%d}-{fin:%Y%m%d}"
-    url = ("https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/"
-           f"scoreboard?dates={plage}&limit=200")
-    donnees = lire_json_url(url, "ldc_scoreboard.json", demo) or {}
-    for ev in donnees.get("events", []):
+    # ESPN refuse les plages de dates : on demande mois par mois (format AAAAMM)
+    mois, d = [], debut.replace(day=1)
+    while d <= fin:
+        mois.append(f"{d:%Y%m}")
+        d = (d + timedelta(days=32)).replace(day=1)
+    matchs, vus = [], set()
+    for m in mois:
+        url = ("https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/"
+               f"scoreboard?dates={m}")
+        donnees = lire_json_url(url, "ldc_scoreboard.json", demo) or {}
+        for ev in donnees.get("events", []):
+            if ev.get("id") not in vus or ev.get("id") is None:
+                vus.add(ev.get("id"))
+                matchs.append(ev)
+    for ev in matchs:
         dt = parse_utc(ev.get("date", ""))
         if not dt or not (debut <= dt < fin):
             continue
