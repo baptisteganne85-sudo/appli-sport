@@ -1,7 +1,7 @@
 {
-  "genere_le": "2026-12-04T07:56:00.912611+00:00",
-  "debut": "2026-12-04T07:56:00.066604+00:00",
-  "fin": "2026-12-18T07:56:00.066604+00:00",
+  "genere_le": "2026-12-04T07:59:51.692848+00:00",
+  "debut": "2026-12-04T07:59:51.458360+00:00",
+  "fin": "2026-12-18T07:59:51.458360+00:00",
   "evenements": [
     {
       "id": "f1:jolpica:2026-12-04T09:30:00+00:00:Abu Dhabi Grand Prix — Essais libres 1",
@@ -22,6 +22,23 @@
       "debut_local": "2026-12-04T10:30:00+01:00"
     },
     {
+      "id": "biathlon:calendrier:2026-12-04T10:25:00+00:00:Hochfilzen — Sprint Femmes 7,5 km",
+      "sport": "biathlon",
+      "competition": "Coupe du monde de biathlon",
+      "titre": "Hochfilzen — Sprint Femmes 7,5 km",
+      "debut_utc": "2026-12-04T10:25:00+00:00",
+      "diffuseurs": [
+        "La Chaîne L'Équipe",
+        "Eurosport"
+      ],
+      "en_clair": true,
+      "details": {
+        "lieu": "Hochfilzen"
+      },
+      "source": "calendrier",
+      "debut_local": "2026-12-04T11:25:00+01:00"
+    },
+    {
       "id": "f1:jolpica:2026-12-04T13:00:00+00:00:Abu Dhabi Grand Prix — Essais libres 2",
       "sport": "f1",
       "competition": "Formule 1",
@@ -38,6 +55,23 @@
       },
       "source": "jolpica",
       "debut_local": "2026-12-04T14:00:00+01:00"
+    },
+    {
+      "id": "biathlon:calendrier:2026-12-04T13:15:00+00:00:Hochfilzen — Sprint Hommes 10 km",
+      "sport": "biathlon",
+      "competition": "Coupe du monde de biathlon",
+      "titre": "Hochfilzen — Sprint Hommes 10 km",
+      "debut_utc": "2026-12-04T13:15:00+00:00",
+      "diffuseurs": [
+        "La Chaîne L'Équipe",
+        "Eurosport"
+      ],
+      "en_clair": true,
+      "details": {
+        "lieu": "Hochfilzen"
+      },
+      "source": "calendrier",
+      "debut_local": "2026-12-04T14:15:00+01:00"
     },
     {
       "id": "f1:jolpica:2026-12-05T10:30:00+00:00:Abu Dhabi Grand Prix — Essais libres 3",
@@ -58,6 +92,40 @@
       "debut_local": "2026-12-05T11:30:00+01:00"
     },
     {
+      "id": "biathlon:calendrier:2026-12-05T11:15:00+00:00:Hochfilzen — Poursuite Femmes 10 km",
+      "sport": "biathlon",
+      "competition": "Coupe du monde de biathlon",
+      "titre": "Hochfilzen — Poursuite Femmes 10 km",
+      "debut_utc": "2026-12-05T11:15:00+00:00",
+      "diffuseurs": [
+        "La Chaîne L'Équipe",
+        "Eurosport"
+      ],
+      "en_clair": true,
+      "details": {
+        "lieu": "Hochfilzen"
+      },
+      "source": "calendrier",
+      "debut_local": "2026-12-05T12:15:00+01:00"
+    },
+    {
+      "id": "biathlon:calendrier:2026-12-05T13:30:00+00:00:Hochfilzen — Poursuite Hommes 12,5 km",
+      "sport": "biathlon",
+      "competition": "Coupe du monde de biathlon",
+      "titre": "Hochfilzen — Poursuite Hommes 12,5 km",
+      "debut_utc": "2026-12-05T13:30:00+00:00",
+      "diffuseurs": [
+        "La Chaîne L'Équipe",
+        "Eurosport"
+      ],
+      "en_clair": true,
+      "details": {
+        "lieu": "Hochfilzen"
+      },
+      "source": "calendrier",
+      "debut_local": "2026-12-05T14:30:00+01:00"
+    },
+    {
       "id": "f1:jolpica:2026-12-05T14:00:00+00:00:Abu Dhabi Grand Prix — Qualifications",
       "sport": "f1",
       "competition": "Formule 1",
@@ -76,6 +144,23 @@
       "debut_local": "2026-12-05T15:00:00+01:00"
     },
     {
+      "id": "biathlon:calendrier:2026-12-06T10:30:00+00:00:Hochfilzen — Relais Femmes 4×6 km",
+      "sport": "biathlon",
+      "competition": "Coupe du monde de biathlon",
+      "titre": "Hochfilzen — Relais Femmes 4×6 km",
+      "debut_utc": "2026-12-06T10:30:00+00:00",
+      "diffuseurs": [
+        "La Chaîne L'Équipe",
+        "Eurosport"
+      ],
+      "en_clair": true,
+      "details": {
+        "lieu": "Hochfilzen"
+      },
+      "source": "calendrier",
+      "debut_local": "2026-12-06T11:30:00+01:00"
+    },
+    {
       "id": "f1:jolpica:2026-12-06T13:00:00+00:00:Abu Dhabi Grand Prix — Course",
       "sport": "f1",
       "competition": "Formule 1",
@@ -92,10 +177,297 @@
       },
       "source": "jolpica",
       "debut_local": "2026-12-06T14:00:00+01:00"
+    },
+    {
+      "id": "biathlon:calendrier:2026-12-06T13:15:00+00:00:Hochfilzen — Relais Hommes 4×7,5 km",
+      "sport": "biathlon",
+      "competition": "Coupe du monde de biathlon",
+      "titre": "Hochfilzen — Relais Hommes 4×7,5 km",
+      "debut_utc": "2026-12-06T13:15:00+00:00",
+      "diffuseurs": [
+        "La Chaîne L'Équipe",
+        "Eurosport"
+      ],
+      "en_clair": true,
+      "details": {
+        "lieu": "Hochfilzen"
+      },
+      "source": "calendrier",
+      "debut_local": "2026-12-06T14:15:00+01:00"
+    },
+    {
+      "id": "ligue_des_champions:espn:2026-12-08T20:00:00+00:00:Aston Villa – Paris Saint-Germain",
+      "sport": "ligue_des_champions",
+      "competition": "Ligue des champions",
+      "titre": "Aston Villa – Paris Saint-Germain",
+      "debut_utc": "2026-12-08T20:00:00+00:00",
+      "diffuseurs": [
+        "Canal+"
+      ],
+      "en_clair": false,
+      "details": {
+        "domicile": "Aston Villa",
+        "exterieur": "Paris Saint-Germain",
+        "club_francais": true,
+        "espn_id": "401915286"
+      },
+      "source": "espn",
+      "debut_local": "2026-12-08T21:00:00+01:00"
+    },
+    {
+      "id": "ligue_des_champions:espn:2026-12-08T20:00:00+00:00:Barcelona – Manchester City",
+      "sport": "ligue_des_champions",
+      "competition": "Ligue des champions",
+      "titre": "Barcelona – Manchester City",
+      "debut_utc": "2026-12-08T20:00:00+00:00",
+      "diffuseurs": [
+        "Canal+"
+      ],
+      "en_clair": false,
+      "details": {
+        "domicile": "Barcelona",
+        "exterieur": "Manchester City",
+        "club_francais": false,
+        "espn_id": "401915285"
+      },
+      "source": "espn",
+      "debut_local": "2026-12-08T21:00:00+01:00"
+    },
+    {
+      "id": "ligue_des_champions:espn:2026-12-08T20:00:00+00:00:Bayern Munich – Slavia Prague",
+      "sport": "ligue_des_champions",
+      "competition": "Ligue des champions",
+      "titre": "Bayern Munich – Slavia Prague",
+      "debut_utc": "2026-12-08T20:00:00+00:00",
+      "diffuseurs": [
+        "Canal+"
+      ],
+      "en_clair": false,
+      "details": {
+        "domicile": "Bayern Munich",
+        "exterieur": "Slavia Prague",
+        "club_francais": false,
+        "espn_id": "401915284"
+      },
+      "source": "espn",
+      "debut_local": "2026-12-08T21:00:00+01:00"
+    },
+    {
+      "id": "ligue_des_champions:espn:2026-12-09T20:00:00+00:00:Arsenal – Real Madrid",
+      "sport": "ligue_des_champions",
+      "competition": "Ligue des champions",
+      "titre": "Arsenal – Real Madrid",
+      "debut_utc": "2026-12-09T20:00:00+00:00",
+      "diffuseurs": [
+        "Canal+"
+      ],
+      "en_clair": false,
+      "details": {
+        "domicile": "Arsenal",
+        "exterieur": "Real Madrid",
+        "club_francais": false,
+        "espn_id": "401915367"
+      },
+      "source": "espn",
+      "debut_local": "2026-12-09T21:00:00+01:00"
+    },
+    {
+      "id": "ligue_des_champions:espn:2026-12-09T20:00:00+00:00:Borussia Dortmund – Internazionale",
+      "sport": "ligue_des_champions",
+      "competition": "Ligue des champions",
+      "titre": "Borussia Dortmund – Internazionale",
+      "debut_utc": "2026-12-09T20:00:00+00:00",
+      "diffuseurs": [
+        "Canal+"
+      ],
+      "en_clair": false,
+      "details": {
+        "domicile": "Borussia Dortmund",
+        "exterieur": "Internazionale",
+        "club_francais": false,
+        "espn_id": "401915368"
+      },
+      "source": "espn",
+      "debut_local": "2026-12-09T21:00:00+01:00"
+    },
+    {
+      "id": "ligue_des_champions:espn:2026-12-09T20:00:00+00:00:Lens – Bodo/Glimt",
+      "sport": "ligue_des_champions",
+      "competition": "Ligue des champions",
+      "titre": "Lens – Bodo/Glimt",
+      "debut_utc": "2026-12-09T20:00:00+00:00",
+      "diffuseurs": [
+        "Canal+"
+      ],
+      "en_clair": false,
+      "details": {
+        "domicile": "Lens",
+        "exterieur": "Bodo/Glimt",
+        "club_francais": true,
+        "espn_id": "401915370"
+      },
+      "source": "espn",
+      "debut_local": "2026-12-09T21:00:00+01:00"
+    },
+    {
+      "id": "ligue_des_champions:espn:2026-12-09T20:00:00+00:00:Liverpool – FC Porto",
+      "sport": "ligue_des_champions",
+      "competition": "Ligue des champions",
+      "titre": "Liverpool – FC Porto",
+      "debut_utc": "2026-12-09T20:00:00+00:00",
+      "diffuseurs": [
+        "Canal+"
+      ],
+      "en_clair": false,
+      "details": {
+        "domicile": "Liverpool",
+        "exterieur": "FC Porto",
+        "club_francais": false,
+        "espn_id": "401915369"
+      },
+      "source": "espn",
+      "debut_local": "2026-12-09T21:00:00+01:00"
+    },
+    {
+      "id": "ligue_des_champions:espn:2026-12-09T20:00:00+00:00:PSV Eindhoven – Atlético Madrid",
+      "sport": "ligue_des_champions",
+      "competition": "Ligue des champions",
+      "titre": "PSV Eindhoven – Atlético Madrid",
+      "debut_utc": "2026-12-09T20:00:00+00:00",
+      "diffuseurs": [
+        "Canal+"
+      ],
+      "en_clair": false,
+      "details": {
+        "domicile": "PSV Eindhoven",
+        "exterieur": "Atlético Madrid",
+        "club_francais": false,
+        "espn_id": "401915366"
+      },
+      "source": "espn",
+      "debut_local": "2026-12-09T21:00:00+01:00"
+    },
+    {
+      "id": "ligue_des_champions:espn:2026-12-09T20:00:00+00:00:VfB Stuttgart – Lille",
+      "sport": "ligue_des_champions",
+      "competition": "Ligue des champions",
+      "titre": "VfB Stuttgart – Lille",
+      "debut_utc": "2026-12-09T20:00:00+00:00",
+      "diffuseurs": [
+        "Canal+"
+      ],
+      "en_clair": false,
+      "details": {
+        "domicile": "VfB Stuttgart",
+        "exterieur": "Lille",
+        "club_francais": true,
+        "espn_id": "401915365"
+      },
+      "source": "espn",
+      "debut_local": "2026-12-09T21:00:00+01:00"
+    },
+    {
+      "id": "biathlon:calendrier:2026-12-10T13:15:00+00:00:Le Grand-Bornand — Sprint Femmes 7,5 km",
+      "sport": "biathlon",
+      "competition": "Coupe du monde de biathlon",
+      "titre": "Le Grand-Bornand — Sprint Femmes 7,5 km",
+      "debut_utc": "2026-12-10T13:15:00+00:00",
+      "diffuseurs": [
+        "La Chaîne L'Équipe",
+        "Eurosport"
+      ],
+      "en_clair": true,
+      "details": {
+        "lieu": "Le Grand-Bornand"
+      },
+      "source": "calendrier",
+      "debut_local": "2026-12-10T14:15:00+01:00"
+    },
+    {
+      "id": "biathlon:calendrier:2026-12-11T13:15:00+00:00:Le Grand-Bornand — Sprint Hommes 10 km",
+      "sport": "biathlon",
+      "competition": "Coupe du monde de biathlon",
+      "titre": "Le Grand-Bornand — Sprint Hommes 10 km",
+      "debut_utc": "2026-12-11T13:15:00+00:00",
+      "diffuseurs": [
+        "La Chaîne L'Équipe",
+        "Eurosport"
+      ],
+      "en_clair": true,
+      "details": {
+        "lieu": "Le Grand-Bornand"
+      },
+      "source": "calendrier",
+      "debut_local": "2026-12-11T14:15:00+01:00"
+    },
+    {
+      "id": "biathlon:calendrier:2026-12-12T11:15:00+00:00:Le Grand-Bornand — Poursuite Femmes 10 km",
+      "sport": "biathlon",
+      "competition": "Coupe du monde de biathlon",
+      "titre": "Le Grand-Bornand — Poursuite Femmes 10 km",
+      "debut_utc": "2026-12-12T11:15:00+00:00",
+      "diffuseurs": [
+        "La Chaîne L'Équipe",
+        "Eurosport"
+      ],
+      "en_clair": true,
+      "details": {
+        "lieu": "Le Grand-Bornand"
+      },
+      "source": "calendrier",
+      "debut_local": "2026-12-12T12:15:00+01:00"
+    },
+    {
+      "id": "biathlon:calendrier:2026-12-12T13:45:00+00:00:Le Grand-Bornand — Poursuite Hommes 12,5 km",
+      "sport": "biathlon",
+      "competition": "Coupe du monde de biathlon",
+      "titre": "Le Grand-Bornand — Poursuite Hommes 12,5 km",
+      "debut_utc": "2026-12-12T13:45:00+00:00",
+      "diffuseurs": [
+        "La Chaîne L'Équipe",
+        "Eurosport"
+      ],
+      "en_clair": true,
+      "details": {
+        "lieu": "Le Grand-Bornand"
+      },
+      "source": "calendrier",
+      "debut_local": "2026-12-12T14:45:00+01:00"
+    },
+    {
+      "id": "biathlon:calendrier:2026-12-13T11:15:00+00:00:Le Grand-Bornand — Mass Start Femmes 12,5 km",
+      "sport": "biathlon",
+      "competition": "Coupe du monde de biathlon",
+      "titre": "Le Grand-Bornand — Mass Start Femmes 12,5 km",
+      "debut_utc": "2026-12-13T11:15:00+00:00",
+      "diffuseurs": [
+        "La Chaîne L'Équipe",
+        "Eurosport"
+      ],
+      "en_clair": true,
+      "details": {
+        "lieu": "Le Grand-Bornand"
+      },
+      "source": "calendrier",
+      "debut_local": "2026-12-13T12:15:00+01:00"
+    },
+    {
+      "id": "biathlon:calendrier:2026-12-13T13:45:00+00:00:Le Grand-Bornand — Mass Start Hommes 15 km",
+      "sport": "biathlon",
+      "competition": "Coupe du monde de biathlon",
+      "titre": "Le Grand-Bornand — Mass Start Hommes 15 km",
+      "debut_utc": "2026-12-13T13:45:00+00:00",
+      "diffuseurs": [
+        "La Chaîne L'Équipe",
+        "Eurosport"
+      ],
+      "en_clair": true,
+      "details": {
+        "lieu": "Le Grand-Bornand"
+      },
+      "source": "calendrier",
+      "debut_local": "2026-12-13T14:45:00+01:00"
     }
   ],
-  "erreurs": [
-    "Biathlon : source indisponible (HTTP Error 401: Unauthorized)",
-    "Ligue des champions : source indisponible (HTTP Error 400: Bad Request)"
-  ]
+  "erreurs": []
 }
