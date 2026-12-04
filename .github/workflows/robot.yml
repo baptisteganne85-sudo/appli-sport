@@ -7,7 +7,8 @@ name: Robot sport
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # minutes decalees : les heures rondes sont les plus chargees chez GitHub
+    - cron: "4,14,24,34,44,54 * * * *"
   workflow_dispatch: {}   # bouton "Run workflow" pour lancer a la main
 
 permissions:
