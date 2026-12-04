@@ -1,0 +1,101 @@
+{
+  "genere_le": "2026-12-04T07:56:00.912611+00:00",
+  "debut": "2026-12-04T07:56:00.066604+00:00",
+  "fin": "2026-12-18T07:56:00.066604+00:00",
+  "evenements": [
+    {
+      "id": "f1:jolpica:2026-12-04T09:30:00+00:00:Abu Dhabi Grand Prix — Essais libres 1",
+      "sport": "f1",
+      "competition": "Formule 1",
+      "titre": "Abu Dhabi Grand Prix — Essais libres 1",
+      "debut_utc": "2026-12-04T09:30:00+00:00",
+      "diffuseurs": [
+        "Canal+"
+      ],
+      "en_clair": false,
+      "details": {
+        "circuit": "Yas Marina Circuit",
+        "session": "Essais libres 1",
+        "manche": "23"
+      },
+      "source": "jolpica",
+      "debut_local": "2026-12-04T10:30:00+01:00"
+    },
+    {
+      "id": "f1:jolpica:2026-12-04T13:00:00+00:00:Abu Dhabi Grand Prix — Essais libres 2",
+      "sport": "f1",
+      "competition": "Formule 1",
+      "titre": "Abu Dhabi Grand Prix — Essais libres 2",
+      "debut_utc": "2026-12-04T13:00:00+00:00",
+      "diffuseurs": [
+        "Canal+"
+      ],
+      "en_clair": false,
+      "details": {
+        "circuit": "Yas Marina Circuit",
+        "session": "Essais libres 2",
+        "manche": "23"
+      },
+      "source": "jolpica",
+      "debut_local": "2026-12-04T14:00:00+01:00"
+    },
+    {
+      "id": "f1:jolpica:2026-12-05T10:30:00+00:00:Abu Dhabi Grand Prix — Essais libres 3",
+      "sport": "f1",
+      "competition": "Formule 1",
+      "titre": "Abu Dhabi Grand Prix — Essais libres 3",
+      "debut_utc": "2026-12-05T10:30:00+00:00",
+      "diffuseurs": [
+        "Canal+"
+      ],
+      "en_clair": false,
+      "details": {
+        "circuit": "Yas Marina Circuit",
+        "session": "Essais libres 3",
+        "manche": "23"
+      },
+      "source": "jolpica",
+      "debut_local": "2026-12-05T11:30:00+01:00"
+    },
+    {
+      "id": "f1:jolpica:2026-12-05T14:00:00+00:00:Abu Dhabi Grand Prix — Qualifications",
+      "sport": "f1",
+      "competition": "Formule 1",
+      "titre": "Abu Dhabi Grand Prix — Qualifications",
+      "debut_utc": "2026-12-05T14:00:00+00:00",
+      "diffuseurs": [
+        "Canal+"
+      ],
+      "en_clair": false,
+      "details": {
+        "circuit": "Yas Marina Circuit",
+        "session": "Qualifications",
+        "manche": "23"
+      },
+      "source": "jolpica",
+      "debut_local": "2026-12-05T15:00:00+01:00"
+    },
+    {
+      "id": "f1:jolpica:2026-12-06T13:00:00+00:00:Abu Dhabi Grand Prix — Course",
+      "sport": "f1",
+      "competition": "Formule 1",
+      "titre": "Abu Dhabi Grand Prix — Course",
+      "debut_utc": "2026-12-06T13:00:00+00:00",
+      "diffuseurs": [
+        "Canal+"
+      ],
+      "en_clair": false,
+      "details": {
+        "circuit": "Yas Marina Circuit",
+        "session": "Course",
+        "manche": "23"
+      },
+      "source": "jolpica",
+      "debut_local": "2026-12-06T14:00:00+01:00"
+    }
+  ],
+  "erreurs": [
+    "Biathlon : source indisponible (HTTP Error 401: Unauthorized)",
+    "Ligue des champions : source indisponible (HTTP Error 400: Bad Request)"
+  ]
+}
