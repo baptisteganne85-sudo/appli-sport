@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-04T16:01:16.706416+00:00",
- "debut": "2026-12-04T16:01:13.287475+00:00",
- "fin": "2026-12-25T16:01:13.287475+00:00",
+ "genere_le": "2026-12-04T17:01:07.851361+00:00",
+ "debut": "2026-12-04T17:01:05.376655+00:00",
+ "fin": "2026-12-25T17:01:05.376655+00:00",
  "evenements": [
   {
    "id": "ligue2:401876682:2026-12-04T19:00:00+00:00",
@@ -4039,6 +4039,25 @@
    "equipes": [
     "LA Clippers",
     "Golden State Warriors"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401909097:2026-12-25T17:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "New York Knicks – San Antonio Spurs",
+   "debut_utc": "2026-12-25T17:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "New York Knicks",
+    "San Antonio Spurs"
    ],
    "joueurs": [],
    "details": {}
