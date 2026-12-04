@@ -1,27 +1,8 @@
 {
- "genere_le": "2026-12-04T10:01:04.180330+00:00",
- "debut": "2026-12-04T10:01:02.362044+00:00",
- "fin": "2026-12-25T10:01:02.362044+00:00",
+ "genere_le": "2026-12-04T11:01:09.683906+00:00",
+ "debut": "2026-12-04T11:01:04.228196+00:00",
+ "fin": "2026-12-25T11:01:04.228196+00:00",
  "evenements": [
-  {
-   "id": "biathlon:Hochfilzen — Sprint Femmes 7,5 km:2026-12-04T10:25:00+00:00",
-   "sport": "biathlon",
-   "competition": "Coupe du monde de biathlon",
-   "type": "course",
-   "titre": "Hochfilzen — Sprint Femmes 7,5 km",
-   "debut_utc": "2026-12-04T10:25:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "La Chaîne L'Équipe",
-    "Eurosport"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "femmes"
-   }
-  },
   {
    "id": "f1:Abu Dhabi Grand Prix — Essais libres 2:2026-12-04T13:00:00+00:00",
    "sport": "f1",
