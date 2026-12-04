@@ -92,7 +92,7 @@ details.bloc summary .resume{font-size:13px;color:var(--mute);font-weight:400}
 .contenu{padding:0 0 16px}
 .inter{position:relative;width:48px;height:28px;flex:none}
 .inter input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.inter span{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:background .2s}
+.inter span{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:background .2s;pointer-events:none}
 .inter span::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px #0004}
 .inter input:checked+span{background:var(--acc)}
 .inter input:checked+span::after{transform:translateX(20px)}
@@ -110,25 +110,44 @@ details.bloc summary .resume{font-size:13px;color:var(--mute);font-weight:400}
 .btn.plein{background:var(--ink);color:var(--bg)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;padding:20px 0 40px}
 #msg{font-size:14px;color:var(--acc);min-height:20px}
+.onglets{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:14px 0 6px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.onglets button{min-height:40px;border:0;border-radius:999px;background:transparent;font-weight:600;cursor:pointer}
+.onglets button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.explic{font-size:14px;color:var(--mute);margin:6px 0 4px}
+.copie{background:none;border:0;padding:6px 0;color:var(--acc);font-weight:600;cursor:pointer;font-size:14px;text-decoration:underline}
+[data-mode-seul]{display:none}
+#panneau[data-mode=affichage] [data-mode-seul=affichage],#panneau[data-mode=notif] [data-mode-seul=notif]{display:block}
 </style>
-<section id="panneau" hidden aria-labelledby="titreReglages">
+<section id="panneau" hidden data-mode="affichage" aria-labelledby="titreReglages">
   <div class="tete"><div class="wrap">
     <h2 id="titreReglages">Réglages</h2>
     <button class="btn plein" id="bFermer">Terminé</button>
   </div></div>
   <div class="wrap">
+    <div class="onglets" role="tablist" aria-label="Type de réglages">
+      <button role="tab" id="ongAff" data-mode="affichage" aria-selected="true">Affichage</button>
+      <button role="tab" id="ongNotif" data-mode="notif" aria-selected="false">Notifications</button>
+    </div>
+    <p class="explic" data-mode-seul="affichage">Ce qui apparaît dans le programme, sur cet appareil.</p>
+    <p class="explic" data-mode-seul="notif">Ce qui déclenche une alerte sur ton téléphone. Envoyé au robot quand tu appuies sur « Terminé ».</p>
+    <button class="copie" data-mode-seul="affichage" id="bCopierDepuisNotif">Reprendre les choix des notifications</button>
+    <button class="copie" data-mode-seul="notif" id="bCopierDepuisAff">Reprendre les choix de l'affichage</button>
     <div id="blocs"></div>
-    <details class="bloc"><summary><span class="nom">Affichage et notifications</span></summary>
+    <details class="bloc" data-mode-seul="affichage"><summary><span class="nom">Période affichée</span></summary>
       <div class="contenu">
-        <div class="ligne"><label for="jours">Période affichée</label>
-          <select class="s" id="jours" style="flex:0 1 200px"><option value="7">7 jours</option><option value="14">14 jours</option><option value="21">21 jours</option></select></div>
+        <div class="ligne"><label for="jours">Afficher les</label>
+          <select class="s" id="jours" style="flex:0 1 200px"><option value="7">7 prochains jours</option><option value="14">14 prochains jours</option><option value="21">21 prochains jours</option></select></div>
+      </div>
+    </details>
+    <details class="bloc" data-mode-seul="notif"><summary><span class="nom">Moment des alertes</span></summary>
+      <div class="contenu">
         <div class="ligne"><label for="minutes">Prévenir avant un match</label>
           <select class="s" id="minutes" style="flex:0 1 200px"><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 heure</option></select></div>
         <div class="ligne"><label for="joursTournoi">Annoncer un tournoi de tennis</label>
           <select class="s" id="joursTournoi" style="flex:0 1 200px"><option value="3">3 jours avant</option><option value="7">7 jours avant</option></select></div>
       </div>
     </details>
-    <details class="bloc" id="blocCode"><summary><span class="nom">Lien avec les notifications<br><span class="resume" id="resumeCode"></span></span></summary>
+    <details class="bloc" id="blocCode" data-mode-seul="notif"><summary><span class="nom">Lien avec les notifications<br><span class="resume" id="resumeCode"></span></span></summary>
       <div class="contenu">
         <p class="aide">Une fois le code de ton canal ntfy saisi (celui auquel tu es abonné dans l'appli ntfy), tes réglages sont envoyés au robot quand tu appuies sur « Terminé ». Les notifications les suivent sous 10 minutes environ.</p>
         <div class="ajout"><input id="code" placeholder="appli-sport-…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Code du canal ntfy"><button class="btn" id="bCode">Enregistrer</button></div>
@@ -158,33 +177,34 @@ const fJour = new Intl.DateTimeFormat("fr-FR",{timeZone:TZ,weekday:"long",day:"n
 const fCle = new Intl.DateTimeFormat("fr-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"});
 const clone = o => JSON.parse(JSON.stringify(o));
 
-let donnees = null, prefsServeur = null, prefs = null, vue = "tous", jours = 7;
+let donnees = null, prefsServeur = null, prefs = null, prefsNotif = null, mode = "affichage", vue = "tous", jours = 7;
+const P = () => mode === "notif" ? prefsNotif : prefs;   // réglages en cours de modification
 
 /* ---------- préférences : serveur (preferences.json) + version locale ---------- */
-function lireLocal(){ try{ return JSON.parse(localStorage.getItem("prefsSport")||"null"); }catch(e){ return null; } }
-function sauverLocal(){ try{ localStorage.setItem("prefsSport", JSON.stringify(prefs)); localStorage.setItem("joursSport", String(jours)); }catch(e){} }
+function lireLocal(cle){ try{ return JSON.parse(localStorage.getItem(cle)||"null"); }catch(e){ return null; } }
+function sauverLocal(){ try{ localStorage.setItem("prefsSport", JSON.stringify(prefs)); localStorage.setItem("prefsNotif", JSON.stringify(prefsNotif)); localStorage.setItem("joursSport", String(jours)); }catch(e){} }
 function lireJours(){ try{ return +(localStorage.getItem("joursSport")||7); }catch(e){ return 7; } }
 
 /* ---------- filtres (mêmes règles que filtres.py) ---------- */
-function joueurSuivi(j){
-  const t = prefs.tennis||{}, L = donnees.listes||{}, n = norm(j.nom);
+function joueurSuivi(j, pr){
+  const t = pr.tennis||{}, L = donnees.listes||{}, n = norm(j.nom);
   if(t.top10_atp && (L.tennis_top_atp||[]).some(x => norm(x) === n)) return true;
   if(t.top10_wta && (L.tennis_top_wta||[]).some(x => norm(x) === n)) return true;
   if(t.francais && j.pays === "France") return true;
   return (t.joueurs||[]).some(x => norm(x) && (norm(x) === n || n.endsWith(" " + norm(x))));
 }
-function aSuivreTournoi(){
-  const t = prefs.tennis||{}, L = donnees.listes||{}, noms = [];
+function aSuivreTournoi(pr){
+  const t = pr.tennis||{}, L = donnees.listes||{}, noms = [];
   const ajoute = arr => arr.forEach(x => { if(!noms.includes(x)) noms.push(x); });
   if(t.top10_atp) ajoute(L.tennis_top_atp||[]); if(t.francais) ajoute(L.tennis_francais_atp||[]);
   if(t.top10_wta) ajoute(L.tennis_top_wta||[]); if(t.francais) ajoute(L.tennis_francais_wta||[]);
   ajoute(t.joueurs||[]); return noms;
 }
-function garder(e){
-  if(prefs.sports?.[e.sport] === false) return false;
-  if(FOOT.includes(e.sport)){ const c = (prefs.equipes?.[e.sport]||[]).map(norm); return !c.length || e.equipes.some(x => c.includes(norm(x))); }
-  if(e.sport === "tennis") return e.type === "tournoi" ? prefs.tennis?.annonce_tournois !== false : e.joueurs.some(joueurSuivi);
-  if(EDF.includes(e.sport)) return prefs.equipes_de_france?.[e.details?.genre] !== false;
+function garder(e, pr){
+  if(pr.sports?.[e.sport] === false) return false;
+  if(FOOT.includes(e.sport)){ const c = (pr.equipes?.[e.sport]||[]).map(norm); return !c.length || e.equipes.some(x => c.includes(norm(x))); }
+  if(e.sport === "tennis") return e.type === "tournoi" ? pr.tennis?.annonce_tournois !== false : e.joueurs.some(j => joueurSuivi(j, pr));
+  if(EDF.includes(e.sport)) return pr.equipes_de_france?.[e.details?.genre] !== false;
   return true;
 }
 
@@ -194,7 +214,7 @@ function carte(e){
   const chaines = e.diffuseurs.map(c => `<span class="ch ${classeChaine(c)}">${esc(c)}</span>`).join("") + (e.en_clair ? `<span class="clair">en clair</span>` : "");
   const meta = `<div class="meta"><span class="sport">${esc(NOM[e.sport]||e.sport)}</span>${e.competition && e.competition !== NOM[e.sport] ? `<span>${esc(e.competition)}</span>` : ""}${chaines}</div>`;
   if(e.type === "tournoi"){
-    const suivre = aSuivreTournoi();
+    const suivre = aSuivreTournoi(prefs);
     return `<div class="ev tournoi"><div class="h petit">Début</div><div><div class="titre">${esc(e.titre)}</div>${meta}
       <div class="plus">${esc(e.details?.niveau||"")}${e.details?.fin ? ` · jusqu'au ${esc(fJour.format(new Date(e.details.fin+"T12:00:00Z")))}` : ""}</div>
       ${suivre.length ? `<div class="plus">À suivre : ${esc(suivre.slice(0,14).join(", "))}</div>` : ""}</div></div>`;
@@ -210,7 +230,7 @@ function afficher(){
   $("periode").textContent = `Du ${fJour.format(debut)} au ${fJour.format(fin)} · heure de Paris`;
   const evts = donnees.evenements.map(e => ({...e, date:new Date(e.debut_utc)}))
     .filter(e => (e.heure_connue === false || e.type === "tournoi" ? fCle.format(e.date) >= jourDebut : e.date >= debut) && e.date < fin)
-    .filter(garder);
+    .filter(e => garder(e, prefs));
   // puces de filtre rapide
   const presentes = [...new Set(evts.map(e => groupeVue(e.sport)))];
   const libelles = {foot:"Foot", rugby:"Rugby", nba:"NBA", edf:"Équipes de France", f1:"F1", biathlon:"Biathlon", tennis:"Tennis", cyclisme:"Cyclisme"};
@@ -232,22 +252,22 @@ $("filtres").addEventListener("click", ev => { const b = ev.target.closest("[dat
 /* ---------- panneau de réglages ---------- */
 function inter(id, coche, label){ return `<span class="inter"><input type="checkbox" id="${id}" ${coche?"checked":""} aria-label="${esc(label)}"><span></span></span>`; }
 function resume(s){
-  if(prefs.sports?.[s] === false) return "Désactivé";
-  if(FOOT.includes(s)){ const n = (prefs.equipes?.[s]||[]).length; return n ? `${n} club${n>1?"s":""} suivi${n>1?"s":""}` : "Tous les matchs"; }
-  if(s === "tennis"){ const t = prefs.tennis||{}; return [t.top10_atp&&"Top 10 H", t.top10_wta&&"Top 10 F", t.francais&&"Français", (t.joueurs||[]).length&&`+${t.joueurs.length}`].filter(Boolean).join(" · ") || "Aucun joueur"; }
-  if(EDF.includes(s)){ const e = prefs.equipes_de_france||{}; return e.hommes!==false && e.femmes!==false ? "Bleus et Bleues" : e.hommes!==false ? "Bleus" : e.femmes!==false ? "Bleues" : "Aucun"; }
+  if(P().sports?.[s] === false) return "Désactivé";
+  if(FOOT.includes(s)){ const n = (P().equipes?.[s]||[]).length; return n ? `${n} club${n>1?"s":""} suivi${n>1?"s":""}` : "Tous les matchs"; }
+  if(s === "tennis"){ const t = P().tennis||{}; return [t.top10_atp&&"Top 10 H", t.top10_wta&&"Top 10 F", t.francais&&"Français", (t.joueurs||[]).length&&`+${t.joueurs.length}`].filter(Boolean).join(" · ") || "Aucun joueur"; }
+  if(EDF.includes(s)){ const e = P().equipes_de_france||{}; return e.hommes!==false && e.femmes!==false ? "Bleus et Bleues" : e.hommes!==false ? "Bleus" : e.femmes!==false ? "Bleues" : "Aucun"; }
   return "Tout";
 }
 function contenu(s){
   const L = donnees.listes||{};
   if(FOOT.includes(s)){
-    const choisis = (prefs.equipes?.[s]||[]).map(norm);
-    const clubs = [...new Set([...(L[s]||[]), ...(prefs.equipes?.[s]||[])])];
+    const choisis = (P().equipes?.[s]||[]).map(norm);
+    const clubs = [...new Set([...(L[s]||[]), ...(P().equipes?.[s]||[])])];
     return `<p class="aide">Coche tes clubs. Aucun club coché = tous les matchs.</p>
       <div class="choix" data-clubs="${s}">${clubs.map(c => `<label><input type="checkbox" value="${esc(c)}" ${choisis.includes(norm(c))?"checked":""}>${esc(c)}</label>`).join("") || `<span class="aide">Liste disponible après la prochaine mise à jour du robot.</span>`}</div>`;
   }
   if(s === "tennis"){
-    const t = prefs.tennis||{};
+    const t = P().tennis||{};
     return `<div class="ligne"><span>Top 10 mondial hommes<br><span class="aide">${esc((L.tennis_top_atp||[]).join(", "))}</span></span>${inter("t_atp", t.top10_atp, "Top 10 hommes")}</div>
       <div class="ligne"><span>Top 10 mondial femmes<br><span class="aide">${esc((L.tennis_top_wta||[]).join(", "))}</span></span>${inter("t_wta", t.top10_wta, "Top 10 femmes")}</div>
       <div class="ligne"><span>Joueurs et joueuses français</span>${inter("t_fr", t.francais, "Joueurs français")}</div>
@@ -257,7 +277,7 @@ function contenu(s){
       <div class="ajout"><input id="nouveauJoueur" placeholder="Ex. Djokovic" aria-label="Ajouter un joueur"><button class="btn" id="bAjoutJoueur">Ajouter</button></div>`;
   }
   if(EDF.includes(s)){
-    const e = prefs.equipes_de_france||{};
+    const e = P().equipes_de_france||{};
     return `<p class="aide">Matchs des équipes de France${s === "rugby" ? " (Tournoi des Six Nations, tests, Coupe du monde)" : ""}. Réglage Bleus / Bleues commun à tous les sports d'équipe.</p>
       <div class="ligne"><span>Les Bleus (hommes)</span>${inter(`edf_h_${s}`, e.hommes !== false, "Hommes")}</div>
       <div class="ligne"><span>Les Bleues (femmes)</span>${inter(`edf_f_${s}`, e.femmes !== false, "Femmes")}</div>`;
@@ -268,18 +288,20 @@ function contenu(s){
 const ouverts = new Set();
 function construirePanneau(){
   $("blocs").innerHTML = SPORTS.map(([s,n,i]) => `<details class="bloc" data-sport="${s}" ${ouverts.has(s)?"open":""}>
-    <summary><span aria-hidden="true">${i}</span><span class="nom">${esc(n)}<br><span class="resume">${esc(resume(s))}</span></span>${inter(`sp_${s}`, prefs.sports?.[s] !== false, "Activer "+n)}</summary>
+    <summary><span aria-hidden="true">${i}</span><span class="nom">${esc(n)}<br><span class="resume">${esc(resume(s))}</span></span>${inter(`sp_${s}`, P().sports?.[s] !== false, "Activer "+n)}</summary>
     <div class="contenu">${contenu(s)}</div></details>`).join("");
   $("jours").value = String(jours);
-  $("minutes").value = String(prefs.notifications?.minutes_avant ?? 30);
-  $("joursTournoi").value = String(prefs.notifications?.jours_avant_tournoi ?? 7);
+  $("minutes").value = String(prefsNotif.notifications?.minutes_avant ?? 30);
+  $("joursTournoi").value = String(prefsNotif.notifications?.jours_avant_tournoi ?? 7);
+  $("panneau").dataset.mode = mode;
+  for(const b of document.querySelectorAll(".onglets button")) b.setAttribute("aria-selected", String(b.dataset.mode === mode));
   majCode();
 }
 function changer(){ sauverLocal(); afficher(); construirePanneau(); }
 $("blocs").addEventListener("toggle", ev => { const d = ev.target.closest?.("details"); if(d) d.open ? ouverts.add(d.dataset.sport) : ouverts.delete(d.dataset.sport); }, true);
 $("blocs").addEventListener("click", ev => { if(ev.target.closest(".inter")) ev.stopPropagation(); });
 $("blocs").addEventListener("change", ev => {
-  const el = ev.target, id = el.id || "";
+  const el = ev.target, id = el.id || "", prefs = P();
   prefs.sports ??= {}; prefs.equipes ??= {}; prefs.tennis ??= {}; prefs.equipes_de_france ??= {};
   if(id.startsWith("sp_")) prefs.sports[id.slice(3)] = el.checked;
   else if(el.closest("[data-clubs]")){ const s = el.closest("[data-clubs]").dataset.clubs;
@@ -296,15 +318,23 @@ $("blocs").addEventListener("change", ev => {
 });
 $("blocs").addEventListener("click", ev => {
   if(ev.target.id !== "bAjoutJoueur") return;
-  const v = $("nouveauJoueur").value.trim(); if(!v) return;
+  const v = $("nouveauJoueur").value.trim(), prefs = P(); if(!v) return;
   prefs.tennis ??= {}; prefs.tennis.joueurs = [...new Set([...(prefs.tennis.joueurs||[]), v])]; changer();
 });
 $("jours").addEventListener("change", () => { jours = +$("jours").value; changer(); });
-$("minutes").addEventListener("change", () => { prefs.notifications ??= {}; prefs.notifications.minutes_avant = +$("minutes").value; sauverLocal(); });
-$("joursTournoi").addEventListener("change", () => { prefs.notifications ??= {}; prefs.notifications.jours_avant_tournoi = +$("joursTournoi").value; sauverLocal(); });
-$("bReglages").addEventListener("click", () => { construirePanneau(); $("panneau").hidden = false; document.body.style.overflow = "hidden"; $("bFermer").focus(); });
+$("minutes").addEventListener("change", () => { prefsNotif.notifications ??= {}; prefsNotif.notifications.minutes_avant = +$("minutes").value; sauverLocal(); });
+$("joursTournoi").addEventListener("change", () => { prefsNotif.notifications ??= {}; prefsNotif.notifications.jours_avant_tournoi = +$("joursTournoi").value; sauverLocal(); });
+document.querySelector(".onglets").addEventListener("click", ev => { const b = ev.target.closest("[data-mode]"); if(b){ mode = b.dataset.mode; $("msg").textContent = ""; construirePanneau(); } });
+function copierFiltres(de, vers){ for(const k of ["sports","equipes","tennis","equipes_de_france"]) vers[k] = clone(de[k] ?? {}); }
+$("bCopierDepuisAff").addEventListener("click", () => { copierFiltres(prefs, prefsNotif); changer(); $("msg").textContent = "Les notifications reprennent tes choix d'affichage."; });
+$("bCopierDepuisNotif").addEventListener("click", () => { copierFiltres(prefsNotif, prefs); changer(); $("msg").textContent = "L'affichage reprend tes choix de notifications."; });
+$("bReglages").addEventListener("click", () => { mode = "affichage"; construirePanneau(); $("panneau").hidden = false; document.body.style.overflow = "hidden"; $("bFermer").focus(); });
 $("bFermer").addEventListener("click", () => { $("panneau").hidden = true; document.body.style.overflow = ""; $("msg").textContent = ""; envoyerReglages(); });
-$("bReset").addEventListener("click", () => { prefs = clone(prefsServeur); try{ localStorage.removeItem("prefsSport"); }catch(e){} afficher(); construirePanneau(); $("msg").textContent = "Réglages enregistrés rétablis."; });
+$("bReset").addEventListener("click", () => {
+  if(mode === "notif"){ prefsNotif = clone(prefsServeur); try{ localStorage.removeItem("prefsNotif"); localStorage.removeItem("dernierEnvoi"); }catch(e){} }
+  else { prefs = clone(prefsServeur); try{ localStorage.removeItem("prefsSport"); }catch(e){} }
+  sauverLocal(); afficher(); construirePanneau(); $("msg").textContent = "Réglages enregistrés rétablis.";
+});
 /* ---------- synchro des réglages vers les notifications (canal ntfy privé) ---------- */
 function lireCode(){ try{ return localStorage.getItem("codeNtfy") || ""; }catch(e){ return ""; } }
 function majCode(){ const c = lireCode(); $("code").value = c; $("resumeCode").textContent = c ? "Activé : tes réglages suivent sur les notifications" : "À activer (une seule fois)"; }
@@ -315,8 +345,8 @@ $("bCode").addEventListener("click", () => {
   majCode(); $("msg").textContent = "Code enregistré. Tes réglages seront envoyés en appuyant sur « Terminé ».";
 });
 async function envoyerReglages(){
-  const code = lireCode(); if(!code || !prefs) return;
-  const texte = JSON.stringify(prefs);
+  const code = lireCode(); if(!code || !prefsNotif) return;
+  const texte = JSON.stringify(prefsNotif);
   let dernier = ""; try{ dernier = localStorage.getItem("dernierEnvoi") || ""; }catch(e){}
   if(texte === dernier) return;
   try{
@@ -345,7 +375,9 @@ async function charger(){
   }catch(e){
     $("programme").innerHTML = `<p class="erreur">Le programme n'est pas encore disponible. Réessaie dans quelques minutes.</p>`; return;
   }
-  prefs = lireLocal() || clone(prefsServeur); jours = lireJours();
+  prefs = lireLocal("prefsSport") || clone(prefsServeur);
+  prefsNotif = lireLocal("prefsNotif") || clone(prefsServeur);
+  jours = lireJours();
   afficher();
   const maj = new Date(donnees.genere_le), min = Math.round((Date.now() - maj)/60000);
   const err = (donnees.erreurs||[]).length ? ` Sources indisponibles : ${donnees.erreurs.map(x => x.split(" :")[0]).join(", ")}.` : "";
