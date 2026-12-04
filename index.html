@@ -331,7 +331,10 @@ function afficherProgramme(){
 function carte(e){
   const coul = FAMILLES[famille(e.sport)]?.[1] || "var(--mute)";
   const chaines = esc(e.diffuseurs.map(court).join(" / ")) + (e.en_clair ? " · <b>en clair</b>" : "");
-  const libelle = esc((e.competition || NOM[e.sport] || e.sport).replace("Coupe du monde de biathlon", "Biathlon"));
+  let libelle = (e.competition || NOM[e.sport] || e.sport).replace("Coupe du monde de biathlon", "Biathlon");
+  // équipes de France : le nom du sport n'apparaît pas toujours dans la compétition (ex. « Euro féminin »)
+  if(EDF.includes(e.sport) && !norm(libelle).includes(norm(NOM[e.sport]))) libelle = NOM[e.sport] + " · " + libelle;
+  libelle = esc(libelle);
   const actif = alerteActive(e);
   const cloche = `<button class="cloche" data-alerte="${esc(e.id)}" aria-pressed="${actif}" aria-label="${actif ? "Couper" : "Activer"} l'alerte : ${esc(e.titre)}">${CLOCHE}</button>`;
   if(e.type === "tournoi"){
