@@ -595,6 +595,108 @@ def natation_detail(p: Programme, debut, fin):
     p.listes["natation_athletes"] = sorted(francais, key=normaliser)
 
 
+# --------------------------------------------------------------------------- #
+# Ski (FIS) - ski alpin, ski de fond, saut a ski : horaires officiels
+# Pages publiques fis-ski.com ; chaque course porte data-iso-date (heure locale + decalage).
+# Les lignes saisies a la main pour ces sports sont ignorees les jours couverts par la FIS.
+# --------------------------------------------------------------------------- #
+
+FIS = "https://www.fis-ski.com/DB/general"
+FIS_SECTEURS = {"AL": ("ski_alpin", "ski alpin"), "CC": ("ski_fond", "ski de fond"), "JP": ("saut", "saut à ski")}
+FIS_MOIS = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
+FIS_TRAD = [("Giant Slalom", "Géant"), ("Super G", "Super-G"), ("Downhill", "Descente"), ("Team Combined", "Combiné par équipes"),
+            ("Alpine Combined", "Combiné"), ("Parallel", "Parallèle"),
+            ("Interval Start", "départ individuel"), ("Mass Start", "mass start"), ("Sprint Final", "sprint"),
+            ("Team Sprint", "team sprint"), ("Skiathlon", "skiathlon"), ("Pursuit", "poursuite"), ("Relay", "relais"),
+            ("Classic/Free", "classique/libre"), ("Classic", "classique"), ("Free", "libre"),
+            ("Individual Large Hill", "Grand tremplin"), ("Individual Normal Hill", "Petit tremplin"),
+            ("Team Large Hill", "Grand tremplin par équipes"), ("Mixed Team", "Équipes mixtes"), ("Super Team", "Super team"),
+            ("Individual Flying Hill", "Vol à ski"), ("Flying Hill", "Vol à ski"), ("Team", "par équipes")]
+FIS_GENRE = {"M": "hommes", "W": "femmes", "X": "mixte", "A": "mixte"}
+
+
+def sans_balises(html: str) -> str:
+    return " ".join(re.sub(r"<[^>]+>", " ", html).replace("&#39;", "'").replace("&amp;", "&").split())
+
+
+def fis_dates(texte: str):
+    """« 12-13 Dec 2026 », « 29 Dec-06 Jan 2027 » ou « 05 Dec 2026 » -> (debut, fin) en dates."""
+    from datetime import date
+    m = re.search(r"(\d{2})(?:\s*([A-Z][a-z]{2}))?(?:\s*\d{4})?\s*-\s*(\d{2})\s+([A-Z][a-z]{2})\s+(\d{4})", texte)
+    if m:
+        an, m2 = int(m.group(5)), FIS_MOIS.get(m.group(4), 1)
+        m1 = FIS_MOIS.get(m.group(2), m2) if m.group(2) else m2
+        return date(an - (1 if m1 > m2 else 0), m1, int(m.group(1))), date(an, m2, int(m.group(3)))
+    m = re.search(r"(\d{2})\s+([A-Z][a-z]{2})\s+(\d{4})", texte)
+    if m:
+        d = date(int(m.group(3)), FIS_MOIS.get(m.group(2), 1), int(m.group(1)))
+        return d, d
+    return None
+
+
+def fis_epreuve(nom: str) -> str:
+    for en, fr in FIS_TRAD:
+        nom = nom.replace(en, fr)
+    return nom.strip()
+
+
+def fis(p: Programme, debut, fin):
+    saison = debut.year + 1 if debut.month >= 7 else debut.year
+    couverts = p.__dict__.setdefault("couverts", set())
+    for code, (sport, nom_sport) in FIS_SECTEURS.items():
+        chaines, clair = p.diffuseur(sport)
+        vus = set()
+        for categorie, nom_compet in (("WC", f"Coupe du monde de {nom_sport}"), ("WSC", f"Mondiaux de {nom_sport}")):
+            page = lire_json_texte(f"{FIS}/calendar-results.html?sectorcode={code}&seasoncode={saison}&categorycode={categorie}")
+            for bloc in page.split('class="table-row')[1:]:
+                m = re.search(r"eventid=(\d+)", bloc)
+                if not m or m.group(1) in vus:
+                    continue
+                texte = sans_balises('<div class="' + bloc)
+                dates = fis_dates(texte)
+                if not dates or dates[1] < (debut - timedelta(days=1)).date() or dates[0] > fin.date():
+                    continue
+                vus.add(m.group(1))
+                lieu = re.search(r"\d{4}\s+(?:live\s+[\d\-]+\s*\w{3}(?:\s*\d{4})?(?:-[\d]+\s*\w{3})?\s+\d{4}\s+)?(.+?)\s+(?:WC|WSC)\b", texte)
+                lieu = lieu.group(1).strip() if lieu else ""
+                details = lire_json_texte(f"{FIS}/event-details.html?sectorcode={code}&eventid={m.group(1)}&seasoncode={saison}")
+                for course in details.split('class="table-row reset-padding')[1:]:
+                    isos = re.findall(r'data-iso-date="([^"]+)"', course)
+                    if not isos:
+                        continue
+                    t = sans_balises('<div class="' + course)
+                    cat = re.search(r"\b(WC|WSC|QUA|SPWQ|TRA|TCS|NC|COC)\s+(M|W|X|A|L)\b", t)
+                    if not cat or cat.group(1) not in ("WC", "WSC", "TCS"):
+                        continue                 # qualifications, entrainements...
+                    dt = parse_utc(isos[0])
+                    if not dt or not (debut <= dt < fin):
+                        continue
+                    disc = re.search(r'class="clip">\s*([^<]+?)\s*<', course)
+                    if disc and re.search(r"Qualification|Training", disc.group(1)):
+                        continue
+                    epreuve = fis_epreuve(disc.group(1)) if disc else nom_sport
+                    genre = FIS_GENRE.get(cat.group(2), "")
+                    manches = [parse_utc(x) for x in dict.fromkeys(isos[1:])]
+                    note = " · ".join(f"{i}{'re' if i == 1 else 'e'} manche {x.astimezone(ZoneInfo('Europe/Paris')):%H:%M}"
+                                      for i, x in enumerate([x for x in manches if x], 1)) if sport == "ski_alpin" and len(manches) > 1 else ""
+                    note = (note + " · " if note else "") + "diffuseur à confirmer"
+                    p.ajouter(sport, nom_compet, f"{lieu} — {epreuve} {genre}".strip(" —"), dt, chaines, clair,
+                              type_="course", cle=f"fis-{m.group(1)}-{isos[0]}-{genre}",
+                              details={"genre": genre, "note": note})
+                    couverts.add((sport, dt.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()))
+
+
+def lire_json_texte(url: str) -> str:
+    """Page HTML brute (ou cache de test)."""
+    if CACHE is not None:
+        nom = re.sub(r"[^A-Za-z0-9]+", "_", url.split("://", 1)[-1])[:150] + ".html"
+        chemin = CACHE / nom
+        return chemin.read_text(encoding="utf-8") if chemin.exists() else ""
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
+    with urllib.request.urlopen(req, timeout=30) as rep:
+        return rep.read().decode("utf-8", "replace")
+
+
 def calendrier_manuel(p: Programme, debut, fin, sports_actifs):
     tz = ZoneInfo(p.config.get("fuseau_horaire", "Europe/Paris"))
     equipes_l3, equipes_hand = set(), set()
@@ -608,6 +710,8 @@ def calendrier_manuel(p: Programme, debut, fin, sports_actifs):
                 equipes_hand.update(e for e in equipes if e in ("Paris Saint-Germain", "Nantes"))
             if sport not in sports_actifs:
                 continue
+            if (sport, l["date"].strip()) in p.__dict__.get("couverts", set()):
+                continue          # jour deja couvert par la source officielle (FIS) avec les vrais horaires
             heure = (l.get("heure_paris") or "").strip()
             local = datetime.fromisoformat(f"{l['date']}T{heure or '00:00'}").replace(tzinfo=tz)
             dt = local.astimezone(timezone.utc)
@@ -646,6 +750,7 @@ SOURCES = [
     ("euroligue", "Euroligue", euroligue),
     ("lol", "League of Legends", lol),
     ("natation", "Natation (programme détaillé)", natation_detail),
+    ("ski", "Ski (FIS)", fis),
 ]
 SPORTS_MANUELS = {"ligue3", "rugby", "handball", "cyclisme", "basket", "volley", "pingpong", "badminton",
                   "natation", "athletisme", "hand_ldc", "ski_alpin", "ski_fond", "saut", "patinage",

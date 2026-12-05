@@ -151,6 +151,24 @@
       ],
       "en_clair": true,
       "_note": "France Télévisions (Mondiaux 25 m 2026) ; à revoir pour Budapest 2027"
+    },
+    "ski_alpin": {
+      "chaines": [
+        "Eurosport"
+      ],
+      "en_clair": false
+    },
+    "ski_fond": {
+      "chaines": [
+        "Eurosport"
+      ],
+      "en_clair": false
+    },
+    "saut": {
+      "chaines": [
+        "Eurosport"
+      ],
+      "en_clair": false
     }
   },
   "tennis": {
