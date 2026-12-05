@@ -1,48 +1,8 @@
 {
- "genere_le": "2026-12-05T13:01:08.937155+00:00",
- "debut": "2026-12-05T13:01:01.606774+00:00",
- "fin": "2026-12-26T13:01:01.606774+00:00",
+ "genere_le": "2026-12-05T13:11:12.589376+00:00",
+ "debut": "2026-12-05T13:10:39.572087+00:00",
+ "fin": "2026-12-26T13:10:39.572087+00:00",
  "evenements": [
-  {
-   "id": "ski_fond:Trondheim — Sprint (libre):2026-12-04T23:00:00+00:00",
-   "sport": "ski_fond",
-   "competition": "Coupe du monde de ski de fond",
-   "type": "course",
-   "titre": "Trondheim — Sprint (libre)",
-   "debut_utc": "2026-12-04T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
-   "id": "saut:Wisła — Concours individuel:2026-12-04T23:00:00+00:00",
-   "sport": "saut",
-   "competition": "Coupe du monde de saut à ski",
-   "type": "course",
-   "titre": "Wisła — Concours individuel",
-   "debut_utc": "2026-12-04T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
   {
    "id": "f1:Abu Dhabi Grand Prix — Essais libres 3:2026-12-05T10:30:00+00:00",
    "sport": "f1",
@@ -238,6 +198,44 @@
    }
   },
   {
+   "id": "ski_fond:fis-63003-2026-12-05T12:45:00+01:00-femmes:2026-12-05T11:45:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Trondheim — 1.4km sprint libre femmes",
+   "debut_utc": "2026-12-05T11:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "diffuseur à confirmer"
+   }
+  },
+  {
+   "id": "saut:fis-63026-2026-12-05T12:45:00+01:00-femmes:2026-12-05T11:45:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Wisla — Grand tremplin femmes",
+   "debut_utc": "2026-12-05T11:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "diffuseur à confirmer"
+   }
+  },
+  {
    "id": "natation:wa-01-Semifinal 1:2026-12-05T11:52:36+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
@@ -378,6 +376,25 @@
    }
   },
   {
+   "id": "ski_fond:fis-63003-2026-12-05T13:33:00+01:00-hommes:2026-12-05T12:33:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Trondheim — 1.4km sprint libre hommes",
+   "debut_utc": "2026-12-05T12:33:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "diffuseur à confirmer"
+   }
+  },
+  {
    "id": "natation:wa-04-Timed Final 4:2026-12-05T12:38:12+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
@@ -404,12 +421,31 @@
    }
   },
   {
-   "id": "natation:wa-01-Final:2026-12-05T12:54:00+00:00",
+   "id": "ligue2:401876678:2026-12-05T13:00:00+00:00",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "type": "match",
+   "titre": "Dunkerque – Red Star FC 93",
+   "debut_utc": "2026-12-05T13:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Dunkerque",
+    "Red Star FC 93"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "natation:wa-01-Final:2026-12-05T13:01:01+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "type": "course",
    "titre": "Relais 4×100 m 4 nages mixte — Finale",
-   "debut_utc": "2026-12-05T12:54:00+00:00",
+   "debut_utc": "2026-12-05T13:01:01+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "France 3",
@@ -428,25 +464,6 @@
     ],
     "note": "🇫🇷 France (relais)"
    }
-  },
-  {
-   "id": "ligue2:401876678:2026-12-05T13:00:00+00:00",
-   "sport": "ligue2",
-   "competition": "Ligue 2",
-   "type": "match",
-   "titre": "Dunkerque – Red Star FC 93",
-   "debut_utc": "2026-12-05T13:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Dunkerque",
-    "Red Star FC 93"
-   ],
-   "joueurs": [],
-   "details": {}
   },
   {
    "id": "biathlon:Hochfilzen — Poursuite Hommes 12,5 km:2026-12-05T13:30:00+00:00",
@@ -528,6 +545,25 @@
    }
   },
   {
+   "id": "saut:fis-63026-2026-12-05T16:00:00+01:00-hommes:2026-12-05T15:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Wisla — Grand tremplin hommes",
+   "debut_utc": "2026-12-05T15:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "diffuseur à confirmer"
+   }
+  },
+  {
    "id": "top14:604431:2026-12-05T15:35:00+00:00",
    "sport": "top14",
    "competition": "Top 14",
@@ -604,6 +640,25 @@
    "details": {}
   },
   {
+   "id": "ski_alpin:fis-62810-2026-12-05T11:00:00-05:00-femmes:2026-12-05T16:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Tremblant — Géant femmes",
+   "debut_utc": "2026-12-05T16:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "1re manche 17:00 · 2e manche 20:00 · diffuseur à confirmer"
+   }
+  },
+  {
    "id": "ligue1:401876384:2026-12-05T16:15:00+00:00",
    "sport": "ligue1",
    "competition": "Ligue 1",
@@ -643,6 +698,25 @@
     "genre": "femmes",
     "note": "tour préliminaire",
     "niveau": ""
+   }
+  },
+  {
+   "id": "ski_alpin:fis-62939-2026-12-05T10:30:00-07:00-hommes:2026-12-05T17:30:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Beaver Creek — Super-G hommes",
+   "debut_utc": "2026-12-05T17:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "diffuseur à confirmer"
    }
   },
   {
@@ -778,46 +852,6 @@
    "joueurs": [],
    "details": {
     "genre": "femmes"
-   }
-  },
-  {
-   "id": "ski_fond:Trondheim — Skiathlon 20 km:2026-12-05T23:00:00+00:00",
-   "sport": "ski_fond",
-   "competition": "Coupe du monde de ski de fond",
-   "type": "course",
-   "titre": "Trondheim — Skiathlon 20 km",
-   "debut_utc": "2026-12-05T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
-   "id": "saut:Wisła — Concours individuel:2026-12-05T23:00:00+00:00",
-   "sport": "saut",
-   "competition": "Coupe du monde de saut à ski",
-   "type": "course",
-   "titre": "Wisła — Concours individuel",
-   "debut_utc": "2026-12-05T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
    }
   },
   {
@@ -966,6 +1000,25 @@
      "France (relais)"
     ],
     "note": "🇫🇷 France (relais)"
+   }
+  },
+  {
+   "id": "ski_fond:fis-63003-2026-12-06T10:30:00+01:00-hommes:2026-12-06T09:30:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Trondheim — 20km skiathlon classique/libre hommes",
+   "debut_utc": "2026-12-06T09:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "diffuseur à confirmer"
    }
   },
   {
@@ -1186,6 +1239,25 @@
    }
   },
   {
+   "id": "ski_fond:fis-63003-2026-12-06T12:30:00+01:00-femmes:2026-12-06T11:30:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Trondheim — 20km skiathlon classique/libre femmes",
+   "debut_utc": "2026-12-06T11:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "diffuseur à confirmer"
+   }
+  },
+  {
    "id": "natation:wa-01-Final:2026-12-06T11:41:00+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
@@ -1264,6 +1336,44 @@
    "details": {}
   },
   {
+   "id": "saut:fis-63026-2026-12-06T15:40:00+01:00-hommes:2026-12-06T14:40:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Wisla — Grand tremplin hommes",
+   "debut_utc": "2026-12-06T14:40:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "diffuseur à confirmer"
+   }
+  },
+  {
+   "id": "ski_alpin:fis-62810-2026-12-06T10:30:00-05:00-femmes:2026-12-06T15:30:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Tremblant — Géant femmes",
+   "debut_utc": "2026-12-06T15:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "1re manche 16:30 · 2e manche 19:30 · diffuseur à confirmer"
+   }
+  },
+  {
    "id": "ligue1:401876380:2026-12-06T16:15:00+00:00",
    "sport": "ligue1",
    "competition": "Ligue 1",
@@ -1281,6 +1391,25 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "ski_alpin:fis-62939-2026-12-06T10:00:00-07:00-hommes:2026-12-06T17:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Beaver Creek — Géant hommes",
+   "debut_utc": "2026-12-06T17:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "1re manche 18:00 · 2e manche 21:00 · diffuseur à confirmer"
+   }
   },
   {
    "id": "ligue1:401876383:2026-12-06T19:45:00+00:00",
@@ -2137,46 +2266,6 @@
    "details": {}
   },
   {
-   "id": "ski_alpin:Beaver Creek — Descente femmes:2026-12-10T23:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Beaver Creek — Descente femmes",
-   "debut_utc": "2026-12-10T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
-   "id": "ski_fond:Davos — 5 km mass start (libre):2026-12-10T23:00:00+00:00",
-   "sport": "ski_fond",
-   "competition": "Coupe du monde de ski de fond",
-   "type": "course",
-   "titre": "Davos — 5 km mass start (libre)",
-   "debut_utc": "2026-12-10T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
    "id": "nba:401937107:2026-12-11T00:00:00+00:00",
    "sport": "nba",
    "competition": "NBA",
@@ -2405,6 +2494,63 @@
    }
   },
   {
+   "id": "ski_fond:fis-63004-2026-12-11T18:00:00+01:00-hommes:2026-12-11T17:00:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Davos — 1.4km team sprint libre hommes",
+   "debut_utc": "2026-12-11T17:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "diffuseur à confirmer"
+   }
+  },
+  {
+   "id": "ski_fond:fis-63004-2026-12-11T18:00:00+01:00-femmes:2026-12-11T17:00:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Davos — 1.4km team sprint libre femmes",
+   "debut_utc": "2026-12-11T17:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "diffuseur à confirmer"
+   }
+  },
+  {
+   "id": "ski_alpin:fis-62811-2026-12-11T11:00:00-07:00-femmes:2026-12-11T18:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Beaver Creek — Descente femmes",
+   "debut_utc": "2026-12-11T18:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "diffuseur à confirmer"
+   }
+  },
+  {
    "id": "ligue2:401876669:2026-12-11T19:00:00+00:00",
    "sport": "ligue2",
    "competition": "Ligue 2",
@@ -2519,66 +2665,6 @@
    "details": {}
   },
   {
-   "id": "ski_alpin:Val d'Isère — Géant hommes:2026-12-11T23:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Val d'Isère — Géant hommes",
-   "debut_utc": "2026-12-11T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
-   "id": "ski_alpin:Beaver Creek — Descente femmes:2026-12-11T23:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Beaver Creek — Descente femmes",
-   "debut_utc": "2026-12-11T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
-   "id": "ski_fond:Davos — Sprint (libre):2026-12-11T23:00:00+00:00",
-   "sport": "ski_fond",
-   "competition": "Coupe du monde de ski de fond",
-   "type": "course",
-   "titre": "Davos — Sprint (libre)",
-   "debut_utc": "2026-12-11T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
    "id": "saut:Titisee-Neustadt — Concours individuel:2026-12-11T23:00:00+00:00",
    "sport": "saut",
    "competition": "Coupe du monde de saut à ski",
@@ -2616,6 +2702,25 @@
     "genre": "",
     "note": "",
     "niveau": ""
+   }
+  },
+  {
+   "id": "ski_alpin:fis-62940-2026-12-12T10:00:00+01:00-hommes:2026-12-12T09:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Val d'Isere — Géant hommes",
+   "debut_utc": "2026-12-12T09:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "1re manche 10:00 · 2e manche 13:00 · diffuseur à confirmer"
    }
   },
   {
@@ -2718,6 +2823,44 @@
    }
   },
   {
+   "id": "ski_fond:fis-63004-2026-12-12T17:00:00+01:00-hommes:2026-12-12T16:00:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Davos — 1.2km sprint libre hommes",
+   "debut_utc": "2026-12-12T16:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "diffuseur à confirmer"
+   }
+  },
+  {
+   "id": "ski_fond:fis-63004-2026-12-12T17:00:00+01:00-femmes:2026-12-12T16:00:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Davos — 1.2km sprint libre femmes",
+   "debut_utc": "2026-12-12T16:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "diffuseur à confirmer"
+   }
+  },
+  {
    "id": "ligue1:401876370:2026-12-12T16:15:00+00:00",
    "sport": "ligue1",
    "competition": "Ligue 1",
@@ -2735,6 +2878,25 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "ski_alpin:fis-62811-2026-12-12T11:00:00-07:00-femmes:2026-12-12T18:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Beaver Creek — Descente femmes",
+   "debut_utc": "2026-12-12T18:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "diffuseur à confirmer"
+   }
   },
   {
    "id": "ligue2:401876670:2026-12-12T19:00:00+00:00",
@@ -2891,66 +3053,6 @@
    }
   },
   {
-   "id": "ski_alpin:Val d'Isère — Slalom hommes:2026-12-12T23:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Val d'Isère — Slalom hommes",
-   "debut_utc": "2026-12-12T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
-   "id": "ski_alpin:Beaver Creek — Super-G femmes:2026-12-12T23:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Beaver Creek — Super-G femmes",
-   "debut_utc": "2026-12-12T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
-   "id": "ski_fond:Davos — Team sprint (libre):2026-12-12T23:00:00+00:00",
-   "sport": "ski_fond",
-   "competition": "Coupe du monde de ski de fond",
-   "type": "course",
-   "titre": "Davos — Team sprint (libre)",
-   "debut_utc": "2026-12-12T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
    "id": "saut:Titisee-Neustadt — Concours individuel:2026-12-12T23:00:00+00:00",
    "sport": "saut",
    "competition": "Coupe du monde de saut à ski",
@@ -3104,6 +3206,44 @@
    "details": {}
   },
   {
+   "id": "ski_alpin:fis-62940-2026-12-13T10:00:00+01:00-hommes:2026-12-13T09:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Val d'Isere — Slalom hommes",
+   "debut_utc": "2026-12-13T09:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "1re manche 10:00 · 2e manche 13:00 · diffuseur à confirmer"
+   }
+  },
+  {
+   "id": "ski_fond:fis-63004-2026-12-13T11:00:00+01:00-hommes:2026-12-13T10:00:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Davos — 5km Heat mass start libre hommes",
+   "debut_utc": "2026-12-13T10:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "diffuseur à confirmer"
+   }
+  },
+  {
    "id": "biathlon:Le Grand-Bornand — Mass Start Femmes 12,5 km:2026-12-13T11:15:00+00:00",
    "sport": "biathlon",
    "competition": "Coupe du monde de biathlon",
@@ -3120,6 +3260,25 @@
    "joueurs": [],
    "details": {
     "genre": "femmes"
+   }
+  },
+  {
+   "id": "ski_fond:fis-63004-2026-12-13T14:00:00+01:00-femmes:2026-12-13T13:00:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Davos — 5km Heat mass start libre femmes",
+   "debut_utc": "2026-12-13T13:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "diffuseur à confirmer"
    }
   },
   {
@@ -3178,6 +3337,25 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "ski_alpin:fis-62811-2026-12-13T11:00:00-07:00-femmes:2026-12-13T18:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Beaver Creek — Super-G femmes",
+   "debut_utc": "2026-12-13T18:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "diffuseur à confirmer"
+   }
   },
   {
    "id": "ligue1:401876368:2026-12-13T19:45:00+00:00",
@@ -3908,46 +4086,6 @@
    "details": {}
   },
   {
-   "id": "ski_alpin:Val Gardena — Super-G hommes:2026-12-17T23:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Val Gardena — Super-G hommes",
-   "debut_utc": "2026-12-17T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
-   "id": "ski_alpin:St. Moritz — Super-G femmes:2026-12-17T23:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "St. Moritz — Super-G femmes",
-   "debut_utc": "2026-12-17T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
    "id": "nba:401910130:2026-12-18T00:00:00+00:00",
    "sport": "nba",
    "competition": "NBA",
@@ -4003,6 +4141,44 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "ski_alpin:fis-62812-2026-12-18T10:30:00+01:00-femmes:2026-12-18T09:30:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "St. Moritz — Super-G femmes",
+   "debut_utc": "2026-12-18T09:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "diffuseur à confirmer"
+   }
+  },
+  {
+   "id": "ski_alpin:fis-62941-2026-12-18T12:00:00+01:00-hommes:2026-12-18T11:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Val Gardena-Groeden Südtirol — Super-G hommes",
+   "debut_utc": "2026-12-18T11:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "diffuseur à confirmer"
+   }
   },
   {
    "id": "euroligue:E2026_177:2026-12-18T19:30:00+00:00",
@@ -4157,46 +4333,6 @@
    ],
    "joueurs": [],
    "details": {}
-  },
-  {
-   "id": "ski_alpin:Val Gardena — Descente hommes:2026-12-18T23:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Val Gardena — Descente hommes",
-   "debut_utc": "2026-12-18T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
-   "id": "ski_alpin:St. Moritz — Super-G femmes:2026-12-18T23:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "St. Moritz — Super-G femmes",
-   "debut_utc": "2026-12-18T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
   },
   {
    "id": "saut:Engelberg — Concours individuel:2026-12-18T23:00:00+00:00",
@@ -4445,6 +4581,44 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "ski_alpin:fis-62812-2026-12-19T10:30:00+01:00-femmes:2026-12-19T09:30:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "St. Moritz — Super-G femmes",
+   "debut_utc": "2026-12-19T09:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "diffuseur à confirmer"
+   }
+  },
+  {
+   "id": "ski_alpin:fis-62941-2026-12-19T12:00:00+01:00-hommes:2026-12-19T11:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Val Gardena-Groeden Südtirol — Descente hommes",
+   "debut_utc": "2026-12-19T11:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "diffuseur à confirmer"
+   }
   },
   {
    "id": "coupe_france:401937594:2026-12-19T12:00:00+00:00",
@@ -4846,46 +5020,6 @@
    "details": {}
   },
   {
-   "id": "ski_alpin:Alta Badia — Géant hommes:2026-12-19T23:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Alta Badia — Géant hommes",
-   "debut_utc": "2026-12-19T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
-   "id": "ski_alpin:St. Moritz — Géant femmes:2026-12-19T23:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "St. Moritz — Géant femmes",
-   "debut_utc": "2026-12-19T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
    "id": "saut:Engelberg — Concours individuel:2026-12-19T23:00:00+00:00",
    "sport": "saut",
    "competition": "Coupe du monde de saut à ski",
@@ -4961,6 +5095,44 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "ski_alpin:fis-62812-2026-12-20T09:30:00+01:00-femmes:2026-12-20T08:30:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "St. Moritz — Géant femmes",
+   "debut_utc": "2026-12-20T08:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "1re manche 09:30 · 2e manche 12:30 · diffuseur à confirmer"
+   }
+  },
+  {
+   "id": "ski_alpin:fis-62942-2026-12-20T10:30:00+01:00-hommes:2026-12-20T09:30:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Alta Badia — Géant hommes",
+   "debut_utc": "2026-12-20T09:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "1re manche 10:30 · 2e manche 13:30 · diffuseur à confirmer"
+   }
   },
   {
    "id": "coupe_france:401937566:2026-12-20T13:45:00+00:00",
@@ -5286,26 +5458,6 @@
    "details": {}
   },
   {
-   "id": "ski_alpin:Alta Badia — Slalom hommes:2026-12-20T23:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Alta Badia — Slalom hommes",
-   "debut_utc": "2026-12-20T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
    "id": "nba:401910154:2026-12-21T00:00:00+00:00",
    "sport": "nba",
    "competition": "NBA",
@@ -5401,13 +5553,13 @@
    "details": {}
   },
   {
-   "id": "ski_alpin:Courchevel — Slalom femmes:2026-12-21T23:00:00+00:00",
+   "id": "ski_alpin:fis-62942-2026-12-21T17:45:00+01:00-hommes:2026-12-21T16:45:00+00:00",
    "sport": "ski_alpin",
    "competition": "Coupe du monde de ski alpin",
    "type": "course",
-   "titre": "Courchevel — Slalom femmes",
-   "debut_utc": "2026-12-21T23:00:00+00:00",
-   "heure_connue": false,
+   "titre": "Alta Badia — Slalom hommes",
+   "debut_utc": "2026-12-21T16:45:00+00:00",
+   "heure_connue": true,
    "diffuseurs": [
     "Eurosport"
    ],
@@ -5415,9 +5567,8 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
+    "genre": "hommes",
+    "note": "1re manche 17:45 · 2e manche 21:00 · diffuseur à confirmer"
    }
   },
   {
@@ -5611,6 +5762,25 @@
    "details": {}
   },
   {
+   "id": "ski_alpin:fis-62813-2026-12-22T17:45:00+01:00-femmes:2026-12-22T16:45:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Courchevel — Slalom femmes",
+   "debut_utc": "2026-12-22T16:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "1re manche 17:45 · 2e manche 20:45 · diffuseur à confirmer"
+   }
+  },
+  {
    "id": "euroligue:E2026_183:2026-12-22T19:00:00+00:00",
    "sport": "euroligue",
    "competition": "Euroligue",
@@ -5629,26 +5799,6 @@
    "joueurs": [],
    "details": {
     "tour": "Round 19"
-   }
-  },
-  {
-   "id": "ski_alpin:Madonna di Campiglio — Slalom hommes:2026-12-22T23:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Madonna di Campiglio — Slalom hommes",
-   "debut_utc": "2026-12-22T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
    }
   },
   {
@@ -5707,6 +5857,25 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "ski_alpin:fis-62943-2026-12-23T17:45:00+01:00-hommes:2026-12-23T16:45:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Madonna di Campiglio — Slalom hommes",
+   "debut_utc": "2026-12-23T16:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "1re manche 17:45 · 2e manche 21:00 · diffuseur à confirmer"
+   }
   },
   {
    "id": "euroligue:E2026_190:2026-12-23T19:30:00+00:00",
