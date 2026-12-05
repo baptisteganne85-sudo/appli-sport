@@ -44,6 +44,7 @@ header .wrap>div:first-child{flex:1;min-width:0}
 <header><div class="wrap">
   <div><p id="surtitre">…</p><h1 class="cond" id="titre">Ma semaine sport</h1></div>
   <div style="display:flex;gap:8px">
+    <button class="ico" id="bAssistant" aria-label="Poser une question" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></button>
     <button class="ico" id="bTheme" aria-label="Changer de mode"><svg class="i" viewBox="0 0 24 24" id="iTheme"></svg></button>
     <button class="ico" id="bRafraichir" aria-label="Actualiser"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button>
   </div>
@@ -197,6 +198,35 @@ nav.bas button{min-width:68px;min-height:48px;border:0;background:transparent;co
 nav.bas svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav.bas button[aria-current=page]{color:var(--acc-txt);font-weight:600}
 </style>
+<style>
+#assistant{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+#assistant[hidden]{display:none}
+#assistant .tete{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 16px 10px;border-bottom:1px solid var(--line)}
+#assistant .tete h2{flex:1;margin:0;font-size:20px}
+#assistant .fil{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;max-width:560px;width:100%;margin:0 auto}
+.bulle{max-width:88%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.4}
+.bulle.moi{align-self:flex-end;background:var(--acc);color:var(--on-acc);border-bottom-right-radius:6px}
+.bulle.lui{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bulle .mini{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.bulle .mini b{display:block;font-size:15px}
+.bulle .mini span{display:block;font-size:13px;color:var(--mute)}
+.bulle .mini .act{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.bulle .mini .act button{min-height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:13px;padding:0 10px}
+.bulle .mini .act button[aria-pressed=true]{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+#assistant .idees{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 0;scrollbar-width:none;max-width:560px;width:100%;margin:0 auto}
+#assistant .idees button{flex:none;min-height:36px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:13px;padding:0 12px}
+#assistant form{display:flex;gap:8px;padding:10px 16px calc(env(safe-area-inset-bottom) + 12px);max-width:560px;width:100%;margin:0 auto}
+#assistant form input{flex:1;min-height:46px;border-radius:23px;border:1px solid var(--line);background:var(--surface);padding:0 16px;font-size:16px}
+#assistant form button{width:46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:var(--on-acc);display:grid;place-items:center}
+</style>
+<section id="assistant" role="dialog" aria-modal="true" aria-labelledby="titreAssistant" hidden>
+  <div class="tete"><h2 class="cond" id="titreAssistant">Demander</h2>
+    <button class="ico" id="bFermerAssistant" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="fil" id="filAssistant" aria-live="polite"></div>
+  <div class="idees" id="ideesAssistant"></div>
+  <form id="formAssistant" autocomplete="off"><input id="champAssistant" placeholder="Ex. Prochain match de la Karmine Corp ?" aria-label="Ta question" enterkeyhint="send">
+    <button aria-label="Envoyer"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</section>
 <nav class="bas" aria-label="Navigation"><div class="in">
   <button data-vue="vProgramme" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Programme</button>
   <button data-vue="vSports"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Mes sports</button>
@@ -610,6 +640,161 @@ async function charger(){
 }
 $("bRafraichir").addEventListener("click", charger);
 charger();
+/* ---------- assistant : répond aux questions à partir du programme chargé ---------- */
+const nq = t => norm(String(t||"").replace(/[’'`]/g, " ").replace(/[?!.,;:]/g, " "));
+const MOTS_SPORT = [
+  ["formule 1|formule un|f1|grand prix", ["f1"]], ["motogp|moto gp|moto", ["motogp"]], ["rallye|wrc|monte carlo", ["wrc"]],
+  ["24 heures du mans|24h du mans|le mans|endurance|wec", ["endurance"]], ["biathlon", ["biathlon"]],
+  ["ski de fond|tour de ski", ["ski_fond"]], ["saut a ski|saut", ["saut"]], ["ski alpin|slalom|descente|super g", ["ski_alpin"]],
+  ["ski", ["ski_alpin","ski_fond","saut"]], ["patinage", ["patinage"]],
+  ["ligue des champions de hand", ["hand_ldc"]], ["ligue des champions|ldc|champions league", ["ldc"]], ["ligue europa|europa league", ["europa"]],
+  ["ligue conference|conference league", ["conference"]], ["coupe de france", ["coupe_france"]], ["ligue 1", ["ligue1"]], ["ligue 2", ["ligue2"]], ["ligue 3", ["ligue3"]],
+  ["bleues", ["foot_edf","handball","basket","volley","badminton","rugby"], "femmes"], ["equipe de france|bleus", ["foot_edf","handball","basket","volley","badminton","rugby"]],
+  ["football|foot", ["ldc","europa","conference","coupe_france","ligue1","ligue2","ligue3","foot_edf"]],
+  ["top 14", ["top14"]], ["xv de france|six nations|6 nations", ["rugby"]], ["rugby", ["top14","rugby"]],
+  ["nba", ["nba"]], ["euroligue|euroleague", ["euroligue"]], ["basket", ["nba","euroligue","basket"]],
+  ["handball|hand", ["handball","hand_ldc"]], ["tennis de table|ping pong|pingpong|ping", ["pingpong"]], ["tennis", ["tennis"]],
+  ["cyclisme|velo|tour de france", ["cyclisme"]], ["natation", ["natation"]], ["athletisme|athle|diamond league", ["athletisme"]],
+  ["volley", ["volley"]], ["badminton", ["badminton"]], ["voile|transat", ["voile"]], ["golf|ryder cup", ["golf"]],
+  ["league of legends|lol|lec|lfl|lck|worlds|msi|e sport|esport", ["lol"]]
+].map(([m, sp, genre]) => [m.split("|"), sp, genre]);
+const ALIAS = {"psg":"paris saint germain","om":"marseille","ol":"lyon","kc":"karmine corp","kcb":"karmine corp blue","barca":"barcelona","real":"real madrid",
+  "bayern":"bayern munich","city":"manchester city","t1":"t1","g2":"g2 esports","vita":"team vitality","vitality":"team vitality","asvel":"ldlc asvel villeurbanne",
+  "la roche":"la roche sur yon","toulouse":"stade toulousain","stade toulousain":"stade toulousain","la rochelle":"la rochelle","ubb":"bordeaux begles","bordeaux":"bordeaux begles",
+  "spurs":"san antonio spurs","raptors":"toronto raptors","lakers":"los angeles lakers","monaco":"monaco","nantes":"nantes","rennes":"stade rennais","lille":"lille","lens":"lens"};
+const MOTS_VIDES_Q = new Set("prochain prochaine prochains match matchs quand joue jouent quelle quelles quels chaine chaines regarder diffuse diffusion programme week soir cette semaine demain aujourd heure heures rendez vous course courses epreuve epreuves contre avec dans pour sont est c est cest quoi y a t il les des une un sur entre aussi encore apres avant voir faut quel".split(" "));
+const VIDES = new Set("team club esport esports gaming corp united city sporting football basket basketball handball olympique stade racing athletic saint paris fc sc as ac rc de la le les du des and the".split(" "));
+function indexNoms(){
+  const noms = new Map();
+  const ajoute = (nom, type) => { const n = nq(nom); if(n && n !== "tbd" && !noms.has(n)) noms.set(n, {nom, type}); };
+  for(const e of donnees.evenements){ (e.equipes||[]).forEach(x => ajoute(x, "equipe")); (e.joueurs||[]).forEach(j => ajoute(j.nom, "joueur")); }
+  for(const [k, v] of Object.entries(donnees.listes||{})) if(Array.isArray(v)) v.forEach(x => typeof x === "string" && ajoute(x, k.startsWith("tennis") ? "joueur" : "equipe"));
+  return noms;
+}
+function trouverNoms(q){
+  const mots = q.split(" "), noms = indexNoms(), res = [];
+  const contient = n => (" " + q + " ").includes(" " + n + " ");
+  for(const [a, cible] of Object.entries(ALIAS)) if(contient(a)) res.push({n: nq(cible), score: 100 + a.length, alias: true});
+  for(const [n, info] of noms){
+    if(contient(n)) { res.push({n, score: 50 + n.length, info}); continue; }
+    const t = n.split(" ").filter(x => x.length >= 4 && !VIDES.has(x));
+    const ok = t.filter(x => mots.includes(x));
+    if(ok.length) res.push({n, score: Math.max(...ok.map(x => x.length)), info});
+  }
+  if(!res.length) return [];
+  const max = Math.max(...res.map(x => x.score));
+  return res.filter(x => x.score === max);
+}
+function trouverSports(q){
+  const contient = m => (" " + q + " ").includes(" " + m + " ");
+  for(const [mots, sp, genre] of MOTS_SPORT) if(mots.some(contient)) return {sports: sp, genre, mot: mots.find(contient)};
+  return null;
+}
+function plage(q){
+  const now = new Date(), cle = d => fCle.format(d);
+  const jourA = (d, h=0) => { const k = cle(d); const base = new Date(k + "T00:00:00"); // minuit local du navigateur ≈ Paris
+    return new Date(+base + h*36e5); };
+  const auj = jourA(now), dem = new Date(+auj + 864e5);
+  const has = m => (" " + q + " ").includes(" " + m + " ");
+  if(has("ce soir")) return [now, jourA(now, 24), "ce soir", jourA(now, 18)];
+  if(has("cette nuit")) return [now, new Date(+auj + 31*36e5), "cette nuit"];
+  if(has("demain soir")) return [new Date(+dem + 18*36e5), new Date(+dem + 864e5), "demain soir"];
+  if(has("demain")) return [dem, new Date(+dem + 864e5), "demain"];
+  if(has("aujourd hui") || has("aujourdhui") || has("ce jour")) return [now, new Date(+auj + 864e5), "aujourd'hui"];
+  if(has("ce week end") || has("ce weekend") || has("week end") || has("weekend")){
+    const j = now.getDay(), sam = j === 6 ? auj : j === 0 ? new Date(+auj - 864e5) : new Date(+auj + (6 - j)*864e5);
+    return [new Date(Math.max(+now, +sam)), new Date(+sam + 2*864e5), "ce week-end"]; }
+  if(has("cette semaine")) return [now, new Date(+now + 7*864e5), "cette semaine"];
+  const JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+  for(let i = 0; i < 7; i++) if(has(JOURS[i])){ const ecart = (i - now.getDay() + 7) % 7, d = new Date(+auj + ecart*864e5);
+    return [new Date(Math.max(+now, +d)), new Date(+d + 864e5), JOURS[i]]; }
+  return null;
+}
+function phraseDate(e){
+  const d = e.date, j = quand(d);
+  return (j === "Aujourd'hui" || j === "Demain" ? j.toLowerCase() : fJour.format(d))
+    + (e.heure_connue === false ? " (horaire pas encore connu)" : " à " + fHeure.format(d).replace(":", "h"));
+}
+function mini(e){
+  const actif = alerteActive(e);
+  return `<div class="mini"><b>${esc(e.titre)}</b><span>${esc(maj(phraseDate(e)))}</span><span>${esc(e.competition || NOM[e.sport] || "")} · 📺 ${esc(e.diffuseurs.map(court).join(" / "))}${e.en_clair ? " (en clair)" : ""}</span>
+    <div class="act"><button data-a-alerte="${esc(e.id)}" aria-pressed="${actif}">${actif ? "🔔 Alerte activée" : "🔔 Activer l'alerte"}</button><button data-a-voir="${fCle.format(e.date)}">Voir le jour</button></div></div>`;
+}
+function repondre(question){
+  const q = nq(question);
+  if(!q) return "";
+  if(/^(bonjour|salut|hello|coucou|bonsoir)\b/.test(q) && q.split(" ").length < 4) return "Salut ! Demande-moi par exemple « Prochain match de la Karmine Corp ? » ou « Qu'est-ce qu'il y a ce soir ? ».";
+  if(/^(merci|super|top|parfait|ok)\b/.test(q)) return "Avec plaisir !";
+  const maintenant = Date.now();
+  const tous = donnees.evenements.map(e => ({...e, date: new Date(e.debut_utc)}))
+    .filter(e => e.heure_connue === false || e.type === "tournoi" ? fCle.format(e.date) >= fCle.format(new Date()) : +e.date + duree(e)*6e4 > maintenant)
+    .sort((a, b) => a.date - b.date);
+  const noms = trouverNoms(q), sp = trouverSports(q), pl = plage(q);
+  const liste = /\b(quels|quelles|qu est ce|quoi|programme|liste|tous|toutes|matchs|courses|epreuves|y a t il|y a)\b/.test(q);
+  let evts = tous, sujet = "";
+  if(noms.length){
+    const ns = noms.map(x => x.n);
+    evts = evts.filter(e => (e.equipes||[]).some(x => ns.includes(nq(x))) || (e.joueurs||[]).some(j => ns.includes(nq(j.nom))) || ns.some(n => (" " + nq(e.titre) + " ").includes(" " + n + " ")));
+    const idx = indexNoms();
+    sujet = noms[0].info?.nom || idx.get(noms[0].n)?.nom || noms[0].n.replace(/\b\w/g, c => c.toUpperCase());
+  } else if(sp){
+    evts = evts.filter(e => sp.sports.includes(e.sport) && (!sp.genre || (e.details?.genre || "") === sp.genre || e.sport === "foot_edf" && e.details?.genre === sp.genre));
+    const SIGLES = new Set(["f1","nba","ldc","lol","lec","lfl","lck","msi","wrc","wec"]);
+    sujet = SIGLES.has(sp.mot) ? sp.mot.toUpperCase() : sp.mot === "bleus" || sp.mot === "bleues" ? "les " + maj(sp.mot) : "le " + sp.mot;
+  }
+  // mots libres (lieux, épreuves) cherchés dans les titres : « Val d'Isère », « Hochfilzen », « slalom »
+  const motsLibres = q.split(" ").filter(w => w.length >= 4 && !MOTS_VIDES_Q.has(w) && !(sp && sp.mot.split(" ").includes(w)) && !noms.some(x => x.n.split(" ").includes(w)));
+  const titreA = mots => e => mots.some(w => (" " + nq(e.titre) + " ").includes(" " + w));
+  let parTitre = false;
+  if(!noms.length && motsLibres.length){ const f = evts.filter(titreA(motsLibres)); if(f.length){ evts = f; parTitre = true; sujet = sujet || maj(motsLibres.join(" ")); } }
+  if(pl){ evts = evts.filter(e => (e.heure_connue === false ? fCle.format(e.date) >= fCle.format(pl[0]) && e.date < pl[1] : e.date >= (pl[3] || pl[0]) - duree(e)*6e4 && e.date < pl[1]))
+    .filter(e => !(pl[3] && e.heure_connue === false)); }
+  if(!noms.length && !sp && !parTitre && pl) evts = evts.filter(e => garder(e, prefs));   // « ce soir » : parmi tes sports
+  if(!noms.length && !sp && !pl && !parTitre)
+    return "Je n'ai pas bien compris. Je sais répondre à des questions sur le programme des 3 prochaines semaines, par exemple : « Prochain match du PSG ? », « Qu'est-ce qu'il y a ce soir ? », « Sur quelle chaîne est la F1 ? », « Le biathlon ce week-end ».";
+  const fin = new Date(donnees.fin || (Date.now() + 21*864e5));
+  const horizon = "jusqu'au " + fJour.format(fin);
+  if(!evts.length){
+    if(noms.length && !pl) return `Je ne vois aucun match de ${esc(sujet)} dans le programme (${esc(horizon)}). Ça peut être une pause dans la saison, ou un match au-delà de cette date.`;
+    if(!pl) return `Rien de prévu pour ${esc(sujet)} dans le programme (${esc(horizon)}).`;
+    return `Rien de prévu ${esc(pl[2])}${sujet ? " pour " + esc(sujet) : " parmi tes sports"}.`;
+  }
+  if(!liste && !pl){
+    const e = evts[0], encours = etat(e) === "direct";
+    const intro = encours ? (noms.length ? `${esc(sujet)} joue en ce moment :` : "En ce moment :") : `Le prochain rendez-vous${sujet ? " pour " + esc(sujet) : ""} :`;
+    const suite = evts.length > 1 ? `<br><span style="font-size:13px;color:var(--mute)">Ensuite : ${esc(evts[1].titre)}, ${esc(phraseDate(evts[1]))}.</span>` : "";
+    return intro + mini(e) + suite;
+  }
+  const max = 6, extrait = evts.slice(0, max);
+  const titre = `${evts.length} rendez-vous${pl ? " " + esc(pl[2]) : ""}${sujet ? " pour " + esc(sujet) : ""}${!noms.length && !sp && !parTitre ? " parmi tes sports" : ""} :`;
+  return titre + extrait.map(mini).join("") + (evts.length > max ? `<br><span style="font-size:13px;color:var(--mute)">… et ${evts.length - max} autres dans le programme.</span>` : "");
+}
+const IDEES = ["Prochain match de la Karmine Corp ?", "Qu'est-ce qu'il y a ce soir ?", "Le biathlon ce week-end", "Quand joue le PSG ?", "Sur quelle chaîne est la F1 ?", "Les Bleus cette semaine"];
+function bulle(html, qui){ const d = document.createElement("div"); d.className = "bulle " + qui; d.innerHTML = html; $("filAssistant").appendChild(d); d.scrollIntoView({block:"end"}); }
+function poser(texte){
+  if(!texte.trim() || !donnees) return;
+  bulle(esc(texte), "moi"); bulle(repondre(texte) || "…", "lui"); $("champAssistant").value = "";
+}
+function ouvrirAssistant(){
+  $("assistant").hidden = false; document.body.style.overflow = "hidden";
+  if(!$("filAssistant").children.length) bulle("Pose-moi une question sur le programme : le prochain match d'une équipe, ce qu'il y a ce soir, la chaîne d'un sport…", "lui");
+  $("ideesAssistant").innerHTML = IDEES.map(t => `<button type="button">${esc(t)}</button>`).join("");
+  setTimeout(() => $("champAssistant").focus(), 50);
+}
+function fermerAssistant(){ $("assistant").hidden = true; document.body.style.overflow = ""; $("bAssistant").focus(); }
+$("bAssistant").addEventListener("click", ouvrirAssistant);
+$("bFermerAssistant").addEventListener("click", fermerAssistant);
+$("assistant").addEventListener("keydown", ev => { if(ev.key === "Escape") fermerAssistant(); });
+$("formAssistant").addEventListener("submit", ev => { ev.preventDefault(); poser($("champAssistant").value); });
+$("ideesAssistant").addEventListener("click", ev => { const b = ev.target.closest("button"); if(b) poser(b.textContent); });
+$("filAssistant").addEventListener("click", ev => {
+  const a = ev.target.closest("[data-a-alerte]");
+  if(a){ basculerAlerte(a.dataset.aAlerte); const e = donnees.evenements.find(x => x.id === a.dataset.aAlerte);
+    const on = alerteActive(e); a.setAttribute("aria-pressed", on); a.textContent = on ? "🔔 Alerte activée" : "🔔 Activer l'alerte"; return; }
+  const v = ev.target.closest("[data-a-voir]");
+  if(v){ fermerAssistant(); montrer("vProgramme"); jourChoisi = v.dataset.aVoir; familleChoisie = "tout"; afficherProgramme(); scrollTo(0, 0); }
+});
+
 // appli installable : le service worker garde le dernier programme pour l'ouvrir sans réseau
 if("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
