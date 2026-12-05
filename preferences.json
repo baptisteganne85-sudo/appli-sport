@@ -47,7 +47,16 @@
     "nba": [
       "San Antonio Spurs",
       "Toronto Raptors"
-    ]
+    ],
+    "coupe_france": [
+      "Nantes",
+      "Paris Saint-Germain",
+      "Marseille"
+    ],
+    "europa": [],
+    "conference": [],
+    "euroligue": [],
+    "hand_ldc": []
   },
   "tennis": {
     "top10_atp": true,

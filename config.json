@@ -51,6 +51,73 @@
         "beIN Sports"
       ],
       "en_clair": false
+    },
+    "europa": {
+      "chaines": [
+        "Canal+"
+      ],
+      "en_clair": false,
+      "a_partir_du": {
+        "date": "2027-01-01",
+        "chaines": [
+          "beIN Sports"
+        ],
+        "en_clair": false
+      }
+    },
+    "conference": {
+      "chaines": [
+        "Canal+"
+      ],
+      "en_clair": false,
+      "a_partir_du": {
+        "date": "2027-01-01",
+        "chaines": [
+          "beIN Sports"
+        ],
+        "en_clair": false
+      }
+    },
+    "coupe_france": {
+      "chaines": [
+        "beIN Sports"
+      ],
+      "en_clair": false
+    },
+    "foot_edf": {
+      "chaines": [
+        "TF1"
+      ],
+      "en_clair": true
+    },
+    "foot_edf_femmes": {
+      "chaines": [
+        "À confirmer"
+      ],
+      "en_clair": false
+    },
+    "rugby_mondial": {
+      "chaines": [
+        "TF1"
+      ],
+      "en_clair": true
+    },
+    "motogp": {
+      "chaines": [
+        "Canal+"
+      ],
+      "en_clair": false
+    },
+    "euroligue": {
+      "chaines": [
+        "beIN Sports"
+      ],
+      "en_clair": false,
+      "clubs_francais": [
+        "Paris Basketball",
+        "LDLC ASVEL Villeurbanne",
+        "AS Monaco"
+      ]
     }
   },
   "tennis": {

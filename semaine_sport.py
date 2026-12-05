@@ -157,7 +157,12 @@ LIGUES = {"ldc": ("soccer/uefa.champions", "Ligue des champions", "mois"),
           "ligue1": ("soccer/fra.1", "Ligue 1", "mois"),
           "ligue2": ("soccer/fra.2", "Ligue 2", "mois"),
           "top14": ("rugby/270559", "Top 14", "mois"),
-          "nba": ("basketball/nba", "NBA", "jour")}
+          "nba": ("basketball/nba", "NBA", "jour"),
+          "europa": ("soccer/uefa.europa", "Ligue Europa", "mois"),
+          "conference": ("soccer/uefa.europa.conf", "Ligue Conférence", "mois"),
+          "coupe_france": ("soccer/fra.coupe_de_france", "Coupe de France", "mois")}
+# coupes d'Europe : on ne garde que les matchs des clubs francais
+SEULEMENT_CLUBS_FRANCAIS = {"europa", "conference"}
 
 
 def periodes(debut, fin, decoupage):
@@ -170,24 +175,50 @@ def periodes(debut, fin, decoupage):
     return jours
 
 
+def clubs_francais() -> set[str]:
+    t = lire_json_url(f"{ESPN}/soccer/fra.1/teams") or {}
+    noms = set()
+    for e in (t.get("sports") or [{}])[0].get("leagues", [{}])[0].get("teams", []):
+        noms.add(e["team"]["displayName"])
+    return noms
+
+
+def chaines_a_la_date(p: Programme, sport, dt):
+    """Diffuseur qui peut changer en cours de saison (config : "a_partir_du")."""
+    chaines, clair = p.diffuseur(sport)
+    chg = p.config["diffuseurs"].get(sport, {}).get("a_partir_du")
+    if chg and dt.date().isoformat() >= chg["date"]:
+        return chg["chaines"], chg.get("en_clair", clair)
+    return chaines, clair
+
+
 def football(p: Programme, debut, fin, sport):
     code, nom, decoupage = LIGUES[sport]
-    chaines, clair = p.diffuseur(sport)
     vus, equipes_vues = set(), set()
+    francais = clubs_francais() if sport in SEULEMENT_CLUBS_FRANCAIS else None
     for periode in periodes(debut, fin, decoupage):
         donnees = lire_json_url(f"{ESPN}/{code}/scoreboard?dates={periode}") or {}
         for ev in donnees.get("events", []):
             comp = (ev.get("competitions") or [{}])[0]
             eq = {c.get("homeAway"): c.get("team", {}).get("displayName", "?") for c in comp.get("competitors", [])}
-            equipes_vues.update(v for v in eq.values() if v != "?")
+            if francais is not None:
+                if not any(v in francais for v in eq.values()):
+                    continue
+                equipes_vues.update(v for v in eq.values() if v in francais)
+            else:
+                equipes_vues.update(v for v in eq.values() if v != "?")
             dt = parse_utc(ev.get("date"))
             if not dt or not (debut <= dt < fin) or ev.get("id") in vus:
                 continue
             vus.add(ev.get("id"))
             dom, ext = eq.get("home", "?"), eq.get("away", "?")
+            chaines, clair = chaines_a_la_date(p, sport, dt)
             p.ajouter(sport, nom, f"{dom} – {ext}", dt, chaines, clair,
                       equipes=[dom, ext], cle=ev.get("id"))
     # liste complete des clubs pour les filtres de la page
+    if francais is not None:
+        p.listes[sport] = sorted(equipes_vues, key=normaliser)
+        return
     try:
         t = lire_json_url(f"{ESPN}/{code}/teams") or {}
         for e in t.get("sports", [{}])[0].get("leagues", [{}])[0].get("teams", []):
@@ -287,15 +318,126 @@ def tennis(p: Programme, debut, fin):
 # Calendrier saisi a la main (Ligue 3, handball, cyclisme, basket, volley...)
 # --------------------------------------------------------------------------- #
 
+# --------------------------------------------------------------------------- #
+# Equipes de France de football et XV de France au Mondial - ESPN
+# --------------------------------------------------------------------------- #
+
+# (chemin ESPN, nom affiche, genre)
+LIGUES_BLEUS = [("soccer/uefa.nations", "Ligue des nations", "hommes"),
+                ("soccer/fifa.friendly", "Match amical", "hommes"),
+                ("soccer/uefa.euroq", "Qualifications Euro 2028", "hommes"),
+                ("soccer/fifa.worldq.uefa", "Qualifications Coupe du monde", "hommes"),
+                ("soccer/fifa.wwc", "Coupe du monde féminine", "femmes"),
+                ("soccer/fifa.friendly.w", "Match amical", "femmes")]
+
+
+def matchs_de_la_france(p: Programme, debut, fin, code, nom, sport, genre, chaines, clair):
+    vus = set()
+    for periode in mois_entre(debut, fin):
+        donnees = lire_json_url(f"{ESPN}/{code}/scoreboard?dates={periode}") or {}
+        for ev in donnees.get("events", []):
+            comp = (ev.get("competitions") or [{}])[0]
+            eq = {c.get("homeAway"): c.get("team", {}).get("displayName", "?") for c in comp.get("competitors", [])}
+            if "France" not in eq.values():
+                continue
+            dt = parse_utc(ev.get("date"))
+            if not dt or not (debut <= dt < fin) or ev.get("id") in vus:
+                continue
+            vus.add(ev.get("id"))
+            dom, ext = eq.get("home", "?"), eq.get("away", "?")
+            p.ajouter(sport, nom, f"{dom} – {ext}", dt, chaines, clair, equipes=[dom, ext],
+                      details={"genre": genre}, cle=ev.get("id"))
+
+
+def bleus_foot(p: Programme, debut, fin):
+    for code, nom, genre in LIGUES_BLEUS:
+        chaines, clair = p.diffuseur("foot_edf" if genre == "hommes" else "foot_edf_femmes")
+        try:
+            matchs_de_la_france(p, debut, fin, code, nom, "foot_edf", genre, chaines, clair)
+        except urllib.error.HTTPError:
+            pass  # competition absente d'ESPN cette saison
+
+
+def mondial_rugby(p: Programme, debut, fin):
+    chaines, clair = p.diffuseur("rugby_mondial")
+    matchs_de_la_france(p, debut, fin, "rugby/164205", "Coupe du monde de rugby 2027", "rugby", "hommes",
+                        chaines, clair)
+
+
+# --------------------------------------------------------------------------- #
+# MotoGP - api.motogp.pulselive.com (sessions avec horaires)
+# --------------------------------------------------------------------------- #
+
+SESSIONS_MOTOGP = {"Q2": "Qualifications", "SPR": "Sprint", "RAC": "Course"}
+
+
+def fuseau_iso(texte):
+    """'2026-11-29T14:00:00+0100' -> '2026-11-29T14:00:00+01:00'"""
+    return re.sub(r"([+-]\d{2})(\d{2})$", r"\1:\2", (texte or "").strip())
+
+
+def motogp(p: Programme, debut, fin):
+    chaines, clair = p.diffuseur("motogp")
+    for annee in sorted({debut.year, fin.year}):
+        for ev in lire_json_url(f"https://api.motogp.pulselive.com/motogp/v1/events?seasonYear={annee}") or []:
+            nom = (ev.get("name") or "").strip()
+            if "GRAND PRIX" not in nom.upper() or re.search(r"\bTESTS?\b", nom.upper()):
+                continue
+            gp = " ".join(m.capitalize() if m not in ("OF", "DE", "DI") else m.lower() for m in nom.split())
+            sessions = [b for b in ev.get("broadcasts") or []
+                        if (b.get("category") or {}).get("acronym") == "MGP" and b.get("shortname") in SESSIONS_MOTOGP]
+            if sessions:
+                for b in sessions:
+                    dt = parse_utc(fuseau_iso(b.get("date_start")))
+                    if dt and debut <= dt < fin:
+                        p.ajouter("motogp", "MotoGP", f"{gp} — {SESSIONS_MOTOGP[b['shortname']]}", dt,
+                                  chaines, clair, type_="course")
+            else:  # horaires pas encore publies : le jour de la course, sans heure
+                fin_gp = parse_utc(fuseau_iso(ev.get("date_end")))
+                if fin_gp and debut - timedelta(hours=24) <= fin_gp < fin:
+                    jour = fin_gp.astimezone(ZoneInfo("Europe/Paris")).replace(hour=0, minute=0, second=0, microsecond=0)
+                    p.ajouter("motogp", "MotoGP", f"{gp} — Course", jour.astimezone(timezone.utc), chaines, clair,
+                              type_="course", heure_connue=False, details={"note": "horaires à venir"})
+
+
+# --------------------------------------------------------------------------- #
+# Euroligue de basket - flux officiel (clubs francais seulement)
+# --------------------------------------------------------------------------- #
+
+def euroligue(p: Programme, debut, fin):
+    defaut, clair = p.diffuseur("euroligue")
+    francais = set(p.config["diffuseurs"].get("euroligue", {}).get("clubs_francais", []))
+    saison = debut.year if debut.month >= 8 else debut.year - 1
+    url = ("https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/"
+           f"E{saison}/games?limit=500")
+    vus = set()
+    for g in (lire_json_url(url) or {}).get("data", []):
+        dom, ext = (g.get("home") or {}).get("name", "?"), (g.get("away") or {}).get("name", "?")
+        if not ({dom, ext} & francais):
+            continue
+        vus.update({dom, ext} & francais)
+        dt = parse_utc(g.get("date"))
+        if not dt or not (debut <= dt < fin):
+            continue
+        fr = [b["name"].replace("beIN SPORTS", "beIN Sports") for b in g.get("broadcasters") or []
+              if b.get("countryCode") == "FR" and b.get("name")]
+        p.ajouter("euroligue", "Euroligue", f"{dom} – {ext}", dt, fr or defaut, clair,
+                  equipes=[dom, ext], cle=g.get("identifier"),
+                  details={"tour": (g.get("round") or {}).get("name", "")})
+    p.listes["euroligue"] = sorted(vus or francais, key=normaliser)
+
+
 def calendrier_manuel(p: Programme, debut, fin, sports_actifs):
     tz = ZoneInfo(p.config.get("fuseau_horaire", "Europe/Paris"))
-    equipes_l3 = set()
+    equipes_l3, equipes_hand = set(), set()
     with open(DOSSIER / "calendrier_manuel.csv", encoding="utf-8", newline="") as f:
         for l in csv.DictReader(f, delimiter=";"):
             sport = l["sport"].strip()
             equipes = [e for e in l["equipes"].split("|") if e]
             if sport == "ligue3":
                 equipes_l3.update(equipes)
+            if sport == "hand_ldc":
+                equipes_hand.update(e for e in equipes if e in ("Paris Saint-Germain", "Nantes"))
             if sport not in sports_actifs:
                 continue
             heure = (l.get("heure_paris") or "").strip()
@@ -307,10 +449,11 @@ def calendrier_manuel(p: Programme, debut, fin, sports_actifs):
                 continue
             p.ajouter(sport, l["competition"], l["titre"], dt,
                       [c for c in l["chaines"].split("|") if c], l["en_clair"].strip() == "1",
-                      heure_connue=bool(heure), type_="course" if sport in ("cyclisme", "natation", "athletisme") else "match",
+                      heure_connue=bool(heure), type_="match" if sport in SPORTS_A_MATCHS else "course",
                       equipes=equipes, details={"genre": l.get("genre", ""), "note": l.get("note", ""),
                                "niveau": (l.get("niveau") or "").strip()})
     p.listes["ligue3"] = sorted(equipes_l3, key=normaliser)
+    p.listes["hand_ldc"] = sorted(equipes_hand, key=normaliser)
 
 
 # --------------------------------------------------------------------------- #
@@ -326,9 +469,18 @@ SOURCES = [
     ("top14", "Top 14", lambda p, d, f: football(p, d, f, "top14")),
     ("nba", "NBA", lambda p, d, f: football(p, d, f, "nba")),
     ("tennis", "Tennis", tennis),
+    ("europa", "Ligue Europa", lambda p, d, f: football(p, d, f, "europa")),
+    ("conference", "Ligue Conférence", lambda p, d, f: football(p, d, f, "conference")),
+    ("coupe_france", "Coupe de France", lambda p, d, f: football(p, d, f, "coupe_france")),
+    ("foot_edf", "Bleus du foot", bleus_foot),
+    ("rugby", "Mondial de rugby", mondial_rugby),
+    ("motogp", "MotoGP", motogp),
+    ("euroligue", "Euroligue", euroligue),
 ]
 SPORTS_MANUELS = {"ligue3", "rugby", "handball", "cyclisme", "basket", "volley", "pingpong", "badminton",
-                  "natation", "athletisme"}
+                  "natation", "athletisme", "hand_ldc", "ski_alpin", "ski_fond", "saut", "patinage",
+                  "wrc", "endurance", "voile", "golf"}
+SPORTS_A_MATCHS = {"ligue3", "rugby", "handball", "basket", "volley", "pingpong", "badminton", "hand_ldc"}
 
 
 def main():

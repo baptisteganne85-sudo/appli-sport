@@ -7,8 +7,9 @@ from __future__ import annotations
 
 import unicodedata
 
-CLUBS = {"ldc", "ligue1", "ligue2", "ligue3", "top14", "nba"}
-EQUIPES_DE_FRANCE = {"rugby", "handball", "basket", "volley", "badminton"}
+CLUBS = {"ldc", "ligue1", "ligue2", "ligue3", "top14", "nba",
+         "europa", "conference", "coupe_france", "euroligue", "hand_ldc"}
+EQUIPES_DE_FRANCE = {"rugby", "handball", "basket", "volley", "badminton", "foot_edf"}
 # sports filtres par niveau : monde, europe, circuit (meetings, Coupe du monde), france
 PAR_NIVEAU = {"natation", "athletisme", "pingpong"}
 
