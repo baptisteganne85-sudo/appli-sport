@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-05T19:02:19.163511+00:00",
- "debut": "2026-12-05T19:01:01.693998+00:00",
- "fin": "2026-12-26T19:01:01.693998+00:00",
+ "genere_le": "2026-12-05T20:02:32.221559+00:00",
+ "debut": "2026-12-05T20:01:03.375175+00:00",
+ "fin": "2026-12-26T20:01:03.375175+00:00",
  "evenements": [
   {
    "id": "ski_fond:Trondheim — Sprint (libre):2026-12-04T23:00:00+00:00",
@@ -40,48 +40,6 @@
    "details": {
     "genre": "",
     "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
-   "id": "ligue1:401876384:2026-12-05T16:15:00+00:00",
-   "sport": "ligue1",
-   "competition": "Ligue 1",
-   "type": "match",
-   "titre": "Lille – AJ Auxerre",
-   "debut_utc": "2026-12-05T16:15:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Ligue 1+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Lille",
-    "AJ Auxerre"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "handball:France – Pologne:2026-12-05T17:00:00+00:00",
-   "sport": "handball",
-   "competition": "Euro féminin 2026",
-   "type": "match",
-   "titre": "France – Pologne",
-   "debut_utc": "2026-12-05T17:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "France",
-    "Pologne"
-   ],
-   "joueurs": [],
-   "details": {
-    "genre": "femmes",
-    "note": "tour préliminaire",
     "niveau": ""
    }
   },
@@ -6288,6 +6246,30 @@
  },
  "resultats": [
   {
+   "id": "res:ski_alpin:fis-131704:2026-12-05",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "titre": "Beaver Creek — Super-G hommes",
+   "date_utc": "2026-12-05T17:30:00+00:00",
+   "score": "",
+   "gagnant": "Raphael Haaser",
+   "lignes": [
+    "🥇 Raphael Haaser (AUT)",
+    "🥈 Marco Odermatt (SUI)",
+    "🥉 Vincent Kriechmayr (AUT)",
+    "🇫🇷 Cyprien Sarrazin : 8e",
+    "🇫🇷 Nils Allegre : 16e",
+    "🇫🇷 Matthieu Bailet : 19e",
+    "🇫🇷 Blaise Giezendanner : 28e",
+    "🇫🇷 Nils Alphand : 30e"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes"
+   }
+  },
+  {
    "id": "res:ligue1:401876384:2026-12-05",
    "sport": "ligue1",
    "competition": "Ligue 1",
@@ -8479,110 +8461,6 @@
    ],
    "joueurs": [],
    "details": {}
-  },
-  {
-   "id": "res:top14:604428:2026-11-28",
-   "sport": "top14",
-   "competition": "Top 14",
-   "titre": "Lyon – Stade Toulousain",
-   "date_utc": "2026-11-28T20:00:00+00:00",
-   "score": "35 – 22",
-   "gagnant": "Lyon",
-   "lignes": [],
-   "equipes": [
-    "Lyon",
-    "Stade Toulousain"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:ligue1:401876391:2026-11-28",
-   "sport": "ligue1",
-   "competition": "Ligue 1",
-   "titre": "Le Havre AC – Strasbourg",
-   "date_utc": "2026-11-28T19:45:00+00:00",
-   "score": "1 – 3",
-   "gagnant": "Strasbourg",
-   "lignes": [],
-   "equipes": [
-    "Le Havre AC",
-    "Strasbourg"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:ligue1:401876390:2026-11-28",
-   "sport": "ligue1",
-   "competition": "Ligue 1",
-   "titre": "Le Mans – Lille",
-   "date_utc": "2026-11-28T19:45:00+00:00",
-   "score": "2 – 1",
-   "gagnant": "Le Mans",
-   "lignes": [],
-   "equipes": [
-    "Le Mans",
-    "Lille"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:ligue1:401876388:2026-11-28",
-   "sport": "ligue1",
-   "competition": "Ligue 1",
-   "titre": "Nice – Troyes",
-   "date_utc": "2026-11-28T19:45:00+00:00",
-   "score": "4 – 1",
-   "gagnant": "Nice",
-   "lignes": [],
-   "equipes": [
-    "Nice",
-    "Troyes"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:ligue1:401876387:2026-11-28",
-   "sport": "ligue1",
-   "competition": "Ligue 1",
-   "titre": "Paris Saint-Germain – Lorient",
-   "date_utc": "2026-11-28T19:45:00+00:00",
-   "score": "2 – 0",
-   "gagnant": "Paris Saint-Germain",
-   "lignes": [],
-   "equipes": [
-    "Paris Saint-Germain",
-    "Lorient"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:ski_alpin:fis-131697:2026-11-28",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "titre": "Copper Mountain, CO — Super-G hommes",
-   "date_utc": "2026-11-28T19:30:00+00:00",
-   "score": "",
-   "gagnant": "Jan Zabystran",
-   "lignes": [
-    "🥇 Jan Zabystran (CZE)",
-    "🥈 Marco Schwarz (AUT)",
-    "🥉 Mattia Casse (ITA)",
-    "🇫🇷 Cyprien Sarrazin : 12e",
-    "🇫🇷 Nils Allegre : 16e",
-    "🇫🇷 Matthieu Bailet : 22e",
-    "🇫🇷 Alban Elezi Cannaferina : 30e",
-    "🇫🇷 Sam Alphand : 43e"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "hommes"
-   }
   }
  ],
  "preferences": {
