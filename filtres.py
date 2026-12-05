@@ -8,9 +8,9 @@ from __future__ import annotations
 import unicodedata
 
 CLUBS = {"ldc", "ligue1", "ligue2", "ligue3", "top14", "nba"}
-EQUIPES_DE_FRANCE = {"rugby", "handball", "basket", "volley", "pingpong", "badminton"}
+EQUIPES_DE_FRANCE = {"rugby", "handball", "basket", "volley", "badminton"}
 # sports filtres par niveau : monde, europe, circuit (meetings, Coupe du monde), france
-PAR_NIVEAU = {"natation", "athletisme"}
+PAR_NIVEAU = {"natation", "athletisme", "pingpong"}
 
 
 def norm(t: str) -> str:

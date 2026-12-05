@@ -55,7 +55,7 @@ def nettoyer(recu: dict, actuel: dict) -> dict:
                 p.setdefault("equipes_de_france", {})[k] = e[k]
     n = recu.get("niveaux")
     if isinstance(n, dict):
-        for sp in ("natation", "athletisme"):
+        for sp in ("natation", "athletisme", "pingpong"):
             if isinstance(n.get(sp), dict):
                 for k in ("monde", "europe", "circuit", "france"):
                     if isinstance(n[sp].get(k), bool):
