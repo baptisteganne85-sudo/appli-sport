@@ -747,7 +747,7 @@ function repondre(question){
   const titreA = mots => e => mots.some(w => (" " + nq(e.titre) + " ").includes(" " + w));
   let parTitre = false;
   if(!noms.length && motsLibres.length){ const f = evts.filter(titreA(motsLibres)); if(f.length){ evts = f; parTitre = true; sujet = sujet || maj(motsLibres.join(" ")); } }
-  if(pl){ evts = evts.filter(e => (e.heure_connue === false ? fCle.format(e.date) >= fCle.format(pl[0]) && e.date < pl[1] : e.date >= (pl[3] || pl[0]) - duree(e)*6e4 && e.date < pl[1]))
+  if(pl){ evts = evts.filter(e => (e.heure_connue === false ? fCle.format(e.date) >= fCle.format(pl[0]) && e.date < pl[1] : (pl[3] ? e.date >= pl[3] - 30*6e4 : e.date >= pl[0] - duree(e)*6e4) && e.date < pl[1]))
     .filter(e => !(pl[3] && e.heure_connue === false)); }
   if(!noms.length && !sp && !parTitre && pl) evts = evts.filter(e => garder(e, prefs));   // « ce soir » : parmi tes sports
   if(!noms.length && !sp && !pl && !parTitre)
