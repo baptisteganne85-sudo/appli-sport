@@ -1,27 +1,8 @@
 {
- "genere_le": "2026-12-05T11:01:09.911301+00:00",
- "debut": "2026-12-05T11:01:06.411462+00:00",
- "fin": "2026-12-26T11:01:06.411462+00:00",
+ "genere_le": "2026-12-05T11:17:55.901547+00:00",
+ "debut": "2026-12-05T11:17:49.951816+00:00",
+ "fin": "2026-12-26T11:17:49.951816+00:00",
  "evenements": [
-  {
-   "id": "biathlon:Hochfilzen — Poursuite Femmes 10 km:2026-12-05T11:15:00+00:00",
-   "sport": "biathlon",
-   "competition": "Coupe du monde de biathlon",
-   "type": "course",
-   "titre": "Hochfilzen — Poursuite Femmes 10 km",
-   "debut_utc": "2026-12-05T11:15:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "La Chaîne L'Équipe",
-    "Eurosport"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "femmes"
-   }
-  },
   {
    "id": "ligue2:401876678:2026-12-05T13:00:00+00:00",
    "sport": "ligue2",
@@ -717,6 +698,26 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "pingpong:Hong Kong — WTT Finals (début):2026-12-07T23:00:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals",
+   "type": "match",
+   "titre": "Hong Kong — WTT Finals (début)",
+   "debut_utc": "2026-12-07T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "Kai Tak Arena · 16 meilleurs mondiaux",
+    "niveau": "circuit"
+   }
   },
   {
    "id": "nba:401937103:2026-12-08T00:00:00+00:00",
@@ -1827,6 +1828,26 @@
     "genre": "",
     "note": "en ligne, gratuit",
     "niveau": "europe"
+   }
+  },
+  {
+   "id": "pingpong:Hong Kong — WTT Finals (finales):2026-12-12T23:00:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals",
+   "type": "match",
+   "titre": "Hong Kong — WTT Finals (finales)",
+   "debut_utc": "2026-12-12T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "Kai Tak Arena · 16 meilleurs mondiaux",
+    "niveau": "circuit"
    }
   },
   {
