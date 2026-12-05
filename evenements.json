@@ -1,26 +1,8 @@
 {
- "genere_le": "2026-12-05T13:17:39.117534+00:00",
- "debut": "2026-12-05T13:17:02.207651+00:00",
- "fin": "2026-12-26T13:17:02.207651+00:00",
+ "genere_le": "2026-12-05T13:33:38.271354+00:00",
+ "debut": "2026-12-05T13:33:14.324815+00:00",
+ "fin": "2026-12-26T13:33:14.324815+00:00",
  "evenements": [
-  {
-   "id": "f1:Abu Dhabi Grand Prix — Essais libres 3:2026-12-05T10:30:00+00:00",
-   "sport": "f1",
-   "competition": "Formule 1",
-   "type": "match",
-   "titre": "Abu Dhabi Grand Prix — Essais libres 3",
-   "debut_utc": "2026-12-05T10:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Canal+"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "circuit": "Yas Marina Circuit"
-   }
-  },
   {
    "id": "natation:wa-01-Final:2026-12-05T11:04:54+00:00",
    "sport": "natation",
@@ -40,6 +22,8 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [],
+    "engages": [],
     "session": "Finales",
     "jour": 5,
     "lieu": "Pékin",
@@ -67,6 +51,11 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [
+     "Maxime Grousset"
+    ],
+    "probables": [],
+    "engages": [
+     "Clement Secchi",
      "Maxime Grousset"
     ],
     "session": "Finales",
@@ -113,6 +102,8 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [],
+    "engages": [],
     "session": "Finales",
     "jour": 5,
     "lieu": "Pékin",
@@ -138,6 +129,8 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [],
+    "engages": [],
     "session": "Finales",
     "jour": 5,
     "lieu": "Pékin",
@@ -163,6 +156,8 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [],
+    "engages": [],
     "session": "Finales",
     "jour": 5,
     "lieu": "Pékin",
@@ -188,6 +183,8 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [],
+    "engages": [],
     "session": "Finales",
     "jour": 5,
     "lieu": "Pékin",
@@ -199,7 +196,7 @@
    "sport": "ski_fond",
    "competition": "Coupe du monde de ski de fond",
    "type": "course",
-   "titre": "Trondheim — 1.4km sprint libre femmes",
+   "titre": "Trondheim — Sprint libre (1,4 km) femmes",
    "debut_utc": "2026-12-05T11:45:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -210,7 +207,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 75
    }
   },
   {
@@ -218,7 +216,7 @@
    "sport": "saut",
    "competition": "Coupe du monde de saut à ski",
    "type": "course",
-   "titre": "Wisla — Grand tremplin femmes",
+   "titre": "Wisła — Grand tremplin femmes",
    "debut_utc": "2026-12-05T11:45:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -229,7 +227,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 110
    }
   },
   {
@@ -253,6 +252,11 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [
+     "Beryl Gastaldello"
+    ],
+    "probables": [],
+    "engages": [
+     "Analia Pigree",
      "Beryl Gastaldello"
     ],
     "session": "Finales",
@@ -280,6 +284,11 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [],
+    "engages": [
+     "Analia Pigree",
+     "Beryl Gastaldello"
+    ],
     "session": "Finales",
     "jour": 5,
     "lieu": "Pékin",
@@ -305,6 +314,10 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [],
+    "engages": [
+     "Maxime Grousset"
+    ],
     "session": "Finales",
     "jour": 5,
     "lieu": "Pékin",
@@ -330,6 +343,10 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [],
+    "engages": [
+     "Maxime Grousset"
+    ],
     "session": "Finales",
     "jour": 5,
     "lieu": "Pékin",
@@ -355,6 +372,8 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [],
+    "engages": [],
     "session": "Finales",
     "jour": 5,
     "lieu": "Pékin",
@@ -384,6 +403,11 @@
     "athletes": [
      "Leon Marchand"
     ],
+    "probables": [],
+    "engages": [
+     "Emilien Mattenet",
+     "Leon Marchand"
+    ],
     "session": "Finales",
     "jour": 5,
     "lieu": "Pékin",
@@ -395,7 +419,7 @@
    "sport": "ski_fond",
    "competition": "Coupe du monde de ski de fond",
    "type": "course",
-   "titre": "Trondheim — 1.4km sprint libre hommes",
+   "titre": "Trondheim — Sprint libre (1,4 km) hommes",
    "debut_utc": "2026-12-05T12:33:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -406,7 +430,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 75
    }
   },
   {
@@ -430,6 +455,11 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [
+     "David Aubry"
+    ],
+    "probables": [],
+    "engages": [
+     "Damien Joly",
      "David Aubry"
     ],
     "session": "Finales",
@@ -478,6 +508,10 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [
+     "France (relais)"
+    ],
+    "probables": [],
+    "engages": [
      "France (relais)"
     ],
     "session": "Finales",
@@ -570,7 +604,7 @@
    "sport": "saut",
    "competition": "Coupe du monde de saut à ski",
    "type": "course",
-   "titre": "Wisla — Grand tremplin hommes",
+   "titre": "Wisła — Grand tremplin hommes",
    "debut_utc": "2026-12-05T15:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -581,7 +615,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 110
    }
   },
   {
@@ -676,7 +711,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "1re manche 17:00 · 2e manche 20:00 · diffuseur à confirmer"
+    "note": "1re manche 17:00 · 2e manche 20:00 · diffuseur à confirmer",
+    "duree": 240
    }
   },
   {
@@ -737,7 +773,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 60
    }
   },
   {
@@ -859,7 +896,7 @@
    "sport": "foot_edf",
    "competition": "Match amical",
    "type": "match",
-   "titre": "France – Morocco",
+   "titre": "France – Maroc",
    "debut_utc": "2026-12-05T20:10:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -868,7 +905,7 @@
    "en_clair": true,
    "equipes": [
     "France",
-    "Morocco"
+    "Maroc"
    ],
    "joueurs": [],
    "details": {
@@ -916,6 +953,11 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [
+     "Maxime Grousset",
+     "Roman Fuchs"
+    ],
+    "probables": [],
+    "engages": [
      "Maxime Grousset",
      "Roman Fuchs"
     ],
@@ -969,6 +1011,11 @@
      "Jeanne Lechevalier",
      "Pauline Mahieu"
     ],
+    "probables": [],
+    "engages": [
+     "Jeanne Lechevalier",
+     "Pauline Mahieu"
+    ],
     "session": "Séries",
     "jour": 6,
     "lieu": "Pékin",
@@ -997,6 +1044,11 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [
+     "Mewen Tomac",
+     "Yohann Ndoye-Brouard"
+    ],
+    "probables": [],
+    "engages": [
      "Mewen Tomac",
      "Yohann Ndoye-Brouard"
     ],
@@ -1029,6 +1081,10 @@
     "athletes": [
      "France (relais)"
     ],
+    "probables": [],
+    "engages": [
+     "France (relais)"
+    ],
     "session": "Séries",
     "jour": 6,
     "lieu": "Pékin",
@@ -1040,7 +1096,7 @@
    "sport": "ski_fond",
    "competition": "Coupe du monde de ski de fond",
    "type": "course",
-   "titre": "Trondheim — 20km skiathlon classique/libre hommes",
+   "titre": "Trondheim — Skiathlon classique/libre (20 km) hommes",
    "debut_utc": "2026-12-06T09:30:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -1051,7 +1107,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 75
    }
   },
   {
@@ -1067,16 +1124,25 @@
     "France 4"
    ],
    "en_clair": true,
-   "equipes": [],
+   "equipes": [
+    "Beryl Gastaldello"
+   ],
    "joueurs": [],
    "details": {
     "niveau": "monde",
     "detail": true,
-    "athletes": [],
+    "athletes": [
+     "Beryl Gastaldello"
+    ],
+    "probables": [],
+    "engages": [
+     "Analia Pigree",
+     "Beryl Gastaldello"
+    ],
     "session": "Finales",
     "jour": 6,
     "lieu": "Pékin",
-    "note": ""
+    "note": "🇫🇷 Beryl Gastaldello"
    }
   },
   {
@@ -1098,6 +1164,10 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [],
+    "engages": [
+     "Maxime Grousset"
+    ],
     "session": "Finales",
     "jour": 6,
     "lieu": "Pékin",
@@ -1123,6 +1193,8 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [],
+    "engages": [],
     "session": "Finales",
     "jour": 6,
     "lieu": "Pékin",
@@ -1148,6 +1220,8 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [],
+    "engages": [],
     "session": "Finales",
     "jour": 6,
     "lieu": "Pékin",
@@ -1186,16 +1260,27 @@
     "France 4"
    ],
    "en_clair": true,
-   "equipes": [],
+   "equipes": [
+    "Jeanne Lechevalier",
+    "Pauline Mahieu"
+   ],
    "joueurs": [],
    "details": {
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [
+     "Jeanne Lechevalier",
+     "Pauline Mahieu"
+    ],
+    "engages": [
+     "Jeanne Lechevalier",
+     "Pauline Mahieu"
+    ],
     "session": "Finales",
     "jour": 6,
     "lieu": "Pékin",
-    "note": ""
+    "note": "🇫🇷 si qualifié : Jeanne Lechevalier, Pauline Mahieu"
    }
   },
   {
@@ -1211,16 +1296,27 @@
     "France 4"
    ],
    "en_clair": true,
-   "equipes": [],
+   "equipes": [
+    "Mewen Tomac",
+    "Yohann Ndoye-Brouard"
+   ],
    "joueurs": [],
    "details": {
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [
+     "Mewen Tomac",
+     "Yohann Ndoye-Brouard"
+    ],
+    "engages": [
+     "Mewen Tomac",
+     "Yohann Ndoye-Brouard"
+    ],
     "session": "Finales",
     "jour": 6,
     "lieu": "Pékin",
-    "note": ""
+    "note": "🇫🇷 si qualifié : Mewen Tomac, Yohann Ndoye-Brouard"
    }
   },
   {
@@ -1242,6 +1338,8 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [],
+    "engages": [],
     "session": "Finales",
     "jour": 6,
     "lieu": "Pékin",
@@ -1261,16 +1359,27 @@
     "France 4"
    ],
    "en_clair": true,
-   "equipes": [],
+   "equipes": [
+    "Maxime Grousset",
+    "Roman Fuchs"
+   ],
    "joueurs": [],
    "details": {
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [
+     "Maxime Grousset",
+     "Roman Fuchs"
+    ],
+    "engages": [
+     "Maxime Grousset",
+     "Roman Fuchs"
+    ],
     "session": "Finales",
     "jour": 6,
     "lieu": "Pékin",
-    "note": ""
+    "note": "🇫🇷 si qualifié : Maxime Grousset, Roman Fuchs"
    }
   },
   {
@@ -1292,6 +1401,8 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [],
+    "engages": [],
     "session": "Finales",
     "jour": 6,
     "lieu": "Pékin",
@@ -1303,7 +1414,7 @@
    "sport": "ski_fond",
    "competition": "Coupe du monde de ski de fond",
    "type": "course",
-   "titre": "Trondheim — 20km skiathlon classique/libre femmes",
+   "titre": "Trondheim — Skiathlon classique/libre (20 km) femmes",
    "debut_utc": "2026-12-06T11:30:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -1314,7 +1425,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 75
    }
   },
   {
@@ -1330,16 +1442,24 @@
     "France 4"
    ],
    "en_clair": true,
-   "equipes": [],
+   "equipes": [
+    "France (relais)"
+   ],
    "joueurs": [],
    "details": {
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "probables": [
+     "France (relais)"
+    ],
+    "engages": [
+     "France (relais)"
+    ],
     "session": "Finales",
     "jour": 6,
     "lieu": "Pékin",
-    "note": ""
+    "note": "🇫🇷 si qualifié : France (relais)"
    }
   },
   {
@@ -1403,7 +1523,7 @@
    "sport": "saut",
    "competition": "Coupe du monde de saut à ski",
    "type": "course",
-   "titre": "Wisla — Grand tremplin hommes",
+   "titre": "Wisła — Grand tremplin hommes",
    "debut_utc": "2026-12-06T14:40:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -1414,7 +1534,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 110
    }
   },
   {
@@ -1433,7 +1554,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "1re manche 16:30 · 2e manche 19:30 · diffuseur à confirmer"
+    "note": "1re manche 16:30 · 2e manche 19:30 · diffuseur à confirmer",
+    "duree": 240
    }
   },
   {
@@ -1471,7 +1593,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "1re manche 18:00 · 2e manche 21:00 · diffuseur à confirmer"
+    "note": "1re manche 18:00 · 2e manche 21:00 · diffuseur à confirmer",
+    "duree": 240
    }
   },
   {
@@ -2561,7 +2684,7 @@
    "sport": "ski_fond",
    "competition": "Coupe du monde de ski de fond",
    "type": "course",
-   "titre": "Davos — 1.4km team sprint libre hommes",
+   "titre": "Davos — Team sprint libre (1,4 km) hommes",
    "debut_utc": "2026-12-11T17:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -2572,7 +2695,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 75
    }
   },
   {
@@ -2580,7 +2704,7 @@
    "sport": "ski_fond",
    "competition": "Coupe du monde de ski de fond",
    "type": "course",
-   "titre": "Davos — 1.4km team sprint libre femmes",
+   "titre": "Davos — Team sprint libre (1,4 km) femmes",
    "debut_utc": "2026-12-11T17:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -2591,7 +2715,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 75
    }
   },
   {
@@ -2610,7 +2735,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 60
    }
   },
   {
@@ -2772,7 +2898,7 @@
    "sport": "ski_alpin",
    "competition": "Coupe du monde de ski alpin",
    "type": "course",
-   "titre": "Val d'Isere — Géant hommes",
+   "titre": "Val d'Isère — Géant hommes",
    "debut_utc": "2026-12-12T09:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -2783,7 +2909,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "1re manche 10:00 · 2e manche 13:00 · diffuseur à confirmer"
+    "note": "1re manche 10:00 · 2e manche 13:00 · diffuseur à confirmer",
+    "duree": 240
    }
   },
   {
@@ -2890,7 +3017,7 @@
    "sport": "ski_fond",
    "competition": "Coupe du monde de ski de fond",
    "type": "course",
-   "titre": "Davos — 1.2km sprint libre hommes",
+   "titre": "Davos — Sprint libre (1,2 km) hommes",
    "debut_utc": "2026-12-12T16:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -2901,7 +3028,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 75
    }
   },
   {
@@ -2909,7 +3037,7 @@
    "sport": "ski_fond",
    "competition": "Coupe du monde de ski de fond",
    "type": "course",
-   "titre": "Davos — 1.2km sprint libre femmes",
+   "titre": "Davos — Sprint libre (1,2 km) femmes",
    "debut_utc": "2026-12-12T16:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -2920,7 +3048,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 75
    }
   },
   {
@@ -2958,7 +3087,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 60
    }
   },
   {
@@ -3273,7 +3403,7 @@
    "sport": "ski_alpin",
    "competition": "Coupe du monde de ski alpin",
    "type": "course",
-   "titre": "Val d'Isere — Slalom hommes",
+   "titre": "Val d'Isère — Slalom hommes",
    "debut_utc": "2026-12-13T09:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -3284,7 +3414,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "1re manche 10:00 · 2e manche 13:00 · diffuseur à confirmer"
+    "note": "1re manche 10:00 · 2e manche 13:00 · diffuseur à confirmer",
+    "duree": 240
    }
   },
   {
@@ -3292,7 +3423,7 @@
    "sport": "ski_fond",
    "competition": "Coupe du monde de ski de fond",
    "type": "course",
-   "titre": "Davos — 5km Heat mass start libre hommes",
+   "titre": "Davos — Heat mass start libre (5 km) hommes",
    "debut_utc": "2026-12-13T10:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -3303,7 +3434,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 75
    }
   },
   {
@@ -3330,7 +3462,7 @@
    "sport": "ski_fond",
    "competition": "Coupe du monde de ski de fond",
    "type": "course",
-   "titre": "Davos — 5km Heat mass start libre femmes",
+   "titre": "Davos — Heat mass start libre (5 km) femmes",
    "debut_utc": "2026-12-13T13:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -3341,7 +3473,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 75
    }
   },
   {
@@ -3417,7 +3550,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 60
    }
   },
   {
@@ -4210,7 +4344,7 @@
    "sport": "ski_alpin",
    "competition": "Coupe du monde de ski alpin",
    "type": "course",
-   "titre": "St. Moritz — Super-G femmes",
+   "titre": "Saint-Moritz — Super-G femmes",
    "debut_utc": "2026-12-18T09:30:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -4221,7 +4355,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 60
    }
   },
   {
@@ -4240,7 +4375,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 60
    }
   },
   {
@@ -4650,7 +4786,7 @@
    "sport": "ski_alpin",
    "competition": "Coupe du monde de ski alpin",
    "type": "course",
-   "titre": "St. Moritz — Super-G femmes",
+   "titre": "Saint-Moritz — Super-G femmes",
    "debut_utc": "2026-12-19T09:30:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -4661,7 +4797,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 60
    }
   },
   {
@@ -4680,7 +4817,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "diffuseur à confirmer"
+    "note": "diffuseur à confirmer",
+    "duree": 60
    }
   },
   {
@@ -5164,7 +5302,7 @@
    "sport": "ski_alpin",
    "competition": "Coupe du monde de ski alpin",
    "type": "course",
-   "titre": "St. Moritz — Géant femmes",
+   "titre": "Saint-Moritz — Géant femmes",
    "debut_utc": "2026-12-20T08:30:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -5175,7 +5313,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "1re manche 09:30 · 2e manche 12:30 · diffuseur à confirmer"
+    "note": "1re manche 09:30 · 2e manche 12:30 · diffuseur à confirmer",
+    "duree": 240
    }
   },
   {
@@ -5194,7 +5333,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "1re manche 10:30 · 2e manche 13:30 · diffuseur à confirmer"
+    "note": "1re manche 10:30 · 2e manche 13:30 · diffuseur à confirmer",
+    "duree": 240
    }
   },
   {
@@ -5631,7 +5771,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "1re manche 17:45 · 2e manche 21:00 · diffuseur à confirmer"
+    "note": "1re manche 17:45 · 2e manche 21:00 · diffuseur à confirmer",
+    "duree": 255
    }
   },
   {
@@ -5840,7 +5981,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "1re manche 17:45 · 2e manche 20:45 · diffuseur à confirmer"
+    "note": "1re manche 17:45 · 2e manche 20:45 · diffuseur à confirmer",
+    "duree": 240
    }
   },
   {
@@ -5937,7 +6079,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "1re manche 17:45 · 2e manche 21:00 · diffuseur à confirmer"
+    "note": "1re manche 17:45 · 2e manche 21:00 · diffuseur à confirmer",
+    "duree": 255
    }
   },
   {
