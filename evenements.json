@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-05T22:02:25.614531+00:00",
- "debut": "2026-12-05T22:01:01.410127+00:00",
- "fin": "2026-12-26T22:01:01.410127+00:00",
+ "genere_le": "2026-12-05T23:02:24.944442+00:00",
+ "debut": "2026-12-05T23:01:03.446529+00:00",
+ "fin": "2026-12-26T23:01:03.446529+00:00",
  "evenements": [
   {
    "id": "ski_fond:Trondheim — Sprint (libre):2026-12-04T23:00:00+00:00",
@@ -42,120 +42,6 @@
     "note": "diffuseur à confirmer",
     "niveau": ""
    }
-  },
-  {
-   "id": "ligue1:401876382:2026-12-05T19:45:00+00:00",
-   "sport": "ligue1",
-   "competition": "Ligue 1",
-   "type": "match",
-   "titre": "AS Monaco – Angers",
-   "debut_utc": "2026-12-05T19:45:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Ligue 1+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "AS Monaco",
-    "Angers"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "ligue1:401876385:2026-12-05T19:45:00+00:00",
-   "sport": "ligue1",
-   "competition": "Ligue 1",
-   "type": "match",
-   "titre": "Lens – Le Havre AC",
-   "debut_utc": "2026-12-05T19:45:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Ligue 1+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Lens",
-    "Le Havre AC"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "ligue1:401876381:2026-12-05T19:45:00+00:00",
-   "sport": "ligue1",
-   "competition": "Ligue 1",
-   "type": "match",
-   "titre": "Paris FC – Le Mans",
-   "debut_utc": "2026-12-05T19:45:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Ligue 1+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Paris FC",
-    "Le Mans"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "ligue1:401876379:2026-12-05T19:45:00+00:00",
-   "sport": "ligue1",
-   "competition": "Ligue 1",
-   "type": "match",
-   "titre": "Strasbourg – Lorient",
-   "debut_utc": "2026-12-05T19:45:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Ligue 1+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Strasbourg",
-    "Lorient"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "ligue2:401876674:2026-12-05T19:45:00+00:00",
-   "sport": "ligue2",
-   "competition": "Ligue 2",
-   "type": "match",
-   "titre": "Saint-Étienne – AS Nancy Lorraine",
-   "debut_utc": "2026-12-05T19:45:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Saint-Étienne",
-    "AS Nancy Lorraine"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "top14:604435:2026-12-05T20:00:00+00:00",
-   "sport": "top14",
-   "competition": "Top 14",
-   "type": "match",
-   "titre": "Pau – Stade Francais Paris",
-   "debut_utc": "2026-12-05T20:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Canal+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Pau",
-    "Stade Francais Paris"
-   ],
-   "joueurs": [],
-   "details": {}
   },
   {
    "id": "foot_edf:401930475:2026-12-05T20:10:00+00:00",
@@ -355,6 +241,26 @@
     "jour": 6,
     "lieu": "Pékin",
     "note": "🇫🇷 France (relais)"
+   }
+  },
+  {
+   "id": "ski_fond:fis-63003-2026-12-06T10:30:00+01:00-hommes:2026-12-06T09:30:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Trondheim — Skiathlon classique/libre (20 km) hommes",
+   "debut_utc": "2026-12-06T09:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "diffuseur à confirmer",
+    "duree": 75
    }
   },
   {
@@ -673,6 +579,26 @@
     "jour": 6,
     "lieu": "Pékin",
     "note": ""
+   }
+  },
+  {
+   "id": "ski_fond:fis-63003-2026-12-06T12:30:00+01:00-femmes:2026-12-06T11:30:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Trondheim — Skiathlon classique/libre (20 km) femmes",
+   "debut_utc": "2026-12-06T11:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "diffuseur à confirmer",
+    "duree": 75
    }
   },
   {
@@ -5806,6 +5732,25 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "nba:401910190:2026-12-26T23:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Brooklyn Nets – New Orleans Pelicans",
+   "debut_utc": "2026-12-26T23:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Brooklyn Nets",
+    "New Orleans Pelicans"
+   ],
+   "joueurs": [],
+   "details": {}
   }
  ],
  "listes": {
@@ -6263,6 +6208,24 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:foot_edf:401930475:2026-12-05",
+   "sport": "foot_edf",
+   "competition": "Match amical",
+   "titre": "France – Maroc",
+   "date_utc": "2026-12-05T20:10:00+00:00",
+   "score": "4 – 0",
+   "gagnant": "France",
+   "lignes": [],
+   "equipes": [
+    "France",
+    "Maroc"
+   ],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes"
+   }
+  },
   {
    "id": "res:top14:604435:2026-12-05",
    "sport": "top14",
@@ -8540,22 +8503,6 @@
    "equipes": [
     "Milwaukee Bucks",
     "Oklahoma City Thunder"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:nba:401910047:2026-11-28",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Charlotte Hornets – Brooklyn Nets",
-   "date_utc": "2026-11-28T23:00:00+00:00",
-   "score": "116 – 118",
-   "gagnant": "Brooklyn Nets",
-   "lignes": [],
-   "equipes": [
-    "Charlotte Hornets",
-    "Brooklyn Nets"
    ],
    "joueurs": [],
    "details": {}
