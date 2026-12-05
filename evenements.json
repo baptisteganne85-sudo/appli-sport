@@ -1,8 +1,48 @@
 {
- "genere_le": "2026-12-05T11:17:55.901547+00:00",
- "debut": "2026-12-05T11:17:49.951816+00:00",
- "fin": "2026-12-26T11:17:49.951816+00:00",
+ "genere_le": "2026-12-05T11:31:36.680253+00:00",
+ "debut": "2026-12-05T11:31:26.862735+00:00",
+ "fin": "2026-12-26T11:31:26.862735+00:00",
  "evenements": [
+  {
+   "id": "ski_fond:Trondheim — Sprint (libre):2026-12-04T23:00:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Trondheim — Sprint (libre)",
+   "debut_utc": "2026-12-04T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
+   "id": "saut:Wisła — Concours individuel:2026-12-04T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Wisła — Concours individuel",
+   "debut_utc": "2026-12-04T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
   {
    "id": "ligue2:401876678:2026-12-05T13:00:00+00:00",
    "sport": "ligue2",
@@ -332,6 +372,67 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "foot_edf:401930475:2026-12-05T20:10:00+00:00",
+   "sport": "foot_edf",
+   "competition": "Match amical",
+   "type": "match",
+   "titre": "France – Morocco",
+   "debut_utc": "2026-12-05T20:10:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "À confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "France",
+    "Morocco"
+   ],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes"
+   }
+  },
+  {
+   "id": "ski_fond:Trondheim — Skiathlon 20 km:2026-12-05T23:00:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Trondheim — Skiathlon 20 km",
+   "debut_utc": "2026-12-05T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
+   "id": "saut:Wisła — Concours individuel:2026-12-05T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Wisła — Concours individuel",
+   "debut_utc": "2026-12-05T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
   },
   {
    "id": "nba:401909452:2026-12-06T00:30:00+00:00",
@@ -1199,6 +1300,26 @@
    "details": {}
   },
   {
+   "id": "patinage:Chongqing — Finale du Grand Prix (début):2026-12-09T23:00:00+00:00",
+   "sport": "patinage",
+   "competition": "Finale du Grand Prix",
+   "type": "course",
+   "titre": "Chongqing — Finale du Grand Prix (début)",
+   "debut_utc": "2026-12-09T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "À confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "",
+    "niveau": ""
+   }
+  },
+  {
    "id": "biathlon:Le Grand-Bornand — Sprint Femmes 7,5 km:2026-12-10T13:15:00+00:00",
    "sport": "biathlon",
    "competition": "Coupe du monde de biathlon",
@@ -1215,6 +1336,187 @@
    "joueurs": [],
    "details": {
     "genre": "femmes"
+   }
+  },
+  {
+   "id": "europa:401915495:2026-12-10T17:45:00+00:00",
+   "sport": "europa",
+   "competition": "Ligue Europa",
+   "type": "match",
+   "titre": "Marseille – Celta Vigo",
+   "debut_utc": "2026-12-10T17:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Marseille",
+    "Celta Vigo"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "europa:401915497:2026-12-10T17:45:00+00:00",
+   "sport": "europa",
+   "competition": "Ligue Europa",
+   "type": "match",
+   "titre": "Stade Rennais – Dinamo Zagreb",
+   "debut_utc": "2026-12-10T17:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Stade Rennais",
+    "Dinamo Zagreb"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "euroligue:E2026_151:2026-12-10T18:45:00+00:00",
+   "sport": "euroligue",
+   "competition": "Euroligue",
+   "type": "match",
+   "titre": "Hapoel IBI Tel Aviv – LDLC ASVEL Villeurbanne",
+   "debut_utc": "2026-12-10T18:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Hapoel IBI Tel Aviv",
+    "LDLC ASVEL Villeurbanne"
+   ],
+   "joueurs": [],
+   "details": {
+    "tour": "Round 16"
+   }
+  },
+  {
+   "id": "euroligue:E2026_154:2026-12-10T19:45:00+00:00",
+   "sport": "euroligue",
+   "competition": "Euroligue",
+   "type": "match",
+   "titre": "Paris Basketball – Real Madrid",
+   "debut_utc": "2026-12-10T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Paris Basketball",
+    "Real Madrid"
+   ],
+   "joueurs": [],
+   "details": {
+    "tour": "Round 16"
+   }
+  },
+  {
+   "id": "hand_ldc:Paris Saint-Germain – Veszprém:2026-12-10T19:45:00+00:00",
+   "sport": "hand_ldc",
+   "competition": "Ligue des champions de handball",
+   "type": "match",
+   "titre": "Paris Saint-Germain – Veszprém",
+   "debut_utc": "2026-12-10T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "À confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Paris Saint-Germain",
+    "Veszprém"
+   ],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "tour principal",
+    "niveau": ""
+   }
+  },
+  {
+   "id": "europa:401915485:2026-12-10T20:00:00+00:00",
+   "sport": "europa",
+   "competition": "Ligue Europa",
+   "type": "match",
+   "titre": "Lyon – Union St.-Gilloise",
+   "debut_utc": "2026-12-10T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Lyon",
+    "Union St.-Gilloise"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "conference:401915732:2026-12-10T20:00:00+00:00",
+   "sport": "conference",
+   "competition": "Ligue Conférence",
+   "type": "match",
+   "titre": "Brighton & Hove Albion – AS Monaco",
+   "debut_utc": "2026-12-10T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Brighton & Hove Albion",
+    "AS Monaco"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ski_alpin:Beaver Creek — Descente femmes:2026-12-10T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Beaver Creek — Descente femmes",
+   "debut_utc": "2026-12-10T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
+   "id": "ski_fond:Davos — 5 km mass start (libre):2026-12-10T23:00:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Davos — 5 km mass start (libre)",
+   "debut_utc": "2026-12-10T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
    }
   },
   {
@@ -1560,6 +1862,106 @@
    "details": {}
   },
   {
+   "id": "ski_alpin:Val d'Isère — Géant hommes:2026-12-11T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Val d'Isère — Géant hommes",
+   "debut_utc": "2026-12-11T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
+   "id": "ski_alpin:Beaver Creek — Descente femmes:2026-12-11T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Beaver Creek — Descente femmes",
+   "debut_utc": "2026-12-11T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
+   "id": "ski_fond:Davos — Sprint (libre):2026-12-11T23:00:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Davos — Sprint (libre)",
+   "debut_utc": "2026-12-11T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
+   "id": "saut:Titisee-Neustadt — Concours individuel:2026-12-11T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Titisee-Neustadt — Concours individuel",
+   "debut_utc": "2026-12-11T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
+   "id": "patinage:Chongqing — Finale du Grand Prix (finales):2026-12-11T23:00:00+00:00",
+   "sport": "patinage",
+   "competition": "Finale du Grand Prix",
+   "type": "course",
+   "titre": "Chongqing — Finale du Grand Prix (finales)",
+   "debut_utc": "2026-12-11T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "À confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "",
+    "niveau": ""
+   }
+  },
+  {
    "id": "nba:401909456:2026-12-12T01:00:00+00:00",
    "sport": "nba",
    "competition": "NBA",
@@ -1848,6 +2250,86 @@
     "genre": "",
     "note": "Kai Tak Arena · 16 meilleurs mondiaux",
     "niveau": "circuit"
+   }
+  },
+  {
+   "id": "ski_alpin:Val d'Isère — Slalom hommes:2026-12-12T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Val d'Isère — Slalom hommes",
+   "debut_utc": "2026-12-12T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
+   "id": "ski_alpin:Beaver Creek — Super-G femmes:2026-12-12T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Beaver Creek — Super-G femmes",
+   "debut_utc": "2026-12-12T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
+   "id": "ski_fond:Davos — Team sprint (libre):2026-12-12T23:00:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Davos — Team sprint (libre)",
+   "debut_utc": "2026-12-12T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
+   "id": "saut:Titisee-Neustadt — Concours individuel:2026-12-12T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Titisee-Neustadt — Concours individuel",
+   "debut_utc": "2026-12-12T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
    }
   },
   {
@@ -2421,6 +2903,48 @@
    "details": {}
   },
   {
+   "id": "euroligue:E2026_163:2026-12-15T19:30:00+00:00",
+   "sport": "euroligue",
+   "competition": "Euroligue",
+   "type": "match",
+   "titre": "Virtus Bologna – LDLC ASVEL Villeurbanne",
+   "debut_utc": "2026-12-15T19:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Virtus Bologna",
+    "LDLC ASVEL Villeurbanne"
+   ],
+   "joueurs": [],
+   "details": {
+    "tour": "Round 17"
+   }
+  },
+  {
+   "id": "euroligue:E2026_165:2026-12-15T19:45:00+00:00",
+   "sport": "euroligue",
+   "competition": "Euroligue",
+   "type": "match",
+   "titre": "Paris Basketball – Olympiacos Piraeus",
+   "debut_utc": "2026-12-15T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Paris Basketball",
+    "Olympiacos Piraeus"
+   ],
+   "joueurs": [],
+   "details": {
+    "tour": "Round 17"
+   }
+  },
+  {
    "id": "nba:401910115:2026-12-16T01:00:00+00:00",
    "sport": "nba",
    "competition": "NBA",
@@ -2706,6 +3230,86 @@
    "details": {}
   },
   {
+   "id": "euroligue:E2026_172:2026-12-17T19:00:00+00:00",
+   "sport": "euroligue",
+   "competition": "Euroligue",
+   "type": "match",
+   "titre": "LDLC ASVEL Villeurbanne – Dubai Basketball",
+   "debut_utc": "2026-12-17T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "LDLC ASVEL Villeurbanne",
+    "Dubai Basketball"
+   ],
+   "joueurs": [],
+   "details": {
+    "tour": "Round 18"
+   }
+  },
+  {
+   "id": "conference:401915627:2026-12-17T20:00:00+00:00",
+   "sport": "conference",
+   "competition": "Ligue Conférence",
+   "type": "match",
+   "titre": "AS Monaco – Lincoln Red Imps",
+   "debut_utc": "2026-12-17T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "AS Monaco",
+    "Lincoln Red Imps"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ski_alpin:Val Gardena — Super-G hommes:2026-12-17T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Val Gardena — Super-G hommes",
+   "debut_utc": "2026-12-17T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
+   "id": "ski_alpin:St. Moritz — Super-G femmes:2026-12-17T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "St. Moritz — Super-G femmes",
+   "debut_utc": "2026-12-17T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
    "id": "nba:401910130:2026-12-18T00:00:00+00:00",
    "sport": "nba",
    "competition": "NBA",
@@ -2761,6 +3365,220 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "euroligue:E2026_177:2026-12-18T19:30:00+00:00",
+   "sport": "euroligue",
+   "competition": "Euroligue",
+   "type": "match",
+   "titre": "Kosner Baskonia Vitoria-Gasteiz – Paris Basketball",
+   "debut_utc": "2026-12-18T19:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Kosner Baskonia Vitoria-Gasteiz",
+    "Paris Basketball"
+   ],
+   "joueurs": [],
+   "details": {
+    "tour": "Round 18"
+   }
+  },
+  {
+   "id": "coupe_france:401937569:2026-12-18T19:45:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Bayonne – Angers",
+   "debut_utc": "2026-12-18T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Bayonne",
+    "Angers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937571:2026-12-18T19:45:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Clermont Foot – Red Star FC 93",
+   "debut_utc": "2026-12-18T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Clermont Foot",
+    "Red Star FC 93"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937565:2026-12-18T19:45:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Nice – Toulouse",
+   "debut_utc": "2026-12-18T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Nice",
+    "Toulouse"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937581:2026-12-18T19:45:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Oberlauterbach – Strasbourg",
+   "debut_utc": "2026-12-18T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Oberlauterbach",
+    "Strasbourg"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937579:2026-12-18T19:45:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Stade Bordelais – Lorient",
+   "debut_utc": "2026-12-18T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Stade Bordelais",
+    "Lorient"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937593:2026-12-18T19:45:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Versailles 78 – Nantes",
+   "debut_utc": "2026-12-18T19:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Versailles 78",
+    "Nantes"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937563:2026-12-18T20:00:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Pontarlier – Saint-Étienne",
+   "debut_utc": "2026-12-18T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Pontarlier",
+    "Saint-Étienne"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ski_alpin:Val Gardena — Descente hommes:2026-12-18T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Val Gardena — Descente hommes",
+   "debut_utc": "2026-12-18T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
+   "id": "ski_alpin:St. Moritz — Super-G femmes:2026-12-18T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "St. Moritz — Super-G femmes",
+   "debut_utc": "2026-12-18T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
+   "id": "saut:Engelberg — Concours individuel:2026-12-18T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Engelberg — Concours individuel",
+   "debut_utc": "2026-12-18T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
   },
   {
    "id": "nba:401910133:2026-12-19T00:00:00+00:00",
@@ -2991,6 +3809,44 @@
    "details": {}
   },
   {
+   "id": "coupe_france:401937594:2026-12-19T12:00:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "ES Thaon – US Quevilly",
+   "debut_utc": "2026-12-19T12:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "ES Thaon",
+    "US Quevilly"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937598:2026-12-19T12:00:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Les Ulis – St-Ouen L'Aumone",
+   "debut_utc": "2026-12-19T12:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Les Ulis",
+    "St-Ouen L'Aumone"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
    "id": "top14:604442:2026-12-19T13:30:00+00:00",
    "sport": "top14",
    "competition": "Top 14",
@@ -3005,6 +3861,120 @@
    "equipes": [
     "Lyon",
     "Toulon"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937595:2026-12-19T14:30:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "FC Chambly – Epinal",
+   "debut_utc": "2026-12-19T14:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "FC Chambly",
+    "Epinal"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937575:2026-12-19T14:30:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "FC Limonest – Annecy",
+   "debut_utc": "2026-12-19T14:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "FC Limonest",
+    "Annecy"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937561:2026-12-19T14:30:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Montpellier – La Tamponnaise",
+   "debut_utc": "2026-12-19T14:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Montpellier",
+    "La Tamponnaise"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937562:2026-12-19T14:30:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Nimes – AS Cannes",
+   "debut_utc": "2026-12-19T14:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Nimes",
+    "AS Cannes"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937567:2026-12-19T14:30:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Saint-Pryvé Saint Hilaire – Orléans",
+   "debut_utc": "2026-12-19T14:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Saint-Pryvé Saint Hilaire",
+    "Orléans"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937597:2026-12-19T14:30:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Stade de Reims – Rouen",
+   "debut_utc": "2026-12-19T14:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Stade de Reims",
+    "Rouen"
    ],
    "joueurs": [],
    "details": {}
@@ -3086,6 +4056,101 @@
    "details": {}
   },
   {
+   "id": "coupe_france:401937572:2026-12-19T17:00:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Chateaubriant – Brest",
+   "debut_utc": "2026-12-19T17:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Chateaubriant",
+    "Brest"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937576:2026-12-19T17:00:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Lannion – Le Mans",
+   "debut_utc": "2026-12-19T17:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Lannion",
+    "Le Mans"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937582:2026-12-19T17:00:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Racing Club de France – Le Havre AC",
+   "debut_utc": "2026-12-19T17:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Racing Club de France",
+    "Le Havre AC"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937560:2026-12-19T17:00:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "St Paul en Jarez – Troyes",
+   "debut_utc": "2026-12-19T17:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "St Paul en Jarez",
+    "Troyes"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937564:2026-12-19T17:00:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Union Cosnoise – AJ Auxerre",
+   "debut_utc": "2026-12-19T17:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Union Cosnoise",
+    "AJ Auxerre"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
    "id": "top14:604443:2026-12-19T20:00:00+00:00",
    "sport": "top14",
    "competition": "Top 14",
@@ -3100,6 +4165,25 @@
    "equipes": [
     "Stade Francais Paris",
     "Stade Toulousain"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937577:2026-12-19T20:00:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Saint-Pierre Milizac – Paris Saint-Germain",
+   "debut_utc": "2026-12-19T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Saint-Pierre Milizac",
+    "Paris Saint-Germain"
    ],
    "joueurs": [],
    "details": {}
@@ -3122,6 +4206,66 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "ski_alpin:Alta Badia — Géant hommes:2026-12-19T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Alta Badia — Géant hommes",
+   "debut_utc": "2026-12-19T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
+   "id": "ski_alpin:St. Moritz — Géant femmes:2026-12-19T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "St. Moritz — Géant femmes",
+   "debut_utc": "2026-12-19T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
+   "id": "saut:Engelberg — Concours individuel:2026-12-19T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Engelberg — Concours individuel",
+   "debut_utc": "2026-12-19T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
   },
   {
    "id": "nba:401910146:2026-12-20T00:00:00+00:00",
@@ -3181,6 +4325,196 @@
    "details": {}
   },
   {
+   "id": "coupe_france:401937566:2026-12-20T13:45:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Castanet – Marseille",
+   "debut_utc": "2026-12-20T13:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Castanet",
+    "Marseille"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937584:2026-12-20T13:45:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Lyon – AS Nancy Lorraine",
+   "debut_utc": "2026-12-20T13:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Lyon",
+    "AS Nancy Lorraine"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937599:2026-12-20T13:45:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Paris FC – Sochaux",
+   "debut_utc": "2026-12-20T13:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Paris FC",
+    "Sochaux"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937568:2026-12-20T13:45:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Sablé FC – Stade Rennais",
+   "debut_utc": "2026-12-20T13:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Sablé FC",
+    "Stade Rennais"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937596:2026-12-20T13:45:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Valenciennes – Lille",
+   "debut_utc": "2026-12-20T13:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Valenciennes",
+    "Lille"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937570:2026-12-20T16:30:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Bressuire – Anglet Genets",
+   "debut_utc": "2026-12-20T16:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Bressuire",
+    "Anglet Genets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937578:2026-12-20T16:30:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "FC Fleury 91 – Concarneau",
+   "debut_utc": "2026-12-20T16:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "FC Fleury 91",
+    "Concarneau"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937583:2026-12-20T16:30:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Pays de Saint-Omer – Racing Besancon",
+   "debut_utc": "2026-12-20T16:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Pays de Saint-Omer",
+    "Racing Besancon"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937573:2026-12-20T16:30:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Riviera – AS Monaco",
+   "debut_utc": "2026-12-20T16:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Riviera",
+    "AS Monaco"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937574:2026-12-20T16:30:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "US Marseille Endoume – Bourg-Peronnas",
+   "debut_utc": "2026-12-20T16:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "US Marseille Endoume",
+    "Bourg-Peronnas"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
    "id": "nba:401910149:2026-12-20T20:00:00+00:00",
    "sport": "nba",
    "competition": "NBA",
@@ -3195,6 +4529,25 @@
    "equipes": [
     "Brooklyn Nets",
     "Washington Wizards"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "coupe_france:401937580:2026-12-20T20:00:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Lens – Reipertswiller",
+   "debut_utc": "2026-12-20T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Lens",
+    "Reipertswiller"
    ],
    "joueurs": [],
    "details": {}
@@ -3295,6 +4648,26 @@
    "details": {}
   },
   {
+   "id": "ski_alpin:Alta Badia — Slalom hommes:2026-12-20T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Alta Badia — Slalom hommes",
+   "debut_utc": "2026-12-20T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
    "id": "nba:401910154:2026-12-21T00:00:00+00:00",
    "sport": "nba",
    "competition": "NBA",
@@ -3388,6 +4761,26 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "ski_alpin:Courchevel — Slalom femmes:2026-12-21T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Courchevel — Slalom femmes",
+   "debut_utc": "2026-12-21T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
   },
   {
    "id": "nba:401910159:2026-12-22T00:00:00+00:00",
@@ -3580,6 +4973,47 @@
    "details": {}
   },
   {
+   "id": "euroligue:E2026_183:2026-12-22T19:00:00+00:00",
+   "sport": "euroligue",
+   "competition": "Euroligue",
+   "type": "match",
+   "titre": "LDLC ASVEL Villeurbanne – FC Barcelona",
+   "debut_utc": "2026-12-22T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "LDLC ASVEL Villeurbanne",
+    "FC Barcelona"
+   ],
+   "joueurs": [],
+   "details": {
+    "tour": "Round 19"
+   }
+  },
+  {
+   "id": "ski_alpin:Madonna di Campiglio — Slalom hommes:2026-12-22T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Madonna di Campiglio — Slalom hommes",
+   "debut_utc": "2026-12-22T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
    "id": "nba:401910169:2026-12-23T00:00:00+00:00",
    "sport": "nba",
    "competition": "NBA",
@@ -3635,6 +5069,27 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "euroligue:E2026_190:2026-12-23T19:30:00+00:00",
+   "sport": "euroligue",
+   "competition": "Euroligue",
+   "type": "match",
+   "titre": "Armani Olimpia Milan – Paris Basketball",
+   "debut_utc": "2026-12-23T19:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Armani Olimpia Milan",
+    "Paris Basketball"
+   ],
+   "joueurs": [],
+   "details": {
+    "tour": "Round 19"
+   }
   },
   {
    "id": "nba:401910172:2026-12-24T00:00:00+00:00",
@@ -4188,6 +5643,220 @@
    "Fiona Ferro",
    "Anna Blinkova"
   ],
+  "europa": [
+   "Lyon",
+   "Marseille",
+   "Stade Rennais"
+  ],
+  "conference": [
+   "AS Monaco"
+  ],
+  "coupe_france": [
+   "AF Virois",
+   "AJ Auxerre",
+   "Am. du Personnel Municipal Metz",
+   "Amneville",
+   "Angers",
+   "Anglet Genets",
+   "Angouleme",
+   "Annecy",
+   "AS Cannes",
+   "AS Etoile Matoury",
+   "AS Monaco",
+   "AS Nancy Lorraine",
+   "AS Tefana",
+   "Asptt Dijon",
+   "Atlas Paillade",
+   "Avenir Foot Lozere",
+   "Avranches",
+   "Balagne",
+   "Balma",
+   "Baume-Les-Dames",
+   "Bayonne",
+   "Biesheim",
+   "Boulazac",
+   "Boulogne",
+   "Bourg-Peronnas",
+   "Bourges Foot",
+   "Bressuire",
+   "Brest",
+   "Brive",
+   "CA Boulay",
+   "Caen",
+   "Calais",
+   "Castanet",
+   "Cercle Paul Bert Brequigny Football",
+   "Chalon-sur-Saone",
+   "Chambéry Savoie",
+   "Chamois Niortais FC",
+   "Chassieu Declines FC",
+   "Chateaubriant",
+   "Chatou",
+   "Chauny",
+   "Choisy Au Bac",
+   "Claira / St Laurent",
+   "Clermont Foot",
+   "Club Franciscain",
+   "Concarneau",
+   "Contres",
+   "Cournon",
+   "Diables Noirs",
+   "Dijon FCO",
+   "Dunkerque",
+   "Entente Crest-Aouste",
+   "Epinal",
+   "ES Buxerolles",
+   "ES Thaon",
+   "ESA Linas-Montlhery",
+   "ESAP Metz",
+   "FC Challans",
+   "FC Chambly",
+   "FC Fleury 91",
+   "FC Limonest",
+   "FC Lourdes",
+   "Firminy",
+   "Fontenay Foot",
+   "Frejus",
+   "Furiani-Agliani",
+   "Grau-Du-Roi",
+   "Grenoble",
+   "GSI Pontivy",
+   "Guingamp",
+   "Hauts Lyonnais",
+   "Horizon Patho",
+   "IC Croix",
+   "Juventus Papus",
+   "Koetzingue",
+   "La Baule-Le Pouliguen",
+   "La Roche-sur-Yon",
+   "La Tamponnaise",
+   "Lannion",
+   "Le Havre AC",
+   "Le Mans",
+   "Le Pays Du Valois",
+   "Le Poire SV",
+   "Le Puy",
+   "Le Touquet",
+   "Lens",
+   "Les Ulis",
+   "Lille",
+   "Loon Plage FC",
+   "Lorient",
+   "Lyon",
+   "Lyon-la-Duchere",
+   "Maisons-Alfort",
+   "Marseille",
+   "Massay",
+   "Mazeres Uzos Rontignon",
+   "Metz",
+   "Montigny-Les-Metz",
+   "Montlouis",
+   "Montlucon Football",
+   "Montpellier",
+   "Montreuil FC",
+   "Nantes",
+   "Neslois",
+   "Neuvillette-Jamin",
+   "Nice",
+   "Nimes",
+   "Nueillaubiers",
+   "Oberlauterbach",
+   "Olympique Charleville Prix AM",
+   "Olympique De Cayenne",
+   "Olympique des Membres de Cambrai Amerique",
+   "Olympique Marcquois",
+   "Orléans",
+   "Paris 13 Atletico",
+   "Paris FC",
+   "Paris Saint-Germain",
+   "Pau",
+   "Pays de Saint-Omer",
+   "Perros-Louannec",
+   "Plabennec",
+   "Pont-de-Cheruy",
+   "Pontarlier",
+   "Puissalicon Magalas",
+   "Racing Besancon",
+   "Racing Chambery",
+   "Racing Club de France",
+   "Red Star FC 93",
+   "Reipertswiller",
+   "Rennes TA",
+   "Rhone Crussol Foot",
+   "Riom",
+   "Rives 82",
+   "Riviera",
+   "Rochefort FC",
+   "Rodez Aveyron",
+   "Rouen",
+   "Rumilly Vallières",
+   "Sablé FC",
+   "Sag Cestas",
+   "Saint-Brieuc",
+   "Saint-Die Kellermann",
+   "Saint-Étienne",
+   "Saint-Pauloise FC",
+   "Saint-Pierre Milizac",
+   "Saint-Pryvé Saint Hilaire",
+   "Saint-Renan",
+   "Saint Sebastien",
+   "SC Amiens",
+   "SC Toulon",
+   "Sedan",
+   "Selongey",
+   "Senlis",
+   "Seyssinet",
+   "Siroco Les Abymes",
+   "Sochaux",
+   "Sporting Club Baie-Mahault",
+   "St Andre St Macaire",
+   "St Martin Tatinghem",
+   "St-Ouen L'Aumone",
+   "St Paul en Jarez",
+   "Stade Béthunois",
+   "Stade Bordelais",
+   "Stade Castelbourgeois",
+   "Stade de Reims",
+   "Stade Laval",
+   "Stade Pontivy",
+   "Stade Rennais",
+   "Stade Sotteville",
+   "Strasbourg",
+   "Strasbourg Koenigshoffen",
+   "Sundhoffen",
+   "Talange",
+   "Thionville",
+   "Tinteniac St Domineuc",
+   "Toulouse",
+   "Tourcoing",
+   "Trelissac FC",
+   "Tremblay",
+   "Troyes",
+   "Union Cosnoise",
+   "US Cheminots Paray-Foot",
+   "US Feurs",
+   "US Marseille Endoume",
+   "US Quevilly",
+   "US Saint-Philbert-de-Grand-Lieu",
+   "USF Fecamp",
+   "Val Yerres Crosne",
+   "Valenciennes",
+   "Vandruvre",
+   "Vannes OC",
+   "Veauche",
+   "Vermelles",
+   "Versailles 78",
+   "Verson",
+   "Vertou",
+   "Vesoul",
+   "Villefranche",
+   "Violaines",
+   "Vitre"
+  ],
+  "euroligue": [
+   "LDLC ASVEL Villeurbanne",
+   "Paris Basketball"
+  ],
   "ligue3": [
    "Amiens",
    "Bastia",
@@ -4195,6 +5864,9 @@
    "La Roche-sur-Yon",
    "Le Puy",
    "Rouen"
+  ],
+  "hand_ldc": [
+   "Paris Saint-Germain"
   ]
  },
  "preferences": {
@@ -4246,7 +5918,16 @@
    "nba": [
     "San Antonio Spurs",
     "Toronto Raptors"
-   ]
+   ],
+   "coupe_france": [
+    "Nantes",
+    "Paris Saint-Germain",
+    "Marseille"
+   ],
+   "europa": [],
+   "conference": [],
+   "euroligue": [],
+   "hand_ldc": []
   },
   "tennis": {
    "top10_atp": true,
