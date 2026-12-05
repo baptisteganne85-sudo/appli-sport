@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-05T03:01:04.931625+00:00",
- "debut": "2026-12-05T03:01:01.529300+00:00",
- "fin": "2026-12-26T03:01:01.529300+00:00",
+ "genere_le": "2026-12-05T04:01:06.896151+00:00",
+ "debut": "2026-12-05T04:01:00.352290+00:00",
+ "fin": "2026-12-26T04:01:00.352290+00:00",
  "evenements": [
   {
    "id": "f1:Abu Dhabi Grand Prix — Essais libres 3:2026-12-05T10:30:00+00:00",
@@ -3944,6 +3944,25 @@
    "equipes": [
     "Minnesota Timberwolves",
     "Oklahoma City Thunder"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401909101:2026-12-26T03:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Golden State Warriors – Denver Nuggets",
+   "debut_utc": "2026-12-26T03:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Golden State Warriors",
+    "Denver Nuggets"
    ],
    "joueurs": [],
    "details": {}
