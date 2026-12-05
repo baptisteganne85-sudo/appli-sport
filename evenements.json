@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-05T13:11:12.589376+00:00",
- "debut": "2026-12-05T13:10:39.572087+00:00",
- "fin": "2026-12-26T13:10:39.572087+00:00",
+ "genere_le": "2026-12-05T13:17:39.117534+00:00",
+ "debut": "2026-12-05T13:17:02.207651+00:00",
+ "fin": "2026-12-26T13:17:02.207651+00:00",
  "evenements": [
   {
    "id": "f1:Abu Dhabi Grand Prix — Essais libres 3:2026-12-05T10:30:00+00:00",
@@ -19,27 +19,6 @@
    "joueurs": [],
    "details": {
     "circuit": "Yas Marina Circuit"
-   }
-  },
-  {
-   "id": "natation:Pékin — Finales (jour 5):2026-12-05T11:00:00+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "Pékin — Finales (jour 5)",
-   "debut_utc": "2026-12-05T11:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "Water Cube",
-    "niveau": "monde"
    }
   },
   {
@@ -61,6 +40,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 5,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -87,6 +69,9 @@
     "athletes": [
      "Maxime Grousset"
     ],
+    "session": "Finales",
+    "jour": 5,
+    "lieu": "Pékin",
     "note": "🇫🇷 Maxime Grousset"
    }
   },
@@ -128,6 +113,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 5,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -150,6 +138,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 5,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -172,6 +163,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 5,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -194,6 +188,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 5,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -258,6 +255,9 @@
     "athletes": [
      "Beryl Gastaldello"
     ],
+    "session": "Finales",
+    "jour": 5,
+    "lieu": "Pékin",
     "note": "🇫🇷 Beryl Gastaldello"
    }
   },
@@ -280,6 +280,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 5,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -302,6 +305,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 5,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -324,6 +330,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 5,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -346,6 +355,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 5,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -372,6 +384,9 @@
     "athletes": [
      "Leon Marchand"
     ],
+    "session": "Finales",
+    "jour": 5,
+    "lieu": "Pékin",
     "note": "🇫🇷 Leon Marchand"
    }
   },
@@ -417,6 +432,9 @@
     "athletes": [
      "David Aubry"
     ],
+    "session": "Finales",
+    "jour": 5,
+    "lieu": "Pékin",
     "note": "🇫🇷 David Aubry"
    }
   },
@@ -462,6 +480,9 @@
     "athletes": [
      "France (relais)"
     ],
+    "session": "Finales",
+    "jour": 5,
+    "lieu": "Pékin",
     "note": "🇫🇷 France (relais)"
    }
   },
@@ -898,6 +919,9 @@
      "Maxime Grousset",
      "Roman Fuchs"
     ],
+    "session": "Séries",
+    "jour": 6,
+    "lieu": "Pékin",
     "note": "🇫🇷 Maxime Grousset, Roman Fuchs"
    }
   },
@@ -945,6 +969,9 @@
      "Jeanne Lechevalier",
      "Pauline Mahieu"
     ],
+    "session": "Séries",
+    "jour": 6,
+    "lieu": "Pékin",
     "note": "🇫🇷 Jeanne Lechevalier, Pauline Mahieu"
    }
   },
@@ -973,6 +1000,9 @@
      "Mewen Tomac",
      "Yohann Ndoye-Brouard"
     ],
+    "session": "Séries",
+    "jour": 6,
+    "lieu": "Pékin",
     "note": "🇫🇷 Mewen Tomac, Yohann Ndoye-Brouard"
    }
   },
@@ -999,6 +1029,9 @@
     "athletes": [
      "France (relais)"
     ],
+    "session": "Séries",
+    "jour": 6,
+    "lieu": "Pékin",
     "note": "🇫🇷 France (relais)"
    }
   },
@@ -1040,6 +1073,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 6,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -1062,6 +1098,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 6,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -1084,6 +1123,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 6,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -1106,6 +1148,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 6,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -1147,6 +1192,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 6,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -1169,6 +1217,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 6,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -1191,6 +1242,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 6,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -1213,6 +1267,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 6,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -1235,6 +1292,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 6,
+    "lieu": "Pékin",
     "note": ""
    }
   },
@@ -1276,6 +1336,9 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
+    "session": "Finales",
+    "jour": 6,
+    "lieu": "Pékin",
     "note": ""
    }
   },
