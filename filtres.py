@@ -49,6 +49,15 @@ def a_suivre_tournoi(prefs: dict, listes: dict) -> list[str]:
     return noms
 
 
+def nageurs_visibles(e: dict, prefs: dict) -> list:
+    """Francais d'une course detaillee. En mode sans spoil : ceux engages au depart de l'epreuve
+    (on ne revele pas qui s'est qualifie) ; sinon les qualifies, ou les probables avant les series."""
+    d = e.get("details") or {}
+    if prefs.get("sans_spoil"):
+        return d.get("engages") or d.get("athletes") or []
+    return (d.get("athletes") or []) + (d.get("probables") or [])
+
+
 def garder(e: dict, prefs: dict, listes: dict) -> bool:
     sport = e.get("sport")
     if not prefs.get("sports", {}).get(sport, True):
@@ -68,7 +77,7 @@ def garder(e: dict, prefs: dict, listes: dict) -> bool:
     if sport == "natation" and (e.get("details") or {}).get("detail"):
         # courses detaillees : toutes / avec un Francais (defaut) / mes nageurs
         mode = prefs.get("natation_detail", "francais")
-        athletes = (e.get("details") or {}).get("athletes") or []
+        athletes = nageurs_visibles(e, prefs)
         if mode == "francais" and not athletes:
             return False
         if mode == "suivis":

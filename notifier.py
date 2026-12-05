@@ -30,12 +30,14 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from filtres import a_suivre_tournoi, garder_notif
+from filtres import a_suivre_tournoi, garder_notif, nageurs_visibles
 
 DOSSIER = Path(__file__).resolve().parent
 TZ = ZoneInfo("Europe/Paris")
 HORIZON = timedelta(minutes=70)   # un peu plus d'une heure : marge si le robot passe en retard
 CALME_DEBUT, CALME_FIN = 23, 7      # heures calmes (heure de Paris)
+# moment des alertes par sport (preferences > alerte_mode) : chaque | resume | session (natation)
+MODE_DEFAUT = {"ski_alpin": "resume", "ski_fond": "resume", "saut": "resume", "natation": "session"}
 HEURE_RESUME = 8
 ICONES = {"f1": "🏎️", "biathlon": "🎯", "ldc": "⚽", "ligue1": "⚽", "ligue2": "⚽", "ligue3": "⚽",
           "top14": "🏉", "rugby": "🏉", "nba": "🏀", "tennis": "🎾", "cyclisme": "🚴", "handball": "🤾",
@@ -108,11 +110,28 @@ def ligne(e, avec_heure=True):
     return f"{h} {ICONES.get(e['sport'], '•')} {e['titre']} · {' / '.join(e['diffuseurs'])}"
 
 
+def regrouper_natation(evts):
+    """Dans le resume : une ligne par session de natation au lieu d'une par course."""
+    autres, sessions = [], {}
+    for e in evts:
+        d = e.get("details") or {}
+        if e["sport"] == "natation" and d.get("detail") and d.get("session"):
+            sessions.setdefault((e["competition"], d.get("lieu"), d.get("jour"), d["session"]), []).append(e)
+        else:
+            autres.append(e)
+    for (compet, lieu, jour, session), courses in sessions.items():
+        courses.sort(key=lambda e: e["debut_utc"])
+        premiere = dict(courses[0])
+        premiere["titre"] = f"{lieu or compet} — {session}{f' (jour {jour})' if jour else ''} ({len(courses)} course{'s' if len(courses) > 1 else ''})"
+        autres.append(premiere)
+    return autres
+
+
 def resume_du_jour(evts, jour, minutes_avant=30):
     """Titre et message du resume de 8h pour la date `jour` (heure de Paris), ou None."""
     nuit_deb, nuit_fin = a_heure(jour, CALME_DEBUT), a_heure(jour + timedelta(days=1), CALME_FIN)
     journee, sans_heure, nuit = [], [], []
-    for e in evts:
+    for e in regrouper_natation(evts):
         if e.get("type") == "tournoi":
             continue
         d = datetime.fromisoformat(e["debut_utc"])
@@ -160,6 +179,8 @@ def main():
     nb_direct = nb_programme = 0
 
     suivis = [e for e in donnees.get("evenements", []) if garder_notif(e, prefs, listes)]
+    modes = prefs.get("alerte_mode") or {}
+    mode = lambda sport: modes.get(sport) or MODE_DEFAUT.get(sport, "chaque")
 
     # resume du matin : un seul message a 8h
     if resume:
@@ -178,9 +199,43 @@ def main():
                 nb_direct += not programme
             envoyes[cle] = maintenant.isoformat()
 
+    # natation, une alerte par session : « Pekin — Finales (jour 6) » avant la premiere course suivie
+    sessions = {}
+    for e in suivis:
+        d = e.get("details") or {}
+        if e["sport"] == "natation" and d.get("detail") and d.get("session") and mode("natation") == "session":
+            sessions.setdefault((e["competition"], d.get("lieu"), d.get("jour"), d["session"]), []).append(e)
+    for (compet, lieu, jour, session), courses in sessions.items():
+        courses.sort(key=lambda e: e["debut_utc"])
+        cle = "session:" + "|".join(str(x) for x in (compet, lieu, jour, session))
+        premiere = datetime.fromisoformat(courses[0]["debut_utc"])
+        envoi = premiere - timedelta(minutes=minutes_avant)
+        if cle in envoyes or maintenant >= premiere or envoi > maintenant + HORIZON:
+            continue
+        if calme and en_heures_calmes(envoi):
+            envoyes[cle] = maintenant.isoformat()        # nuit : deja annonce dans le resume de la veille
+            continue
+        lignes = []
+        for c in courses:
+            noms = nageurs_visibles(c, prefs)
+            lignes.append(f"{datetime.fromisoformat(c['debut_utc']).astimezone(TZ):%H:%M} {c['titre']}"
+                          + (f" · 🇫🇷 {', '.join(noms)}" if noms else ""))
+        titre = f"🏊 {lieu or compet} — {session}{f' (jour {jour})' if jour else ''}"
+        message = (f"Début à {premiere.astimezone(TZ):%H:%M} · 📺 {chaines(courses[0])}\n" + "\n".join(lignes[:12]))
+        programme = envoi > maintenant + timedelta(seconds=30)
+        envoyer(topic, titre, message, envoi if programme else None)
+        envoyes[cle] = maintenant.isoformat()
+        nb_programme += programme
+        nb_direct += not programme
+        print(("Programme : " if programme else "Envoye : ") + titre)
+
     for e in suivis:
         if e["id"] in envoyes:
             continue
+        if e["sport"] == "natation" and (e.get("details") or {}).get("session") and mode("natation") == "session":
+            continue                      # deja dans l'alerte de session
+        if resume and mode(e["sport"]) == "resume" and e.get("type") != "tournoi":
+            continue                      # ce sport n'est annonce que dans le resume du matin
         if resume and not e.get("heure_connue", True) and e.get("type") != "tournoi":
             continue                      # deja dans le resume du matin
         envoi, fin = plan(e, maintenant, minutes_avant, jours_tournoi)

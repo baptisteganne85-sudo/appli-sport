@@ -333,6 +333,23 @@ LIGUES_BLEUS = [("soccer/uefa.nations", "Ligue des nations", "hommes"),
                 ("soccer/fifa.friendly.w", "Match amical", "femmes")]
 
 
+PAYS_FR = {"Morocco": "Maroc", "Spain": "Espagne", "Germany": "Allemagne", "Italy": "Italie", "England": "Angleterre",
+           "Brazil": "Brésil", "Belgium": "Belgique", "Netherlands": "Pays-Bas", "Portugal": "Portugal", "Croatia": "Croatie",
+           "Switzerland": "Suisse", "Austria": "Autriche", "Denmark": "Danemark", "Sweden": "Suède", "Norway": "Norvège",
+           "Poland": "Pologne", "Ukraine": "Ukraine", "Turkey": "Turquie", "Türkiye": "Turquie", "Greece": "Grèce",
+           "Scotland": "Écosse", "Wales": "Pays de Galles", "Ireland": "Irlande", "Republic of Ireland": "Irlande",
+           "Northern Ireland": "Irlande du Nord", "Czechia": "Tchéquie", "Czech Republic": "Tchéquie", "Hungary": "Hongrie",
+           "Serbia": "Serbie", "Romania": "Roumanie", "Slovakia": "Slovaquie", "Slovenia": "Slovénie", "Finland": "Finlande",
+           "Iceland": "Islande", "Albania": "Albanie", "Georgia": "Géorgie", "Israel": "Israël", "Cyprus": "Chypre",
+           "Luxembourg": "Luxembourg", "Kazakhstan": "Kazakhstan", "United States": "États-Unis", "USA": "États-Unis",
+           "Mexico": "Mexique", "Canada": "Canada", "Argentina": "Argentine", "Colombia": "Colombie", "Chile": "Chili",
+           "Uruguay": "Uruguay", "Japan": "Japon", "South Korea": "Corée du Sud", "Korea Republic": "Corée du Sud",
+           "Australia": "Australie", "New Zealand": "Nouvelle-Zélande", "South Africa": "Afrique du Sud", "Senegal": "Sénégal",
+           "Algeria": "Algérie", "Tunisia": "Tunisie", "Egypt": "Égypte", "Nigeria": "Nigeria", "Ivory Coast": "Côte d'Ivoire",
+           "Cameroon": "Cameroun", "Venezuela": "Venezuela", "Chile ": "Chili", "Fiji": "Fidji", "Samoa": "Samoa", "Tonga": "Tonga",
+           "Hong Kong": "Hong Kong", "Zimbabwe": "Zimbabwe", "Georgia ": "Géorgie", "Namibia": "Namibie", "Uruguay ": "Uruguay"}
+
+
 def matchs_de_la_france(p: Programme, debut, fin, code, nom, sport, genre, chaines, clair):
     vus = set()
     for periode in mois_entre(debut, fin):
@@ -346,7 +363,8 @@ def matchs_de_la_france(p: Programme, debut, fin, code, nom, sport, genre, chain
             if not dt or not (debut <= dt < fin) or ev.get("id") in vus:
                 continue
             vus.add(ev.get("id"))
-            dom, ext = eq.get("home", "?"), eq.get("away", "?")
+            dom, ext = (PAYS_FR.get(eq.get("home", "?"), eq.get("home", "?")),
+                        PAYS_FR.get(eq.get("away", "?"), eq.get("away", "?")))
             p.ajouter(sport, nom, f"{dom} – {ext}", dt, chaines, clair, equipes=[dom, ext],
                       details={"genre": genre}, cle=ev.get("id"))
 
@@ -573,16 +591,34 @@ def natation_detail(p: Programme, debut, fin):
                 detail = lire_json_url(f"{WA_API}/events/{disc['Id']}") or {}
                 epreuve = wa_epreuve(disc.get("DisciplineName") or detail.get("DisciplineName") or "")
                 relais = "Relay" in (disc.get("DisciplineName") or "")
+                heats = [h for h in detail.get("Heats", []) if not h.get("IsSummary")]
+
+                def fr_de(h):
+                    return sorted({("France (relais)" if relais else
+                                    f"{(r.get('FirstName') or '').strip()} {(r.get('LastName') or '').strip().title()}".strip())
+                                   for r in h.get("Results") or [] if r.get("NAT") == "FRA"})
+
+                def etape(h):
+                    ph = wa_phase(h.get("Name") or "", h.get("PhaseName") or "")
+                    return {"Séries": 0, "Barrage": -1}.get(ph, 1 if ph.startswith("Demi") else 2)
+
+                def termine(h):
+                    return (any(r.get("Time") for r in h.get("Results") or [])
+                            or (h.get("ResultStatus") or "").upper() in ("OFFICIAL", "UNOFFICIAL"))
+
+                par_etape = {0: [], 1: [], 2: []}
+                for h in heats:
+                    if etape(h) >= 0:
+                        par_etape[etape(h)].append(h)
+                fr_etape = {k: sorted({x for h in v for x in fr_de(h)}) for k, v in par_etape.items()}
+                fini_etape = {k: bool(v) and all(termine(h) for h in v) for k, v in par_etape.items()}
+                engages = fr_etape[0] or fr_etape[1] or fr_etape[2]   # Francais au depart de l'epreuve (sans spoil)
                 series_fr, premiere_serie = [], None
-                for h in detail.get("Heats", []):
-                    if h.get("IsSummary"):
-                        continue
+                for h in heats:
                     dt = parse_utc((h.get("UtcDateTime") or "") + ("Z" if h.get("UtcDateTime") and not h["UtcDateTime"].endswith("Z") else ""))
                     if not dt or not (debut <= dt < fin):
                         continue
-                    fr = sorted({("France (relais)" if relais else
-                                  f"{(r.get('FirstName') or '').strip()} {(r.get('LastName') or '').strip().title()}".strip())
-                                 for r in h.get("Results") or [] if r.get("NAT") == "FRA"})
+                    fr = fr_de(h)
                     phase = wa_phase(h.get("Name") or "", h.get("PhaseName") or "")
                     if phase == "Séries":
                         if fr:
@@ -591,17 +627,28 @@ def natation_detail(p: Programme, debut, fin):
                         continue
                     if phase == "Barrage" and not fr:
                         continue
-                    francais.update(x for x in fr if "relais" not in x)
+                    # finalistes pas encore connus : les Francais du tour precedent, « si qualifies »
+                    probables = []
+                    if not fr:
+                        for prec in range(etape(h) - 1, -1, -1):
+                            if fr_etape[prec]:
+                                if not fini_etape[prec]:
+                                    probables = fr_etape[prec]
+                                break
+                    francais.update(x for x in fr + probables if "relais" not in x)
+                    note = ("🇫🇷 " + ", ".join(fr)) if fr else ("🇫🇷 si qualifié : " + ", ".join(probables)) if probables else ""
                     p.ajouter("natation", nom_compet, f"{epreuve} — {phase}", dt, chaines, clair,
-                              type_="course", equipes=fr, cle=f"wa-{h.get('UnitCode') or disc['Id']}-{h.get('Name')}",
-                              details={"niveau": niveau, "detail": True, "athletes": fr, "session": "Finales",
+                              type_="course", equipes=fr or probables, cle=f"wa-{h.get('UnitCode') or disc['Id']}-{h.get('Name')}",
+                              details={"niveau": niveau, "detail": True, "athletes": fr, "probables": probables,
+                                       "engages": engages, "session": "Finales",
                                        "jour": ((dt + decal).date() - jour1).days + 1 if jour1 else None, "lieu": ville,
-                                       "note": ("🇫🇷 " + ", ".join(fr)) if fr else ""})
+                                       "note": note})
                 if premiere_serie:
                     francais.update(x for x in series_fr if "relais" not in x)
                     p.ajouter("natation", nom_compet, f"{epreuve} — Séries", premiere_serie, chaines, clair,
                               type_="course", equipes=series_fr, cle=f"wa-{disc['Id']}-series",
-                              details={"niveau": niveau, "detail": True, "athletes": series_fr, "session": "Séries",
+                              details={"niveau": niveau, "detail": True, "athletes": series_fr, "probables": [],
+                                       "engages": series_fr, "session": "Séries",
                                        "jour": ((premiere_serie + decal).date() - jour1).days + 1 if jour1 else None,
                                        "lieu": ville, "note": "🇫🇷 " + ", ".join(series_fr)})
     p.listes["natation_athletes"] = sorted(francais, key=normaliser)
@@ -646,10 +693,25 @@ def fis_dates(texte: str):
     return None
 
 
+FIS_LIEUX = {"Wisla": "Wisła", "Val d'Isere": "Val d'Isère", "Kitzbuehel": "Kitzbühel", "Are": "Åre", "Meribel": "Méribel",
+             "Jasna": "Jasná", "Spindleruv Mlyn": "Špindlerův Mlýn", "Crans Montana": "Crans-Montana", "Zuerich": "Zurich",
+             "Garmisch-Partenkirchen": "Garmisch-Partenkirchen", "St. Moritz": "Saint-Moritz", "Les Rousses": "Les Rousses",
+             "Falun": "Falun", "Lahti": "Lahti", "Kuusamo": "Ruka", "Toblach": "Toblach", "Engadin": "Engadine",
+             "Oslo": "Oslo", "Holmenkollen": "Holmenkollen", "Planica": "Planica", "Courchevel": "Courchevel"}
+
+
 def fis_epreuve(nom: str) -> str:
+    """« 1.4km Sprint Final Free » -> « Sprint libre (1,4 km) »."""
+    dist = re.match(r"\s*(\d+(?:\.\d+)?)\s*km\s+", nom)
+    if dist:
+        nom = nom[dist.end():]
     for en, fr in FIS_TRAD:
         nom = nom.replace(en, fr)
-    return nom.strip()
+    nom = nom.strip()
+    nom = nom[:1].upper() + nom[1:]
+    if dist:
+        nom += f" ({dist.group(1).replace('.', ',')} km)"
+    return nom
 
 
 def fis(p: Programme, debut, fin):
@@ -671,6 +733,7 @@ def fis(p: Programme, debut, fin):
                 vus.add(m.group(1))
                 lieu = re.search(r"\d{4}\s+(?:live\s+[\d\-]+\s*\w{3}(?:\s*\d{4})?(?:-[\d]+\s*\w{3})?\s+\d{4}\s+)?(.+?)\s+(?:WC|WSC)\b", texte)
                 lieu = lieu.group(1).strip() if lieu else ""
+                lieu = FIS_LIEUX.get(lieu, lieu)
                 details = lire_json_texte(f"{FIS}/event-details.html?sectorcode={code}&eventid={m.group(1)}&seasoncode={saison}")
                 for course in details.split('class="table-row reset-padding')[1:]:
                     isos = re.findall(r'data-iso-date="([^"]+)"', course)
@@ -692,9 +755,13 @@ def fis(p: Programme, debut, fin):
                     note = " · ".join(f"{i}{'re' if i == 1 else 'e'} manche {x.astimezone(ZoneInfo('Europe/Paris')):%H:%M}"
                                       for i, x in enumerate([x for x in manches if x], 1)) if sport == "ski_alpin" and len(manches) > 1 else ""
                     note = (note + " · " if note else "") + "diffuseur à confirmer"
-                    p.ajouter(sport, nom_compet, f"{lieu} — {epreuve} {genre}".strip(" —"), dt, chaines, clair,
+                    # duree estimee (minutes) pour l'affichage « En cours » : derniere manche + 1 h en alpin
+                    derniere = max([x for x in manches if x] or [dt])
+                    duree = int((derniere - dt).total_seconds() // 60) + 60 if sport == "ski_alpin" else 75 if sport == "ski_fond" else 110
+                    titre = f"{lieu} — {epreuve[:1].lower() + epreuve[1:] if False else epreuve} {genre}".strip(" —")
+                    p.ajouter(sport, nom_compet, titre, dt, chaines, clair,
                               type_="course", cle=f"fis-{m.group(1)}-{isos[0]}-{genre}",
-                              details={"genre": genre, "note": note})
+                              details={"genre": genre, "note": note, "duree": duree})
                     couverts.add((sport, dt.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()))
 
 

@@ -36,8 +36,10 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 header{padding:calc(env(safe-area-inset-top) + 18px) 0 0}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #surtitre{margin:0;font-size:13px;color:var(--mute)}
-h1{margin:2px 0 0;font-size:clamp(24px,7.4vw,34px);line-height:1;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1{margin:2px 0 0;font-size:clamp(22px,6.6vw,34px);line-height:1;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header .wrap>div:first-child{flex:1;min-width:0}
+header .ico{width:40px;height:40px}
+header .wrap>div:last-child{gap:6px!important}
 .vue{padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
 .vue[hidden]{display:none}
 </style>
@@ -51,14 +53,15 @@ header .wrap>div:first-child{flex:1;min-width:0}
 </div></header>
 
 <style>
-.hero{margin-top:14px;padding:16px 18px;border-radius:22px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.hero{margin-top:12px;padding:12px 10px 10px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
 .hero .haut{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
 .hero .lab{font-weight:600;color:var(--acc-txt);text-transform:uppercase;letter-spacing:.06em}
-.hero .corps{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.hero .corps>div{flex:1;min-width:0}
-.hero .t{margin:0;font-size:20px;font-weight:600;line-height:1.2}
-.hero .s{margin:6px 0 0;font-size:13px;color:var(--mute)}
-.hero .cpt{margin:0;flex:none;font-size:clamp(30px,9vw,40px);line-height:.9;color:var(--acc-txt);text-align:right;white-space:nowrap}
+.hero .haut{padding-right:6px}
+.hero .corps{display:flex;align-items:center;gap:6px}
+.hero .info{flex:1;min-width:0;border:0;background:transparent;padding:0;text-align:left;display:flex;flex-direction:column;gap:2px}
+.hero .t{font-size:17px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero .s{font-size:13px;color:var(--mute)}
+.hero .cpt{flex:none;font-size:20px;line-height:1;color:var(--acc-txt);white-space:nowrap}
 .hero .cpt small{display:block;font:500 12px Inter,sans-serif;color:var(--mute);margin-top:4px}
 .hero .actions{display:flex;gap:8px}
 .bt{min-height:44px;border-radius:14px;border:1px solid var(--line);background:transparent;font-size:15px;padding:0 16px}
@@ -184,6 +187,9 @@ details.bloc summary .nom{flex:1}
   </div>
   <div class="carte"><h2>Programme</h2>
     <div class="ligne"><label for="joursSel">Jours affichés</label><select class="champ" id="joursSel" style="flex:0 1 180px"><option value="7">7 jours</option><option value="14">14 jours</option><option value="21">21 jours</option></select></div>
+  </div>
+  <div class="carte"><h2>Sans spoil</h2>
+    <div class="ligne"><span>Ne pas révéler les qualifiés<br><span class="aide">Natation : affiche les Français engagés dans l'épreuve plutôt que les finalistes, à l'écran comme dans les alertes. Aucun résultat n'est jamais affiché.</span></span><span class="inter"><input type="checkbox" id="optSpoil" aria-label="Mode sans spoil"><span></span></span></div>
   </div>
   <div class="carte"><h2>Lien avec les notifications</h2>
     <p class="aide" id="resumeCode"></p>
@@ -324,13 +330,20 @@ function garder(e, pr){
   if(e.sport === "tennis") return e.type === "tournoi" ? pr.tennis?.annonce_tournois !== false : e.joueurs.some(j => joueurSuivi(j, pr));
   if(EDF.includes(e.sport)) return pr.equipes_de_france?.[e.details?.genre] !== false;
   if(e.sport === "natation" && e.details?.detail){
-    const mode = pr.natation_detail || "francais", ath = e.details.athletes || [];
+    const mode = pr.natation_detail || "francais", ath = nageursVisibles(e, pr);
     if(mode === "francais" && !ath.length) return false;
     if(mode === "suivis"){ const s = (pr.natation_athletes||[]).map(norm); if(!ath.some(a => s.includes(norm(a)))) return false; }
   }
   if(PAR_NIVEAU.includes(e.sport)) return pr.niveaux?.[e.sport]?.[e.details?.niveau] !== false;
   return true;
 }
+// nageurs français d'une course détaillée ; en mode sans spoil, ceux engagés au départ de l'épreuve
+function nageursVisibles(e, pr){ const d = e.details || {};
+  return pr?.sans_spoil ? (d.engages || d.athletes || []) : [...(d.athletes || []), ...(d.probables || [])]; }
+function noteNageurs(e, pr){ const d = e.details || {};
+  if(pr?.sans_spoil && !/Séries/.test(e.titre)) return d.engages?.length ? "🇫🇷 engagés : " + d.engages.join(", ") : "";
+  if(d.athletes?.length) return "🇫🇷 " + d.athletes.join(", ");
+  return d.probables?.length ? "🇫🇷 si qualifié : " + d.probables.join(", ") : ""; }
 function alerteActive(e){
   const a = prefsNotif.alertes || {};
   if((a.retirees||[]).includes(e.id)) return false;
@@ -363,8 +376,8 @@ function quand(d){
   return k === auj ? "Aujourd'hui" : k === dem ? "Demain" : maj(fJourCourt.format(d).replace(".","")) + " " + fNum.format(d);
 }
 // durée approximative (minutes) pour savoir si un événement est « en cours »
-const DUREE = {lol:150, f1:120, motogp:60, biathlon:70, tennis:180, nba:150, euroligue:120, endurance:360, golf:480, natation:150, athletisme:180, cyclisme:300};
-const duree = e => e.details?.detail ? 15 : (DUREE[e.sport] || 120);
+const DUREE = {ski_alpin:90, ski_fond:75, saut:110, lol:150, f1:120, motogp:60, biathlon:70, tennis:180, nba:150, euroligue:120, endurance:360, golf:480, natation:150, athletisme:180, cyclisme:300};
+const duree = e => e.details?.duree || (e.details?.detail ? 15 : (DUREE[e.sport] || 120));
 const etat = e => { if(e.heure_connue === false || e.type === "tournoi") return ""; const t = Date.now();
   return t < +e.date ? "" : t < +e.date + duree(e)*6e4 ? "direct" : "fini"; };
 function evenementsAffiches(){
@@ -398,11 +411,10 @@ function afficherProgramme(){
   if(prochain){
     const [n, u] = compteRebours(prochain.date), actif = alerteActive(prochain);
     $("hero").hidden = false;
-    $("hero").innerHTML = `<div class="haut"><span class="lab">Prochain rendez-vous</span><span style="color:var(--mute)">${esc(NOM[prochain.sport]||"")}</span></div>
-      <div class="corps"><div><p class="t">${esc(prochain.titre)}</p><p class="s">${esc(quand(prochain.date))} ${esc(fHeure.format(prochain.date))} · ${esc(prochain.diffuseurs.map(court).join(" / "))}</p></div>
-      <p class="cpt cond">${esc(n)}<small>${esc(u)}</small></p></div>
-      <div class="actions"><button class="bt plein" data-alerte="${esc(prochain.id)}" aria-pressed="${actif}">${actif ? "Alerte activée" : "Activer l'alerte"}</button>
-      <button class="bt" data-voir="${fCle.format(prochain.date)}">Voir le jour</button></div>`;
+    $("hero").innerHTML = `<div class="haut"><span class="lab">Prochain · ${esc(NOM[prochain.sport]||"")}</span><span class="cpt cond" title="${esc(u)}">dans ${esc(n)}</span></div>
+      <div class="corps"><button class="info" data-voir="${fCle.format(prochain.date)}" aria-label="Voir le programme du jour : ${esc(prochain.titre)}">
+        <span class="t">${esc(prochain.titre)}</span><span class="s">${esc(quand(prochain.date))} ${esc(fHeure.format(prochain.date))} · ${esc(prochain.diffuseurs.map(court).join(" / "))}</span></button>
+      <button class="cloche" data-alerte="${esc(prochain.id)}" aria-pressed="${actif}" aria-label="${actif ? "Couper" : "Activer"} l'alerte">${CLOCHE}</button></div>`;
   } else $("hero").hidden = true;
   // liste du jour
   const duJour = regrouper(evts.filter(e => fCle.format(e.date) === jourChoisi && (familleChoisie === "tout" || famille(e.sport) === familleChoisie)));
@@ -470,12 +482,13 @@ function carteGroupe(g){
   const coul = FAMILLES[famille(g.sport)]?.[1] || "var(--mute)";
   const enCours = Date.now() >= +g.debut;
   const titre = `${g.details.lieu || g.competition} — ${g.details.session}${g.details.jour ? ` (jour ${g.details.jour})` : ""}`;
-  const fr = [...new Set(g.restantes.flatMap(c => c.details.athletes || []))];
+  const fr = [...new Set(g.restantes.flatMap(c => nageursVisibles(c, prefs)))];
   const ouvert = ouvertsEv.has(g.cle);
   const h = `<span class="h cond">${esc(fHeure.format(g.date))}${enCours ? `<span class="direct">En cours</span>` : ""}</span>`;
   const resume = `${g.restantes.length} course${g.restantes.length > 1 ? "s" : ""} ${g.restantes.length > 1 ? "restantes" : "restante"}${fr.length ? " · 🇫🇷 " + fr.slice(0,4).join(", ") + (fr.length > 4 ? "…" : "") : ""}`;
   const detail = ouvert ? `<div class="detail">${g.restantes.map(c => { const a = alerteActive(c);
-      return `<div class="course"><b class="cond">${esc(fHeure.format(c.date))}</b><span>${esc(c.titre)}${c.details.athletes?.length ? `<br><small>🇫🇷 ${esc(c.details.athletes.join(", "))}</small>` : ""}</span>
+      const nn = noteNageurs(c, prefs);
+      return `<div class="course"><b class="cond">${esc(fHeure.format(c.date))}</b><span>${esc(c.titre)}${nn ? `<br><small>${esc(nn)}</small>` : ""}</span>
         <button class="cloche" data-alerte="${esc(c.id)}" aria-pressed="${a}" aria-label="${a ? "Couper" : "Activer"} l'alerte : ${esc(c.titre)}">${CLOCHE}</button></div>`; }).join("")}</div>` : "";
   return `<div class="ev" data-ev="${esc(g.cle)}" aria-expanded="${ouvert}">${h}<span class="barre" style="background:${coul}"></span><div class="txt"><p class="ti">${esc(titre)}</p>
     <p class="me">${esc(NOM[g.sport])} · ${esc(g.competition)} · ${esc(g.diffuseurs.map(court).join(" / "))}${g.en_clair ? " · <b>en clair</b>" : ""}</p><p class="me">${esc(resume)}</p></div>
@@ -526,7 +539,7 @@ function montrer(vue){
   if(vue === "vProgramme") afficherProgramme();
   else if(vue === "vSports"){ $("surtitre").textContent = "Ce que tu vois"; $("titre").textContent = "Mes sports"; construireBlocs("sports"); }
   else if(vue === "vAlertes"){ $("surtitre").textContent = "Ce qui te prévient"; $("titre").textContent = "Alertes"; construireBlocs("alertes"); majStatut(); }
-  else { $("surtitre").textContent = "Appli et notifications"; $("titre").textContent = "Réglages"; majCode(); $("joursSel").value = String(jours); }
+  else { $("surtitre").textContent = "Appli et notifications"; $("titre").textContent = "Réglages"; majCode(); $("joursSel").value = String(jours); $("optSpoil").checked = !!prefs.sans_spoil; }
   scrollTo(0, 0);
 }
 document.querySelector("nav.bas").addEventListener("click", ev => { const b = ev.target.closest("[data-vue]"); if(b) montrer(b.dataset.vue); });
@@ -588,13 +601,22 @@ function contenu(s){
   if(s === "cyclisme") return `<p class="aide">Courses du World Tour (sans horaire : alerte le matin de la course).</p>`;
   return `<p class="aide">Toutes les séances.</p>`;
 }
+// moment des alertes par sport : avant chaque épreuve, seulement dans le résumé du matin, ou une par session (natation)
+const MODE_DEFAUT = {ski_alpin:"resume", ski_fond:"resume", saut:"resume", natation:"session"};
+const LIB_MODE = {chaque:"avant chaque épreuve", resume:"résumé du matin seulement", session:"une alerte par session"};
+const modeAlerte = s => prefsNotif.alerte_mode?.[s] || MODE_DEFAUT[s] || "chaque";
+function choixAlerte(s){
+  const opts = ["chaque", ...(s === "natation" ? ["session"] : []), "resume"];
+  return `<div class="ligne"><label for="amode_${s}">Alertes</label><select class="champ" id="amode_${s}" data-amode="${s}" style="flex:0 1 220px">
+    ${opts.map(o => `<option value="${o}" ${modeAlerte(s) === o ? "selected" : ""}>${({chaque:"Avant chaque épreuve", resume:"Résumé du matin", session:"Une par session"})[o]}</option>`).join("")}</select></div>`;
+}
 const ouverts = {sports:new Set(), alertes:new Set()}, ouvertsGroupes = {sports:new Set(), alertes:new Set()};
 function construireBlocs(m){
   mode = m;
   const cont = $(m === "alertes" ? "blocsAlertes" : "blocsSports");
   const bloc = ([s,n]) => `<details class="bloc" data-sport="${s}" ${ouverts[m].has(s)?"open":""}>
-    <summary><span class="pastille" style="background:${FAMILLES[famille(s)]?.[1]||"var(--mute)"}"></span><span class="nom">${esc(n)}<br><span class="resume">${esc(resume(s))}</span></span>${inter(`${m}_sp_${s}`, P().sports?.[s] !== false, "Activer "+n)}</summary>
-    <div class="contenu">${contenu(s)}</div></details>`;
+    <summary><span class="pastille" style="background:${FAMILLES[famille(s)]?.[1]||"var(--mute)"}"></span><span class="nom">${esc(n)}<br><span class="resume">${esc(resume(s))}${m === "alertes" && modeAlerte(s) !== "chaque" ? " · " + esc(LIB_MODE[modeAlerte(s)]) : ""}</span></span>${inter(`${m}_sp_${s}`, P().sports?.[s] !== false, "Activer "+n)}</summary>
+    <div class="contenu">${m === "alertes" ? choixAlerte(s) : ""}${contenu(s)}</div></details>`;
   // regroupement par famille : une famille d'un seul sport reste à plat
   const groupes = [];
   for(const sp of SPORTS){ const f = famille(sp[0]); let g = groupes.find(x => x.f === f); if(!g) groupes.push(g = {f, sports:[]}); g.sports.push(sp); }
@@ -637,6 +659,7 @@ function brancher(cont, m){
     else if(id === "t_annonce") p.tennis.annonce_tournois = el.checked;
     else if(id.startsWith("edfh_")) p.equipes_de_france.hommes = el.checked;
     else if(id.startsWith("edff_")) p.equipes_de_france.femmes = el.checked;
+    else if(el.matches("[data-amode]")){ prefsNotif.alerte_mode ??= {}; prefsNotif.alerte_mode[el.dataset.amode] = el.value; }
     else if(id.startsWith("niv_")){ const [, sp, k] = id.split("_"); p.niveaux ??= {}; p.niveaux[sp] ??= {}; p.niveaux[sp][k] = el.checked; }
     else return;
     apresChangement(m);
@@ -651,6 +674,7 @@ $("joursTournoi").addEventListener("change", () => { prefsNotif.notifications ??
 const copierFiltres = (de, vers) => { for(const k of ["sports","equipes","tennis","equipes_de_france","niveaux","natation_detail","natation_athletes"]) { if(de[k] === undefined) delete vers[k]; else vers[k] = JSON.parse(JSON.stringify(de[k])); } };
 $("bCopierDepuisAff").addEventListener("click", () => { copierFiltres(prefs, prefsNotif); apresChangement("alertes"); });
 $("bCopierDepuisNotif").addEventListener("click", () => { copierFiltres(prefsNotif, prefs); apresChangement("sports"); });
+$("optSpoil").addEventListener("change", () => { prefs.sans_spoil = prefsNotif.sans_spoil = $("optSpoil").checked; sauver(); afficherProgramme(); planifierEnvoi(); });
 $("joursSel").addEventListener("change", () => { jours = +$("joursSel").value; sauver(); });
 $("bResetSports").addEventListener("click", () => { prefs = clone(prefsServeur); delete prefs.alertes; sauver(); $("statutReglages").textContent = "« Mes sports » rétabli."; });
 $("bResetAlertes").addEventListener("click", () => { prefsNotif = clone(prefsServeur); try{ localStorage.removeItem("dernierEnvoi"); }catch(e){} sauver(); $("statutReglages").textContent = "Alertes rétablies d'après les réglages enregistrés."; });
