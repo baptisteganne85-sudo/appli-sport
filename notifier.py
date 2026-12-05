@@ -42,7 +42,7 @@ ICONES = {"f1": "🏎️", "biathlon": "🎯", "ldc": "⚽", "ligue1": "⚽", "l
           "basket": "🏀", "volley": "🏐", "pingpong": "🏓", "badminton": "🏸", "natation": "🏊",
           "athletisme": "🏃", "europa": "⚽", "conference": "⚽", "coupe_france": "⚽", "foot_edf": "⚽",
           "euroligue": "🏀", "hand_ldc": "🤾", "motogp": "🏍️", "wrc": "🚗", "endurance": "🏁",
-          "ski_alpin": "⛷️", "ski_fond": "⛷️", "saut": "🎿", "patinage": "⛸️", "voile": "⛵", "golf": "⛳"}
+          "ski_alpin": "⛷️", "ski_fond": "⛷️", "saut": "🎿", "patinage": "⛸️", "voile": "⛵", "golf": "⛳", "lol": "🎮"}
 
 
 def envoyer(topic: str, titre: str, message: str, a_quand: datetime | None = None):

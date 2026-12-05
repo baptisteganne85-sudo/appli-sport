@@ -429,6 +429,76 @@ def euroligue(p: Programme, debut, fin):
     p.listes["euroligue"] = sorted(vus or francais, key=normaliser)
 
 
+# --------------------------------------------------------------------------- #
+# League of Legends - Leaguepedia (lol.fandom.com, requetes Cargo, sans cle)
+# --------------------------------------------------------------------------- #
+
+LOL_API = "https://lol.fandom.com/api.php"
+# (cle de filtre, condition sur OverviewPage)
+LOL_LIGUES = [("lfl", 'OverviewPage LIKE "LFL/%"'), ("lec", 'OverviewPage LIKE "LEC/%"'),
+              ("lck", 'OverviewPage LIKE "LCK/%"'), ("inter", 'OverviewPage LIKE "%First Stand%"'),
+              ("inter", 'OverviewPage LIKE "%Mid-Season Invitational%"'),
+              ("inter", 'OverviewPage LIKE "%Season World Championship%"')]
+
+
+def lol_requete(where: str, champs="Team1,Team2,DateTime_UTC,OverviewPage,BestOf,MatchId"):
+    import urllib.parse
+    q = urllib.parse.urlencode({"action": "cargoquery", "format": "json", "tables": "MatchSchedule",
+                                "fields": champs, "where": where, "order_by": "DateTime_UTC", "limit": "500"})
+    return [x.get("title", {}) for x in (lire_json_url(f"{LOL_API}?{q}") or {}).get("cargoquery", [])]
+
+
+def lol_ligue(page: str) -> str:
+    for cle, cond in LOL_LIGUES:
+        motif = cond.split('"')[1].replace("%", "")
+        if motif and motif in page:
+            return cle
+    return "inter"
+
+
+def lol_competition(page: str) -> str:
+    # "LEC/2027 Season/Winter Season" -> "LEC · Winter Season" ; "2026 Mid-Season Invitational" -> "MSI"
+    if "Mid-Season Invitational" in page:
+        return "MSI"
+    if "World Championship" in page:
+        return "Worlds" + (" · " + page.split("/", 1)[1] if "/" in page else "")
+    if "First Stand" in page:
+        return "First Stand"
+    morceaux = page.split("/")
+    return morceaux[0] + (" · " + morceaux[-1] if len(morceaux) > 2 else "")
+
+
+def lol(p: Programme, debut, fin):
+    conds = " OR ".join(c for _, c in LOL_LIGUES)
+    fmt = "%Y-%m-%d %H:%M:%S"
+    where = (f'DateTime_UTC >= "{debut:{fmt}}" AND DateTime_UTC < "{fin:{fmt}}" AND ({conds}) '
+             'AND OverviewPage NOT LIKE "%Showmatch%"')
+    vus = set()
+    for m in lol_requete(where):
+        t1, t2 = (m.get("Team1") or "TBD").strip(), (m.get("Team2") or "TBD").strip()
+        if {t1, t2} <= {"TBD", ""}:
+            continue
+        dt = parse_utc((m.get("DateTime UTC") or "").replace(" ", "T") + "Z")
+        cle = m.get("MatchId") or f"{t1}-{t2}-{dt}"
+        if not dt or not (debut <= dt < fin) or cle in vus:
+            continue
+        vus.add(cle)
+        page = m.get("OverviewPage") or ""
+        ligue = lol_ligue(page)
+        chaines, clair = p.diffuseur(f"lol_{ligue}")
+        bo = m.get("BestOf") or ""
+        p.ajouter("lol", lol_competition(page), f"{t1} – {t2}", dt, chaines, clair, equipes=[t1, t2],
+                  cle=cle, details={"niveau": ligue, "tour": f"BO{bo}" if bo else ""})
+    # equipes des 8 derniers mois et a venir, pour le filtre de la page
+    depuis = debut - timedelta(days=240)
+    equipes = set()
+    for m in lol_requete(f'DateTime_UTC >= "{depuis:{fmt}}" AND ({conds})', "Team1,Team2"):
+        for t in (m.get("Team1"), m.get("Team2")):
+            if t and t != "TBD" and "(" not in t:
+                equipes.add(t.strip())
+    p.listes["lol"] = sorted(equipes, key=normaliser)
+
+
 def calendrier_manuel(p: Programme, debut, fin, sports_actifs):
     tz = ZoneInfo(p.config.get("fuseau_horaire", "Europe/Paris"))
     equipes_l3, equipes_hand = set(), set()
@@ -478,6 +548,7 @@ SOURCES = [
     ("rugby", "Mondial de rugby", mondial_rugby),
     ("motogp", "MotoGP", motogp),
     ("euroligue", "Euroligue", euroligue),
+    ("lol", "League of Legends", lol),
 ]
 SPORTS_MANUELS = {"ligue3", "rugby", "handball", "cyclisme", "basket", "volley", "pingpong", "badminton",
                   "natation", "athletisme", "hand_ldc", "ski_alpin", "ski_fond", "saut", "patinage",

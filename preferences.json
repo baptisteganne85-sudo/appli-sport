@@ -56,7 +56,13 @@
     "europa": [],
     "conference": [],
     "euroligue": [],
-    "hand_ldc": []
+    "hand_ldc": [],
+    "lol": [
+      "Karmine Corp",
+      "Team Vitality",
+      "G2 Esports",
+      "T1"
+    ]
   },
   "tennis": {
     "top10_atp": true,

@@ -119,6 +119,30 @@
         "LDLC ASVEL Villeurbanne",
         "AS Monaco"
       ]
+    },
+    "lol_lfl": {
+      "chaines": [
+        "Twitch (LFL)"
+      ],
+      "en_clair": true
+    },
+    "lol_lec": {
+      "chaines": [
+        "Twitch OTP"
+      ],
+      "en_clair": true
+    },
+    "lol_lck": {
+      "chaines": [
+        "Twitch (LCK)"
+      ],
+      "en_clair": true
+    },
+    "lol_inter": {
+      "chaines": [
+        "Twitch OTP"
+      ],
+      "en_clair": true
     }
   },
   "tennis": {

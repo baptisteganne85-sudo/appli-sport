@@ -28,6 +28,9 @@ def liste_textes(v, maxi=200, long_max=80):
     return [str(x)[:long_max] for x in v if isinstance(x, (str, int, float))][:maxi]
 
 
+NIV = ("monde", "europe", "circuit", "france")
+
+
 def nettoyer(recu: dict, actuel: dict) -> dict:
     """Ne garde que la structure attendue ; ignore tout le reste."""
     p = json.loads(json.dumps(actuel))
@@ -55,9 +58,9 @@ def nettoyer(recu: dict, actuel: dict) -> dict:
                 p.setdefault("equipes_de_france", {})[k] = e[k]
     n = recu.get("niveaux")
     if isinstance(n, dict):
-        for sp in ("natation", "athletisme", "pingpong"):
+        for sp, cles in (("natation", NIV), ("athletisme", NIV), ("pingpong", NIV), ("lol", ("lfl", "lec", "lck", "inter"))):
             if isinstance(n.get(sp), dict):
-                for k in ("monde", "europe", "circuit", "france"):
+                for k in cles:
                     if isinstance(n[sp].get(k), bool):
                         p.setdefault("niveaux", {}).setdefault(sp, {})[k] = n[sp][k]
     a = recu.get("alertes")
