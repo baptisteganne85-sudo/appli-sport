@@ -92,9 +92,10 @@
     },
     "foot_edf_femmes": {
       "chaines": [
-        "À confirmer"
+        "W9"
       ],
-      "en_clair": false
+      "en_clair": true,
+      "_note": "groupe M6 (W9/M6) : matchs des Bleues, à vérifier selon les matchs"
     },
     "rugby_mondial": {
       "chaines": [
