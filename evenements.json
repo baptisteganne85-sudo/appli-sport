@@ -1,220 +1,8 @@
 {
- "genere_le": "2026-12-05T14:20:20.546997+00:00",
- "debut": "2026-12-05T14:19:29.264051+00:00",
- "fin": "2026-12-26T14:19:29.264051+00:00",
+ "genere_le": "2026-12-05T15:01:54.294944+00:00",
+ "debut": "2026-12-05T15:01:09.726777+00:00",
+ "fin": "2026-12-26T15:01:09.726777+00:00",
  "evenements": [
-  {
-   "id": "natation:wa-01-Semifinal 1:2026-12-05T11:21:36+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "50 m brasse femmes — Demi-finale 1",
-   "debut_utc": "2026-12-05T11:21:36+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "probables": [],
-    "engages": [],
-    "session": "Finales",
-    "jour": 5,
-    "lieu": "Pékin",
-    "note": ""
-   }
-  },
-  {
-   "id": "natation:wa-02-Semifinal 2:2026-12-05T11:26:21+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "50 m brasse femmes — Demi-finale 2",
-   "debut_utc": "2026-12-05T11:26:21+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "probables": [],
-    "engages": [],
-    "session": "Finales",
-    "jour": 5,
-    "lieu": "Pékin",
-    "note": ""
-   }
-  },
-  {
-   "id": "natation:wa-01-Semifinal 1:2026-12-05T11:33:21+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "50 m brasse hommes — Demi-finale 1",
-   "debut_utc": "2026-12-05T11:33:21+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "probables": [],
-    "engages": [],
-    "session": "Finales",
-    "jour": 5,
-    "lieu": "Pékin",
-    "note": ""
-   }
-  },
-  {
-   "id": "natation:wa-02-Semifinal 2:2026-12-05T11:38:38+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "50 m brasse hommes — Demi-finale 2",
-   "debut_utc": "2026-12-05T11:38:38+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "probables": [],
-    "engages": [],
-    "session": "Finales",
-    "jour": 5,
-    "lieu": "Pékin",
-    "note": ""
-   }
-  },
-  {
-   "id": "ski_fond:fis-63003-2026-12-05T12:45:00+01:00-femmes:2026-12-05T11:45:00+00:00",
-   "sport": "ski_fond",
-   "competition": "Coupe du monde de ski de fond",
-   "type": "course",
-   "titre": "Trondheim — Sprint libre (1,4 km) femmes",
-   "debut_utc": "2026-12-05T11:45:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "femmes",
-    "note": "diffuseur à confirmer",
-    "duree": 75
-   }
-  },
-  {
-   "id": "saut:fis-63026-2026-12-05T12:45:00+01:00-femmes:2026-12-05T11:45:00+00:00",
-   "sport": "saut",
-   "competition": "Coupe du monde de saut à ski",
-   "type": "course",
-   "titre": "Wisła — Grand tremplin femmes",
-   "debut_utc": "2026-12-05T11:45:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "femmes",
-    "note": "diffuseur à confirmer",
-    "duree": 110
-   }
-  },
-  {
-   "id": "natation:wa-01-Semifinal 1:2026-12-05T11:52:36+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "50 m nage libre femmes — Demi-finale 1",
-   "debut_utc": "2026-12-05T11:52:36+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Beryl Gastaldello"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "Beryl Gastaldello"
-    ],
-    "probables": [],
-    "engages": [
-     "Analia Pigree",
-     "Beryl Gastaldello"
-    ],
-    "session": "Finales",
-    "jour": 5,
-    "lieu": "Pékin",
-    "note": "🇫🇷 Beryl Gastaldello"
-   }
-  },
-  {
-   "id": "natation:wa-02-Semifinal 2:2026-12-05T11:57:04+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "50 m nage libre femmes — Demi-finale 2",
-   "debut_utc": "2026-12-05T11:57:04+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "probables": [],
-    "engages": [
-     "Analia Pigree",
-     "Beryl Gastaldello"
-    ],
-    "session": "Finales",
-    "jour": 5,
-    "lieu": "Pékin",
-    "note": ""
-   }
-  },
   {
    "id": "natation:wa-01-Semifinal 1:2026-12-05T12:03:39+00:00",
    "sport": "natation",
@@ -6871,9 +6659,9 @@
    "score": "",
    "gagnant": "USA",
    "lignes": [
-    "🥇 USA (USA) 3:24.88",
-    "🥈 ITA (ITA) 3:30.39",
-    "🥉 RUS (RUS) 3:31.41"
+    "🥇 USA 3:24.88",
+    "🥈 ITA 3:30.39",
+    "🥉 RUS 3:31.41"
    ],
    "equipes": [],
    "joueurs": [],
@@ -6883,6 +6671,22 @@
     "athletes": [],
     "engages": []
    }
+  },
+  {
+   "id": "res:ligue2:401876678:2026-12-05",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "titre": "Dunkerque – Red Star FC 93",
+   "date_utc": "2026-12-05T13:00:00+00:00",
+   "score": "3 – 2",
+   "gagnant": "Dunkerque",
+   "lignes": [],
+   "equipes": [
+    "Dunkerque",
+    "Red Star FC 93"
+   ],
+   "joueurs": [],
+   "details": {}
   },
   {
    "id": "res:natation:wa-972c557d-41f0-4f3b-9aa2-8914638ddb7a:2026-12-05",
@@ -6915,6 +6719,30 @@
      "David Aubry",
      "Damien Joly"
     ]
+   }
+  },
+  {
+   "id": "res:ski_fond:fis-52097:2026-12-05",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "titre": "Trondheim — Sprint libre (1,4 km) hommes",
+   "date_utc": "2026-12-05T12:33:00+00:00",
+   "score": "",
+   "gagnant": "Lars Heggen",
+   "lignes": [
+    "🥇 Lars Heggen (NOR)",
+    "🥈 Johannes Hoesflot Klaebo (NOR)",
+    "🥉 Harald Oestberg Amundsen (NOR)",
+    "🇫🇷 Lucas Chanavat : 5e",
+    "🇫🇷 Jules Chappaz : 9e",
+    "🇫🇷 Remi Bourdin : 38e",
+    "🇫🇷 Matteo Correia : 52e",
+    "🇫🇷 Theo Schely : 54e"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes"
    }
   },
   {
@@ -7233,9 +7061,9 @@
    "score": "",
    "gagnant": "USA",
    "lignes": [
-    "🥇 USA (USA) 6:38.39",
-    "🥈 FRA (FRA) 6:40.51",
-    "🥉 RUS (RUS) 6:46.79"
+    "🥇 USA 6:38.39",
+    "🥈 FRA 6:40.51",
+    "🥉 RUS 6:46.79"
    ],
    "equipes": [
     "France (relais)"
@@ -7453,9 +7281,9 @@
    "score": "",
    "gagnant": "USA",
    "lignes": [
-    "🥇 USA (USA) 1:26.03",
-    "🥈 AUS (AUS) 1:26.44",
-    "🥉 RUS (RUS) 1:27.73"
+    "🥇 USA 1:26.03",
+    "🥈 AUS 1:26.44",
+    "🥉 RUS 1:27.73"
    ],
    "equipes": [],
    "joueurs": [],
@@ -7587,9 +7415,9 @@
    "score": "",
    "gagnant": "USA",
    "lignes": [
-    "🥇 USA (USA) 7:27.66",
-    "🥈 AUS (AUS) 7:29.40",
-    "🥉 CHN (CHN) 7:34.00"
+    "🥇 USA 7:27.66",
+    "🥈 AUS 7:29.40",
+    "🥉 CHN 7:34.00"
    ],
    "equipes": [],
    "joueurs": [],
@@ -7966,9 +7794,9 @@
    "score": "",
    "gagnant": "USA",
    "lignes": [
-    "🥇 USA (USA) 1:33.20",
-    "🥈 RUS (RUS) 1:35.13",
-    "🥉 ITA (ITA) 1:35.63"
+    "🥇 USA 1:33.20",
+    "🥈 RUS 1:35.13",
+    "🥉 ITA 1:35.63"
    ],
    "equipes": [],
    "joueurs": [],
@@ -8254,9 +8082,9 @@
    "score": "",
    "gagnant": "USA",
    "lignes": [
-    "🥇 USA (USA) 3:01.33",
-    "🥈 RUS (RUS) 3:01.55",
-    "🥉 AUS (AUS) 3:02.67"
+    "🥇 USA 3:01.33",
+    "🥈 RUS 3:01.55",
+    "🥉 AUS 3:02.67"
    ],
    "equipes": [],
    "joueurs": [],
@@ -8276,9 +8104,9 @@
    "score": "",
    "gagnant": "USA",
    "lignes": [
-    "🥇 USA (USA) 3:21.14",
-    "🥈 NED (NED) 3:25.51",
-    "🥉 RUS (RUS) 3:26.14"
+    "🥇 USA 3:21.14",
+    "🥈 NED 3:25.51",
+    "🥉 RUS 3:26.14"
    ],
    "equipes": [],
    "joueurs": [],
@@ -9102,41 +8930,6 @@
    ],
    "joueurs": [],
    "details": {}
-  },
-  {
-   "id": "res:coupe_france:401934511:2026-11-28",
-   "sport": "coupe_france",
-   "competition": "Coupe de France",
-   "titre": "Bayonne – Club Franciscain",
-   "date_utc": "2026-11-28T15:00:00+00:00",
-   "score": "2 – 0",
-   "gagnant": "Bayonne",
-   "lignes": [],
-   "equipes": [
-    "Bayonne",
-    "Club Franciscain"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:ski_alpin:fis-131583:2026-11-28",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "titre": "Killington — Géant femmes",
-   "date_utc": "2026-11-28T14:30:00+00:00",
-   "score": "",
-   "gagnant": "Alice Robinson",
-   "lignes": [
-    "🥇 Alice Robinson (NZL)",
-    "🥈 Mikaela Shiffrin (USA)",
-    "🥉 Paula Moltzan (USA)"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "femmes"
-   }
   }
  ],
  "preferences": {
