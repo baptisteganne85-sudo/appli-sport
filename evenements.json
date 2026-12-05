@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-05T20:02:32.221559+00:00",
- "debut": "2026-12-05T20:01:03.375175+00:00",
- "fin": "2026-12-26T20:01:03.375175+00:00",
+ "genere_le": "2026-12-05T21:02:20.233429+00:00",
+ "debut": "2026-12-05T21:00:59.900122+00:00",
+ "fin": "2026-12-26T21:00:59.900122+00:00",
  "evenements": [
   {
    "id": "ski_fond:Trondheim — Sprint (libre):2026-12-04T23:00:00+00:00",
@@ -41,26 +41,6 @@
     "genre": "",
     "note": "diffuseur à confirmer",
     "niveau": ""
-   }
-  },
-  {
-   "id": "ski_alpin:fis-62939-2026-12-05T10:30:00-07:00-hommes:2026-12-05T17:30:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Beaver Creek — Super-G hommes",
-   "debut_utc": "2026-12-05T17:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "hommes",
-    "note": "diffuseur à confirmer",
-    "duree": 60
    }
   },
   {
@@ -5785,6 +5765,25 @@
    "equipes": [
     "Washington Wizards",
     "Portland Trail Blazers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910188:2026-12-26T20:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Atlanta Hawks – Charlotte Hornets",
+   "debut_utc": "2026-12-26T20:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Atlanta Hawks",
+    "Charlotte Hornets"
    ],
    "joueurs": [],
    "details": {}
