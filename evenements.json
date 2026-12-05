@@ -1,135 +1,16 @@
 {
- "genere_le": "2026-12-05T15:01:54.294944+00:00",
- "debut": "2026-12-05T15:01:09.726777+00:00",
- "fin": "2026-12-26T15:01:09.726777+00:00",
+ "genere_le": "2026-12-05T16:01:53.858645+00:00",
+ "debut": "2026-12-05T16:00:59.075418+00:00",
+ "fin": "2026-12-26T16:00:59.075418+00:00",
  "evenements": [
   {
-   "id": "natation:wa-01-Semifinal 1:2026-12-05T12:03:39+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "50 m nage libre hommes — Demi-finale 1",
-   "debut_utc": "2026-12-05T12:03:39+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "probables": [],
-    "engages": [
-     "Maxime Grousset"
-    ],
-    "session": "Finales",
-    "jour": 5,
-    "lieu": "Pékin",
-    "note": ""
-   }
-  },
-  {
-   "id": "natation:wa-02-Semifinal 2:2026-12-05T12:08:05+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "50 m nage libre hommes — Demi-finale 2",
-   "debut_utc": "2026-12-05T12:08:05+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "probables": [],
-    "engages": [
-     "Maxime Grousset"
-    ],
-    "session": "Finales",
-    "jour": 5,
-    "lieu": "Pékin",
-    "note": ""
-   }
-  },
-  {
-   "id": "natation:wa-01-Final:2026-12-05T12:13:47+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "400 m 4 nages femmes — Finale",
-   "debut_utc": "2026-12-05T12:13:47+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "probables": [],
-    "engages": [],
-    "session": "Finales",
-    "jour": 5,
-    "lieu": "Pékin",
-    "note": ""
-   }
-  },
-  {
-   "id": "natation:wa-01-Final:2026-12-05T12:25:35+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "400 m 4 nages hommes — Finale",
-   "debut_utc": "2026-12-05T12:25:35+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Leon Marchand"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "Leon Marchand"
-    ],
-    "probables": [],
-    "engages": [
-     "Emilien Mattenet",
-     "Leon Marchand"
-    ],
-    "session": "Finales",
-    "jour": 5,
-    "lieu": "Pékin",
-    "note": "🇫🇷 Leon Marchand"
-   }
-  },
-  {
-   "id": "ski_fond:fis-63003-2026-12-05T13:33:00+01:00-hommes:2026-12-05T12:33:00+00:00",
+   "id": "ski_fond:Trondheim — Sprint (libre):2026-12-04T23:00:00+00:00",
    "sport": "ski_fond",
    "competition": "Coupe du monde de ski de fond",
    "type": "course",
-   "titre": "Trondheim — Sprint libre (1,4 km) hommes",
-   "debut_utc": "2026-12-05T12:33:00+00:00",
-   "heure_connue": true,
+   "titre": "Trondheim — Sprint (libre)",
+   "debut_utc": "2026-12-04T23:00:00+00:00",
+   "heure_connue": false,
    "diffuseurs": [
     "Eurosport"
    ],
@@ -137,63 +18,10 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "hommes",
+    "genre": "",
     "note": "diffuseur à confirmer",
-    "duree": 75
+    "niveau": ""
    }
-  },
-  {
-   "id": "natation:wa-04-Timed Final 4:2026-12-05T12:38:12+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "800 m nage libre hommes — Finale (série 4)",
-   "debut_utc": "2026-12-05T12:38:12+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "David Aubry"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "David Aubry"
-    ],
-    "probables": [],
-    "engages": [
-     "Damien Joly",
-     "David Aubry"
-    ],
-    "session": "Finales",
-    "jour": 5,
-    "lieu": "Pékin",
-    "note": "🇫🇷 David Aubry"
-   }
-  },
-  {
-   "id": "ligue2:401876678:2026-12-05T13:00:00+00:00",
-   "sport": "ligue2",
-   "competition": "Ligue 2",
-   "type": "match",
-   "titre": "Dunkerque – Red Star FC 93",
-   "debut_utc": "2026-12-05T13:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Dunkerque",
-    "Red Star FC 93"
-   ],
-   "joueurs": [],
-   "details": {}
   },
   {
    "id": "natation:wa-01-Final:2026-12-05T13:01:01+00:00",
@@ -6628,9 +6456,7 @@
   ],
   "natation_athletes": [
    "Beryl Gastaldello",
-   "David Aubry",
    "Jeanne Lechevalier",
-   "Leon Marchand",
    "Maxime Grousset",
    "Mewen Tomac",
    "Pauline Mahieu",
@@ -6650,6 +6476,22 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:top14:604437:2026-12-05",
+   "sport": "top14",
+   "competition": "Top 14",
+   "titre": "Stade Toulousain – Racing 92",
+   "date_utc": "2026-12-05T13:30:00+00:00",
+   "score": "29 – 12",
+   "gagnant": "Stade Toulousain",
+   "lignes": [],
+   "equipes": [
+    "Stade Toulousain",
+    "Racing 92"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
   {
    "id": "res:natation:wa-9256a269-755c-4c2d-a292-22c9903ac127:2026-12-05",
    "sport": "natation",
@@ -8863,70 +8705,6 @@
    "equipes": [
     "Angers",
     "Lens"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:top14:604424:2026-11-28",
-   "sport": "top14",
-   "competition": "Top 14",
-   "titre": "Bayonne – Castres Olympique",
-   "date_utc": "2026-11-28T15:35:00+00:00",
-   "score": "41 – 12",
-   "gagnant": "Bayonne",
-   "lignes": [],
-   "equipes": [
-    "Bayonne",
-    "Castres Olympique"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:top14:604427:2026-11-28",
-   "sport": "top14",
-   "competition": "Top 14",
-   "titre": "La Rochelle – Perpignan",
-   "date_utc": "2026-11-28T15:35:00+00:00",
-   "score": "34 – 23",
-   "gagnant": "La Rochelle",
-   "lignes": [],
-   "equipes": [
-    "La Rochelle",
-    "Perpignan"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:top14:604429:2026-11-28",
-   "sport": "top14",
-   "competition": "Top 14",
-   "titre": "Stade Francais Paris – Vannes",
-   "date_utc": "2026-11-28T15:35:00+00:00",
-   "score": "28 – 28",
-   "gagnant": "Match nul",
-   "lignes": [],
-   "equipes": [
-    "Stade Francais Paris",
-    "Vannes"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:top14:604430:2026-11-28",
-   "sport": "top14",
-   "competition": "Top 14",
-   "titre": "Racing 92 – Pau",
-   "date_utc": "2026-11-28T15:35:00+00:00",
-   "score": "29 – 27",
-   "gagnant": "Racing 92",
-   "lignes": [],
-   "equipes": [
-    "Racing 92",
-    "Pau"
    ],
    "joueurs": [],
    "details": {}
