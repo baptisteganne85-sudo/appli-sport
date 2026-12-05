@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-05T11:31:36.680253+00:00",
- "debut": "2026-12-05T11:31:26.862735+00:00",
- "fin": "2026-12-26T11:31:26.862735+00:00",
+ "genere_le": "2026-12-05T11:46:29.596901+00:00",
+ "debut": "2026-12-05T11:46:24.334306+00:00",
+ "fin": "2026-12-26T11:46:24.334306+00:00",
  "evenements": [
   {
    "id": "ski_fond:Trondheim — Sprint (libre):2026-12-04T23:00:00+00:00",
@@ -41,6 +41,64 @@
     "genre": "",
     "note": "diffuseur à confirmer",
     "niveau": ""
+   }
+  },
+  {
+   "id": "f1:Abu Dhabi Grand Prix — Essais libres 3:2026-12-05T10:30:00+00:00",
+   "sport": "f1",
+   "competition": "Formule 1",
+   "type": "match",
+   "titre": "Abu Dhabi Grand Prix — Essais libres 3",
+   "debut_utc": "2026-12-05T10:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "circuit": "Yas Marina Circuit"
+   }
+  },
+  {
+   "id": "natation:Pékin — Finales (jour 5):2026-12-05T11:00:00+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "Pékin — Finales (jour 5)",
+   "debut_utc": "2026-12-05T11:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "Water Cube",
+    "niveau": "monde"
+   }
+  },
+  {
+   "id": "biathlon:Hochfilzen — Poursuite Femmes 10 km:2026-12-05T11:15:00+00:00",
+   "sport": "biathlon",
+   "competition": "Coupe du monde de biathlon",
+   "type": "course",
+   "titre": "Hochfilzen — Poursuite Femmes 10 km",
+   "debut_utc": "2026-12-05T11:15:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe",
+    "Eurosport"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes"
    }
   },
   {
@@ -382,9 +440,9 @@
    "debut_utc": "2026-12-05T20:10:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
-    "À confirmer"
+    "W9"
    ],
-   "en_clair": false,
+   "en_clair": true,
    "equipes": [
     "France",
     "Morocco"
@@ -892,44 +950,6 @@
    "equipes": [
     "New Orleans Pelicans",
     "Golden State Warriors"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "nba:401937079:2026-12-08T05:00:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "TBD – TBD",
-   "debut_utc": "2026-12-08T05:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "TBD",
-    "TBD"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "nba:401937080:2026-12-08T05:00:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "TBD – TBD",
-   "debut_utc": "2026-12-08T05:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "TBD",
-    "TBD"
    ],
    "joueurs": [],
    "details": {}
@@ -1960,25 +1980,6 @@
     "note": "",
     "niveau": ""
    }
-  },
-  {
-   "id": "nba:401909456:2026-12-12T01:00:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "TBD – TBD",
-   "debut_utc": "2026-12-12T01:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "TBD",
-    "TBD"
-   ],
-   "joueurs": [],
-   "details": {}
   },
   {
    "id": "biathlon:Le Grand-Bornand — Poursuite Femmes 10 km:2026-12-12T11:15:00+00:00",
