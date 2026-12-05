@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-05T18:02:21.809998+00:00",
- "debut": "2026-12-05T18:01:00.991326+00:00",
- "fin": "2026-12-26T18:01:00.991326+00:00",
+ "genere_le": "2026-12-05T19:02:19.163511+00:00",
+ "debut": "2026-12-05T19:01:01.693998+00:00",
+ "fin": "2026-12-26T19:01:01.693998+00:00",
  "evenements": [
   {
    "id": "ski_fond:Trondheim — Sprint (libre):2026-12-04T23:00:00+00:00",
@@ -41,102 +41,6 @@
     "genre": "",
     "note": "diffuseur à confirmer",
     "niveau": ""
-   }
-  },
-  {
-   "id": "top14:604431:2026-12-05T15:35:00+00:00",
-   "sport": "top14",
-   "competition": "Top 14",
-   "type": "match",
-   "titre": "Perpignan – Clermont Auvergne",
-   "debut_utc": "2026-12-05T15:35:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Canal+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Perpignan",
-    "Clermont Auvergne"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "top14:604432:2026-12-05T15:35:00+00:00",
-   "sport": "top14",
-   "competition": "Top 14",
-   "type": "match",
-   "titre": "Vannes – Bayonne",
-   "debut_utc": "2026-12-05T15:35:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Canal+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Vannes",
-    "Bayonne"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "top14:604433:2026-12-05T15:35:00+00:00",
-   "sport": "top14",
-   "competition": "Top 14",
-   "type": "match",
-   "titre": "Castres Olympique – Lyon",
-   "debut_utc": "2026-12-05T15:35:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Canal+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Castres Olympique",
-    "Lyon"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "top14:604434:2026-12-05T15:35:00+00:00",
-   "sport": "top14",
-   "competition": "Top 14",
-   "type": "match",
-   "titre": "Montpellier Herault – La Rochelle",
-   "debut_utc": "2026-12-05T15:35:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Canal+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Montpellier Herault",
-    "La Rochelle"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "ski_alpin:fis-62810-2026-12-05T11:00:00-05:00-femmes:2026-12-05T16:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Tremblant — Géant femmes",
-   "debut_utc": "2026-12-05T16:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "femmes",
-    "note": "1re manche 17:00 · 2e manche 20:00 · diffuseur à confirmer",
-    "duree": 240
    }
   },
   {
@@ -6383,6 +6287,22 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:ligue1:401876384:2026-12-05",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "titre": "Lille – AJ Auxerre",
+   "date_utc": "2026-12-05T16:15:00+00:00",
+   "score": "1 – 1",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "Lille",
+    "AJ Auxerre"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
   {
    "id": "res:top14:604431:2026-12-05",
    "sport": "top14",
