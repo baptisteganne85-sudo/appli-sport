@@ -186,12 +186,17 @@ const TZ = "Europe/Paris";
 const SPORTS = [
   ["f1","Formule 1"],["biathlon","Biathlon"],["ldc","Ligue des champions"],["ligue1","Ligue 1"],["ligue2","Ligue 2"],["ligue3","Ligue 3"],
   ["top14","Top 14"],["rugby","XV de France"],["nba","NBA"],["tennis","Tennis"],["cyclisme","Cyclisme"],
-  ["handball","Handball"],["basket","Basket"],["volley","Volley"],["pingpong","Ping-pong"],["badminton","Badminton"]];
+  ["handball","Handball"],["basket","Basket"],["volley","Volley"],["pingpong","Ping-pong"],["badminton","Badminton"],
+  ["natation","Natation"],["athletisme","Athlétisme"]];
 const NOM = Object.fromEntries(SPORTS);
 const CLUBS = ["ldc","ligue1","ligue2","ligue3","top14","nba"], EDF = ["rugby","handball","basket","volley","pingpong","badminton"];
+// natation et athlétisme : filtre par niveau de compétition
+const PAR_NIVEAU = ["natation","athletisme"];
+const NIVEAUX = [["monde","Championnats du monde"],["europe","Championnats d'Europe"],["circuit","Meetings et Coupe du monde"],["france","Championnats de France"]];
 // familles pour les filtres rapides, avec leur couleur (même teinte que la barre de chaque match)
 const FAMILLES = {f1:["F1","#E5484D"], foot:["Foot","#22A06B"], rugby:["Rugby","#14B8A6"], nba:["NBA","#8B5CF6"], biathlon:["Biathlon","#3B8BEB"],
-  tennis:["Tennis","#D4B106"], cyclisme:["Cyclisme","#EC4899"], edf:["Bleus","#F08C2E"]};
+  tennis:["Tennis","#D4B106"], cyclisme:["Cyclisme","#EC4899"], edf:["Bleus","#F08C2E"],
+  natation:["Natation","#06B6D4"], athletisme:["Athlé","#84CC16"]};
 const famille = s => ["ldc","ligue1","ligue2","ligue3"].includes(s) ? "foot" : ["top14","rugby"].includes(s) ? "rugby" : EDF.includes(s) ? "edf" : s;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -249,6 +254,7 @@ function garder(e, pr){
   if(CLUBS.includes(e.sport)){ const c = (pr.equipes?.[e.sport]||[]).map(norm); return !c.length || e.equipes.some(x => c.includes(norm(x))); }
   if(e.sport === "tennis") return e.type === "tournoi" ? pr.tennis?.annonce_tournois !== false : e.joueurs.some(j => joueurSuivi(j, pr));
   if(EDF.includes(e.sport)) return pr.equipes_de_france?.[e.details?.genre] !== false;
+  if(PAR_NIVEAU.includes(e.sport)) return pr.niveaux?.[e.sport]?.[e.details?.niveau] !== false;
   return true;
 }
 function alerteActive(e){
@@ -376,6 +382,7 @@ function resume(s){
   if(CLUBS.includes(s)){ const n = (p.equipes?.[s]||[]).length; return n ? `${n} équipe${n>1?"s":""} suivie${n>1?"s":""}` : "Tous les matchs"; }
   if(s === "tennis"){ const t = p.tennis||{}; return [t.top10_atp&&"Top 10 H", t.top10_wta&&"Top 10 F", t.francais&&"Français", (t.joueurs||[]).length&&`+${t.joueurs.length}`].filter(Boolean).join(" · ") || "Aucun joueur"; }
   if(EDF.includes(s)){ const e = p.equipes_de_france||{}; return e.hommes!==false && e.femmes!==false ? "Bleus et Bleues" : e.hommes!==false ? "Bleus" : e.femmes!==false ? "Bleues" : "Aucun"; }
+  if(PAR_NIVEAU.includes(s)){ const n = p.niveaux?.[s]||{}, ok = NIVEAUX.filter(([k]) => n[k] !== false); return ok.length === NIVEAUX.length ? "Toutes les compétitions" : ok.length ? ok.map(([,l]) => l.replace("Championnats du monde","Monde").replace("Championnats d'Europe","Europe").replace("Meetings et Coupe du monde","Meetings").replace("Championnats de France","France")).join(" · ") : "Aucune"; }
   return "Tout";
 }
 function contenu(s){
@@ -400,6 +407,11 @@ function contenu(s){
     return `<p class="aide">Réglage commun à toutes les équipes de France.</p>
       <div class="ligne"><span>Les Bleus</span>${inter(`${pre}_edfh_${s}`, e.hommes !== false, "Hommes")}</div>
       <div class="ligne"><span>Les Bleues</span>${inter(`${pre}_edff_${s}`, e.femmes !== false, "Femmes")}</div>`;
+  }
+  if(PAR_NIVEAU.includes(s)){
+    const n = p.niveaux?.[s]||{};
+    return `<p class="aide">Quand l'horaire n'est pas encore connu, l'alerte arrive le matin du jour de compétition.</p>`
+      + NIVEAUX.map(([k,l]) => `<div class="ligne"><span>${esc(l)}</span>${inter(`${pre}_niv_${s}_${k}`, n[k] !== false, l)}</div>`).join("");
   }
   if(s === "cyclisme") return `<p class="aide">Courses du World Tour (sans horaire : alerte le matin de la course).</p>`;
   return `<p class="aide">Toutes les séances.</p>`;
@@ -433,6 +445,7 @@ function brancher(cont, m){
     else if(id === "t_annonce") p.tennis.annonce_tournois = el.checked;
     else if(id.startsWith("edfh_")) p.equipes_de_france.hommes = el.checked;
     else if(id.startsWith("edff_")) p.equipes_de_france.femmes = el.checked;
+    else if(id.startsWith("niv_")){ const [, sp, k] = id.split("_"); p.niveaux ??= {}; p.niveaux[sp] ??= {}; p.niveaux[sp][k] = el.checked; }
     else return;
     apresChangement(m);
   });
@@ -441,7 +454,7 @@ function apresChangement(m){ sauver(); construireBlocs(m); if(m === "alertes") p
 brancher($("blocsSports"), "sports"); brancher($("blocsAlertes"), "alertes");
 $("minutes").addEventListener("change", () => { prefsNotif.notifications ??= {}; prefsNotif.notifications.minutes_avant = +$("minutes").value; sauver(); planifierEnvoi(); });
 $("joursTournoi").addEventListener("change", () => { prefsNotif.notifications ??= {}; prefsNotif.notifications.jours_avant_tournoi = +$("joursTournoi").value; sauver(); planifierEnvoi(); });
-const copierFiltres = (de, vers) => { for(const k of ["sports","equipes","tennis","equipes_de_france"]) vers[k] = clone(de[k]); };
+const copierFiltres = (de, vers) => { for(const k of ["sports","equipes","tennis","equipes_de_france","niveaux"]) vers[k] = clone(de[k]); };
 $("bCopierDepuisAff").addEventListener("click", () => { copierFiltres(prefs, prefsNotif); apresChangement("alertes"); });
 $("bCopierDepuisNotif").addEventListener("click", () => { copierFiltres(prefsNotif, prefs); apresChangement("sports"); });
 $("joursSel").addEventListener("change", () => { jours = +$("joursSel").value; sauver(); });

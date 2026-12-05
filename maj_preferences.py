@@ -53,6 +53,13 @@ def nettoyer(recu: dict, actuel: dict) -> dict:
         for k in ("hommes", "femmes"):
             if isinstance(e.get(k), bool):
                 p.setdefault("equipes_de_france", {})[k] = e[k]
+    n = recu.get("niveaux")
+    if isinstance(n, dict):
+        for sp in ("natation", "athletisme"):
+            if isinstance(n.get(sp), dict):
+                for k in ("monde", "europe", "circuit", "france"):
+                    if isinstance(n[sp].get(k), bool):
+                        p.setdefault("niveaux", {}).setdefault(sp, {})[k] = n[sp][k]
     a = recu.get("alertes")
     if isinstance(a, dict):
         for k in ("ajoutees", "retirees"):

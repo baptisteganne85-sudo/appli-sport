@@ -1,4 +1,4 @@
-sport;competition;date;heure_paris;titre;equipes;genre;chaines;en_clair;note
+sport;competition;date;heure_paris;titre;equipes;genre;chaines;en_clair;note;niveau
 ligue3;Ligue 3;2026-12-05;14:45;Rouen – La Roche-sur-Yon;Rouen|La Roche-sur-Yon;hommes;Ligue 1+;0;horaire à confirmer
 ligue3;Ligue 3;2026-12-12;14:45;La Roche-sur-Yon – Fleury 91;La Roche-sur-Yon|Fleury 91;hommes;Ligue 1+;0;horaire à confirmer
 ligue3;Ligue 3;2027-01-16;14:45;La Roche-sur-Yon – Bastia;La Roche-sur-Yon|Bastia;hommes;Ligue 1+;0;horaire à confirmer
@@ -51,3 +51,77 @@ rugby;Tournoi des Six Nations 2027;2027-02-14;16:10;Angleterre – France;Anglet
 rugby;Tournoi des Six Nations 2027;2027-02-21;16:10;France – Écosse;France|Écosse;hommes;France TV;1;Stade de France
 rugby;Tournoi des Six Nations 2027;2027-03-06;15:10;Italie – France;Italie|France;hommes;France TV;1;Rome
 rugby;Tournoi des Six Nations 2027;2027-03-13;21:10;Irlande – France;Irlande|France;hommes;France TV;1;Dublin
+natation;Mondiaux petit bassin;2026-12-05;12:00;Pékin — Finales (jour 5);;;France 3|France 4;1;Water Cube;monde
+natation;Mondiaux petit bassin;2026-12-06;11:00;Pékin — Finales (dernier jour);;;France 3|France 4;1;Water Cube;monde
+natation;Championnats de France Élite;2027-05-29;;Dunkerque — Jour 1;;;À confirmer;0;qualificatifs pour les Mondiaux;france
+natation;Championnats de France Élite;2027-05-30;;Dunkerque — Jour 2;;;À confirmer;0;qualificatifs pour les Mondiaux;france
+natation;Championnats de France Élite;2027-05-31;;Dunkerque — Jour 3;;;À confirmer;0;qualificatifs pour les Mondiaux;france
+natation;Championnats de France Élite;2027-06-01;;Dunkerque — Jour 4;;;À confirmer;0;qualificatifs pour les Mondiaux;france
+natation;Championnats de France Élite;2027-06-02;;Dunkerque — Jour 5;;;À confirmer;0;qualificatifs pour les Mondiaux;france
+natation;Championnats de France Élite;2027-06-03;;Dunkerque — Jour 6;;;À confirmer;0;qualificatifs pour les Mondiaux;france
+natation;Mondiaux 2027 — Eau libre;2027-07-03;;Budapest — Eau libre (jour 1);;;France TV;1;diffuseur à confirmer;monde
+natation;Mondiaux 2027 — Eau libre;2027-07-04;;Budapest — Eau libre (jour 2);;;France TV;1;diffuseur à confirmer;monde
+natation;Mondiaux 2027 — Eau libre;2027-07-05;;Budapest — Eau libre (jour 3);;;France TV;1;diffuseur à confirmer;monde
+natation;Mondiaux 2027 — Eau libre;2027-07-06;;Budapest — Eau libre (jour 4);;;France TV;1;diffuseur à confirmer;monde
+natation;Mondiaux 2027 — Eau libre;2027-07-07;;Budapest — Eau libre (jour 5);;;France TV;1;diffuseur à confirmer;monde
+natation;Mondiaux 2027 — Eau libre;2027-07-08;;Budapest — Eau libre (jour 6);;;France TV;1;diffuseur à confirmer;monde
+natation;Mondiaux 2027;2027-07-10;;Budapest — Natation course (jour 1);;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+natation;Mondiaux 2027;2027-07-11;;Budapest — Natation course (jour 2);;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+natation;Mondiaux 2027;2027-07-12;;Budapest — Natation course (jour 3);;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+natation;Mondiaux 2027;2027-07-13;;Budapest — Natation course (jour 4);;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+natation;Mondiaux 2027;2027-07-14;;Budapest — Natation course (jour 5);;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+natation;Mondiaux 2027;2027-07-15;;Budapest — Natation course (jour 6);;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+natation;Mondiaux 2027;2027-07-16;;Budapest — Natation course (jour 7);;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+natation;Mondiaux 2027;2027-07-17;;Budapest — Natation course (jour 8);;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+natation;Mondiaux 2027;2027-07-18;;Budapest — Natation course (jour 9);;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+natation;Coupe du monde;2027-10-15;;Berlin — Jour 1;;;France TV;1;diffuseur à confirmer;circuit
+natation;Coupe du monde;2027-10-16;;Berlin — Jour 2;;;France TV;1;diffuseur à confirmer;circuit
+natation;Coupe du monde;2027-10-17;;Berlin — Jour 3;;;France TV;1;diffuseur à confirmer;circuit
+athletisme;Championnats d'Europe de cross;2026-12-13;;Belgrade — Cross-country;;;Eurovision Sport;1;en ligne, gratuit;europe
+athletisme;World Indoor Tour Gold;2027-01-27;;Meeting en salle — Belgrade;;;À confirmer;0;;circuit
+athletisme;World Indoor Tour Gold;2027-02-02;;Meeting en salle — Ostrava;;;À confirmer;0;;circuit
+athletisme;World Indoor Tour Gold;2027-02-04;;Meeting en salle — Madrid;;;À confirmer;0;;circuit
+athletisme;World Indoor Tour Gold;2027-02-06;;Meeting en salle — Boston;;;À confirmer;0;;circuit
+athletisme;World Indoor Tour Gold;2027-02-07;;Meeting en salle — Karlsruhe;;;À confirmer;0;;circuit
+athletisme;World Indoor Tour Gold;2027-02-13;;Meeting en salle — New York (Millrose Games);;;À confirmer;0;;circuit
+athletisme;World Indoor Tour Gold;2027-02-14;;Meeting en salle — Toruń;;;À confirmer;0;;circuit
+athletisme;World Indoor Tour Gold;2027-02-10;;Meeting de Liévin;;;À confirmer;0;;circuit
+athletisme;Meeting en salle;2027-02-14;;Meeting de Paris Indoor;;;À confirmer;0;Accor Arena;circuit
+athletisme;Meeting en salle;2027-02-26;;Meeting de Metz;;;À confirmer;0;;circuit
+athletisme;Championnats de France Élite en salle;2027-02-20;;Liévin — Jour 1;;;La Chaîne L'Équipe;1;;france
+athletisme;Championnats de France Élite en salle;2027-02-21;;Liévin — Jour 2;;;La Chaîne L'Équipe;1;;france
+athletisme;Championnats de France de cross;2027-02-27;;Sarrebourg — Jour 1;;;La Chaîne L'Équipe;1;;france
+athletisme;Championnats de France de cross;2027-02-28;;Sarrebourg — Jour 2;;;La Chaîne L'Équipe;1;;france
+athletisme;Championnats d'Europe en salle;2027-03-04;;Valence — Jour 1;;;France TV;1;diffuseur à confirmer;europe
+athletisme;Championnats d'Europe en salle;2027-03-05;;Valence — Jour 2;;;France TV;1;diffuseur à confirmer;europe
+athletisme;Championnats d'Europe en salle;2027-03-06;;Valence — Jour 3;;;France TV;1;diffuseur à confirmer;europe
+athletisme;Championnats d'Europe en salle;2027-03-07;;Valence — Jour 4;;;France TV;1;diffuseur à confirmer;europe
+athletisme;Diamond League;2027-05-07;;Meeting de Doha;;;La Chaîne L'Équipe;1;horaires à venir;circuit
+athletisme;Diamond League;2027-05-15;;Meeting de Shanghai;;;La Chaîne L'Équipe;1;horaires à venir;circuit
+athletisme;Diamond League;2027-05-22;;Meeting de Xiamen;;;La Chaîne L'Équipe;1;horaires à venir;circuit
+athletisme;Diamond League;2027-05-27;;Meeting de Rome;;;La Chaîne L'Équipe;1;horaires à venir;circuit
+athletisme;Diamond League;2027-05-30;;Meeting de Rabat;;;La Chaîne L'Équipe;1;horaires à venir;circuit
+athletisme;Diamond League;2027-06-03;;Meeting de Oslo;;;La Chaîne L'Équipe;1;horaires à venir;circuit
+athletisme;Diamond League;2027-06-06;;Meeting de Stockholm;;;La Chaîne L'Équipe;1;horaires à venir;circuit
+athletisme;Diamond League;2027-06-25;;Meeting de Paris;;;La Chaîne L'Équipe;1;horaires à venir;circuit
+athletisme;Diamond League;2027-07-03;;Meeting de Eugene;;;La Chaîne L'Équipe;1;horaires à venir;circuit
+athletisme;Diamond League;2027-07-09;;Meeting de Monaco;;;France TV|TV Monaco;1;horaires à venir;circuit
+athletisme;Diamond League;2027-07-13;;Meeting de Lausanne;;;La Chaîne L'Équipe;1;horaires à venir;circuit
+athletisme;Diamond League;2027-07-17;;Meeting de Londres;;;La Chaîne L'Équipe;1;horaires à venir;circuit
+athletisme;Diamond League;2027-08-15;;Meeting de Silésie;;;La Chaîne L'Équipe;1;horaires à venir;circuit
+athletisme;Diamond League;2027-08-20;;Meeting de Bruxelles;;;La Chaîne L'Équipe;1;horaires à venir;circuit
+athletisme;Diamond League;2027-08-25;;Zurich (finale, jour 1);;;La Chaîne L'Équipe;1;horaires à venir;circuit
+athletisme;Diamond League;2027-08-26;;Zurich (finale, jour 2);;;La Chaîne L'Équipe;1;horaires à venir;circuit
+athletisme;Championnats de France Élite;2027-07-30;;Saint-Étienne — Jour 1;;;La Chaîne L'Équipe;1;;france
+athletisme;Championnats de France Élite;2027-07-31;;Saint-Étienne — Jour 2;;;La Chaîne L'Équipe;1;;france
+athletisme;Championnats de France Élite;2027-08-01;;Saint-Étienne — Jour 3;;;La Chaîne L'Équipe;1;;france
+athletisme;Mondiaux 2027;2027-09-10;;Pékin — Jour 1;;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+athletisme;Mondiaux 2027;2027-09-11;;Pékin — Jour 2;;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+athletisme;Mondiaux 2027;2027-09-12;;Pékin — Jour 3;;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+athletisme;Mondiaux 2027;2027-09-13;;Pékin — Jour 4;;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+athletisme;Mondiaux 2027;2027-09-14;;Pékin — Jour 5;;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+athletisme;Mondiaux 2027;2027-09-15;;Pékin — Jour 6;;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+athletisme;Mondiaux 2027;2027-09-16;;Pékin — Jour 7;;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+athletisme;Mondiaux 2027;2027-09-17;;Pékin — Jour 8;;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+athletisme;Mondiaux 2027;2027-09-18;;Pékin — Jour 9;;;France TV;1;diffuseur à confirmer · horaires à venir;monde
+athletisme;Mondiaux 2027;2027-09-19;;Pékin — Jour 10;;;France TV;1;diffuseur à confirmer · horaires à venir;monde

@@ -9,6 +9,8 @@ import unicodedata
 
 CLUBS = {"ldc", "ligue1", "ligue2", "ligue3", "top14", "nba"}
 EQUIPES_DE_FRANCE = {"rugby", "handball", "basket", "volley", "pingpong", "badminton"}
+# sports filtres par niveau : monde, europe, circuit (meetings, Coupe du monde), france
+PAR_NIVEAU = {"natation", "athletisme"}
 
 
 def norm(t: str) -> str:
@@ -60,6 +62,9 @@ def garder(e: dict, prefs: dict, listes: dict) -> bool:
     if sport in EQUIPES_DE_FRANCE:
         genre = (e.get("details") or {}).get("genre", "")
         return prefs.get("equipes_de_france", {}).get(genre, True)
+    if sport in PAR_NIVEAU:
+        niveau = (e.get("details") or {}).get("niveau", "")
+        return prefs.get("niveaux", {}).get(sport, {}).get(niveau, True) is not False
     return True
 
 

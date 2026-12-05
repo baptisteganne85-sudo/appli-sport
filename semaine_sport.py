@@ -307,8 +307,9 @@ def calendrier_manuel(p: Programme, debut, fin, sports_actifs):
                 continue
             p.ajouter(sport, l["competition"], l["titre"], dt,
                       [c for c in l["chaines"].split("|") if c], l["en_clair"].strip() == "1",
-                      heure_connue=bool(heure), type_="course" if sport == "cyclisme" else "match",
-                      equipes=equipes, details={"genre": l.get("genre", ""), "note": l.get("note", "")})
+                      heure_connue=bool(heure), type_="course" if sport in ("cyclisme", "natation", "athletisme") else "match",
+                      equipes=equipes, details={"genre": l.get("genre", ""), "note": l.get("note", ""),
+                               "niveau": (l.get("niveau") or "").strip()})
     p.listes["ligue3"] = sorted(equipes_l3, key=normaliser)
 
 
@@ -326,7 +327,8 @@ SOURCES = [
     ("nba", "NBA", lambda p, d, f: football(p, d, f, "nba")),
     ("tennis", "Tennis", tennis),
 ]
-SPORTS_MANUELS = {"ligue3", "rugby", "handball", "cyclisme", "basket", "volley", "pingpong", "badminton"}
+SPORTS_MANUELS = {"ligue3", "rugby", "handball", "cyclisme", "basket", "volley", "pingpong", "badminton",
+                  "natation", "athletisme"}
 
 
 def main():
