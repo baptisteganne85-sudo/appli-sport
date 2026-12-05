@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-05T17:02:15.913097+00:00",
- "debut": "2026-12-05T17:01:02.906454+00:00",
- "fin": "2026-12-26T17:01:02.906454+00:00",
+ "genere_le": "2026-12-05T18:02:21.809998+00:00",
+ "debut": "2026-12-05T18:01:00.991326+00:00",
+ "fin": "2026-12-26T18:01:00.991326+00:00",
  "evenements": [
   {
    "id": "ski_fond:Trondheim — Sprint (libre):2026-12-04T23:00:00+00:00",
@@ -24,13 +24,13 @@
    }
   },
   {
-   "id": "saut:fis-63026-2026-12-05T16:00:00+01:00-hommes:2026-12-05T15:00:00+00:00",
+   "id": "saut:Wisła — Concours individuel:2026-12-04T23:00:00+00:00",
    "sport": "saut",
    "competition": "Coupe du monde de saut à ski",
    "type": "course",
-   "titre": "Wisła — Grand tremplin hommes",
-   "debut_utc": "2026-12-05T15:00:00+00:00",
-   "heure_connue": true,
+   "titre": "Wisła — Concours individuel",
+   "debut_utc": "2026-12-04T23:00:00+00:00",
+   "heure_connue": false,
    "diffuseurs": [
     "Eurosport"
    ],
@@ -38,9 +38,9 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "hommes",
+    "genre": "",
     "note": "diffuseur à confirmer",
-    "duree": 110
+    "niveau": ""
    }
   },
   {
@@ -5907,6 +5907,25 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "nba:401910187:2026-12-26T18:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Washington Wizards – Portland Trail Blazers",
+   "debut_utc": "2026-12-26T18:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Washington Wizards",
+    "Portland Trail Blazers"
+   ],
+   "joueurs": [],
+   "details": {}
   }
  ],
  "listes": {
@@ -6364,6 +6383,70 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:top14:604431:2026-12-05",
+   "sport": "top14",
+   "competition": "Top 14",
+   "titre": "Perpignan – Clermont Auvergne",
+   "date_utc": "2026-12-05T15:35:00+00:00",
+   "score": "16 – 17",
+   "gagnant": "Clermont Auvergne",
+   "lignes": [],
+   "equipes": [
+    "Perpignan",
+    "Clermont Auvergne"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:top14:604432:2026-12-05",
+   "sport": "top14",
+   "competition": "Top 14",
+   "titre": "Vannes – Bayonne",
+   "date_utc": "2026-12-05T15:35:00+00:00",
+   "score": "38 – 22",
+   "gagnant": "Vannes",
+   "lignes": [],
+   "equipes": [
+    "Vannes",
+    "Bayonne"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:top14:604433:2026-12-05",
+   "sport": "top14",
+   "competition": "Top 14",
+   "titre": "Castres Olympique – Lyon",
+   "date_utc": "2026-12-05T15:35:00+00:00",
+   "score": "18 – 20",
+   "gagnant": "Lyon",
+   "lignes": [],
+   "equipes": [
+    "Castres Olympique",
+    "Lyon"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:top14:604434:2026-12-05",
+   "sport": "top14",
+   "competition": "Top 14",
+   "titre": "Montpellier Herault – La Rochelle",
+   "date_utc": "2026-12-05T15:35:00+00:00",
+   "score": "45 – 25",
+   "gagnant": "Montpellier Herault",
+   "lignes": [],
+   "equipes": [
+    "Montpellier Herault",
+    "La Rochelle"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
   {
    "id": "res:top14:604437:2026-12-05",
    "sport": "top14",
