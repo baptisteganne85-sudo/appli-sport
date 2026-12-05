@@ -1,24 +1,27 @@
 {
- "genere_le": "2026-12-05T10:01:17.202648+00:00",
- "debut": "2026-12-05T10:01:04.799349+00:00",
- "fin": "2026-12-26T10:01:04.799349+00:00",
+ "genere_le": "2026-12-05T10:42:40.458801+00:00",
+ "debut": "2026-12-05T10:42:38.085794+00:00",
+ "fin": "2026-12-26T10:42:38.085794+00:00",
  "evenements": [
   {
-   "id": "f1:Abu Dhabi Grand Prix — Essais libres 3:2026-12-05T10:30:00+00:00",
-   "sport": "f1",
-   "competition": "Formule 1",
-   "type": "match",
-   "titre": "Abu Dhabi Grand Prix — Essais libres 3",
-   "debut_utc": "2026-12-05T10:30:00+00:00",
+   "id": "natation:Pékin — Finales (jour 5):2026-12-05T11:00:00+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "Pékin — Finales (jour 5)",
+   "debut_utc": "2026-12-05T11:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
-    "Canal+"
+    "France 3",
+    "France 4"
    ],
-   "en_clair": false,
+   "en_clair": true,
    "equipes": [],
    "joueurs": [],
    "details": {
-    "circuit": "Yas Marina Circuit"
+    "genre": "",
+    "note": "Water Cube",
+    "niveau": "monde"
    }
   },
   {
@@ -116,7 +119,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "horaire à confirmer"
+    "note": "horaire à confirmer",
+    "niveau": ""
    }
   },
   {
@@ -251,7 +255,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "tour préliminaire"
+    "note": "tour préliminaire",
+    "niveau": ""
    }
   },
   {
@@ -405,6 +410,27 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "natation:Pékin — Finales (dernier jour):2026-12-06T10:00:00+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "Pékin — Finales (dernier jour)",
+   "debut_utc": "2026-12-06T10:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "Water Cube",
+    "niveau": "monde"
+   }
   },
   {
    "id": "biathlon:Hochfilzen — Relais Femmes 4×6 km:2026-12-06T10:30:00+00:00",
@@ -690,7 +716,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "tour préliminaire"
+    "note": "tour préliminaire",
+    "niveau": ""
    }
   },
   {
@@ -1054,7 +1081,8 @@
    "joueurs": [],
    "details": {
     "genre": "femmes",
-    "note": "tour préliminaire"
+    "note": "tour préliminaire",
+    "niveau": ""
    }
   },
   {
@@ -1665,7 +1693,8 @@
    "joueurs": [],
    "details": {
     "genre": "hommes",
-    "note": "horaire à confirmer"
+    "note": "horaire à confirmer",
+    "niveau": ""
    }
   },
   {
@@ -1800,6 +1829,26 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "athletisme:Belgrade — Cross-country:2026-12-12T23:00:00+00:00",
+   "sport": "athletisme",
+   "competition": "Championnats d'Europe de cross",
+   "type": "course",
+   "titre": "Belgrade — Cross-country",
+   "debut_utc": "2026-12-12T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurovision Sport"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "en ligne, gratuit",
+    "niveau": "europe"
+   }
   },
   {
    "id": "nba:401910091:2026-12-13T00:00:00+00:00",
