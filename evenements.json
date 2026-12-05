@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-05T14:16:35.455422+00:00",
- "debut": "2026-12-05T14:15:38.992386+00:00",
- "fin": "2026-12-26T14:15:38.992386+00:00",
+ "genere_le": "2026-12-05T14:20:20.546997+00:00",
+ "debut": "2026-12-05T14:19:29.264051+00:00",
+ "fin": "2026-12-26T14:19:29.264051+00:00",
  "evenements": [
   {
    "id": "natation:wa-01-Semifinal 1:2026-12-05T11:21:36+00:00",
@@ -6863,7 +6863,29 @@
  },
  "resultats": [
   {
-   "id": "res:natation:wa-04:2026-12-05",
+   "id": "res:natation:wa-9256a269-755c-4c2d-a292-22c9903ac127:2026-12-05",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — Relais 4×100 m 4 nages mixte",
+   "date_utc": "2026-12-05T13:01:01+00:00",
+   "score": "",
+   "gagnant": "USA",
+   "lignes": [
+    "🥇 USA (USA) 3:24.88",
+    "🥈 ITA (ITA) 3:30.39",
+    "🥉 RUS (RUS) 3:31.41"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-972c557d-41f0-4f3b-9aa2-8914638ddb7a:2026-12-05",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "titre": "Pékin — 800 m nage libre hommes",
@@ -6874,21 +6896,75 @@
     "🥇 Samuel Short (AUS) 7:23.18",
     "🥈 Daniel Wiffen (IRL) 7:26.17",
     "🥉 Sven Schwarz (GER) 7:26.92",
-    "🇫🇷 David Aubry : 9e en 7:33.38"
+    "🇫🇷 David Aubry : 9e en 7:33.38",
+    "🇫🇷 Damien Joly : 18e en 7:43.22"
    ],
    "equipes": [
-    "David Aubry"
+    "David Aubry",
+    "Damien Joly"
    ],
    "joueurs": [],
    "details": {
     "niveau": "monde",
     "detail": true,
     "athletes": [
-     "David Aubry"
+     "David Aubry",
+     "Damien Joly"
     ],
     "engages": [
-     "David Aubry"
+     "David Aubry",
+     "Damien Joly"
     ]
+   }
+  },
+  {
+   "id": "res:natation:wa-7634b103-470b-4a25-af7f-7f87d322dad4:2026-12-05",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 400 m 4 nages hommes",
+   "date_utc": "2026-12-05T12:25:35+00:00",
+   "score": "",
+   "gagnant": "Leon Marchand",
+   "lignes": [
+    "🥇 Leon Marchand (FRA) 3:52.23",
+    "🥈 Ilia Borodin (RUS) 3:56.61",
+    "🥉 Alberto Razzetti (ITA) 3:57.62"
+   ],
+   "equipes": [
+    "Leon Marchand"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Leon Marchand"
+    ],
+    "engages": [
+     "Leon Marchand"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-676789fd-fb89-44ea-ba7c-341635cc851e:2026-12-05",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 400 m 4 nages femmes",
+   "date_utc": "2026-12-05T12:13:47+00:00",
+   "score": "",
+   "gagnant": "Jenna Forrester",
+   "lignes": [
+    "🥇 Jenna Forrester (AUS) 4:22.36",
+    "🥈 Zidi Yu (CHN) 4:22.65",
+    "🥉 Agostina Hein (ARG) 4:22.66"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
    }
   },
   {
@@ -6915,7 +6991,35 @@
    }
   },
   {
-   "id": "res:natation:wa-01:2026-12-05",
+   "id": "res:natation:wa-b031b0b6-3394-4fe2-b2d9-e01bdfbd6d78:2026-12-05",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 100 m papillon hommes",
+   "date_utc": "2026-12-05T11:13:27+00:00",
+   "score": "",
+   "gagnant": "Maxime Grousset",
+   "lignes": [
+    "🥇 Maxime Grousset (FRA) 47.80",
+    "🥈 Hubert Kos (HUN) 47.83",
+    "🥉 Noe Ponti (SUI) 47.91"
+   ],
+   "equipes": [
+    "Maxime Grousset"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Maxime Grousset"
+    ],
+    "engages": [
+     "Maxime Grousset"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-bc497d7b-4f25-476d-b9c1-1648489e5db3:2026-12-05",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "titre": "Pékin — 100 m papillon femmes",
@@ -6926,57 +7030,6 @@
     "🥇 Gretchen Walsh (USA) 53.20",
     "🥈 Roos Vanotterdijk (BEL) 54.46",
     "🥉 Yufei Zhang (CHN) 54.72"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "engages": []
-   }
-  },
-  {
-   "id": "res:natation:wa-03:2026-12-05",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 800 m nage libre hommes",
-   "date_utc": "2026-12-05T04:45:00+00:00",
-   "score": "",
-   "gagnant": "Ahmed Jaouadi",
-   "lignes": [
-    "🥇 Ahmed Jaouadi (TUN) 7:31.87",
-    "🥈 Francesco Volpe (ITA) 7:37.80",
-    "🥉 Andrei-Theodor Proca (ROU) 7:40.24",
-    "🇫🇷 Damien Joly : 18e en 7:43.22"
-   ],
-   "equipes": [
-    "Damien Joly"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "Damien Joly"
-    ],
-    "engages": [
-     "Damien Joly"
-    ]
-   }
-  },
-  {
-   "id": "res:natation:wa-02:2026-12-05",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 800 m nage libre hommes",
-   "date_utc": "2026-12-05T04:35:00+00:00",
-   "score": "",
-   "gagnant": "Nathan J Wiffen",
-   "lignes": [
-    "🥇 Nathan J Wiffen (IRL) 7:37.37",
-    "🥈 Antonio Djakovic (SUI) 7:39.53",
-    "🥉 Rami Rahmouni (KSA) 7:41.15"
    ],
    "equipes": [],
    "joueurs": [],
@@ -7172,7 +7225,35 @@
    }
   },
   {
-   "id": "res:natation:wa-03:2026-12-04",
+   "id": "res:natation:wa-878d491b-9f6b-4003-8641-6c5750ff0728:2026-12-04",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — Relais 4×200 m nage libre hommes",
+   "date_utc": "2026-12-04T13:19:00+00:00",
+   "score": "",
+   "gagnant": "USA",
+   "lignes": [
+    "🥇 USA (USA) 6:38.39",
+    "🥈 FRA (FRA) 6:40.51",
+    "🥉 RUS (RUS) 6:46.79"
+   ],
+   "equipes": [
+    "France (relais)"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "France (relais)"
+    ],
+    "engages": [
+     "France (relais)"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-61d402d4-ffd8-40a7-a85d-15de2e538eb7:2026-12-04",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "titre": "Pékin — 1500 m nage libre femmes",
@@ -7183,6 +7264,130 @@
     "🥇 Lani Pallister (AUS) 15:09.27",
     "🥈 Simona Quadarella (ITA) 15:18.90",
     "🥉 Bingjie Li (CHN) 15:23.79"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-4854c4a2-6f06-45e7-bfaa-0b1e695daed9:2026-12-04",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 100 m 4 nages hommes",
+   "date_utc": "2026-12-04T12:40:00+00:00",
+   "score": "",
+   "gagnant": "Egor Kornev",
+   "lignes": [
+    "🥇 Egor Kornev (RUS) 49.96",
+    "🥈 Caeleb Dressel (USA) 50.07",
+    "🥉 Javier Acevedo (CAN) 50.74"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-360e8896-9359-4622-bfdd-1c4ce676d2f7:2026-12-04",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 100 m 4 nages femmes",
+   "date_utc": "2026-12-04T12:31:00+00:00",
+   "score": "",
+   "gagnant": "Gretchen Walsh",
+   "lignes": [
+    "🥇 Gretchen Walsh (USA) 55.89",
+    "🥈 Marrit Steenbergen (NED) 56.97",
+    "🥉 Anastasia Gorbenko (ISR) 57.12"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-0763f1f7-b26a-4347-9e8a-8e4046d398d1:2026-12-04",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 50 m dos hommes",
+   "date_utc": "2026-12-04T11:45:00+00:00",
+   "score": "",
+   "gagnant": "Pieter Coetze",
+   "lignes": [
+    "🥇 Pieter Coetze (RSA) 22.02",
+    "🥈 Pavel Samusenko (RUS) 22.22",
+    "🥉 Jiayu Xu (CHN) 22.27",
+    "🇫🇷 Lysander Osman : 6e en 22.73"
+   ],
+   "equipes": [
+    "Lysander Osman"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Lysander Osman"
+    ],
+    "engages": [
+     "Lysander Osman"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-897073d0-ddc1-4f53-bc01-9c296e755dfd:2026-12-04",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 50 m dos femmes",
+   "date_utc": "2026-12-04T11:37:00+00:00",
+   "score": "",
+   "gagnant": "Sara Curtis",
+   "lignes": [
+    "🥇 Sara Curtis (ITA) 25.05",
+    "🥈 Claire Curzan (USA) 25.07",
+    "🥉 Marrit Steenbergen (NED) 25.37",
+    "🇫🇷 Mary-Ambre Moluh : 8e en 26.11"
+   ],
+   "equipes": [
+    "Mary-Ambre Moluh"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Mary-Ambre Moluh"
+    ],
+    "engages": [
+     "Mary-Ambre Moluh"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-cf9a8532-feb4-40de-9e08-0178d2d0adcc:2026-12-04",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 200 m brasse hommes",
+   "date_utc": "2026-12-04T11:20:00+00:00",
+   "score": "",
+   "gagnant": "Noah Cakir",
+   "lignes": [
+    "🥇 Noah Cakir (USA) 2:00.99",
+    "🥈 Kirill Prigoda (RUS) 2:01.05",
+    "🥉 Caspar Corbeau (NED) 2:01.23"
    ],
    "equipes": [],
    "joueurs": [],
@@ -7218,6 +7423,50 @@
    }
   },
   {
+   "id": "res:natation:wa-b20c63e2-df10-46d9-8653-2597de1df2ab:2026-12-04",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 200 m brasse femmes",
+   "date_utc": "2026-12-04T11:10:00+00:00",
+   "score": "",
+   "gagnant": "Kate Douglass",
+   "lignes": [
+    "🥇 Kate Douglass (USA) 2:13.32",
+    "🥈 Evgeniia Chikunova (RUS) 2:15.15",
+    "🥉 Alexanne Lepage (CAN) 2:16.11"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-65e49253-35f4-4bee-9ac0-1b972eb1b0f0:2026-12-04",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — Relais 4×50 m nage libre mixte",
+   "date_utc": "2026-12-04T11:02:00+00:00",
+   "score": "",
+   "gagnant": "USA",
+   "lignes": [
+    "🥇 USA (USA) 1:26.03",
+    "🥈 AUS (AUS) 1:26.44",
+    "🥉 RUS (RUS) 1:27.73"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
    "id": "res:ski_fond:fis-52092:2026-12-04",
    "sport": "ski_fond",
    "competition": "Coupe du monde de ski de fond",
@@ -7239,50 +7488,6 @@
    "joueurs": [],
    "details": {
     "genre": "femmes"
-   }
-  },
-  {
-   "id": "res:natation:wa-02:2026-12-04",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 1500 m nage libre femmes",
-   "date_utc": "2026-12-04T04:11:00+00:00",
-   "score": "",
-   "gagnant": "Thilda Haell",
-   "lignes": [
-    "🥇 Thilda Haell (SWE) 15:57.37",
-    "🥈 Beatriz Dizotti (BRA) 15:58.00",
-    "🥉 Leticia Fassina Romao (BRA) 16:01.35"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "engages": []
-   }
-  },
-  {
-   "id": "res:natation:wa-01:2026-12-04",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 1500 m nage libre femmes",
-   "date_utc": "2026-12-04T03:51:00+00:00",
-   "score": "",
-   "gagnant": "Anastasiya Zelinskaya",
-   "lignes": [
-    "🥇 Anastasiya Zelinskaya (UZB) 17:20.55",
-    "🥈 Sana Lefalher (BRN) 17:49.30",
-    "🥉 Tayra Seoane (BOL) 17:57.91"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "engages": []
    }
   },
   {
@@ -7374,7 +7579,181 @@
    "details": {}
   },
   {
-   "id": "res:natation:wa-01:2026-12-03",
+   "id": "res:natation:wa-f6ac5bde-9cf1-4e72-a3ae-ca8313c36176:2026-12-03",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — Relais 4×200 m nage libre femmes",
+   "date_utc": "2026-12-03T13:10:00+00:00",
+   "score": "",
+   "gagnant": "USA",
+   "lignes": [
+    "🥇 USA (USA) 7:27.66",
+    "🥈 AUS (AUS) 7:29.40",
+    "🥉 CHN (CHN) 7:34.00"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-92e3831e-9b51-4e11-ab85-0175d9f3f31f:2026-12-03",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 400 m nage libre hommes",
+   "date_utc": "2026-12-03T12:52:00+00:00",
+   "score": "",
+   "gagnant": "Zhanshuo Zhang",
+   "lignes": [
+    "🥇 Zhanshuo Zhang (CHN) 3:31.81",
+    "🥈 Grigorii Vekovishchev (RUS) 3:33.50",
+    "🥉 Samuel Short (AUS) 3:34.16",
+    "🇫🇷 Roman Fuchs : 9e en 3:38.19"
+   ],
+   "equipes": [
+    "Roman Fuchs"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Roman Fuchs"
+    ],
+    "engages": [
+     "Roman Fuchs"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-6493fb0e-95c3-4435-9144-ec445332cd4d:2026-12-03",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 100 m brasse hommes",
+   "date_utc": "2026-12-03T12:13:00+00:00",
+   "score": "",
+   "gagnant": "Van Mathias",
+   "lignes": [
+    "🥇 Van Mathias (USA) 55.00",
+    "🥈 Emre Sakci (TUR) 55.78",
+    "🥉 Ilya Shymanovich (BLR) 55.99"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-266cf038-795e-4ec8-8b85-3dca8d90884d:2026-12-03",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 100 m brasse femmes",
+   "date_utc": "2026-12-03T12:05:00+00:00",
+   "score": "",
+   "gagnant": "Qianting Tang",
+   "lignes": [
+    "🥇 Qianting Tang (CHN) 1:02.62",
+    "🥈 Kotomi Kato (JPN) 1:03.09",
+    "🥉 Florine Gaspard (BEL) 1:03.41"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-0f46ddc4-b914-4c0b-a56f-3b7503f4b5ce:2026-12-03",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 200 m papillon hommes",
+   "date_utc": "2026-12-03T11:49:00+00:00",
+   "score": "",
+   "gagnant": "Leon Marchand",
+   "lignes": [
+    "🥇 Leon Marchand (FRA) 1:46.30",
+    "🥈 Luca Urlando (USA) 1:47.60",
+    "🥉 Ilya Kharun (USA) 1:48.32"
+   ],
+   "equipes": [
+    "Leon Marchand"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Leon Marchand"
+    ],
+    "engages": [
+     "Leon Marchand"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-f8eaf7f8-1700-45b6-aa55-8bb35df55d77:2026-12-03",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 200 m papillon femmes",
+   "date_utc": "2026-12-03T11:39:00+00:00",
+   "score": "",
+   "gagnant": "Regan Smith",
+   "lignes": [
+    "🥇 Regan Smith (USA) 2:00.26",
+    "🥈 Alex Shackell (USA) 2:01.19",
+    "🥉 Zidi Yu (CHN) 2:01.38"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-b3f0687b-26a1-40be-8c3b-6c1a1d26ee79:2026-12-03",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 100 m nage libre hommes",
+   "date_utc": "2026-12-03T11:10:00+00:00",
+   "score": "",
+   "gagnant": "Egor Kornev",
+   "lignes": [
+    "🥇 Egor Kornev (RUS) 44.66",
+    "🥈 Jack Alexy (USA) 44.94",
+    "🥉 Flynn Southam (AUS) 45.08",
+    "🇫🇷 Maxime Grousset : 5e en 45.14"
+   ],
+   "equipes": [
+    "Maxime Grousset"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Maxime Grousset"
+    ],
+    "engages": [
+     "Maxime Grousset"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-a08df885-9b51-4f12-bcce-40db27966dc4:2026-12-03",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "titre": "Pékin — 100 m nage libre femmes",
@@ -7579,7 +7958,29 @@
    "details": {}
   },
   {
-   "id": "res:natation:wa-04:2026-12-02",
+   "id": "res:natation:wa-382b00ee-2a1e-402f-ace9-9f8408fde920:2026-12-02",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — Relais 4×50 m 4 nages mixte",
+   "date_utc": "2026-12-02T12:39:00+00:00",
+   "score": "",
+   "gagnant": "USA",
+   "lignes": [
+    "🥇 USA (USA) 1:33.20",
+    "🥈 RUS (RUS) 1:35.13",
+    "🥉 ITA (ITA) 1:35.63"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-7e95ec65-7327-4fb6-817f-853e146243cc:2026-12-02",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "titre": "Pékin — 800 m nage libre femmes",
@@ -7601,25 +8002,119 @@
    }
   },
   {
-   "id": "res:natation:wa-03:2026-12-02",
+   "id": "res:natation:wa-b670f681-bc15-4e88-a428-b1fcbbffe171:2026-12-02",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 800 m nage libre femmes",
-   "date_utc": "2026-12-02T04:05:00+00:00",
+   "titre": "Pékin — 50 m papillon hommes",
+   "date_utc": "2026-12-02T12:15:00+00:00",
    "score": "",
-   "gagnant": "Agostina Hein",
+   "gagnant": "Egor Kornev",
    "lignes": [
-    "🥇 Agostina Hein (ARG) 8:06.49",
-    "🥈 Jenna Forrester (AUS) 8:09.66",
-    "🥉 Sarah Dumont (BEL) 8:18.84"
+    "🥇 Egor Kornev (RUS) 21.31",
+    "🥈 Ilya Kharun (USA) 21.36",
+    "🥉 Noe Ponti (SUI) 21.45",
+    "🇫🇷 Maxime Grousset : 5e en 21.73"
    ],
-   "equipes": [],
+   "equipes": [
+    "Maxime Grousset"
+   ],
    "joueurs": [],
    "details": {
     "niveau": "monde",
     "detail": true,
-    "athletes": [],
-    "engages": []
+    "athletes": [
+     "Maxime Grousset"
+    ],
+    "engages": [
+     "Maxime Grousset"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-2751d57f-24e5-472a-866b-ca692697d1a5:2026-12-02",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 50 m papillon femmes",
+   "date_utc": "2026-12-02T12:08:00+00:00",
+   "score": "",
+   "gagnant": "Gretchen Walsh",
+   "lignes": [
+    "🥇 Gretchen Walsh (USA) 24.01",
+    "🥈 Sara Junevik (SWE) 24.61",
+    "🥉 Alexandria Perkins (AUS) 24.72",
+    "🇫🇷 Beryl Gastaldello : 7e en 24.92"
+   ],
+   "equipes": [
+    "Beryl Gastaldello"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Beryl Gastaldello"
+    ],
+    "engages": [
+     "Beryl Gastaldello"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-6e468701-dfdf-46ae-9925-88bd99d95b8c:2026-12-02",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 100 m dos hommes",
+   "date_utc": "2026-12-02T11:09:00+00:00",
+   "score": "",
+   "gagnant": "Pieter Coetze",
+   "lignes": [
+    "🥇 Pieter Coetze (RSA) 47.89",
+    "🥈 Hubert Kos (HUN) 48.36",
+    "🥉 Jiayu Xu (CHN) 48.66",
+    "🇫🇷 Yohann Ndoye-Brouard : 8e en 49.98"
+   ],
+   "equipes": [
+    "Yohann Ndoye-Brouard"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Yohann Ndoye-Brouard"
+    ],
+    "engages": [
+     "Yohann Ndoye-Brouard"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-da77dde5-9453-4a89-afe2-237725c718fa:2026-12-02",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 100 m dos femmes",
+   "date_utc": "2026-12-02T11:02:00+00:00",
+   "score": "",
+   "gagnant": "Claire Curzan",
+   "lignes": [
+    "🥇 Claire Curzan (USA) 53.63",
+    "🥈 Sara Curtis (ITA) 54.61",
+    "🥉 Katharine Berkoff (USA) 54.90",
+    "🇫🇷 Mary-Ambre Moluh : 6e en 56.01"
+   ],
+   "equipes": [
+    "Mary-Ambre Moluh"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Mary-Ambre Moluh"
+    ],
+    "engages": [
+     "Mary-Ambre Moluh"
+    ]
    }
   },
   {
@@ -7637,50 +8132,6 @@
    ],
    "joueurs": [],
    "details": {}
-  },
-  {
-   "id": "res:natation:wa-02:2026-12-02",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 800 m nage libre femmes",
-   "date_utc": "2026-12-02T03:55:00+00:00",
-   "score": "",
-   "gagnant": "Ella Cosgrove",
-   "lignes": [
-    "🥇 Ella Cosgrove (CAN) 8:22.19",
-    "🥈 Dune Coetzee (RSA) 8:27.91",
-    "🥉 Marlene Kahler (AUT) 8:29.25"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "engages": []
-   }
-  },
-  {
-   "id": "res:natation:wa-01:2026-12-02",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 800 m nage libre femmes",
-   "date_utc": "2026-12-02T03:43:00+00:00",
-   "score": "",
-   "gagnant": "Britta Schwengle",
-   "lignes": [
-    "🥇 Britta Schwengle (ARU) 8:55.36",
-    "🥈 Tayra Seoane (BOL) 9:19.00",
-    "🥉 Sana Lefalher (BRN) 9:19.19"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "engages": []
-   }
   },
   {
    "id": "res:nba:401910075:2026-12-02",
@@ -7795,46 +8246,17 @@
    "details": {}
   },
   {
-   "id": "res:natation:wa-04:2026-12-01",
+   "id": "res:natation:wa-8d534fec-82c6-4c32-a0ca-02851abf8e2a:2026-12-01",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 1500 m nage libre hommes",
-   "date_utc": "2026-12-01T12:23:00+00:00",
+   "titre": "Pékin — Relais 4×100 m nage libre hommes",
+   "date_utc": "2026-12-01T13:00:00+00:00",
    "score": "",
-   "gagnant": "Samuel Short",
+   "gagnant": "USA",
    "lignes": [
-    "🥇 Samuel Short (AUS) 14:09.38",
-    "🥈 Daniel Wiffen (IRL) 14:12.33",
-    "🥉 Sven Schwarz (GER) 14:14.37",
-    "🇫🇷 Damien Joly : 14e en 14:38.35"
-   ],
-   "equipes": [
-    "Damien Joly"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "Damien Joly"
-    ],
-    "engages": [
-     "Damien Joly"
-    ]
-   }
-  },
-  {
-   "id": "res:natation:wa-01:2026-12-01",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 400 m nage libre femmes",
-   "date_utc": "2026-12-01T11:02:00+00:00",
-   "score": "",
-   "gagnant": "Lani Pallister",
-   "lignes": [
-    "🥇 Lani Pallister (AUS) 3:49.35",
-    "🥈 Jenna Forrester (AUS) 3:53.95",
-    "🥉 Bingjie Li (CHN) 3:55.08"
+    "🥇 USA (USA) 3:01.33",
+    "🥈 RUS (RUS) 3:01.55",
+    "🥉 AUS (AUS) 3:02.67"
    ],
    "equipes": [],
    "joueurs": [],
@@ -7846,46 +8268,122 @@
    }
   },
   {
-   "id": "res:natation:wa-03:2026-12-01",
+   "id": "res:natation:wa-aafc8dbb-fd6a-4bdd-a8b5-01b7d96e8492:2026-12-01",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — Relais 4×100 m nage libre femmes",
+   "date_utc": "2026-12-01T12:45:00+00:00",
+   "score": "",
+   "gagnant": "USA",
+   "lignes": [
+    "🥇 USA (USA) 3:21.14",
+    "🥈 NED (NED) 3:25.51",
+    "🥉 RUS (RUS) 3:26.14"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-0d9360f0-c316-44f1-a1d3-6f57af2be643:2026-12-01",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "titre": "Pékin — 1500 m nage libre hommes",
-   "date_utc": "2026-12-01T05:25:00+00:00",
+   "date_utc": "2026-12-01T12:23:00+00:00",
    "score": "",
-   "gagnant": "Ahmed Jaouadi",
+   "gagnant": "Samuel Short",
    "lignes": [
-    "🥇 Ahmed Jaouadi (TUN) 14:18.49",
-    "🥈 David Aubry (FRA) 14:24.56",
-    "🥉 Ahmed Hafnaoui (TUN) 14:34.00",
-    "🇫🇷 David Aubry : 6e en 14:24.56"
+    "🥇 Samuel Short (AUS) 14:09.38",
+    "🥈 Daniel Wiffen (IRL) 14:12.33",
+    "🥉 Sven Schwarz (GER) 14:14.37",
+    "🇫🇷 David Aubry : 6e en 14:24.56",
+    "🇫🇷 Damien Joly : 14e en 14:38.35"
    ],
    "equipes": [
-    "David Aubry"
+    "David Aubry",
+    "Damien Joly"
    ],
    "joueurs": [],
    "details": {
     "niveau": "monde",
     "detail": true,
     "athletes": [
-     "David Aubry"
+     "David Aubry",
+     "Damien Joly"
     ],
     "engages": [
-     "David Aubry"
+     "David Aubry",
+     "Damien Joly"
     ]
    }
   },
   {
-   "id": "res:natation:wa-02:2026-12-01",
+   "id": "res:natation:wa-bc992b9a-3251-4d08-bb0d-aba0c4017692:2026-12-01",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 1500 m nage libre hommes",
-   "date_utc": "2026-12-01T05:07:00+00:00",
+   "titre": "Pékin — 200 m 4 nages hommes",
+   "date_utc": "2026-12-01T11:42:00+00:00",
    "score": "",
-   "gagnant": "Ryan Erisman",
+   "gagnant": "Leon Marchand",
    "lignes": [
-    "🥇 Ryan Erisman (USA) 14:29.36",
-    "🥈 Rami Rahmouni (KSA) 14:43.31",
-    "🥉 Luca Karl (AUT) 14:46.34"
+    "🥇 Leon Marchand (FRA) 1:46.98",
+    "🥈 Hubert Kos (HUN) 1:49.72",
+    "🥉 Alberto Razzetti (ITA) 1:50.08"
+   ],
+   "equipes": [
+    "Leon Marchand"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Leon Marchand"
+    ],
+    "engages": [
+     "Leon Marchand"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-6051bbe6-4947-4766-85e1-85f2c7c54c85:2026-12-01",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 200 m 4 nages femmes",
+   "date_utc": "2026-12-01T11:33:00+00:00",
+   "score": "",
+   "gagnant": "Kate Douglass",
+   "lignes": [
+    "🥇 Kate Douglass (USA) 2:00.55",
+    "🥈 Yiting Yu (CHN) 2:02.00",
+    "🥉 Alex Walsh (USA) 2:03.36"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-5fce3f79-d63b-4e1b-9104-cf1c2e8741a9:2026-12-01",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 400 m nage libre femmes",
+   "date_utc": "2026-12-01T11:02:00+00:00",
+   "score": "",
+   "gagnant": "Lani Pallister",
+   "lignes": [
+    "🥇 Lani Pallister (AUS) 3:49.35",
+    "🥈 Jenna Forrester (AUS) 3:53.95",
+    "🥉 Bingjie Li (CHN) 3:55.08"
    ],
    "equipes": [],
    "joueurs": [],
