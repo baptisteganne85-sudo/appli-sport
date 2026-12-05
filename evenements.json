@@ -1,29 +1,8 @@
 {
- "genere_le": "2026-12-05T10:42:40.458801+00:00",
- "debut": "2026-12-05T10:42:38.085794+00:00",
- "fin": "2026-12-26T10:42:38.085794+00:00",
+ "genere_le": "2026-12-05T11:01:09.911301+00:00",
+ "debut": "2026-12-05T11:01:06.411462+00:00",
+ "fin": "2026-12-26T11:01:06.411462+00:00",
  "evenements": [
-  {
-   "id": "natation:Pékin — Finales (jour 5):2026-12-05T11:00:00+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "Pékin — Finales (jour 5)",
-   "debut_utc": "2026-12-05T11:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "Water Cube",
-    "niveau": "monde"
-   }
-  },
   {
    "id": "biathlon:Hochfilzen — Poursuite Femmes 10 km:2026-12-05T11:15:00+00:00",
    "sport": "biathlon",
