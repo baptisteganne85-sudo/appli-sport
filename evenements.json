@@ -1,88 +1,8 @@
 {
- "genere_le": "2026-12-05T14:01:22.264719+00:00",
- "debut": "2026-12-05T14:00:59.095047+00:00",
- "fin": "2026-12-26T14:00:59.095047+00:00",
+ "genere_le": "2026-12-05T14:16:35.455422+00:00",
+ "debut": "2026-12-05T14:15:38.992386+00:00",
+ "fin": "2026-12-26T14:15:38.992386+00:00",
  "evenements": [
-  {
-   "id": "natation:wa-01-Final:2026-12-05T11:04:54+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "100 m papillon femmes — Finale",
-   "debut_utc": "2026-12-05T11:04:54+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "probables": [],
-    "engages": [],
-    "session": "Finales",
-    "jour": 5,
-    "lieu": "Pékin",
-    "note": ""
-   }
-  },
-  {
-   "id": "natation:wa-01-Final:2026-12-05T11:13:27+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "100 m papillon hommes — Finale",
-   "debut_utc": "2026-12-05T11:13:27+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Maxime Grousset"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "Maxime Grousset"
-    ],
-    "probables": [],
-    "engages": [
-     "Clement Secchi",
-     "Maxime Grousset"
-    ],
-    "session": "Finales",
-    "jour": 5,
-    "lieu": "Pékin",
-    "note": "🇫🇷 Maxime Grousset"
-   }
-  },
-  {
-   "id": "biathlon:Hochfilzen — Poursuite Femmes 10 km:2026-12-05T11:15:00+00:00",
-   "sport": "biathlon",
-   "competition": "Coupe du monde de biathlon",
-   "type": "course",
-   "titre": "Hochfilzen — Poursuite Femmes 10 km",
-   "debut_utc": "2026-12-05T11:15:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "La Chaîne L'Équipe",
-    "Eurosport"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "femmes"
-   }
-  },
   {
    "id": "natation:wa-01-Semifinal 1:2026-12-05T11:21:36+00:00",
    "sport": "natation",
@@ -6941,6 +6861,1786 @@
    "Paris Saint-Germain"
   ]
  },
+ "resultats": [
+  {
+   "id": "res:natation:wa-04:2026-12-05",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 800 m nage libre hommes",
+   "date_utc": "2026-12-05T12:38:12+00:00",
+   "score": "",
+   "gagnant": "Samuel Short",
+   "lignes": [
+    "🥇 Samuel Short (AUS) 7:23.18",
+    "🥈 Daniel Wiffen (IRL) 7:26.17",
+    "🥉 Sven Schwarz (GER) 7:26.92",
+    "🇫🇷 David Aubry : 9e en 7:33.38"
+   ],
+   "equipes": [
+    "David Aubry"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "David Aubry"
+    ],
+    "engages": [
+     "David Aubry"
+    ]
+   }
+  },
+  {
+   "id": "res:ski_fond:fis-52096:2026-12-05",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "titre": "Trondheim — Sprint libre (1,4 km) femmes",
+   "date_utc": "2026-12-05T11:45:00+00:00",
+   "score": "",
+   "gagnant": "Linn Svahn",
+   "lignes": [
+    "🥇 Linn Svahn (SWE)",
+    "🥈 Gina Del Rio (AND)",
+    "🥉 Maja Dahlqvist (SWE)",
+    "🇫🇷 Lena Quintin : 19e",
+    "🇫🇷 Melissa Gal : 33e",
+    "🇫🇷 Julie Pierrel : 40e",
+    "🇫🇷 Delphine Claudel : 50e"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes"
+   }
+  },
+  {
+   "id": "res:natation:wa-01:2026-12-05",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 100 m papillon femmes",
+   "date_utc": "2026-12-05T11:04:54+00:00",
+   "score": "",
+   "gagnant": "Gretchen Walsh",
+   "lignes": [
+    "🥇 Gretchen Walsh (USA) 53.20",
+    "🥈 Roos Vanotterdijk (BEL) 54.46",
+    "🥉 Yufei Zhang (CHN) 54.72"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-03:2026-12-05",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 800 m nage libre hommes",
+   "date_utc": "2026-12-05T04:45:00+00:00",
+   "score": "",
+   "gagnant": "Ahmed Jaouadi",
+   "lignes": [
+    "🥇 Ahmed Jaouadi (TUN) 7:31.87",
+    "🥈 Francesco Volpe (ITA) 7:37.80",
+    "🥉 Andrei-Theodor Proca (ROU) 7:40.24",
+    "🇫🇷 Damien Joly : 18e en 7:43.22"
+   ],
+   "equipes": [
+    "Damien Joly"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Damien Joly"
+    ],
+    "engages": [
+     "Damien Joly"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-02:2026-12-05",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 800 m nage libre hommes",
+   "date_utc": "2026-12-05T04:35:00+00:00",
+   "score": "",
+   "gagnant": "Nathan J Wiffen",
+   "lignes": [
+    "🥇 Nathan J Wiffen (IRL) 7:37.37",
+    "🥈 Antonio Djakovic (SUI) 7:39.53",
+    "🥉 Rami Rahmouni (KSA) 7:41.15"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:nba:401909451:2026-12-05",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Dallas Mavericks – San Antonio Spurs",
+   "date_utc": "2026-12-05T02:30:00+00:00",
+   "score": "122 – 129",
+   "gagnant": "San Antonio Spurs",
+   "lignes": [],
+   "equipes": [
+    "Dallas Mavericks",
+    "San Antonio Spurs"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401909450:2026-12-05",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Atlanta Hawks – Philadelphia 76ers",
+   "date_utc": "2026-12-05T00:00:00+00:00",
+   "score": "107 – 98",
+   "gagnant": "Atlanta Hawks",
+   "lignes": [],
+   "equipes": [
+    "Atlanta Hawks",
+    "Philadelphia 76ers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue1:401876378:2026-12-04",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "titre": "Toulouse – Paris Saint-Germain",
+   "date_utc": "2026-12-04T19:45:00+00:00",
+   "score": "0 – 2",
+   "gagnant": "Paris Saint-Germain",
+   "lignes": [],
+   "equipes": [
+    "Toulouse",
+    "Paris Saint-Germain"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:euroligue:E2026_150:2026-12-04",
+   "sport": "euroligue",
+   "competition": "Euroligue",
+   "titre": "Olympiacos Piraeus – LDLC ASVEL Villeurbanne",
+   "date_utc": "2026-12-04T19:15:00+00:00",
+   "score": "97 – 81",
+   "gagnant": "Olympiacos Piraeus",
+   "lignes": [],
+   "equipes": [
+    "Olympiacos Piraeus",
+    "LDLC ASVEL Villeurbanne"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue2:401876682:2026-12-04",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "titre": "Annecy – Stade Laval",
+   "date_utc": "2026-12-04T19:00:00+00:00",
+   "score": "3 – 3",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "Annecy",
+    "Stade Laval"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue2:401876681:2026-12-04",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "titre": "Boulogne – Pau",
+   "date_utc": "2026-12-04T19:00:00+00:00",
+   "score": "4 – 3",
+   "gagnant": "Boulogne",
+   "lignes": [],
+   "equipes": [
+    "Boulogne",
+    "Pau"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue2:401876680:2026-12-04",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "titre": "Clermont Foot – Metz",
+   "date_utc": "2026-12-04T19:00:00+00:00",
+   "score": "0 – 3",
+   "gagnant": "Metz",
+   "lignes": [],
+   "equipes": [
+    "Clermont Foot",
+    "Metz"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue2:401876679:2026-12-04",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "titre": "Dijon FCO – Sochaux",
+   "date_utc": "2026-12-04T19:00:00+00:00",
+   "score": "0 – 0",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "Dijon FCO",
+    "Sochaux"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue2:401876677:2026-12-04",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "titre": "Grenoble – Guingamp",
+   "date_utc": "2026-12-04T19:00:00+00:00",
+   "score": "1 – 2",
+   "gagnant": "Guingamp",
+   "lignes": [],
+   "equipes": [
+    "Grenoble",
+    "Guingamp"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue2:401876676:2026-12-04",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "titre": "Montpellier – Nantes",
+   "date_utc": "2026-12-04T19:00:00+00:00",
+   "score": "1 – 1",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "Montpellier",
+    "Nantes"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ski_alpin:fis-131703:2026-12-04",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "titre": "Beaver Creek — Descente hommes",
+   "date_utc": "2026-12-04T18:00:00+00:00",
+   "score": "",
+   "gagnant": "Marco Odermatt",
+   "lignes": [
+    "🥇 Marco Odermatt (SUI)",
+    "🥈 Marco Schwarz (AUT)",
+    "🥉 Stefan Rogentin (SUI)",
+    "🇫🇷 Nils Allegre : 5e",
+    "🇫🇷 Blaise Giezendanner : 9e",
+    "🇫🇷 Alban Elezi Cannaferina : 27e",
+    "🇫🇷 Maxence Muzaton : 33e",
+    "🇫🇷 Nils Alphand : 34e"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes"
+   }
+  },
+  {
+   "id": "res:natation:wa-03:2026-12-04",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 1500 m nage libre femmes",
+   "date_utc": "2026-12-04T12:48:00+00:00",
+   "score": "",
+   "gagnant": "Lani Pallister",
+   "lignes": [
+    "🥇 Lani Pallister (AUS) 15:09.27",
+    "🥈 Simona Quadarella (ITA) 15:18.90",
+    "🥉 Bingjie Li (CHN) 15:23.79"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:ski_fond:fis-52093:2026-12-04",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "titre": "Trondheim — Départ individuel classique (10 km) hommes",
+   "date_utc": "2026-12-04T11:15:00+00:00",
+   "score": "",
+   "gagnant": "Martin Loewstroem Nyenget",
+   "lignes": [
+    "🥇 Martin Loewstroem Nyenget (NOR)",
+    "🥈 Andreas Fjorden Ree (NOR)",
+    "🥉 Johannes Hoesflot Klaebo (NOR)",
+    "🇫🇷 Theo Schely : 4e",
+    "🇫🇷 Hugo Lapalus : 21e",
+    "🇫🇷 Remi Bourdin : 25e",
+    "🇫🇷 Matteo Correia : 34e",
+    "🇫🇷 Jules Lapierre : 39e"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes"
+   }
+  },
+  {
+   "id": "res:ski_fond:fis-52092:2026-12-04",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "titre": "Trondheim — Départ individuel classique (10 km) femmes",
+   "date_utc": "2026-12-04T08:30:00+00:00",
+   "score": "",
+   "gagnant": "Frida Karlsson",
+   "lignes": [
+    "🥇 Frida Karlsson (SWE)",
+    "🥈 Linn Svahn (SWE)",
+    "🥉 Ebba Andersson (SWE)",
+    "🇫🇷 Cloe Pagnier : 39e",
+    "🇫🇷 Julie Pierrel : 46e",
+    "🇫🇷 Delphine Claudel : 47e",
+    "🇫🇷 Melissa Gal : 58e",
+    "🇫🇷 Flora Dolci : 62e"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes"
+   }
+  },
+  {
+   "id": "res:natation:wa-02:2026-12-04",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 1500 m nage libre femmes",
+   "date_utc": "2026-12-04T04:11:00+00:00",
+   "score": "",
+   "gagnant": "Thilda Haell",
+   "lignes": [
+    "🥇 Thilda Haell (SWE) 15:57.37",
+    "🥈 Beatriz Dizotti (BRA) 15:58.00",
+    "🥉 Leticia Fassina Romao (BRA) 16:01.35"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-01:2026-12-04",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 1500 m nage libre femmes",
+   "date_utc": "2026-12-04T03:51:00+00:00",
+   "score": "",
+   "gagnant": "Anastasiya Zelinskaya",
+   "lignes": [
+    "🥇 Anastasiya Zelinskaya (UZB) 17:20.55",
+    "🥈 Sana Lefalher (BRN) 17:49.30",
+    "🥉 Tayra Seoane (BOL) 17:57.91"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:nba:401910089:2026-12-04",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Portland Trail Blazers – Utah Jazz",
+   "date_utc": "2026-12-04T03:00:00+00:00",
+   "score": "118 – 109",
+   "gagnant": "Portland Trail Blazers",
+   "lignes": [],
+   "equipes": [
+    "Portland Trail Blazers",
+    "Utah Jazz"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910087:2026-12-04",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Chicago Bulls – Cleveland Cavaliers",
+   "date_utc": "2026-12-04T01:00:00+00:00",
+   "score": "104 – 116",
+   "gagnant": "Cleveland Cavaliers",
+   "lignes": [],
+   "equipes": [
+    "Chicago Bulls",
+    "Cleveland Cavaliers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910086:2026-12-04",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Miami Heat – Washington Wizards",
+   "date_utc": "2026-12-04T00:30:00+00:00",
+   "score": "125 – 121",
+   "gagnant": "Miami Heat",
+   "lignes": [],
+   "equipes": [
+    "Miami Heat",
+    "Washington Wizards"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ski_alpin:fis-131702:2026-12-03",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "titre": "Beaver Creek — Descente hommes",
+   "date_utc": "2026-12-03T20:00:00+00:00",
+   "score": "",
+   "gagnant": "Raphael Haaser",
+   "lignes": [
+    "🥇 Raphael Haaser (AUT)",
+    "🥈 Adrian Smiseth Sejersted (NOR)",
+    "🥉 Daniel Hemetsberger (AUT)",
+    "🇫🇷 Nils Allegre : 7e",
+    "🇫🇷 Cyprien Sarrazin : 8e",
+    "🇫🇷 Maxence Muzaton : 16e",
+    "🇫🇷 Nils Alphand : 30e",
+    "🇫🇷 Ken Caillot : 36e"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes"
+   }
+  },
+  {
+   "id": "res:euroligue:E2026_143:2026-12-03",
+   "sport": "euroligue",
+   "competition": "Euroligue",
+   "titre": "FC Bayern Munich – Paris Basketball",
+   "date_utc": "2026-12-03T19:00:00+00:00",
+   "score": "77 – 87",
+   "gagnant": "Paris Basketball",
+   "lignes": [],
+   "equipes": [
+    "FC Bayern Munich",
+    "Paris Basketball"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:natation:wa-01:2026-12-03",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 100 m nage libre femmes",
+   "date_utc": "2026-12-03T11:02:00+00:00",
+   "score": "",
+   "gagnant": "Kate Douglass",
+   "lignes": [
+    "🥇 Kate Douglass (USA) 49.47",
+    "🥈 Marrit Steenbergen (NED) 50.24",
+    "🥉 Gretchen Walsh (USA) 50.92",
+    "🇫🇷 Beryl Gastaldello : 4e en 51.12"
+   ],
+   "equipes": [
+    "Beryl Gastaldello"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Beryl Gastaldello"
+    ],
+    "engages": [
+     "Beryl Gastaldello"
+    ]
+   }
+  },
+  {
+   "id": "res:nba:401910084:2026-12-03",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "LA Clippers – Minnesota Timberwolves",
+   "date_utc": "2026-12-03T03:30:00+00:00",
+   "score": "122 – 124",
+   "gagnant": "Minnesota Timberwolves",
+   "lignes": [],
+   "equipes": [
+    "LA Clippers",
+    "Minnesota Timberwolves"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910083:2026-12-03",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Phoenix Suns – Sacramento Kings",
+   "date_utc": "2026-12-03T02:00:00+00:00",
+   "score": "116 – 101",
+   "gagnant": "Phoenix Suns",
+   "lignes": [],
+   "equipes": [
+    "Phoenix Suns",
+    "Sacramento Kings"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910079:2026-12-03",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Dallas Mavericks – Orlando Magic",
+   "date_utc": "2026-12-03T01:00:00+00:00",
+   "score": "96 – 104",
+   "gagnant": "Orlando Magic",
+   "lignes": [],
+   "equipes": [
+    "Dallas Mavericks",
+    "Orlando Magic"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910080:2026-12-03",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Milwaukee Bucks – New York Knicks",
+   "date_utc": "2026-12-03T01:00:00+00:00",
+   "score": "114 – 103",
+   "gagnant": "Milwaukee Bucks",
+   "lignes": [],
+   "equipes": [
+    "Milwaukee Bucks",
+    "New York Knicks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910081:2026-12-03",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "New Orleans Pelicans – Los Angeles Lakers",
+   "date_utc": "2026-12-03T01:00:00+00:00",
+   "score": "123 – 129",
+   "gagnant": "Los Angeles Lakers",
+   "lignes": [],
+   "equipes": [
+    "New Orleans Pelicans",
+    "Los Angeles Lakers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910082:2026-12-03",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Oklahoma City Thunder – Brooklyn Nets",
+   "date_utc": "2026-12-03T01:00:00+00:00",
+   "score": "111 – 119",
+   "gagnant": "Brooklyn Nets",
+   "lignes": [],
+   "equipes": [
+    "Oklahoma City Thunder",
+    "Brooklyn Nets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910085:2026-12-03",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Atlanta Hawks – Indiana Pacers",
+   "date_utc": "2026-12-03T01:00:00+00:00",
+   "score": "119 – 127",
+   "gagnant": "Indiana Pacers",
+   "lignes": [],
+   "equipes": [
+    "Atlanta Hawks",
+    "Indiana Pacers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910088:2026-12-03",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "San Antonio Spurs – Toronto Raptors",
+   "date_utc": "2026-12-03T01:00:00+00:00",
+   "score": "120 – 109",
+   "gagnant": "San Antonio Spurs",
+   "lignes": [],
+   "equipes": [
+    "San Antonio Spurs",
+    "Toronto Raptors"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910078:2026-12-03",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Boston Celtics – Charlotte Hornets",
+   "date_utc": "2026-12-03T00:30:00+00:00",
+   "score": "105 – 99",
+   "gagnant": "Boston Celtics",
+   "lignes": [],
+   "equipes": [
+    "Boston Celtics",
+    "Charlotte Hornets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910076:2026-12-03",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Detroit Pistons – Memphis Grizzlies",
+   "date_utc": "2026-12-03T00:00:00+00:00",
+   "score": "97 – 89",
+   "gagnant": "Detroit Pistons",
+   "lignes": [],
+   "equipes": [
+    "Detroit Pistons",
+    "Memphis Grizzlies"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910077:2026-12-03",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Philadelphia 76ers – Denver Nuggets",
+   "date_utc": "2026-12-03T00:00:00+00:00",
+   "score": "119 – 103",
+   "gagnant": "Philadelphia 76ers",
+   "lignes": [],
+   "equipes": [
+    "Philadelphia 76ers",
+    "Denver Nuggets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:natation:wa-04:2026-12-02",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 800 m nage libre femmes",
+   "date_utc": "2026-12-02T12:24:00+00:00",
+   "score": "",
+   "gagnant": "Lani Pallister",
+   "lignes": [
+    "🥇 Lani Pallister (AUS) 7:51.70",
+    "🥈 Bingjie Li (CHN) 8:03.25",
+    "🥉 Simona Quadarella (ITA) 8:05.16"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-03:2026-12-02",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 800 m nage libre femmes",
+   "date_utc": "2026-12-02T04:05:00+00:00",
+   "score": "",
+   "gagnant": "Agostina Hein",
+   "lignes": [
+    "🥇 Agostina Hein (ARG) 8:06.49",
+    "🥈 Jenna Forrester (AUS) 8:09.66",
+    "🥉 Sarah Dumont (BEL) 8:18.84"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:nba:401910074:2026-12-02",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Portland Trail Blazers – Minnesota Timberwolves",
+   "date_utc": "2026-12-02T04:00:00+00:00",
+   "score": "104 – 113",
+   "gagnant": "Minnesota Timberwolves",
+   "lignes": [],
+   "equipes": [
+    "Portland Trail Blazers",
+    "Minnesota Timberwolves"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:natation:wa-02:2026-12-02",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 800 m nage libre femmes",
+   "date_utc": "2026-12-02T03:55:00+00:00",
+   "score": "",
+   "gagnant": "Ella Cosgrove",
+   "lignes": [
+    "🥇 Ella Cosgrove (CAN) 8:22.19",
+    "🥈 Dune Coetzee (RSA) 8:27.91",
+    "🥉 Marlene Kahler (AUT) 8:29.25"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-01:2026-12-02",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 800 m nage libre femmes",
+   "date_utc": "2026-12-02T03:43:00+00:00",
+   "score": "",
+   "gagnant": "Britta Schwengle",
+   "lignes": [
+    "🥇 Britta Schwengle (ARU) 8:55.36",
+    "🥈 Tayra Seoane (BOL) 9:19.00",
+    "🥉 Sana Lefalher (BRN) 9:19.19"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:nba:401910075:2026-12-02",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Golden State Warriors – Utah Jazz",
+   "date_utc": "2026-12-02T03:00:00+00:00",
+   "score": "110 – 114",
+   "gagnant": "Utah Jazz",
+   "lignes": [],
+   "equipes": [
+    "Golden State Warriors",
+    "Utah Jazz"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910073:2026-12-02",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Phoenix Suns – LA Clippers",
+   "date_utc": "2026-12-02T02:00:00+00:00",
+   "score": "94 – 104",
+   "gagnant": "LA Clippers",
+   "lignes": [],
+   "equipes": [
+    "Phoenix Suns",
+    "LA Clippers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910072:2026-12-02",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Houston Rockets – Toronto Raptors",
+   "date_utc": "2026-12-02T01:30:00+00:00",
+   "score": "119 – 114",
+   "gagnant": "Houston Rockets",
+   "lignes": [],
+   "equipes": [
+    "Houston Rockets",
+    "Toronto Raptors"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910071:2026-12-02",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Chicago Bulls – New York Knicks",
+   "date_utc": "2026-12-02T01:00:00+00:00",
+   "score": "123 – 117",
+   "gagnant": "Chicago Bulls",
+   "lignes": [],
+   "equipes": [
+    "Chicago Bulls",
+    "New York Knicks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910070:2026-12-02",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Miami Heat – Atlanta Hawks",
+   "date_utc": "2026-12-02T00:30:00+00:00",
+   "score": "105 – 100",
+   "gagnant": "Miami Heat",
+   "lignes": [],
+   "equipes": [
+    "Miami Heat",
+    "Atlanta Hawks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910068:2026-12-02",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Cleveland Cavaliers – Indiana Pacers",
+   "date_utc": "2026-12-02T00:00:00+00:00",
+   "score": "107 – 124",
+   "gagnant": "Indiana Pacers",
+   "lignes": [],
+   "equipes": [
+    "Cleveland Cavaliers",
+    "Indiana Pacers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910069:2026-12-02",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Philadelphia 76ers – Memphis Grizzlies",
+   "date_utc": "2026-12-02T00:00:00+00:00",
+   "score": "103 – 97",
+   "gagnant": "Philadelphia 76ers",
+   "lignes": [],
+   "equipes": [
+    "Philadelphia 76ers",
+    "Memphis Grizzlies"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:natation:wa-04:2026-12-01",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 1500 m nage libre hommes",
+   "date_utc": "2026-12-01T12:23:00+00:00",
+   "score": "",
+   "gagnant": "Samuel Short",
+   "lignes": [
+    "🥇 Samuel Short (AUS) 14:09.38",
+    "🥈 Daniel Wiffen (IRL) 14:12.33",
+    "🥉 Sven Schwarz (GER) 14:14.37",
+    "🇫🇷 Damien Joly : 14e en 14:38.35"
+   ],
+   "equipes": [
+    "Damien Joly"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Damien Joly"
+    ],
+    "engages": [
+     "Damien Joly"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-01:2026-12-01",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 400 m nage libre femmes",
+   "date_utc": "2026-12-01T11:02:00+00:00",
+   "score": "",
+   "gagnant": "Lani Pallister",
+   "lignes": [
+    "🥇 Lani Pallister (AUS) 3:49.35",
+    "🥈 Jenna Forrester (AUS) 3:53.95",
+    "🥉 Bingjie Li (CHN) 3:55.08"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-03:2026-12-01",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 1500 m nage libre hommes",
+   "date_utc": "2026-12-01T05:25:00+00:00",
+   "score": "",
+   "gagnant": "Ahmed Jaouadi",
+   "lignes": [
+    "🥇 Ahmed Jaouadi (TUN) 14:18.49",
+    "🥈 David Aubry (FRA) 14:24.56",
+    "🥉 Ahmed Hafnaoui (TUN) 14:34.00",
+    "🇫🇷 David Aubry : 6e en 14:24.56"
+   ],
+   "equipes": [
+    "David Aubry"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "David Aubry"
+    ],
+    "engages": [
+     "David Aubry"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-02:2026-12-01",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 1500 m nage libre hommes",
+   "date_utc": "2026-12-01T05:07:00+00:00",
+   "score": "",
+   "gagnant": "Ryan Erisman",
+   "lignes": [
+    "🥇 Ryan Erisman (USA) 14:29.36",
+    "🥈 Rami Rahmouni (KSA) 14:43.31",
+    "🥉 Luca Karl (AUT) 14:46.34"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:nba:401910067:2026-12-01",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Sacramento Kings – New Orleans Pelicans",
+   "date_utc": "2026-12-01T03:00:00+00:00",
+   "score": "105 – 113",
+   "gagnant": "New Orleans Pelicans",
+   "lignes": [],
+   "equipes": [
+    "Sacramento Kings",
+    "New Orleans Pelicans"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910065:2026-12-01",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Dallas Mavericks – Boston Celtics",
+   "date_utc": "2026-12-01T01:00:00+00:00",
+   "score": "101 – 125",
+   "gagnant": "Boston Celtics",
+   "lignes": [],
+   "equipes": [
+    "Dallas Mavericks",
+    "Boston Celtics"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910066:2026-12-01",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Milwaukee Bucks – San Antonio Spurs",
+   "date_utc": "2026-12-01T01:00:00+00:00",
+   "score": "132 – 125",
+   "gagnant": "Milwaukee Bucks",
+   "lignes": [],
+   "equipes": [
+    "Milwaukee Bucks",
+    "San Antonio Spurs"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910063:2026-12-01",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Brooklyn Nets – Oklahoma City Thunder",
+   "date_utc": "2026-12-01T00:30:00+00:00",
+   "score": "101 – 109",
+   "gagnant": "Oklahoma City Thunder",
+   "lignes": [],
+   "equipes": [
+    "Brooklyn Nets",
+    "Oklahoma City Thunder"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910064:2026-12-01",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Houston Rockets – Los Angeles Lakers",
+   "date_utc": "2026-12-01T00:30:00+00:00",
+   "score": "110 – 105",
+   "gagnant": "Houston Rockets",
+   "lignes": [],
+   "equipes": [
+    "Houston Rockets",
+    "Los Angeles Lakers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910061:2026-12-01",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Charlotte Hornets – Washington Wizards",
+   "date_utc": "2026-12-01T00:00:00+00:00",
+   "score": "115 – 103",
+   "gagnant": "Charlotte Hornets",
+   "lignes": [],
+   "equipes": [
+    "Charlotte Hornets",
+    "Washington Wizards"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910062:2026-12-01",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Detroit Pistons – Denver Nuggets",
+   "date_utc": "2026-12-01T00:00:00+00:00",
+   "score": "112 – 99",
+   "gagnant": "Detroit Pistons",
+   "lignes": [],
+   "equipes": [
+    "Detroit Pistons",
+    "Denver Nuggets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910060:2026-11-30",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Sacramento Kings – Minnesota Timberwolves",
+   "date_utc": "2026-11-30T02:00:00+00:00",
+   "score": "98 – 116",
+   "gagnant": "Minnesota Timberwolves",
+   "lignes": [],
+   "equipes": [
+    "Sacramento Kings",
+    "Minnesota Timberwolves"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910059:2026-11-30",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Golden State Warriors – LA Clippers",
+   "date_utc": "2026-11-30T01:30:00+00:00",
+   "score": "105 – 103",
+   "gagnant": "Golden State Warriors",
+   "lignes": [],
+   "equipes": [
+    "Golden State Warriors",
+    "LA Clippers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910055:2026-11-29",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Detroit Pistons – Orlando Magic",
+   "date_utc": "2026-11-29T23:00:00+00:00",
+   "score": "101 – 108",
+   "gagnant": "Orlando Magic",
+   "lignes": [],
+   "equipes": [
+    "Detroit Pistons",
+    "Orlando Magic"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910056:2026-11-29",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "New York Knicks – Atlanta Hawks",
+   "date_utc": "2026-11-29T23:00:00+00:00",
+   "score": "108 – 132",
+   "gagnant": "Atlanta Hawks",
+   "lignes": [],
+   "equipes": [
+    "New York Knicks",
+    "Atlanta Hawks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910057:2026-11-29",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Toronto Raptors – Denver Nuggets",
+   "date_utc": "2026-11-29T23:00:00+00:00",
+   "score": "118 – 105",
+   "gagnant": "Toronto Raptors",
+   "lignes": [],
+   "equipes": [
+    "Toronto Raptors",
+    "Denver Nuggets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910058:2026-11-29",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Portland Trail Blazers – New Orleans Pelicans",
+   "date_utc": "2026-11-29T23:00:00+00:00",
+   "score": "112 – 109",
+   "gagnant": "Portland Trail Blazers",
+   "lignes": [],
+   "equipes": [
+    "Portland Trail Blazers",
+    "New Orleans Pelicans"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910053:2026-11-29",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Utah Jazz – Phoenix Suns",
+   "date_utc": "2026-11-29T22:00:00+00:00",
+   "score": "112 – 105",
+   "gagnant": "Utah Jazz",
+   "lignes": [],
+   "equipes": [
+    "Utah Jazz",
+    "Phoenix Suns"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910051:2026-11-29",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Memphis Grizzlies – Los Angeles Lakers",
+   "date_utc": "2026-11-29T21:00:00+00:00",
+   "score": "95 – 103",
+   "gagnant": "Los Angeles Lakers",
+   "lignes": [],
+   "equipes": [
+    "Memphis Grizzlies",
+    "Los Angeles Lakers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910052:2026-11-29",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "San Antonio Spurs – Boston Celtics",
+   "date_utc": "2026-11-29T21:00:00+00:00",
+   "score": "126 – 105",
+   "gagnant": "San Antonio Spurs",
+   "lignes": [],
+   "equipes": [
+    "San Antonio Spurs",
+    "Boston Celtics"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910054:2026-11-29",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Cleveland Cavaliers – Miami Heat",
+   "date_utc": "2026-11-29T20:30:00+00:00",
+   "score": "119 – 124",
+   "gagnant": "Miami Heat",
+   "lignes": [],
+   "equipes": [
+    "Cleveland Cavaliers",
+    "Miami Heat"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:top14:604426:2026-11-29",
+   "sport": "top14",
+   "competition": "Top 14",
+   "titre": "Clermont Auvergne – Toulon",
+   "date_utc": "2026-11-29T20:05:00+00:00",
+   "score": "40 – 14",
+   "gagnant": "Clermont Auvergne",
+   "lignes": [],
+   "equipes": [
+    "Clermont Auvergne",
+    "Toulon"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue1:401876389:2026-11-29",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "titre": "Lyon – AS Monaco",
+   "date_utc": "2026-11-29T19:45:00+00:00",
+   "score": "1 – 3",
+   "gagnant": "AS Monaco",
+   "lignes": [],
+   "equipes": [
+    "Lyon",
+    "AS Monaco"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ski_alpin:fis-131698:2026-11-29",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "titre": "Copper Mountain, CO — Géant hommes",
+   "date_utc": "2026-11-29T17:00:00+00:00",
+   "score": "",
+   "gagnant": "Lucas Pinheiro Braathen",
+   "lignes": [
+    "🥇 Lucas Pinheiro Braathen (BRA)",
+    "🥈 Stefan Brennsteiner (AUT)",
+    "🥉 Anton Grammel (GER)",
+    "🇫🇷 Alban Elezi Cannaferina : 5e",
+    "🇫🇷 Flavio Vitale : 6e",
+    "🇫🇷 Diego Orecchioni : 14e",
+    "🇫🇷 Loevan Parand : 27e"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes"
+   }
+  },
+  {
+   "id": "res:ligue1:401876386:2026-11-29",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "titre": "Toulouse – Stade Rennais",
+   "date_utc": "2026-11-29T16:15:00+00:00",
+   "score": "3 – 2",
+   "gagnant": "Toulouse",
+   "lignes": [],
+   "equipes": [
+    "Toulouse",
+    "Stade Rennais"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:f1:2026-22:2026-11-29",
+   "sport": "f1",
+   "competition": "Formule 1",
+   "titre": "Qatar Grand Prix — Course",
+   "date_utc": "2026-11-29T16:00:00+00:00",
+   "score": "",
+   "gagnant": "Andrea Kimi Antonelli",
+   "lignes": [
+    "🥇 Andrea Kimi Antonelli (Mercedes)",
+    "🥈 George Russell (Mercedes)",
+    "🥉 Oscar Piastri (McLaren)",
+    "🇫🇷 Isack Hadjar : 8e",
+    "🇫🇷 Pierre Gasly : 14e"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ski_alpin:fis-131584:2026-11-29",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "titre": "Killington — Slalom femmes",
+   "date_utc": "2026-11-29T16:00:00+00:00",
+   "score": "",
+   "gagnant": "Camille Rast",
+   "lignes": [
+    "🥇 Camille Rast (SUI)",
+    "🥈 Lara Colturi (ALB)",
+    "🥉 Mikaela Shiffrin (USA)",
+    "🇫🇷 Marie Lamure : 10e",
+    "🇫🇷 Marion Chevrier : 12e"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes"
+   }
+  },
+  {
+   "id": "res:ligue1:401876393:2026-11-29",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "titre": "AJ Auxerre – Marseille",
+   "date_utc": "2026-11-29T14:00:00+00:00",
+   "score": "0 – 2",
+   "gagnant": "Marseille",
+   "lignes": [],
+   "equipes": [
+    "AJ Auxerre",
+    "Marseille"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ski_fond:fis-52090:2026-11-29",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "titre": "Ruka — Mass start libre (20 km) femmes",
+   "date_utc": "2026-11-29T10:55:00+00:00",
+   "score": "",
+   "gagnant": "Linn Svahn",
+   "lignes": [
+    "🥇 Linn Svahn (SWE)",
+    "🥈 Moa Ilar (SWE)",
+    "🥉 Lisa Eriksson (SWE)",
+    "🇫🇷 Delphine Claudel : 20e",
+    "🇫🇷 Flora Dolci : 34e",
+    "🇫🇷 Cloe Pagnier : 41e"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes"
+   }
+  },
+  {
+   "id": "res:ski_fond:fis-52091:2026-11-29",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "titre": "Ruka — Mass start libre (20 km) hommes",
+   "date_utc": "2026-11-29T09:00:00+00:00",
+   "score": "",
+   "gagnant": "Johannes Hoesflot Klaebo",
+   "lignes": [
+    "🥇 Johannes Hoesflot Klaebo (NOR)",
+    "🥈 Emil Iversen (NOR)",
+    "🥉 Harald Oestberg Amundsen (NOR)",
+    "🇫🇷 Mathis Desloges : 6e",
+    "🇫🇷 Jules Lapierre : 10e",
+    "🇫🇷 Matteo Correia : 19e",
+    "🇫🇷 Hugo Lapalus : 29e",
+    "🇫🇷 Theo Schely : 30e"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes"
+   }
+  },
+  {
+   "id": "res:nba:401910050:2026-11-29",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Houston Rockets – Philadelphia 76ers",
+   "date_utc": "2026-11-29T01:30:00+00:00",
+   "score": "131 – 93",
+   "gagnant": "Houston Rockets",
+   "lignes": [],
+   "equipes": [
+    "Houston Rockets",
+    "Philadelphia 76ers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910048:2026-11-29",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Chicago Bulls – Indiana Pacers",
+   "date_utc": "2026-11-29T01:00:00+00:00",
+   "score": "108 – 107",
+   "gagnant": "Chicago Bulls",
+   "lignes": [],
+   "equipes": [
+    "Chicago Bulls",
+    "Indiana Pacers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910049:2026-11-29",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Milwaukee Bucks – Oklahoma City Thunder",
+   "date_utc": "2026-11-29T01:00:00+00:00",
+   "score": "119 – 111",
+   "gagnant": "Milwaukee Bucks",
+   "lignes": [],
+   "equipes": [
+    "Milwaukee Bucks",
+    "Oklahoma City Thunder"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910047:2026-11-28",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Charlotte Hornets – Brooklyn Nets",
+   "date_utc": "2026-11-28T23:00:00+00:00",
+   "score": "116 – 118",
+   "gagnant": "Brooklyn Nets",
+   "lignes": [],
+   "equipes": [
+    "Charlotte Hornets",
+    "Brooklyn Nets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401910046:2026-11-28",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Washington Wizards – Orlando Magic",
+   "date_utc": "2026-11-28T22:00:00+00:00",
+   "score": "91 – 116",
+   "gagnant": "Orlando Magic",
+   "lignes": [],
+   "equipes": [
+    "Washington Wizards",
+    "Orlando Magic"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:top14:604428:2026-11-28",
+   "sport": "top14",
+   "competition": "Top 14",
+   "titre": "Lyon – Stade Toulousain",
+   "date_utc": "2026-11-28T20:00:00+00:00",
+   "score": "35 – 22",
+   "gagnant": "Lyon",
+   "lignes": [],
+   "equipes": [
+    "Lyon",
+    "Stade Toulousain"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue1:401876391:2026-11-28",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "titre": "Le Havre AC – Strasbourg",
+   "date_utc": "2026-11-28T19:45:00+00:00",
+   "score": "1 – 3",
+   "gagnant": "Strasbourg",
+   "lignes": [],
+   "equipes": [
+    "Le Havre AC",
+    "Strasbourg"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue1:401876390:2026-11-28",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "titre": "Le Mans – Lille",
+   "date_utc": "2026-11-28T19:45:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "Le Mans",
+   "lignes": [],
+   "equipes": [
+    "Le Mans",
+    "Lille"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue1:401876388:2026-11-28",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "titre": "Nice – Troyes",
+   "date_utc": "2026-11-28T19:45:00+00:00",
+   "score": "4 – 1",
+   "gagnant": "Nice",
+   "lignes": [],
+   "equipes": [
+    "Nice",
+    "Troyes"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue1:401876387:2026-11-28",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "titre": "Paris Saint-Germain – Lorient",
+   "date_utc": "2026-11-28T19:45:00+00:00",
+   "score": "2 – 0",
+   "gagnant": "Paris Saint-Germain",
+   "lignes": [],
+   "equipes": [
+    "Paris Saint-Germain",
+    "Lorient"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ski_alpin:fis-131697:2026-11-28",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "titre": "Copper Mountain, CO — Super-G hommes",
+   "date_utc": "2026-11-28T19:30:00+00:00",
+   "score": "",
+   "gagnant": "Jan Zabystran",
+   "lignes": [
+    "🥇 Jan Zabystran (CZE)",
+    "🥈 Marco Schwarz (AUT)",
+    "🥉 Mattia Casse (ITA)",
+    "🇫🇷 Cyprien Sarrazin : 12e",
+    "🇫🇷 Nils Allegre : 16e",
+    "🇫🇷 Matthieu Bailet : 22e",
+    "🇫🇷 Alban Elezi Cannaferina : 30e",
+    "🇫🇷 Sam Alphand : 43e"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes"
+   }
+  },
+  {
+   "id": "res:ligue1:401876394:2026-11-28",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "titre": "Angers – Lens",
+   "date_utc": "2026-11-28T16:15:00+00:00",
+   "score": "2 – 5",
+   "gagnant": "Lens",
+   "lignes": [],
+   "equipes": [
+    "Angers",
+    "Lens"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:top14:604424:2026-11-28",
+   "sport": "top14",
+   "competition": "Top 14",
+   "titre": "Bayonne – Castres Olympique",
+   "date_utc": "2026-11-28T15:35:00+00:00",
+   "score": "41 – 12",
+   "gagnant": "Bayonne",
+   "lignes": [],
+   "equipes": [
+    "Bayonne",
+    "Castres Olympique"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:top14:604427:2026-11-28",
+   "sport": "top14",
+   "competition": "Top 14",
+   "titre": "La Rochelle – Perpignan",
+   "date_utc": "2026-11-28T15:35:00+00:00",
+   "score": "34 – 23",
+   "gagnant": "La Rochelle",
+   "lignes": [],
+   "equipes": [
+    "La Rochelle",
+    "Perpignan"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:top14:604429:2026-11-28",
+   "sport": "top14",
+   "competition": "Top 14",
+   "titre": "Stade Francais Paris – Vannes",
+   "date_utc": "2026-11-28T15:35:00+00:00",
+   "score": "28 – 28",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "Stade Francais Paris",
+    "Vannes"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:top14:604430:2026-11-28",
+   "sport": "top14",
+   "competition": "Top 14",
+   "titre": "Racing 92 – Pau",
+   "date_utc": "2026-11-28T15:35:00+00:00",
+   "score": "29 – 27",
+   "gagnant": "Racing 92",
+   "lignes": [],
+   "equipes": [
+    "Racing 92",
+    "Pau"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:coupe_france:401934511:2026-11-28",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "titre": "Bayonne – Club Franciscain",
+   "date_utc": "2026-11-28T15:00:00+00:00",
+   "score": "2 – 0",
+   "gagnant": "Bayonne",
+   "lignes": [],
+   "equipes": [
+    "Bayonne",
+    "Club Franciscain"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ski_alpin:fis-131583:2026-11-28",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "titre": "Killington — Géant femmes",
+   "date_utc": "2026-11-28T14:30:00+00:00",
+   "score": "",
+   "gagnant": "Alice Robinson",
+   "lignes": [
+    "🥇 Alice Robinson (NZL)",
+    "🥈 Mikaela Shiffrin (USA)",
+    "🥉 Paula Moltzan (USA)"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes"
+   }
+  }
+ ],
  "preferences": {
   "sports": {
    "f1": true,
