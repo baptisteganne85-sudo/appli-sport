@@ -65,6 +65,16 @@ def garder(e: dict, prefs: dict, listes: dict) -> bool:
     if sport in EQUIPES_DE_FRANCE:
         genre = (e.get("details") or {}).get("genre", "")
         return prefs.get("equipes_de_france", {}).get(genre, True)
+    if sport == "natation" and (e.get("details") or {}).get("detail"):
+        # courses detaillees : toutes / avec un Francais (defaut) / mes nageurs
+        mode = prefs.get("natation_detail", "francais")
+        athletes = (e.get("details") or {}).get("athletes") or []
+        if mode == "francais" and not athletes:
+            return False
+        if mode == "suivis":
+            suivis = {norm(x) for x in prefs.get("natation_athletes", [])}
+            if not any(norm(a) in suivis for a in athletes):
+                return False
     if sport in PAR_NIVEAU:
         niveau = (e.get("details") or {}).get("niveau", "")
         return prefs.get("niveaux", {}).get(sport, {}).get(niveau, True) is not False

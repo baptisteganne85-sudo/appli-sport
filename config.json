@@ -143,6 +143,14 @@
         "Twitch OTP"
       ],
       "en_clair": true
+    },
+    "natation": {
+      "chaines": [
+        "France 3",
+        "France 4"
+      ],
+      "en_clair": true,
+      "_note": "France Télévisions (Mondiaux 25 m 2026) ; à revoir pour Budapest 2027"
     }
   },
   "tennis": {

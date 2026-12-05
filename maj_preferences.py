@@ -63,6 +63,11 @@ def nettoyer(recu: dict, actuel: dict) -> dict:
                 for k in cles:
                     if isinstance(n[sp].get(k), bool):
                         p.setdefault("niveaux", {}).setdefault(sp, {})[k] = n[sp][k]
+    if recu.get("natation_detail") in ("tout", "francais", "suivis"):
+        p["natation_detail"] = recu["natation_detail"]
+    l = liste_textes(recu.get("natation_athletes"), 60)
+    if l is not None:
+        p["natation_athletes"] = l
     a = recu.get("alertes")
     if isinstance(a, dict):
         for k in ("ajoutees", "retirees"):

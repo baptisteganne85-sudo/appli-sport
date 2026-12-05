@@ -499,6 +499,102 @@ def lol(p: Programme, debut, fin):
     p.listes["lol"] = sorted(equipes, key=normaliser)
 
 
+# --------------------------------------------------------------------------- #
+# Natation - programme course par course (api.worldaquatics.com)
+# Horaires exacts des series, demi-finales et finales, nageurs francais engages.
+# Volontairement SANS les temps ni les classements (pas de spoil).
+# --------------------------------------------------------------------------- #
+
+WA_API = "https://api.worldaquatics.com/fina"
+NAGES = [("Individual Medley", "4 nages"), ("Medley Relay", "4 nages"), ("Freestyle Relay", "nage libre"),
+         ("Freestyle", "nage libre"), ("Backstroke", "dos"), ("Breaststroke", "brasse"),
+         ("Butterfly", "papillon"), ("Medley", "4 nages")]
+
+
+def wa_epreuve(nom: str) -> str:
+    """"Women's 4x100m Medley Relay" -> "Relais 4×100 m 4 nages femmes" ; "Men's 200m Backstroke" -> "200 m dos hommes"."""
+    genre = "mixte" if nom.startswith("Mixed") else "femmes" if nom.startswith("Women") else "hommes"
+    m = re.search(r"(\d+)x(\d+)m|(\d+)m", nom)
+    dist = (f"{m.group(1)}×{m.group(2)} m" if m and m.group(1) else f"{m.group(3)} m") if m else ""
+    nage = next((fr for en, fr in NAGES if en in nom), "")
+    relais = "Relay" in nom
+    return f"{'Relais ' if relais else ''}{dist} {nage} {genre}".strip()
+
+
+def wa_phase(nom_serie: str, phase: str) -> str:
+    if "Swim Off" in phase or "Swim-off" in nom_serie:
+        return "Barrage"
+    if phase.startswith("Semi"):
+        n = re.search(r"(\d+)$", nom_serie)
+        return "Demi-finale" + (f" {n.group(1)}" if n else "")
+    if phase.startswith("Final"):
+        n = re.search(r"Timed Final (\d+)", nom_serie)
+        return f"Finale (série {n.group(1)})" if n else "Finale"
+    return "Séries"
+
+
+def wa_competition(nom: str):
+    """(nom affiche, niveau) ou None si la competition ne nous interesse pas."""
+    if any(x in nom for x in ("Masters", "Junior", "Youth", "Olympic")):
+        return None
+    if "Championships (25m)" in nom:
+        return "Mondiaux petit bassin", "monde"
+    if "World Aquatics Championships" in nom or "World Championships" in nom:
+        return "Mondiaux", "monde"
+    if "World Cup" in nom:
+        return "Coupe du monde", "circuit"
+    return None
+
+
+def natation_detail(p: Programme, debut, fin):
+    chaines, clair = p.diffuseur("natation")
+    fmt = "%Y-%m-%dT%H:%M:%S%%2B00:00"
+    url = (f"{WA_API}/competitions?pageSize=50&venueDateFrom={(debut - timedelta(days=1)):{fmt}}"
+           f"&venueDateTo={fin:{fmt}}&disciplines=SW&group=FINA&sort=dateFrom,asc")
+    francais = set()
+    for c in (lire_json_url(url) or {}).get("content", []):
+        info = wa_competition(c.get("name") or "")
+        if not info:
+            continue
+        nom_compet, niveau = info
+        evts = lire_json_url(f"{WA_API}/competitions/{c['id']}/events") or {}
+        for sport in evts.get("Sports", []):
+            for disc in sport.get("DisciplineList", []):
+                detail = lire_json_url(f"{WA_API}/events/{disc['Id']}") or {}
+                epreuve = wa_epreuve(disc.get("DisciplineName") or detail.get("DisciplineName") or "")
+                relais = "Relay" in (disc.get("DisciplineName") or "")
+                series_fr, premiere_serie = [], None
+                for h in detail.get("Heats", []):
+                    if h.get("IsSummary"):
+                        continue
+                    dt = parse_utc((h.get("UtcDateTime") or "") + ("Z" if h.get("UtcDateTime") and not h["UtcDateTime"].endswith("Z") else ""))
+                    if not dt or not (debut <= dt < fin):
+                        continue
+                    fr = sorted({("France (relais)" if relais else
+                                  f"{(r.get('FirstName') or '').strip()} {(r.get('LastName') or '').strip().title()}".strip())
+                                 for r in h.get("Results") or [] if r.get("NAT") == "FRA"})
+                    phase = wa_phase(h.get("Name") or "", h.get("PhaseName") or "")
+                    if phase == "Séries":
+                        if fr:
+                            series_fr += [x for x in fr if x not in series_fr]
+                            premiere_serie = min(premiere_serie or dt, dt)
+                        continue
+                    if phase == "Barrage" and not fr:
+                        continue
+                    francais.update(x for x in fr if "relais" not in x)
+                    p.ajouter("natation", nom_compet, f"{epreuve} — {phase}", dt, chaines, clair,
+                              type_="course", equipes=fr, cle=f"wa-{h.get('UnitCode') or disc['Id']}-{h.get('Name')}",
+                              details={"niveau": niveau, "detail": True, "athletes": fr,
+                                       "note": ("🇫🇷 " + ", ".join(fr)) if fr else ""})
+                if premiere_serie:
+                    francais.update(x for x in series_fr if "relais" not in x)
+                    p.ajouter("natation", nom_compet, f"{epreuve} — Séries", premiere_serie, chaines, clair,
+                              type_="course", equipes=series_fr, cle=f"wa-{disc['Id']}-series",
+                              details={"niveau": niveau, "detail": True, "athletes": series_fr,
+                                       "note": "🇫🇷 " + ", ".join(series_fr)})
+    p.listes["natation_athletes"] = sorted(francais, key=normaliser)
+
+
 def calendrier_manuel(p: Programme, debut, fin, sports_actifs):
     tz = ZoneInfo(p.config.get("fuseau_horaire", "Europe/Paris"))
     equipes_l3, equipes_hand = set(), set()
@@ -549,6 +645,7 @@ SOURCES = [
     ("motogp", "MotoGP", motogp),
     ("euroligue", "Euroligue", euroligue),
     ("lol", "League of Legends", lol),
+    ("natation", "Natation (programme détaillé)", natation_detail),
 ]
 SPORTS_MANUELS = {"ligue3", "rugby", "handball", "cyclisme", "basket", "volley", "pingpong", "badminton",
                   "natation", "athletisme", "hand_ldc", "ski_alpin", "ski_fond", "saut", "patinage",
