@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-05T21:02:20.233429+00:00",
- "debut": "2026-12-05T21:00:59.900122+00:00",
- "fin": "2026-12-26T21:00:59.900122+00:00",
+ "genere_le": "2026-12-05T22:02:25.614531+00:00",
+ "debut": "2026-12-05T22:01:01.410127+00:00",
+ "fin": "2026-12-26T22:01:01.410127+00:00",
  "evenements": [
   {
    "id": "ski_fond:Trondheim — Sprint (libre):2026-12-04T23:00:00+00:00",
@@ -5787,6 +5787,25 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "nba:401910189:2026-12-26T22:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Utah Jazz – Indiana Pacers",
+   "debut_utc": "2026-12-26T22:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Utah Jazz",
+    "Indiana Pacers"
+   ],
+   "joueurs": [],
+   "details": {}
   }
  ],
  "listes": {
@@ -6244,6 +6263,102 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:top14:604435:2026-12-05",
+   "sport": "top14",
+   "competition": "Top 14",
+   "titre": "Pau – Stade Francais Paris",
+   "date_utc": "2026-12-05T20:00:00+00:00",
+   "score": "45 – 9",
+   "gagnant": "Pau",
+   "lignes": [],
+   "equipes": [
+    "Pau",
+    "Stade Francais Paris"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue1:401876382:2026-12-05",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "titre": "AS Monaco – Angers",
+   "date_utc": "2026-12-05T19:45:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "AS Monaco",
+   "lignes": [],
+   "equipes": [
+    "AS Monaco",
+    "Angers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue1:401876385:2026-12-05",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "titre": "Lens – Le Havre AC",
+   "date_utc": "2026-12-05T19:45:00+00:00",
+   "score": "0 – 1",
+   "gagnant": "Le Havre AC",
+   "lignes": [],
+   "equipes": [
+    "Lens",
+    "Le Havre AC"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue1:401876381:2026-12-05",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "titre": "Paris FC – Le Mans",
+   "date_utc": "2026-12-05T19:45:00+00:00",
+   "score": "0 – 0",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "Paris FC",
+    "Le Mans"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue1:401876379:2026-12-05",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "titre": "Strasbourg – Lorient",
+   "date_utc": "2026-12-05T19:45:00+00:00",
+   "score": "0 – 2",
+   "gagnant": "Lorient",
+   "lignes": [],
+   "equipes": [
+    "Strasbourg",
+    "Lorient"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue2:401876674:2026-12-05",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "titre": "Saint-Étienne – AS Nancy Lorraine",
+   "date_utc": "2026-12-05T19:45:00+00:00",
+   "score": "0 – 0",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "Saint-Étienne",
+    "AS Nancy Lorraine"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
   {
    "id": "res:ski_alpin:fis-131704:2026-12-05",
    "sport": "ski_alpin",
@@ -8441,22 +8556,6 @@
    "equipes": [
     "Charlotte Hornets",
     "Brooklyn Nets"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:nba:401910046:2026-11-28",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Washington Wizards – Orlando Magic",
-   "date_utc": "2026-11-28T22:00:00+00:00",
-   "score": "91 – 116",
-   "gagnant": "Orlando Magic",
-   "lignes": [],
-   "equipes": [
-    "Washington Wizards",
-    "Orlando Magic"
    ],
    "joueurs": [],
    "details": {}
