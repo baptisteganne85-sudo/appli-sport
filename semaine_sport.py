@@ -811,6 +811,302 @@ def calendrier_manuel(p: Programme, debut, fin, sports_actifs):
 # Programme principal
 # --------------------------------------------------------------------------- #
 
+# --------------------------------------------------------------------------- #
+# RESULTATS des 7 derniers jours (onglet « Résultats » de la page)
+# Meme filtrage que le programme : la page ne montre que les equipes / joueurs suivis,
+# et cache les scores derriere « Voir le score » en mode sans spoil.
+# --------------------------------------------------------------------------- #
+
+class Resultats:
+    def __init__(self):
+        self.liste: list[dict] = []
+        self.vus: set[str] = set()
+
+    def ajouter(self, sport, competition, titre, date_utc, score="", gagnant="", lignes=None,
+                equipes=None, joueurs=None, details=None, cle=None):
+        rid = f"res:{sport}:{cle or titre}:{date_utc.date().isoformat()}"
+        if rid in self.vus:
+            return
+        self.vus.add(rid)
+        self.liste.append({"id": rid, "sport": sport, "competition": competition, "titre": titre,
+                           "date_utc": date_utc.isoformat(), "score": score, "gagnant": gagnant,
+                           "lignes": lignes or [], "equipes": equipes or [], "joueurs": joueurs or [],
+                           "details": details or {}})
+
+
+def espn_termine(comp) -> bool:
+    return bool(((comp.get("status") or {}).get("type") or {}).get("completed"))
+
+
+def espn_score(comp, traduire=None):
+    """(domicile, exterieur, score, gagnant) d'un match ESPN termine."""
+    t = traduire or (lambda x: x)
+    c = {x.get("homeAway"): x for x in comp.get("competitors", [])}
+    dom, ext = c.get("home", {}), c.get("away", {})
+    nd, ne = t(dom.get("team", {}).get("displayName", "?")), t(ext.get("team", {}).get("displayName", "?"))
+    sd, se = dom.get("score"), ext.get("score")
+    sd = sd.get("displayValue") if isinstance(sd, dict) else sd
+    se = se.get("displayValue") if isinstance(se, dict) else se
+    gagnant = nd if dom.get("winner") else ne if ext.get("winner") else "Match nul"
+    tab = ""
+    if dom.get("shootoutScore") is not None and ext.get("shootoutScore") is not None:
+        tab = f" (t.a.b. {dom.get('shootoutScore')}-{ext.get('shootoutScore')})"
+    return nd, ne, f"{sd} – {se}{tab}", gagnant
+
+
+def res_ligues(r: Resultats, p: Programme, debut, fin):
+    for sport, (code, nom, decoupage) in LIGUES.items():
+        francais = clubs_francais() if sport in SEULEMENT_CLUBS_FRANCAIS else None
+        for periode in periodes(debut, fin, decoupage):
+            try:
+                donnees = lire_json_url(f"{ESPN}/{code}/scoreboard?dates={periode}") or {}
+            except urllib.error.URLError:
+                continue
+            for ev in donnees.get("events", []):
+                comp = (ev.get("competitions") or [{}])[0]
+                dt = parse_utc(ev.get("date"))
+                if not dt or not (debut <= dt < fin) or not espn_termine(comp):
+                    continue
+                dom, ext, score, gagnant = espn_score(comp)
+                if francais is not None and not ({dom, ext} & francais):
+                    continue
+                r.ajouter(sport, nom, f"{dom} – {ext}", dt, score, gagnant, equipes=[dom, ext], cle=ev.get("id"))
+
+
+def res_bleus(r: Resultats, p: Programme, debut, fin):
+    for code, nom, sport, genre in ([(c, n, "foot_edf", g) for c, n, g in LIGUES_BLEUS]
+                                    + [("rugby/164205", "Coupe du monde de rugby 2027", "rugby", "hommes")]):
+        for periode in mois_entre(debut, fin):
+            try:
+                donnees = lire_json_url(f"{ESPN}/{code}/scoreboard?dates={periode}") or {}
+            except urllib.error.URLError:
+                continue
+            for ev in donnees.get("events", []):
+                comp = (ev.get("competitions") or [{}])[0]
+                dt = parse_utc(ev.get("date"))
+                noms = [x.get("team", {}).get("displayName") for x in comp.get("competitors", [])]
+                if "France" not in noms or not dt or not (debut <= dt < fin) or not espn_termine(comp):
+                    continue
+                dom, ext, score, gagnant = espn_score(comp, lambda x: PAYS_FR.get(x, x))
+                r.ajouter(sport, nom, f"{dom} – {ext}", dt, score, gagnant, equipes=[dom, ext],
+                          details={"genre": genre}, cle=ev.get("id"))
+
+
+def res_tennis(r: Resultats, p: Programme, debut, fin):
+    cfg = p.config["tennis"]
+    for circuit in ("atp", "wta"):
+        for m in mois_entre(debut, fin):
+            donnees = lire_json_url(f"{ESPN}/tennis/{circuit}/scoreboard?dates={m}") or {}
+            for ev in donnees.get("events", []):
+                niveau = niveau_tournoi(ev, circuit, cfg)
+                if not niveau:
+                    continue
+                nom = NOMS_FR_TOURNOIS.get(ev.get("name"), ev.get("name"))
+                for g in ev.get("groupings", []):
+                    if "singles" not in ((g.get("grouping") or {}).get("slug", "")):
+                        continue
+                    for match in g.get("competitions", []):
+                        dt = parse_utc(match.get("date") or match.get("startDate"))
+                        etat = (match.get("status") or {}).get("type", {}).get("name", "")
+                        if not dt or not (debut <= dt < fin) or etat not in ("STATUS_FINAL", "STATUS_RETIRED", "STATUS_WALKOVER"):
+                            continue
+                        joueurs, sets, gagnant = [], [], ""
+                        for c in match.get("competitors", []):
+                            a = c.get("athlete") or {}
+                            joueurs.append({"nom": a.get("displayName", "?"), "pays": (a.get("flag") or {}).get("alt", ""),
+                                            "circuit": circuit})
+                            sets.append([str(int(float(x.get("value")))) for x in c.get("linescores") or []
+                                         if x.get("value") is not None])
+                            if c.get("winner"):
+                                gagnant = a.get("displayName", "")
+                        if len(joueurs) < 2:
+                            continue
+                        score = " ".join(f"{a}-{b}" for a, b in zip(sets[0], sets[1]))
+                        if etat == "STATUS_RETIRED":
+                            score += " (abandon)"
+                        elif etat == "STATUS_WALKOVER":
+                            score = "forfait"
+                        r.ajouter("tennis", nom, f"{joueurs[0]['nom']} – {joueurs[1]['nom']}", dt, score, gagnant,
+                                  joueurs=joueurs, cle=match.get("id"),
+                                  details={"niveau": niveau, "tour": (match.get("round") or {}).get("displayName", ""),
+                                           "tableau": "Femmes" if circuit == "wta" else "Hommes"})
+
+
+def rang_fr(n) -> str:
+    n = int(n)
+    return "1er" if n == 1 else f"{n}e"
+
+
+def res_f1(r: Resultats, p: Programme, debut, fin):
+    for annee in sorted({debut.year, fin.year}):
+        donnees = lire_json_url(f"https://api.jolpi.ca/ergast/f1/{annee}/results.json?limit=100&offset=0") or {}
+        courses = donnees.get("MRData", {}).get("RaceTable", {}).get("Races", [])
+        # l'API pagine par ligne de resultat : on redemande les dernieres manches si besoin
+        total = int(donnees.get("MRData", {}).get("total", 0) or 0)
+        if total > 100:
+            donnees = lire_json_url(f"https://api.jolpi.ca/ergast/f1/{annee}/results.json?limit=100&offset={total - 100}") or {}
+            courses = donnees.get("MRData", {}).get("RaceTable", {}).get("Races", [])
+        for gp in courses:
+            dt = parse_utc(f"{gp.get('date')}T{gp.get('time', '12:00:00Z')}")
+            res = gp.get("Results") or []
+            if not dt or not (debut <= dt < fin) or len(res) < 3:
+                continue
+            def pilote(x):
+                return f"{x['Driver'].get('givenName', '')} {x['Driver'].get('familyName', '')}".strip()
+            lignes = [f"{['🥇', '🥈', '🥉'][i]} {pilote(x)} ({x.get('Constructor', {}).get('name', '')})"
+                      for i, x in enumerate(res[:3])]
+            fr = [f"🇫🇷 {pilote(x)} : {rang_fr(x['position'])}" for x in res
+                  if x["Driver"].get("nationality") == "French" and int(x["position"]) > 3]
+            r.ajouter("f1", "Formule 1", f"{gp.get('raceName', 'Grand Prix')} — Course", dt,
+                      gagnant=pilote(res[0]), lignes=lignes + fr, cle=f"{annee}-{gp.get('round')}")
+
+
+def res_euroligue(r: Resultats, p: Programme, debut, fin):
+    francais = set(p.config["diffuseurs"].get("euroligue", {}).get("clubs_francais", []))
+    saison = debut.year if debut.month >= 8 else debut.year - 1
+    url = ("https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/"
+           f"E{saison}/games?limit=500")
+    for g in (lire_json_url(url) or {}).get("data", []):
+        h, a = g.get("home") or {}, g.get("away") or {}
+        dom, ext = h.get("name", "?"), a.get("name", "?")
+        dt = parse_utc(g.get("date"))
+        if not ({dom, ext} & francais) or not dt or not (debut <= dt < fin):
+            continue
+        sd, se = h.get("score"), a.get("score")
+        if sd in (None, "") or se in (None, "") or str(g.get("status", "")).lower() != "result":
+            continue
+        if int(sd) == 0 and int(se) == 0:
+            continue
+        gagnant = dom if int(sd) > int(se) else ext
+        r.ajouter("euroligue", "Euroligue", f"{dom} – {ext}", dt, f"{sd} – {se}", gagnant,
+                  equipes=[dom, ext], cle=g.get("identifier"))
+
+
+def res_lol(r: Resultats, p: Programme, debut, fin):
+    conds = " OR ".join(c for _, c in LOL_LIGUES)
+    fmt = "%Y-%m-%d %H:%M:%S"
+    where = (f'DateTime_UTC >= "{debut:{fmt}}" AND DateTime_UTC < "{fin:{fmt}}" AND ({conds}) '
+             'AND OverviewPage NOT LIKE "%Showmatch%" AND Winner IS NOT NULL')
+    for m in lol_requete(where, "Team1,Team2,Team1Score,Team2Score,Winner,DateTime_UTC,OverviewPage,MatchId"):
+        t1, t2 = (m.get("Team1") or "TBD").strip(), (m.get("Team2") or "TBD").strip()
+        dt = parse_utc((m.get("DateTime UTC") or "").replace(" ", "T") + "Z")
+        if "TBD" in (t1, t2) or not dt or str(m.get("Winner")) not in ("1", "2"):
+            continue
+        page = m.get("OverviewPage") or ""
+        r.ajouter("lol", lol_competition(page), f"{t1} – {t2}", dt,
+                  f"{m.get('Team1Score') or 0} – {m.get('Team2Score') or 0}",
+                  t1 if str(m.get("Winner")) == "1" else t2, equipes=[t1, t2],
+                  cle=m.get("MatchId") or f"{t1}-{t2}", details={"niveau": lol_ligue(page)})
+
+
+def res_natation(r: Resultats, p: Programme, debut, fin):
+    fmt = "%Y-%m-%dT%H:%M:%S%%2B00:00"
+    url = (f"{WA_API}/competitions?pageSize=50&venueDateFrom={(debut - timedelta(days=10)):{fmt}}"
+           f"&venueDateTo={fin:{fmt}}&disciplines=SW&group=FINA&sort=dateFrom,asc")
+    for c in (lire_json_url(url) or {}).get("content", []):
+        info = wa_competition(c.get("name") or "")
+        if not info:
+            continue
+        nom_compet, niveau = info
+        evts = lire_json_url(f"{WA_API}/competitions/{c['id']}/events") or {}
+        ville = VILLES_FR.get(evts.get("City") or "", evts.get("City") or "")
+        for sport in evts.get("Sports", []):
+            for disc in sport.get("DisciplineList", []):
+                detail = lire_json_url(f"{WA_API}/events/{disc['Id']}") or {}
+                relais = "Relay" in (disc.get("DisciplineName") or "")
+                epreuve = wa_epreuve(disc.get("DisciplineName") or "")
+                for h in detail.get("Heats", []):
+                    if h.get("IsSummary") or not wa_phase(h.get("Name") or "", h.get("PhaseName") or "").startswith("Finale"):
+                        continue
+                    dt = parse_utc((h.get("UtcDateTime") or "") + ("" if (h.get("UtcDateTime") or "").endswith("Z") else "Z"))
+                    res = [x for x in h.get("Results") or [] if x.get("Time") and str(x.get("Rank") or "").isdigit()]
+                    if not dt or not (debut <= dt < fin) or not res:
+                        continue
+                    res.sort(key=lambda x: int(x["Rank"]))
+
+                    def nom(x):
+                        if relais:
+                            return x.get("TeamName") or x.get("NAT") or "?"
+                        return f"{(x.get('FirstName') or '').strip()} {(x.get('LastName') or '').strip().title()}".strip()
+                    lignes = [f"{['🥇', '🥈', '🥉'][i]} {nom(x)} ({x.get('NAT', '')}) {x['Time']}"
+                              for i, x in enumerate(res[:3])]
+                    fr = [x for x in res if x.get("NAT") == "FRA"]
+                    lignes += [f"🇫🇷 {nom(x) if not relais else 'France'} : {rang_fr(x['Rank'])} en {x['Time']}"
+                               for x in fr if int(x["Rank"]) > 3]
+                    athletes = ["France (relais)"] if relais and fr else [nom(x) for x in fr]
+                    r.ajouter("natation", nom_compet, f"{ville + ' — ' if ville else ''}{epreuve}", dt,
+                              gagnant=nom(res[0]), lignes=lignes, equipes=athletes,
+                              cle=f"wa-{h.get('UnitCode') or disc['Id']}",
+                              details={"niveau": niveau, "detail": True, "athletes": athletes, "engages": athletes})
+
+
+def fis_classement(html: str):
+    """[(rang, nom, nation)] d'une page de resultats FIS."""
+    sortie = []
+    for bloc in re.findall(r'<a class="table-row"[\s\S]*?</a>', html):
+        rang = re.search(r'justify-right pr-1 bold">\s*(\d+)\s*<', bloc)
+        nom = re.search(r'athlete-name">\s*([^<]+?)\s*<', bloc)
+        nat = re.search(r'country__name-short">\s*([A-Z]{3})', bloc)
+        if not (rang and nom):
+            continue
+        mots = nom.group(1).replace("&#39;", "'").split()
+        famille = [w for w in mots if w.isupper() and len(w) > 1] or mots[:1]
+        prenom = " ".join(w for w in mots if w not in famille)
+        sortie.append((int(rang.group(1)), f"{prenom} {' '.join(w.title() for w in famille)}".strip(),
+                       nat.group(1) if nat else ""))
+    return sortie
+
+
+def res_fis(r: Resultats, p: Programme, debut, fin):
+    saison = debut.year + 1 if debut.month >= 7 else debut.year
+    for code, (sport, nom_sport) in FIS_SECTEURS.items():
+        vus = set()
+        for categorie, nom_compet in (("WC", f"Coupe du monde de {nom_sport}"), ("WSC", f"Mondiaux de {nom_sport}")):
+            page = lire_json_texte(f"{FIS}/calendar-results.html?sectorcode={code}&seasoncode={saison}&categorycode={categorie}")
+            for bloc in page.split('class="table-row')[1:]:
+                m = re.search(r"eventid=(\d+)", bloc)
+                if not m or m.group(1) in vus:
+                    continue
+                texte = sans_balises('<div class="' + bloc)
+                dates = fis_dates(texte)
+                if not dates or dates[1] < debut.date() or dates[0] > fin.date():
+                    continue
+                vus.add(m.group(1))
+                lieu = re.search(r"\d{4}\s+(?:live\s+[\d\-]+\s*\w{3}(?:\s*\d{4})?(?:-[\d]+\s*\w{3})?\s+\d{4}\s+)?(.+?)\s+(?:WC|WSC)\b", texte)
+                lieu = FIS_LIEUX.get(lieu.group(1).strip(), lieu.group(1).strip()) if lieu else ""
+                details = lire_json_texte(f"{FIS}/event-details.html?sectorcode={code}&eventid={m.group(1)}&seasoncode={saison}")
+                for course in details.split('class="table-row reset-padding')[1:]:
+                    isos = re.findall(r'data-iso-date="([^"]+)"', course)
+                    raceid = re.search(r"raceid=(\d+)", course)
+                    t = sans_balises('<div class="' + course)
+                    cat = re.search(r"\b(WC|WSC|QUA|SPWQ|TRA|TCS|NC|COC)\s+(M|W|X|A|L)\b", t)
+                    disc = re.search(r'class="clip">\s*([^<]+?)\s*<', course)
+                    if not isos or not raceid or not cat or cat.group(1) not in ("WC", "WSC", "TCS"):
+                        continue
+                    if disc and re.search(r"Qualification|Training", disc.group(1)):
+                        continue
+                    dt = parse_utc(isos[0])
+                    if not dt or not (debut <= dt < fin - timedelta(hours=2)):
+                        continue
+                    classement = fis_classement(lire_json_texte(f"{FIS}/results.html?sectorcode={code}&raceid={raceid.group(1)}"))
+                    if len(classement) < 3:
+                        continue
+                    genre = FIS_GENRE.get(cat.group(2), "")
+                    epreuve = fis_epreuve(disc.group(1)) if disc else nom_sport
+                    lignes = [f"{['🥇', '🥈', '🥉'][i]} {n} ({nat})" for i, (_, n, nat) in enumerate(classement[:3])]
+                    lignes += [f"🇫🇷 {n} : {rang_fr(rg)}" for rg, n, nat in classement if nat == "FRA" and rg > 3][:5]
+                    r.ajouter(sport, nom_compet, f"{lieu} — {epreuve} {genre}".strip(" —"), dt,
+                              gagnant=classement[0][1], lignes=lignes, cle=f"fis-{raceid.group(1)}",
+                              details={"genre": genre})
+
+
+SOURCES_RESULTATS = [("Résultats foot / rugby / NBA", res_ligues), ("Résultats des Bleus", res_bleus),
+                     ("Résultats tennis", res_tennis), ("Résultats F1", res_f1),
+                     ("Résultats Euroligue", res_euroligue), ("Résultats LoL", res_lol),
+                     ("Résultats natation", res_natation), ("Résultats ski", res_fis)]
+JOURS_RESULTATS = 7
+
+
 SOURCES = [
     ("f1", "Formule 1", f1),
     ("biathlon", "Biathlon", biathlon),
@@ -868,10 +1164,21 @@ def main():
         erreurs.append(f"Calendrier manuel : illisible ({e})")
 
     p.evenements.sort(key=lambda e: e["debut_utc"])
+
+    # resultats des 7 derniers jours
+    r = Resultats()
+    fin_res = datetime.now(timezone.utc) if not args.depuis else debut
+    debut_res = fin_res - timedelta(days=JOURS_RESULTATS)
+    for nom, fonction in SOURCES_RESULTATS:
+        try:
+            fonction(r, p, debut_res, fin_res)
+        except Exception as e:
+            erreurs.append(f"{nom} : source indisponible ({type(e).__name__}: {e})")
+    r.liste.sort(key=lambda x: x["date_utc"], reverse=True)
     Path(args.sortie).write_text(json.dumps({
         "genere_le": datetime.now(timezone.utc).isoformat(),
         "debut": debut.isoformat(), "fin": fin.isoformat(),
-        "evenements": p.evenements, "listes": p.listes,
+        "evenements": p.evenements, "listes": p.listes, "resultats": r.liste,
         "preferences": prefs, "erreurs": erreurs,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -879,6 +1186,7 @@ def main():
     for e in p.evenements:
         par_sport[e["sport"]] = par_sport.get(e["sport"], 0) + 1
     print(f"{len(p.evenements)} evenements :", par_sport)
+    print(f"{len(r.liste)} resultats sur {JOURS_RESULTATS} jours")
     for err in erreurs:
         print("ATTENTION", err)
 

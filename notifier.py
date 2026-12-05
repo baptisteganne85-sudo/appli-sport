@@ -30,7 +30,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from filtres import a_suivre_tournoi, garder_notif, nageurs_visibles
+from filtres import a_suivre_tournoi, garder, garder_notif, nageurs_visibles
 
 DOSSIER = Path(__file__).resolve().parent
 TZ = ZoneInfo("Europe/Paris")
@@ -156,6 +156,17 @@ def resume_du_jour(evts, jour, minutes_avant=30):
     return titre, "\n".join(lignes)
 
 
+def texte_resultat(r, prefs):
+    icone = ICONES.get(r["sport"], "🏆")
+    if prefs.get("sans_spoil"):
+        return f"{icone} Terminé : {r['titre']}", f"{r['competition']} · le résultat est dans l'onglet Résultats"
+    if r.get("score"):
+        corps = r["score"] + (f" · vainqueur : {r['gagnant']}" if r.get("gagnant") and r["gagnant"] != "Match nul" else "")
+    else:
+        corps = "\n".join(r.get("lignes") or []) or f"Vainqueur : {r.get('gagnant', '')}"
+    return f"{icone} {r['titre']}", f"{r['competition']}\n{corps}"
+
+
 def main():
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     if not topic:
@@ -255,6 +266,20 @@ def main():
         else:
             nb_direct += 1
             print("Envoye :", titre)
+
+    # resultats en fin de match (option « Résultats », desactivee par defaut)
+    if n.get("resultats") is True and not (calme and en_heures_calmes(maintenant)):
+        for r in donnees.get("resultats", []):
+            if r["id"] in envoyes or not garder(r, prefs, listes):
+                continue
+            if datetime.fromisoformat(r["date_utc"]) < maintenant - timedelta(hours=12):
+                envoyes[r["id"]] = maintenant.isoformat()     # trop ancien : on ne rattrape pas
+                continue
+            titre, message = texte_resultat(r, prefs)
+            envoyer(topic, titre, message)
+            envoyes[r["id"]] = maintenant.isoformat()
+            nb_direct += 1
+            print("Resultat :", titre)
 
     seuil = maintenant - timedelta(days=10)
     envoyes = {k: v for k, v in envoyes.items() if datetime.fromisoformat(v) > seuil}
