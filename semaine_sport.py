@@ -1015,29 +1015,42 @@ def res_natation(r: Resultats, p: Programme, debut, fin):
                 detail = lire_json_url(f"{WA_API}/events/{disc['Id']}") or {}
                 relais = "Relay" in (disc.get("DisciplineName") or "")
                 epreuve = wa_epreuve(disc.get("DisciplineName") or "")
-                for h in detail.get("Heats", []):
-                    if h.get("IsSummary") or not wa_phase(h.get("Name") or "", h.get("PhaseName") or "").startswith("Finale"):
-                        continue
-                    dt = parse_utc((h.get("UtcDateTime") or "") + ("" if (h.get("UtcDateTime") or "").endswith("Z") else "Z"))
-                    res = [x for x in h.get("Results") or [] if x.get("Time") and str(x.get("Rank") or "").isdigit()]
-                    if not dt or not (debut <= dt < fin) or not res:
-                        continue
-                    res.sort(key=lambda x: int(x["Rank"]))
+                # finale (ou finales « au temps » en plusieurs series) : Rank = classement general
+                finales = [h for h in detail.get("Heats", []) if not h.get("IsSummary")
+                           and wa_phase(h.get("Name") or "", h.get("PhaseName") or "").startswith("Finale")]
+                if not finales:
+                    continue
+                dates = [parse_utc((h.get("UtcDateTime") or "") + ("" if (h.get("UtcDateTime") or "").endswith("Z") else "Z"))
+                         for h in finales]
+                if any(d is None for d in dates):
+                    continue
+                dt = max(dates)
+                tous = [x for h in finales for x in h.get("Results") or []]
+                if not (debut <= dt < fin) or not all(any(x.get("Time") for x in h.get("Results") or []) for h in finales):
+                    continue
 
-                    def nom(x):
-                        if relais:
-                            return x.get("TeamName") or x.get("NAT") or "?"
-                        return f"{(x.get('FirstName') or '').strip()} {(x.get('LastName') or '').strip().title()}".strip()
-                    lignes = [f"{['🥇', '🥈', '🥉'][i]} {nom(x)} ({x.get('NAT', '')}) {x['Time']}"
-                              for i, x in enumerate(res[:3])]
-                    fr = [x for x in res if x.get("NAT") == "FRA"]
-                    lignes += [f"🇫🇷 {nom(x) if not relais else 'France'} : {rang_fr(x['Rank'])} en {x['Time']}"
-                               for x in fr if int(x["Rank"]) > 3]
-                    athletes = ["France (relais)"] if relais and fr else [nom(x) for x in fr]
-                    r.ajouter("natation", nom_compet, f"{ville + ' — ' if ville else ''}{epreuve}", dt,
-                              gagnant=nom(res[0]), lignes=lignes, equipes=athletes,
-                              cle=f"wa-{h.get('UnitCode') or disc['Id']}",
-                              details={"niveau": niveau, "detail": True, "athletes": athletes, "engages": athletes})
+                def nom(x):
+                    if relais:
+                        return x.get("TeamName") or x.get("NAT") or "?"
+                    return f"{(x.get('FirstName') or '').strip()} {(x.get('LastName') or '').strip().title()}".strip()
+                meilleurs = {}
+                for x in tous:
+                    if x.get("Time") and str(x.get("Rank") or "").isdigit():
+                        k = nom(x) + (x.get("NAT") or "")
+                        if k not in meilleurs or int(x["Rank"]) < int(meilleurs[k]["Rank"]):
+                            meilleurs[k] = x
+                res = sorted(meilleurs.values(), key=lambda x: int(x["Rank"]))
+                if not res or int(res[0]["Rank"]) != 1:
+                    continue
+                med = {1: "🥇", 2: "🥈", 3: "🥉"}
+                lignes = [f"{med[int(x['Rank'])]} {nom(x)} ({x.get('NAT', '')}) {x['Time']}" for x in res if int(x["Rank"]) <= 3]
+                fr = [x for x in res if x.get("NAT") == "FRA"]
+                lignes += [f"🇫🇷 {nom(x) if not relais else 'France'} : {rang_fr(x['Rank'])} en {x['Time']}"
+                           for x in fr if int(x["Rank"]) > 3]
+                athletes = ["France (relais)"] if relais and fr else [nom(x) for x in fr]
+                r.ajouter("natation", nom_compet, f"{ville + ' — ' if ville else ''}{epreuve}", dt,
+                          gagnant=nom(res[0]), lignes=lignes, equipes=athletes, cle=f"wa-{disc['Id']}",
+                          details={"niveau": niveau, "detail": True, "athletes": athletes, "engages": athletes})
 
 
 def fis_classement(html: str):
