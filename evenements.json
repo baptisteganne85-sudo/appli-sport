@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-05T00:01:20.627014+00:00",
- "debut": "2026-12-05T00:01:03.263518+00:00",
- "fin": "2026-12-26T00:01:03.263518+00:00",
+ "genere_le": "2026-12-05T01:01:10.515238+00:00",
+ "debut": "2026-12-05T01:01:06.337319+00:00",
+ "fin": "2026-12-26T01:01:06.337319+00:00",
  "evenements": [
   {
    "id": "nba:401909451:2026-12-05T02:30:00+00:00",
@@ -3890,6 +3890,82 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "nba:401909097:2026-12-25T17:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "New York Knicks – San Antonio Spurs",
+   "debut_utc": "2026-12-25T17:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "New York Knicks",
+    "San Antonio Spurs"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401909098:2026-12-25T19:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Boston Celtics – Miami Heat",
+   "debut_utc": "2026-12-25T19:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Boston Celtics",
+    "Miami Heat"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401909099:2026-12-25T22:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Los Angeles Lakers – Philadelphia 76ers",
+   "debut_utc": "2026-12-25T22:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Los Angeles Lakers",
+    "Philadelphia 76ers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401909100:2026-12-26T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Minnesota Timberwolves – Oklahoma City Thunder",
+   "debut_utc": "2026-12-26T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Minnesota Timberwolves",
+    "Oklahoma City Thunder"
+   ],
+   "joueurs": [],
+   "details": {}
   }
  ],
  "listes": {
@@ -3987,6 +4063,39 @@
    "Stade Toulousain",
    "Toulon",
    "Vannes"
+  ],
+  "nba": [
+   "Atlanta Hawks",
+   "Boston Celtics",
+   "Brooklyn Nets",
+   "Charlotte Hornets",
+   "Chicago Bulls",
+   "Cleveland Cavaliers",
+   "Dallas Mavericks",
+   "Denver Nuggets",
+   "Detroit Pistons",
+   "Golden State Warriors",
+   "Houston Rockets",
+   "Indiana Pacers",
+   "LA Clippers",
+   "Los Angeles Lakers",
+   "Memphis Grizzlies",
+   "Miami Heat",
+   "Milwaukee Bucks",
+   "Minnesota Timberwolves",
+   "New Orleans Pelicans",
+   "New York Knicks",
+   "Oklahoma City Thunder",
+   "Orlando Magic",
+   "Philadelphia 76ers",
+   "Phoenix Suns",
+   "Portland Trail Blazers",
+   "Sacramento Kings",
+   "San Antonio Spurs",
+   "TBD",
+   "Toronto Raptors",
+   "Utah Jazz",
+   "Washington Wizards"
   ],
   "tennis_top_atp": [
    "Alexander Zverev",
@@ -4106,7 +4215,5 @@
    "jours_avant_tournoi": 7
   }
  },
- "erreurs": [
-  "NBA : source indisponible (URLError: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1011)>)"
- ]
+ "erreurs": []
 }
