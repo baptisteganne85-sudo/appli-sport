@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-05T12:01:17.254707+00:00",
- "debut": "2026-12-05T12:01:04.366192+00:00",
- "fin": "2026-12-26T12:01:04.366192+00:00",
+ "genere_le": "2026-12-05T13:00:03.944101+00:00",
+ "debut": "2026-12-05T12:59:40.543227+00:00",
+ "fin": "2026-12-26T12:59:40.543227+00:00",
  "evenements": [
   {
    "id": "ski_fond:Trondheim — Sprint (libre):2026-12-04T23:00:00+00:00",
@@ -83,6 +83,54 @@
    }
   },
   {
+   "id": "natation:wa-01-Final:2026-12-05T11:04:54+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "100 m papillon femmes — Finale",
+   "debut_utc": "2026-12-05T11:04:54+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "natation:wa-01-Final:2026-12-05T11:13:27+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "100 m papillon hommes — Finale",
+   "debut_utc": "2026-12-05T11:13:27+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Maxime Grousset"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Maxime Grousset"
+    ],
+    "note": "🇫🇷 Maxime Grousset"
+   }
+  },
+  {
    "id": "biathlon:Hochfilzen — Poursuite Femmes 10 km:2026-12-05T11:15:00+00:00",
    "sport": "biathlon",
    "competition": "Coupe du monde de biathlon",
@@ -99,6 +147,286 @@
    "joueurs": [],
    "details": {
     "genre": "femmes"
+   }
+  },
+  {
+   "id": "natation:wa-01-Semifinal 1:2026-12-05T11:21:36+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "50 m brasse femmes — Demi-finale 1",
+   "debut_utc": "2026-12-05T11:21:36+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "natation:wa-02-Semifinal 2:2026-12-05T11:26:21+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "50 m brasse femmes — Demi-finale 2",
+   "debut_utc": "2026-12-05T11:26:21+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "natation:wa-01-Semifinal 1:2026-12-05T11:33:21+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "50 m brasse hommes — Demi-finale 1",
+   "debut_utc": "2026-12-05T11:33:21+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "natation:wa-02-Semifinal 2:2026-12-05T11:38:38+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "50 m brasse hommes — Demi-finale 2",
+   "debut_utc": "2026-12-05T11:38:38+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "natation:wa-01-Semifinal 1:2026-12-05T11:52:36+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "50 m nage libre femmes — Demi-finale 1",
+   "debut_utc": "2026-12-05T11:52:36+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Beryl Gastaldello"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Beryl Gastaldello"
+    ],
+    "note": "🇫🇷 Beryl Gastaldello"
+   }
+  },
+  {
+   "id": "natation:wa-02-Semifinal 2:2026-12-05T11:57:04+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "50 m nage libre femmes — Demi-finale 2",
+   "debut_utc": "2026-12-05T11:57:04+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "natation:wa-01-Semifinal 1:2026-12-05T12:03:39+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "50 m nage libre hommes — Demi-finale 1",
+   "debut_utc": "2026-12-05T12:03:39+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "natation:wa-02-Semifinal 2:2026-12-05T12:08:05+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "50 m nage libre hommes — Demi-finale 2",
+   "debut_utc": "2026-12-05T12:08:05+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "natation:wa-01-Final:2026-12-05T12:13:47+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "400 m 4 nages femmes — Finale",
+   "debut_utc": "2026-12-05T12:13:47+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "natation:wa-01-Final:2026-12-05T12:25:35+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "400 m 4 nages hommes — Finale",
+   "debut_utc": "2026-12-05T12:25:35+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Leon Marchand"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Leon Marchand"
+    ],
+    "note": "🇫🇷 Leon Marchand"
+   }
+  },
+  {
+   "id": "natation:wa-04-Timed Final 4:2026-12-05T12:38:12+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "800 m nage libre hommes — Finale (série 4)",
+   "debut_utc": "2026-12-05T12:38:12+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "David Aubry"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "David Aubry"
+    ],
+    "note": "🇫🇷 David Aubry"
+   }
+  },
+  {
+   "id": "natation:wa-01-Final:2026-12-05T12:54:00+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "Relais 4×100 m 4 nages mixte — Finale",
+   "debut_utc": "2026-12-05T12:54:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "France (relais)"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "France (relais)"
+    ],
+    "note": "🇫🇷 France (relais)"
    }
   },
   {
@@ -512,6 +840,34 @@
    "details": {}
   },
   {
+   "id": "natation:wa-1a3a1f93-2066-4729-83f9-eeccd122479d-series:2026-12-06T02:41:00+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "200 m nage libre hommes — Séries",
+   "debut_utc": "2026-12-06T02:41:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Maxime Grousset",
+    "Roman Fuchs"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Maxime Grousset",
+     "Roman Fuchs"
+    ],
+    "note": "🇫🇷 Maxime Grousset, Roman Fuchs"
+   }
+  },
+  {
    "id": "nba:401909453:2026-12-06T03:00:00+00:00",
    "sport": "nba",
    "competition": "NBA",
@@ -531,12 +887,94 @@
    "details": {}
   },
   {
-   "id": "natation:Pékin — Finales (dernier jour):2026-12-06T10:00:00+00:00",
+   "id": "natation:wa-09f43653-ec49-4224-9b92-a92907880150-series:2026-12-06T03:03:00+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "type": "course",
-   "titre": "Pékin — Finales (dernier jour)",
-   "debut_utc": "2026-12-06T10:00:00+00:00",
+   "titre": "200 m dos femmes — Séries",
+   "debut_utc": "2026-12-06T03:03:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Jeanne Lechevalier",
+    "Pauline Mahieu"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Jeanne Lechevalier",
+     "Pauline Mahieu"
+    ],
+    "note": "🇫🇷 Jeanne Lechevalier, Pauline Mahieu"
+   }
+  },
+  {
+   "id": "natation:wa-e8c1a977-bdae-4898-aaab-28609302dc87-series:2026-12-06T03:16:00+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "200 m dos hommes — Séries",
+   "debut_utc": "2026-12-06T03:16:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Mewen Tomac",
+    "Yohann Ndoye-Brouard"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Mewen Tomac",
+     "Yohann Ndoye-Brouard"
+    ],
+    "note": "🇫🇷 Mewen Tomac, Yohann Ndoye-Brouard"
+   }
+  },
+  {
+   "id": "natation:wa-fe959954-6533-4073-ad33-70e78434ca81-series:2026-12-06T03:48:00+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "Relais 4×100 m 4 nages hommes — Séries",
+   "debut_utc": "2026-12-06T03:48:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "France (relais)"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "France (relais)"
+    ],
+    "note": "🇫🇷 France (relais)"
+   }
+  },
+  {
+   "id": "natation:wa-01-Final:2026-12-06T10:02:00+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "50 m nage libre femmes — Finale",
+   "debut_utc": "2026-12-06T10:02:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "France 3",
@@ -546,9 +984,76 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "",
-    "note": "Water Cube",
-    "niveau": "monde"
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "natation:wa-01-Final:2026-12-06T10:10:00+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "50 m nage libre hommes — Finale",
+   "debut_utc": "2026-12-06T10:10:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "natation:wa-01-Final:2026-12-06T10:18:00+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "50 m brasse femmes — Finale",
+   "debut_utc": "2026-12-06T10:18:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "natation:wa-01-Final:2026-12-06T10:25:00+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "50 m brasse hommes — Finale",
+   "debut_utc": "2026-12-06T10:25:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
    }
   },
   {
@@ -568,6 +1073,138 @@
    "joueurs": [],
    "details": {
     "genre": "femmes"
+   }
+  },
+  {
+   "id": "natation:wa-01-Final:2026-12-06T10:32:00+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "200 m dos femmes — Finale",
+   "debut_utc": "2026-12-06T10:32:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "natation:wa-01-Final:2026-12-06T10:42:00+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "200 m dos hommes — Finale",
+   "debut_utc": "2026-12-06T10:42:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "natation:wa-01-Final:2026-12-06T10:57:00+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "200 m nage libre femmes — Finale",
+   "debut_utc": "2026-12-06T10:57:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "natation:wa-01-Final:2026-12-06T11:11:00+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "200 m nage libre hommes — Finale",
+   "debut_utc": "2026-12-06T11:11:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "natation:wa-01-Finals:2026-12-06T11:25:00+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "Relais 4×100 m 4 nages femmes — Finale",
+   "debut_utc": "2026-12-06T11:25:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "natation:wa-01-Final:2026-12-06T11:41:00+00:00",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "type": "course",
+   "titre": "Relais 4×100 m 4 nages hommes — Finale",
+   "debut_utc": "2026-12-06T11:41:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "France 3",
+    "France 4"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "note": ""
    }
   },
   {
@@ -5905,6 +6542,17 @@
    "Top Esports",
    "Vitality.Bee",
    "ZYB Esport"
+  ],
+  "natation_athletes": [
+   "Beryl Gastaldello",
+   "David Aubry",
+   "Jeanne Lechevalier",
+   "Leon Marchand",
+   "Maxime Grousset",
+   "Mewen Tomac",
+   "Pauline Mahieu",
+   "Roman Fuchs",
+   "Yohann Ndoye-Brouard"
   ],
   "ligue3": [
    "Amiens",
