@@ -1,27 +1,8 @@
 {
- "genere_le": "2026-12-05T02:01:05.036789+00:00",
- "debut": "2026-12-05T02:01:01.478055+00:00",
- "fin": "2026-12-26T02:01:01.478055+00:00",
+ "genere_le": "2026-12-05T03:01:04.931625+00:00",
+ "debut": "2026-12-05T03:01:01.529300+00:00",
+ "fin": "2026-12-26T03:01:01.529300+00:00",
  "evenements": [
-  {
-   "id": "nba:401909451:2026-12-05T02:30:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "Dallas Mavericks – San Antonio Spurs",
-   "debut_utc": "2026-12-05T02:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Dallas Mavericks",
-    "San Antonio Spurs"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
   {
    "id": "f1:Abu Dhabi Grand Prix — Essais libres 3:2026-12-05T10:30:00+00:00",
    "sport": "f1",
