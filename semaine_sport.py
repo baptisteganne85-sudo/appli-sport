@@ -1043,7 +1043,8 @@ def res_natation(r: Resultats, p: Programme, debut, fin):
                 if not res or int(res[0]["Rank"]) != 1:
                     continue
                 med = {1: "🥇", 2: "🥈", 3: "🥉"}
-                lignes = [f"{med[int(x['Rank'])]} {nom(x)} ({x.get('NAT', '')}) {x['Time']}" for x in res if int(x["Rank"]) <= 3]
+                lignes = [f"{med[int(x['Rank'])]} {nom(x)}{'' if nom(x) == x.get('NAT') else ' (' + x.get('NAT', '') + ')'} {x['Time']}"
+                          for x in res if int(x["Rank"]) <= 3]
                 fr = [x for x in res if x.get("NAT") == "FRA"]
                 lignes += [f"🇫🇷 {nom(x) if not relais else 'France'} : {rang_fr(x['Rank'])} en {x['Time']}"
                            for x in fr if int(x["Rank"]) > 3]
