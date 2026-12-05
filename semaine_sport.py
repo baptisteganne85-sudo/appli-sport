@@ -212,6 +212,8 @@ def football(p: Programme, debut, fin, sport):
                 continue
             vus.add(ev.get("id"))
             dom, ext = eq.get("home", "?"), eq.get("away", "?")
+            if {dom, ext} <= {"TBD", "?"}:
+                continue          # affiche pas encore connue (phases finales) : inutile tant que les equipes manquent
             chaines, clair = chaines_a_la_date(p, sport, dt)
             p.ajouter(sport, nom, f"{dom} – {ext}", dt, chaines, clair,
                       equipes=[dom, ext], cle=ev.get("id"))
@@ -501,13 +503,15 @@ def main():
     fin = debut + timedelta(days=args.jours or config.get("jours_a_venir", 21))
 
     p, erreurs = Programme(config), []
+    # on garde aussi les evenements commences depuis moins de 3 h (affiches « En cours »)
+    debut_sources = debut - timedelta(hours=3)
     for cle, nom, fonction in SOURCES:
         try:
-            fonction(p, debut, fin)
+            fonction(p, debut_sources, fin)
         except Exception as e:  # une source en panne ne bloque pas les autres
             erreurs.append(f"{nom} : source indisponible ({type(e).__name__}: {e})")
     try:
-        calendrier_manuel(p, debut, fin, SPORTS_MANUELS)
+        calendrier_manuel(p, debut_sources, fin, SPORTS_MANUELS)
     except Exception as e:
         erreurs.append(f"Calendrier manuel : illisible ({e})")
 

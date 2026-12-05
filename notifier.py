@@ -9,8 +9,12 @@ delai : ntfy la delivre a l'heure exacte, meme si le robot ne repasse pas.
 
 Heure d'envoi :
 - match / course avec horaire : X minutes avant (preferences > notifications > minutes_avant)
-- course sans horaire connu (cyclisme) : le jour meme a 8h
-- debut d'un tournoi de tennis : N jours avant (jours_avant_tournoi), avec les joueurs a suivre
+- resume du matin (resume_matin, actif par defaut) : a 8h, UNE notification avec le
+  programme du jour, les epreuves sans horaire et les matchs de la nuit suivante
+  (sans resume : une alerte a 8h par epreuve sans horaire)
+- heures calmes (heures_calmes, actif par defaut) : aucune alerte entre 23h et 7h ;
+  ces matchs figurent dans le resume du matin de la veille
+- debut d'un tournoi de tennis : N jours avant (jours_avant_tournoi) a 8h, avec les joueurs a suivre
 
 envoyes.json garde la trace des alertes deja confiees (jamais deux fois la meme).
 Le canal ntfy est lu dans la variable d'environnement NTFY_TOPIC (secret GitHub).
@@ -31,9 +35,14 @@ from filtres import a_suivre_tournoi, garder_notif
 DOSSIER = Path(__file__).resolve().parent
 TZ = ZoneInfo("Europe/Paris")
 HORIZON = timedelta(minutes=70)   # un peu plus d'une heure : marge si le robot passe en retard
+CALME_DEBUT, CALME_FIN = 23, 7      # heures calmes (heure de Paris)
+HEURE_RESUME = 8
 ICONES = {"f1": "🏎️", "biathlon": "🎯", "ldc": "⚽", "ligue1": "⚽", "ligue2": "⚽", "ligue3": "⚽",
           "top14": "🏉", "rugby": "🏉", "nba": "🏀", "tennis": "🎾", "cyclisme": "🚴", "handball": "🤾",
-          "basket": "🏀", "volley": "🏐", "pingpong": "🏓", "badminton": "🏸"}
+          "basket": "🏀", "volley": "🏐", "pingpong": "🏓", "badminton": "🏸", "natation": "🏊",
+          "athletisme": "🏃", "europa": "⚽", "conference": "⚽", "coupe_france": "⚽", "foot_edf": "⚽",
+          "euroligue": "🏀", "hand_ldc": "🤾", "motogp": "🏍️", "wrc": "🚗", "endurance": "🏁",
+          "ski_alpin": "⛷️", "ski_fond": "⛷️", "saut": "🎿", "patinage": "⛸️", "voile": "⛵", "golf": "⛳"}
 
 
 def envoyer(topic: str, titre: str, message: str, a_quand: datetime | None = None):
@@ -49,11 +58,21 @@ def chaines(e):
     return " / ".join(e["diffuseurs"]) + (" (en clair)" if e.get("en_clair") else "")
 
 
+def a_heure(jour, heure):
+    return datetime(jour.year, jour.month, jour.day, heure, 0, tzinfo=TZ).astimezone(timezone.utc)
+
+
+def en_heures_calmes(dt):
+    h = dt.astimezone(TZ).hour
+    return h >= CALME_DEBUT or h < CALME_FIN
+
+
 def plan(e, maintenant, minutes_avant, jours_tournoi):
     """Renvoie (heure d'envoi, fin de validite) de l'alerte d'un evenement."""
     debut = datetime.fromisoformat(e["debut_utc"])
     if e.get("type") == "tournoi":
-        return debut - timedelta(days=jours_tournoi), debut
+        jour = (debut - timedelta(days=jours_tournoi)).astimezone(TZ).date()
+        return a_heure(jour, HEURE_RESUME), debut
     if not e.get("heure_connue", True):
         jour = debut.astimezone(TZ).date()
         huit = datetime(jour.year, jour.month, jour.day, 8, 0, tzinfo=TZ).astimezone(timezone.utc)
@@ -83,6 +102,41 @@ def texte(e, prefs, listes, quand_envoi):
     return titre.strip(), message
 
 
+def ligne(e, avec_heure=True):
+    debut = datetime.fromisoformat(e["debut_utc"]).astimezone(TZ)
+    h = f"{debut:%H:%M}" if avec_heure and e.get("heure_connue", True) else "Journée"
+    return f"{h} {ICONES.get(e['sport'], '•')} {e['titre']} · {' / '.join(e['diffuseurs'])}"
+
+
+def resume_du_jour(evts, jour, minutes_avant=30):
+    """Titre et message du resume de 8h pour la date `jour` (heure de Paris), ou None."""
+    nuit_deb, nuit_fin = a_heure(jour, CALME_DEBUT), a_heure(jour + timedelta(days=1), CALME_FIN)
+    journee, sans_heure, nuit = [], [], []
+    for e in evts:
+        if e.get("type") == "tournoi":
+            continue
+        d = datetime.fromisoformat(e["debut_utc"])
+        if not e.get("heure_connue", True):
+            if d.astimezone(TZ).date() == jour:
+                sans_heure.append(e)
+        elif nuit_deb <= d - timedelta(minutes=minutes_avant) < nuit_fin:
+            nuit.append(e)           # alerte en heures calmes : annoncee ici, la veille
+        elif a_heure(jour, HEURE_RESUME) <= d < nuit_fin:
+            journee.append(e)
+    if not (journee or sans_heure or nuit):
+        return None
+    lignes = [ligne(e) for e in sorted(journee, key=lambda e: e["debut_utc"])]
+    lignes += [ligne(e, False) for e in sans_heure]
+    if nuit:
+        lignes.append("🌙 Cette nuit :")
+        lignes += [ligne(e) for e in sorted(nuit, key=lambda e: e["debut_utc"])]
+    if len(lignes) > 16:
+        lignes = lignes[:15] + [f"… et {len(lignes) - 15} autres dans l'appli"]
+    n = len(journee) + len(sans_heure) + len(nuit)
+    titre = f"☀️ Ton programme du jour ({n})"
+    return titre, "\n".join(lignes)
+
+
 def main():
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     if not topic:
@@ -97,16 +151,41 @@ def main():
     n = prefs.get("notifications", {})
     minutes_avant = int(n.get("minutes_avant", 30))
     jours_tournoi = int(n.get("jours_avant_tournoi", 7))
+    resume = n.get("resume_matin", True) is not False
+    calme = n.get("heures_calmes", True) is not False
 
     f_env = DOSSIER / "envoyes.json"
     envoyes = json.loads(f_env.read_text(encoding="utf-8")) if f_env.exists() else {}
     maintenant = datetime.now(timezone.utc)
     nb_direct = nb_programme = 0
 
-    for e in donnees.get("evenements", []):
-        if e["id"] in envoyes or not garder_notif(e, prefs, listes):
+    suivis = [e for e in donnees.get("evenements", []) if garder_notif(e, prefs, listes)]
+
+    # resume du matin : un seul message a 8h
+    if resume:
+        jour = maintenant.astimezone(TZ).date()
+        for j in (jour, jour + timedelta(days=1)):
+            cle = f"resume:{j.isoformat()}"
+            envoi = a_heure(j, HEURE_RESUME)
+            if cle in envoyes or envoi > maintenant + HORIZON or maintenant >= a_heure(j, 12):
+                continue
+            contenu = resume_du_jour(suivis, j, minutes_avant)
+            if contenu:
+                programme = envoi > maintenant + timedelta(seconds=30)
+                envoyer(topic, contenu[0], contenu[1], envoi if programme else None)
+                print(("Programme a 8h : " if programme else "Envoye : ") + contenu[0])
+                nb_programme += programme
+                nb_direct += not programme
+            envoyes[cle] = maintenant.isoformat()
+
+    for e in suivis:
+        if e["id"] in envoyes:
             continue
+        if resume and not e.get("heure_connue", True) and e.get("type") != "tournoi":
+            continue                      # deja dans le resume du matin
         envoi, fin = plan(e, maintenant, minutes_avant, jours_tournoi)
+        if calme and e.get("heure_connue", True) and e.get("type") != "tournoi" and en_heures_calmes(envoi):
+            continue                      # heures calmes : annonce dans le resume de la veille
         if maintenant >= fin or envoi > maintenant + HORIZON:
             continue                      # trop tard, ou trop tot (un prochain passage s'en chargera)
         # ntfy demande au moins 10 s de delai : sinon on envoie tout de suite

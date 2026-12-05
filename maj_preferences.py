@@ -72,6 +72,9 @@ def nettoyer(recu: dict, actuel: dict) -> dict:
             p.setdefault("notifications", {})["minutes_avant"] = n["minutes_avant"]
         if n.get("jours_avant_tournoi") in (3, 7):
             p.setdefault("notifications", {})["jours_avant_tournoi"] = n["jours_avant_tournoi"]
+        for k in ("resume_matin", "heures_calmes"):
+            if isinstance(n.get(k), bool):
+                p.setdefault("notifications", {})[k] = n[k]
     return p
 
 
