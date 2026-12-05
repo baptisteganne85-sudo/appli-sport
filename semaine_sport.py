@@ -511,6 +511,10 @@ NAGES = [("Individual Medley", "4 nages"), ("Medley Relay", "4 nages"), ("Freest
          ("Butterfly", "papillon"), ("Medley", "4 nages")]
 
 
+VILLES_FR = {"Beijing": "Pékin", "Budapest": "Budapest", "Singapore": "Singapour", "Doha": "Doha", "Fukuoka": "Fukuoka",
+             "Berlin": "Berlin", "Paris": "Paris", "Shanghai": "Shanghai", "Incheon": "Incheon", "Westmont": "Westmont"}
+
+
 def wa_epreuve(nom: str) -> str:
     """"Women's 4x100m Medley Relay" -> "Relais 4×100 m 4 nages femmes" ; "Men's 200m Backstroke" -> "200 m dos hommes"."""
     genre = "mixte" if nom.startswith("Mixed") else "femmes" if nom.startswith("Women") else "hommes"
@@ -558,6 +562,12 @@ def natation_detail(p: Programme, debut, fin):
             continue
         nom_compet, niveau = info
         evts = lire_json_url(f"{WA_API}/competitions/{c['id']}/events") or {}
+        # jour de competition (heure locale du lieu) et ville, pour regrouper par session dans la page
+        h, _, mi = (evts.get("TimeZone") or "00:00").partition(":")
+        decal = timedelta(hours=int(h or 0), minutes=int((mi or "0")[:2] or 0))
+        premier = parse_utc((c.get("dateFrom") or evts.get("From") or "").replace("Z", "+00:00"))
+        jour1 = (premier + decal).date() if premier else None
+        ville = VILLES_FR.get(evts.get("City") or "", evts.get("City") or "")
         for sport in evts.get("Sports", []):
             for disc in sport.get("DisciplineList", []):
                 detail = lire_json_url(f"{WA_API}/events/{disc['Id']}") or {}
@@ -584,14 +594,16 @@ def natation_detail(p: Programme, debut, fin):
                     francais.update(x for x in fr if "relais" not in x)
                     p.ajouter("natation", nom_compet, f"{epreuve} — {phase}", dt, chaines, clair,
                               type_="course", equipes=fr, cle=f"wa-{h.get('UnitCode') or disc['Id']}-{h.get('Name')}",
-                              details={"niveau": niveau, "detail": True, "athletes": fr,
+                              details={"niveau": niveau, "detail": True, "athletes": fr, "session": "Finales",
+                                       "jour": ((dt + decal).date() - jour1).days + 1 if jour1 else None, "lieu": ville,
                                        "note": ("🇫🇷 " + ", ".join(fr)) if fr else ""})
                 if premiere_serie:
                     francais.update(x for x in series_fr if "relais" not in x)
                     p.ajouter("natation", nom_compet, f"{epreuve} — Séries", premiere_serie, chaines, clair,
                               type_="course", equipes=series_fr, cle=f"wa-{disc['Id']}-series",
-                              details={"niveau": niveau, "detail": True, "athletes": series_fr,
-                                       "note": "🇫🇷 " + ", ".join(series_fr)})
+                              details={"niveau": niveau, "detail": True, "athletes": series_fr, "session": "Séries",
+                                       "jour": ((premiere_serie + decal).date() - jour1).days + 1 if jour1 else None,
+                                       "lieu": ville, "note": "🇫🇷 " + ", ".join(series_fr)})
     p.listes["natation_athletes"] = sorted(francais, key=normaliser)
 
 

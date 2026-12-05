@@ -90,6 +90,13 @@ header .wrap>div:first-child{flex:1;min-width:0}
 .ev{cursor:pointer;flex-wrap:wrap}
 .ev .h .direct{display:block;margin-top:4px;font:700 10px Inter,sans-serif;letter-spacing:.04em;color:#fff;background:#E5484D;border-radius:4px;padding:2px 4px;width:max-content;text-transform:uppercase}
 .ev.fini{opacity:.5}
+.ev .chev-ev{width:44px;flex:none;text-align:center;color:var(--mute);font-size:18px}
+.ev .detail .course{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--row)}
+.ev .detail .course:last-child{border-bottom:0}
+.ev .detail .course b{width:44px;flex:none;font-size:17px}
+.ev .detail .course span{flex:1;min-width:0;font-size:14px;line-height:1.3}
+.ev .detail .course small{color:var(--mute);font-size:12px}
+.ev .detail .course .cloche{width:40px;height:40px}
 .ev .detail{flex-basis:100%;margin:4px 0 6px 72px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:14px;cursor:default}
 .ev .detail p{margin:0 0 6px}
 .ev .detail .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -357,7 +364,7 @@ function quand(d){
 }
 // durée approximative (minutes) pour savoir si un événement est « en cours »
 const DUREE = {lol:150, f1:120, motogp:60, biathlon:70, tennis:180, nba:150, euroligue:120, endurance:360, golf:480, natation:150, athletisme:180, cyclisme:300};
-const duree = e => DUREE[e.sport] || 120;
+const duree = e => e.details?.detail ? 15 : (DUREE[e.sport] || 120);
 const etat = e => { if(e.heure_connue === false || e.type === "tournoi") return ""; const t = Date.now();
   return t < +e.date ? "" : t < +e.date + duree(e)*6e4 ? "direct" : "fini"; };
 function evenementsAffiches(){
@@ -398,8 +405,8 @@ function afficherProgramme(){
       <button class="bt" data-voir="${fCle.format(prochain.date)}">Voir le jour</button></div>`;
   } else $("hero").hidden = true;
   // liste du jour
-  const duJour = evts.filter(e => fCle.format(e.date) === jourChoisi && (familleChoisie === "tout" || famille(e.sport) === familleChoisie));
-  $("liste").innerHTML = duJour.length ? duJour.map(carte).join("") :
+  const duJour = regrouper(evts.filter(e => fCle.format(e.date) === jourChoisi && (familleChoisie === "tout" || famille(e.sport) === familleChoisie)));
+  $("liste").innerHTML = duJour.length ? duJour.map(x => x.groupe ? carteGroupe(x) : carte(x)).join("") :
     `<p class="vide-msg">${familleChoisie === "tout" ? "Rien de prévu ce jour-là parmi tes sports." : "Rien pour ce sport ce jour-là."}</p>`;
   const mj = new Date(donnees.genere_le), m = Math.round((Date.now() - mj)/60000);
   const err = (donnees.erreurs||[]).length ? ` Sources indisponibles : ${donnees.erreurs.map(x => x.split(" :")[0]).join(", ")}.` : "";
@@ -438,6 +445,41 @@ function telechargerIcs(id){
   const url = URL.createObjectURL(new Blob([icsEvenement(ev)], {type:"text/calendar"}));
   const a = document.createElement("a"); a.href = url; a.download = (ev.titre.replace(/[^\p{L}\p{N} -]/gu, "").trim().slice(0,60) || "evenement") + ".ics";
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+/* courses détaillées (natation) : une ligne par session, détail au toucher, courses terminées masquées */
+function regrouper(liste){
+  const out = [], groupes = new Map(), maintenant = Date.now();
+  for(const e of liste){
+    if(!(e.sport === "natation" && e.details?.detail && e.details?.session)){ out.push(e); continue; }
+    const cle = ["grp", e.competition, e.details.lieu, e.details.jour, e.details.session, fCle.format(e.date)].join("|");
+    let g = groupes.get(cle);
+    if(!g){ g = {groupe:true, cle, sport:e.sport, competition:e.competition, details:e.details, diffuseurs:e.diffuseurs, en_clair:e.en_clair, courses:[]}; groupes.set(cle, g); out.push(g); }
+    g.courses.push(e);
+  }
+  return out.filter(x => {
+    if(!x.groupe) return true;
+    x.courses.sort((a, b) => a.date - b.date);
+    // une course est terminée au départ de la suivante (ou 15 min après son départ)
+    x.restantes = x.courses.filter((c, i) => maintenant < (x.courses[i+1] ? +x.courses[i+1].date : +c.date + 15*6e4));
+    if(!x.restantes.length) return false;
+    x.date = x.restantes[0].date; x.debut = x.courses[0].date;
+    return true;
+  }).sort((a, b) => a.date - b.date);
+}
+function carteGroupe(g){
+  const coul = FAMILLES[famille(g.sport)]?.[1] || "var(--mute)";
+  const enCours = Date.now() >= +g.debut;
+  const titre = `${g.details.lieu || g.competition} — ${g.details.session}${g.details.jour ? ` (jour ${g.details.jour})` : ""}`;
+  const fr = [...new Set(g.restantes.flatMap(c => c.details.athletes || []))];
+  const ouvert = ouvertsEv.has(g.cle);
+  const h = `<span class="h cond">${esc(fHeure.format(g.date))}${enCours ? `<span class="direct">En cours</span>` : ""}</span>`;
+  const resume = `${g.restantes.length} course${g.restantes.length > 1 ? "s" : ""} ${g.restantes.length > 1 ? "restantes" : "restante"}${fr.length ? " · 🇫🇷 " + fr.slice(0,4).join(", ") + (fr.length > 4 ? "…" : "") : ""}`;
+  const detail = ouvert ? `<div class="detail">${g.restantes.map(c => { const a = alerteActive(c);
+      return `<div class="course"><b class="cond">${esc(fHeure.format(c.date))}</b><span>${esc(c.titre)}${c.details.athletes?.length ? `<br><small>🇫🇷 ${esc(c.details.athletes.join(", "))}</small>` : ""}</span>
+        <button class="cloche" data-alerte="${esc(c.id)}" aria-pressed="${a}" aria-label="${a ? "Couper" : "Activer"} l'alerte : ${esc(c.titre)}">${CLOCHE}</button></div>`; }).join("")}</div>` : "";
+  return `<div class="ev" data-ev="${esc(g.cle)}" aria-expanded="${ouvert}">${h}<span class="barre" style="background:${coul}"></span><div class="txt"><p class="ti">${esc(titre)}</p>
+    <p class="me">${esc(NOM[g.sport])} · ${esc(g.competition)} · ${esc(g.diffuseurs.map(court).join(" / "))}${g.en_clair ? " · <b>en clair</b>" : ""}</p><p class="me">${esc(resume)}</p></div>
+    <span class="chev-ev" aria-hidden="true">${ouvert ? "▴" : "▾"}</span>${detail}</div>`;
 }
 function carte(e){
   const coul = FAMILLES[famille(e.sport)]?.[1] || "var(--mute)";
