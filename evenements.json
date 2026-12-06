@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-06T08:02:27.745105+00:00",
- "debut": "2026-12-06T08:01:00.411253+00:00",
- "fin": "2026-12-27T08:01:00.411253+00:00",
+ "genere_le": "2026-12-06T09:02:22.923814+00:00",
+ "debut": "2026-12-06T09:01:01.856573+00:00",
+ "fin": "2026-12-27T09:01:01.856573+00:00",
  "evenements": [
   {
    "id": "ski_fond:fis-63003-2026-12-06T10:30:00+01:00-hommes:2026-12-06T09:30:00+00:00",
@@ -8333,30 +8333,6 @@
    "joueurs": [],
    "details": {
     "genre": "femmes"
-   }
-  },
-  {
-   "id": "res:ski_fond:fis-52091:2026-11-29",
-   "sport": "ski_fond",
-   "competition": "Coupe du monde de ski de fond",
-   "titre": "Ruka — Mass start libre (20 km) hommes",
-   "date_utc": "2026-11-29T09:00:00+00:00",
-   "score": "",
-   "gagnant": "Johannes Hoesflot Klaebo",
-   "lignes": [
-    "🥇 Johannes Hoesflot Klaebo (NOR)",
-    "🥈 Emil Iversen (NOR)",
-    "🥉 Harald Oestberg Amundsen (NOR)",
-    "🇫🇷 Mathis Desloges : 6e",
-    "🇫🇷 Jules Lapierre : 10e",
-    "🇫🇷 Matteo Correia : 19e",
-    "🇫🇷 Hugo Lapalus : 29e",
-    "🇫🇷 Theo Schely : 30e"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "hommes"
    }
   }
  ],
