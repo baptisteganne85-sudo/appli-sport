@@ -1,27 +1,8 @@
 {
- "genere_le": "2026-12-06T03:02:49.899584+00:00",
- "debut": "2026-12-06T03:01:09.364740+00:00",
- "fin": "2026-12-27T03:01:09.364740+00:00",
+ "genere_le": "2026-12-06T04:02:17.994150+00:00",
+ "debut": "2026-12-06T04:01:01.267791+00:00",
+ "fin": "2026-12-27T04:01:01.267791+00:00",
  "evenements": [
-  {
-   "id": "nba:401909452:2026-12-06T00:30:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "Detroit Pistons – Boston Celtics",
-   "debut_utc": "2026-12-06T00:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Detroit Pistons",
-    "Boston Celtics"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
   {
    "id": "natation:wa-1a3a1f93-2066-4729-83f9-eeccd122479d-series:2026-12-06T02:40:37+00:00",
    "sport": "natation",
@@ -78,12 +59,12 @@
    "details": {}
   },
   {
-   "id": "natation:wa-09f43653-ec49-4224-9b92-a92907880150-series:2026-12-06T03:03:00+00:00",
+   "id": "natation:wa-09f43653-ec49-4224-9b92-a92907880150-series:2026-12-06T03:02:38+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "type": "course",
    "titre": "200 m dos femmes — Séries",
-   "debut_utc": "2026-12-06T03:03:00+00:00",
+   "debut_utc": "2026-12-06T03:02:38+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "France 3",
@@ -114,12 +95,12 @@
    }
   },
   {
-   "id": "natation:wa-e8c1a977-bdae-4898-aaab-28609302dc87-series:2026-12-06T03:16:00+00:00",
+   "id": "natation:wa-e8c1a977-bdae-4898-aaab-28609302dc87-series:2026-12-06T03:16:32+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "type": "course",
    "titre": "200 m dos hommes — Séries",
-   "debut_utc": "2026-12-06T03:16:00+00:00",
+   "debut_utc": "2026-12-06T03:16:32+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "France 3",
@@ -150,12 +131,12 @@
    }
   },
   {
-   "id": "natation:wa-fe959954-6533-4073-ad33-70e78434ca81-series:2026-12-06T03:48:00+00:00",
+   "id": "natation:wa-fe959954-6533-4073-ad33-70e78434ca81-series:2026-12-06T03:54:37+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "type": "course",
    "titre": "Relais 4×100 m 4 nages hommes — Séries",
-   "debut_utc": "2026-12-06T03:48:00+00:00",
+   "debut_utc": "2026-12-06T03:54:37+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "France 3",
@@ -379,11 +360,11 @@
    "details": {
     "niveau": "monde",
     "detail": true,
-    "athletes": [],
-    "probables": [
+    "athletes": [
      "Jeanne Lechevalier",
      "Pauline Mahieu"
     ],
+    "probables": [],
     "engages": [
      "Jeanne Lechevalier",
      "Pauline Mahieu"
@@ -391,7 +372,7 @@
     "session": "Finales",
     "jour": 6,
     "lieu": "Pékin",
-    "note": "🇫🇷 si qualifié : Jeanne Lechevalier, Pauline Mahieu"
+    "note": "🇫🇷 Jeanne Lechevalier, Pauline Mahieu"
    }
   },
   {
@@ -407,19 +388,13 @@
     "France 4"
    ],
    "en_clair": true,
-   "equipes": [
-    "Mewen Tomac",
-    "Yohann Ndoye-Brouard"
-   ],
+   "equipes": [],
    "joueurs": [],
    "details": {
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "probables": [
-     "Mewen Tomac",
-     "Yohann Ndoye-Brouard"
-    ],
+    "probables": [],
     "engages": [
      "Mewen Tomac",
      "Yohann Ndoye-Brouard"
@@ -427,7 +402,7 @@
     "session": "Finales",
     "jour": 6,
     "lieu": "Pékin",
-    "note": "🇫🇷 si qualifié : Mewen Tomac, Yohann Ndoye-Brouard"
+    "note": ""
    }
   },
   {
@@ -470,12 +445,16 @@
     "France 4"
    ],
    "en_clair": true,
-   "equipes": [],
+   "equipes": [
+    "Roman Fuchs"
+   ],
    "joueurs": [],
    "details": {
     "niveau": "monde",
     "detail": true,
-    "athletes": [],
+    "athletes": [
+     "Roman Fuchs"
+    ],
     "probables": [],
     "engages": [
      "Maxime Grousset",
@@ -484,7 +463,7 @@
     "session": "Finales",
     "jour": 6,
     "lieu": "Pékin",
-    "note": ""
+    "note": "🇫🇷 Roman Fuchs"
    }
   },
   {
@@ -567,24 +546,20 @@
     "France 4"
    ],
    "en_clair": true,
-   "equipes": [
-    "France (relais)"
-   ],
+   "equipes": [],
    "joueurs": [],
    "details": {
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "probables": [
-     "France (relais)"
-    ],
+    "probables": [],
     "engages": [
      "France (relais)"
     ],
     "session": "Finales",
     "jour": 6,
     "lieu": "Pékin",
-    "note": "🇫🇷 si qualifié : France (relais)"
+    "note": ""
    }
   },
   {
@@ -1009,6 +984,25 @@
    "equipes": [
     "New Orleans Pelicans",
     "Golden State Warriors"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937079:2026-12-08T05:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Atlanta Hawks – Boston Celtics",
+   "debut_utc": "2026-12-08T05:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Atlanta Hawks",
+    "Boston Celtics"
    ],
    "joueurs": [],
    "details": {}
@@ -1630,6 +1624,25 @@
    "equipes": [
     "Washington Wizards",
     "Indiana Pacers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401938680:2026-12-11T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Philadelphia 76ers – Detroit Pistons",
+   "debut_utc": "2026-12-11T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Philadelphia 76ers",
+    "Detroit Pistons"
    ],
    "joueurs": [],
    "details": {}
@@ -5742,6 +5755,25 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "nba:401910194:2026-12-27T03:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "LA Clippers – Memphis Grizzlies",
+   "debut_utc": "2026-12-27T03:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "LA Clippers",
+    "Memphis Grizzlies"
+   ],
+   "joueurs": [],
+   "details": {}
   }
  ],
  "listes": {
@@ -6199,6 +6231,22 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:nba:401909452:2026-12-06",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Detroit Pistons – Boston Celtics",
+   "date_utc": "2026-12-06T00:30:00+00:00",
+   "score": "103 – 117",
+   "gagnant": "Boston Celtics",
+   "lignes": [],
+   "equipes": [
+    "Detroit Pistons",
+    "Boston Celtics"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
   {
    "id": "res:foot_edf:401930475:2026-12-05",
    "sport": "foot_edf",
