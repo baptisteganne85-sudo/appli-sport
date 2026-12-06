@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-06T19:02:03.733644+00:00",
- "debut": "2026-12-06T19:01:07.629984+00:00",
- "fin": "2026-12-27T19:01:07.629984+00:00",
+ "genere_le": "2026-12-06T20:01:52.454757+00:00",
+ "debut": "2026-12-06T20:01:03.244241+00:00",
+ "fin": "2026-12-27T20:01:03.244241+00:00",
  "evenements": [
   {
    "id": "ski_fond:Trondheim — Skiathlon 20 km:2026-12-05T23:00:00+00:00",
@@ -41,45 +41,6 @@
     "genre": "",
     "note": "diffuseur à confirmer",
     "niveau": ""
-   }
-  },
-  {
-   "id": "ligue1:401876380:2026-12-06T16:15:00+00:00",
-   "sport": "ligue1",
-   "competition": "Ligue 1",
-   "type": "match",
-   "titre": "Stade Rennais – Brest",
-   "debut_utc": "2026-12-06T16:15:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Ligue 1+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Stade Rennais",
-    "Brest"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "ski_alpin:fis-62939-2026-12-06T10:00:00-07:00-hommes:2026-12-06T17:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Beaver Creek — Géant hommes",
-   "debut_utc": "2026-12-06T17:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "hommes",
-    "note": "1re manche 18:00 · 2e manche 21:00 · diffuseur à confirmer",
-    "duree": 240
    }
   },
   {
@@ -8241,22 +8202,6 @@
    "equipes": [
     "Clermont Auvergne",
     "Toulon"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:ligue1:401876389:2026-11-29",
-   "sport": "ligue1",
-   "competition": "Ligue 1",
-   "titre": "Lyon – AS Monaco",
-   "date_utc": "2026-11-29T19:45:00+00:00",
-   "score": "1 – 3",
-   "gagnant": "AS Monaco",
-   "lignes": [],
-   "equipes": [
-    "Lyon",
-    "AS Monaco"
    ],
    "joueurs": [],
    "details": {}
