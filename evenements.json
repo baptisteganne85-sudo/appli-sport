@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-06T20:01:52.454757+00:00",
- "debut": "2026-12-06T20:01:03.244241+00:00",
- "fin": "2026-12-27T20:01:03.244241+00:00",
+ "genere_le": "2026-12-06T21:01:52.414113+00:00",
+ "debut": "2026-12-06T21:00:58.942760+00:00",
+ "fin": "2026-12-27T21:00:58.942760+00:00",
  "evenements": [
   {
    "id": "ski_fond:Trondheim — Skiathlon 20 km:2026-12-05T23:00:00+00:00",
@@ -5291,6 +5291,44 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "top14:604451:2026-12-27T20:05:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Stade Toulousain – Toulon",
+   "debut_utc": "2026-12-27T20:05:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Stade Toulousain",
+    "Toulon"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910195:2026-12-27T20:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Houston Rockets – Oklahoma City Thunder",
+   "debut_utc": "2026-12-27T20:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Houston Rockets",
+    "Oklahoma City Thunder"
+   ],
+   "joueurs": [],
+   "details": {}
   }
  ],
  "listes": {
@@ -5747,15 +5785,14 @@
    "titre": "Beaver Creek — Géant hommes",
    "date_utc": "2026-12-06T17:00:00+00:00",
    "score": "",
-   "gagnant": "Giovanni Franzoni",
+   "gagnant": "Marco Odermatt",
    "lignes": [
-    "🥇 Giovanni Franzoni (ITA)",
-    "🥈 Lukas Feurstein (AUT)",
-    "🥉 Fadri Janutin (SUI)",
-    "🇫🇷 Diego Orecchioni : 8e",
-    "🇫🇷 Leo Anguenot : 17e",
-    "🇫🇷 Flavio Vitale : 24e",
-    "🇫🇷 Thibaut Favrot : 29e"
+    "🥇 Marco Odermatt (SUI)",
+    "🥈 Lucas Pinheiro Braathen (BRA)",
+    "🥉 Loic Meillard (SUI)",
+    "🇫🇷 Thibaut Favrot : 5e",
+    "🇫🇷 Leo Anguenot : 13e",
+    "🇫🇷 Diego Orecchioni : 26e"
    ],
    "equipes": [],
    "joueurs": [],
@@ -8138,70 +8175,6 @@
    "equipes": [
     "Utah Jazz",
     "Phoenix Suns"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:nba:401910051:2026-11-29",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Memphis Grizzlies – Los Angeles Lakers",
-   "date_utc": "2026-11-29T21:00:00+00:00",
-   "score": "95 – 103",
-   "gagnant": "Los Angeles Lakers",
-   "lignes": [],
-   "equipes": [
-    "Memphis Grizzlies",
-    "Los Angeles Lakers"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:nba:401910052:2026-11-29",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "San Antonio Spurs – Boston Celtics",
-   "date_utc": "2026-11-29T21:00:00+00:00",
-   "score": "126 – 105",
-   "gagnant": "San Antonio Spurs",
-   "lignes": [],
-   "equipes": [
-    "San Antonio Spurs",
-    "Boston Celtics"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:nba:401910054:2026-11-29",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Cleveland Cavaliers – Miami Heat",
-   "date_utc": "2026-11-29T20:30:00+00:00",
-   "score": "119 – 124",
-   "gagnant": "Miami Heat",
-   "lignes": [],
-   "equipes": [
-    "Cleveland Cavaliers",
-    "Miami Heat"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:top14:604426:2026-11-29",
-   "sport": "top14",
-   "competition": "Top 14",
-   "titre": "Clermont Auvergne – Toulon",
-   "date_utc": "2026-11-29T20:05:00+00:00",
-   "score": "40 – 14",
-   "gagnant": "Clermont Auvergne",
-   "lignes": [],
-   "equipes": [
-    "Clermont Auvergne",
-    "Toulon"
    ],
    "joueurs": [],
    "details": {}
