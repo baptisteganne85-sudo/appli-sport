@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-06T21:01:52.414113+00:00",
- "debut": "2026-12-06T21:00:58.942760+00:00",
- "fin": "2026-12-27T21:00:58.942760+00:00",
+ "genere_le": "2026-12-06T22:02:26.132788+00:00",
+ "debut": "2026-12-06T22:01:02.447972+00:00",
+ "fin": "2026-12-27T22:01:02.447972+00:00",
  "evenements": [
   {
    "id": "ski_fond:Trondheim — Skiathlon 20 km:2026-12-05T23:00:00+00:00",
@@ -5779,6 +5779,38 @@
  },
  "resultats": [
   {
+   "id": "res:top14:604436:2026-12-06",
+   "sport": "top14",
+   "competition": "Top 14",
+   "titre": "Toulon – Bordeaux Begles",
+   "date_utc": "2026-12-06T20:05:00+00:00",
+   "score": "20 – 6",
+   "gagnant": "Toulon",
+   "lignes": [],
+   "equipes": [
+    "Toulon",
+    "Bordeaux Begles"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:ligue1:401876383:2026-12-06",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "titre": "Marseille – Nice",
+   "date_utc": "2026-12-06T19:45:00+00:00",
+   "score": "1 – 0",
+   "gagnant": "Marseille",
+   "lignes": [],
+   "equipes": [
+    "Marseille",
+    "Nice"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
    "id": "res:ski_alpin:fis-131705:2026-12-06",
    "sport": "ski_alpin",
    "competition": "Coupe du monde de ski alpin",
@@ -8159,22 +8191,6 @@
    "equipes": [
     "Portland Trail Blazers",
     "New Orleans Pelicans"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:nba:401910053:2026-11-29",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Utah Jazz – Phoenix Suns",
-   "date_utc": "2026-11-29T22:00:00+00:00",
-   "score": "112 – 105",
-   "gagnant": "Utah Jazz",
-   "lignes": [],
-   "equipes": [
-    "Utah Jazz",
-    "Phoenix Suns"
    ],
    "joueurs": [],
    "details": {}
