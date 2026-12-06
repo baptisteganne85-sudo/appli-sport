@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-06T04:02:17.994150+00:00",
- "debut": "2026-12-06T04:01:01.267791+00:00",
- "fin": "2026-12-27T04:01:01.267791+00:00",
+ "genere_le": "2026-12-06T05:01:54.461550+00:00",
+ "debut": "2026-12-06T05:01:00.980628+00:00",
+ "fin": "2026-12-27T05:01:00.980628+00:00",
  "evenements": [
   {
    "id": "natation:wa-1a3a1f93-2066-4729-83f9-eeccd122479d-series:2026-12-06T02:40:37+00:00",
@@ -388,12 +388,18 @@
     "France 4"
    ],
    "en_clair": true,
-   "equipes": [],
+   "equipes": [
+    "Mewen Tomac",
+    "Yohann Ndoye-Brouard"
+   ],
    "joueurs": [],
    "details": {
     "niveau": "monde",
     "detail": true,
-    "athletes": [],
+    "athletes": [
+     "Mewen Tomac",
+     "Yohann Ndoye-Brouard"
+    ],
     "probables": [],
     "engages": [
      "Mewen Tomac",
@@ -402,7 +408,7 @@
     "session": "Finales",
     "jour": 6,
     "lieu": "Pékin",
-    "note": ""
+    "note": "🇫🇷 Mewen Tomac, Yohann Ndoye-Brouard"
    }
   },
   {
@@ -546,12 +552,16 @@
     "France 4"
    ],
    "en_clair": true,
-   "equipes": [],
+   "equipes": [
+    "France (relais)"
+   ],
    "joueurs": [],
    "details": {
     "niveau": "monde",
     "detail": true,
-    "athletes": [],
+    "athletes": [
+     "France (relais)"
+    ],
     "probables": [],
     "engages": [
      "France (relais)"
@@ -559,7 +569,7 @@
     "session": "Finales",
     "jour": 6,
     "lieu": "Pékin",
-    "note": ""
+    "note": "🇫🇷 France (relais)"
    }
   },
   {
