@@ -1,28 +1,8 @@
 {
- "genere_le": "2026-12-06T12:02:18.672371+00:00",
- "debut": "2026-12-06T12:01:00.422544+00:00",
- "fin": "2026-12-27T12:01:00.422544+00:00",
+ "genere_le": "2026-12-06T13:02:22.223734+00:00",
+ "debut": "2026-12-06T13:01:03.898521+00:00",
+ "fin": "2026-12-27T13:01:03.898521+00:00",
  "evenements": [
-  {
-   "id": "ski_fond:fis-63003-2026-12-06T10:30:00+01:00-hommes:2026-12-06T09:30:00+00:00",
-   "sport": "ski_fond",
-   "competition": "Coupe du monde de ski de fond",
-   "type": "course",
-   "titre": "Trondheim — Skiathlon classique/libre (20 km) hommes",
-   "debut_utc": "2026-12-06T09:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "hommes",
-    "note": "diffuseur à confirmer",
-    "duree": 75
-   }
-  },
   {
    "id": "natation:wa-01-Final:2026-12-06T10:04:57+00:00",
    "sport": "natation",
@@ -5643,6 +5623,25 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "top14:604449:2026-12-27T13:00:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Pau – Clermont Auvergne",
+   "debut_utc": "2026-12-27T13:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Pau",
+    "Clermont Auvergne"
+   ],
+   "joueurs": [],
+   "details": {}
   }
  ],
  "listes": {
@@ -6099,6 +6098,34 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:natation:wa-fe959954-6533-4073-ad33-70e78434ca81:2026-12-06",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — Relais 4×100 m 4 nages hommes",
+   "date_utc": "2026-12-06T11:57:51+00:00",
+   "score": "",
+   "gagnant": "USA",
+   "lignes": [
+    "🥇 USA 3:14.79",
+    "🥈 RUS 3:16.94",
+    "🥉 FRA 3:18.37"
+   ],
+   "equipes": [
+    "France (relais)"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "France (relais)"
+    ],
+    "engages": [
+     "France (relais)"
+    ]
+   }
+  },
   {
    "id": "res:natation:wa-868a5d53-2630-4bd5-b6cd-2b53f82b1142:2026-12-06",
    "sport": "natation",
