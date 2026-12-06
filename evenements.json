@@ -1,77 +1,16 @@
 {
- "genere_le": "2026-12-06T14:02:36.316417+00:00",
- "debut": "2026-12-06T14:01:09.121624+00:00",
- "fin": "2026-12-27T14:01:09.121624+00:00",
+ "genere_le": "2026-12-06T15:02:18.892339+00:00",
+ "debut": "2026-12-06T15:01:02.537202+00:00",
+ "fin": "2026-12-27T15:01:02.537202+00:00",
  "evenements": [
   {
-   "id": "natation:wa-01-Final:2026-12-06T11:03:08+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "200 m nage libre femmes — Finale",
-   "debut_utc": "2026-12-06T11:03:08+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "probables": [],
-    "engages": [],
-    "session": "Finales",
-    "jour": 6,
-    "lieu": "Pékin",
-    "note": ""
-   }
-  },
-  {
-   "id": "natation:wa-01-Final:2026-12-06T11:20:49+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "200 m nage libre hommes — Finale",
-   "debut_utc": "2026-12-06T11:20:49+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Roman Fuchs"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "Roman Fuchs"
-    ],
-    "probables": [],
-    "engages": [
-     "Maxime Grousset",
-     "Roman Fuchs"
-    ],
-    "session": "Finales",
-    "jour": 6,
-    "lieu": "Pékin",
-    "note": "🇫🇷 Roman Fuchs"
-   }
-  },
-  {
-   "id": "ski_fond:fis-63003-2026-12-06T12:30:00+01:00-femmes:2026-12-06T11:30:00+00:00",
+   "id": "ski_fond:Trondheim — Skiathlon 20 km:2026-12-05T23:00:00+00:00",
    "sport": "ski_fond",
    "competition": "Coupe du monde de ski de fond",
    "type": "course",
-   "titre": "Trondheim — Skiathlon classique/libre (20 km) femmes",
-   "debut_utc": "2026-12-06T11:30:00+00:00",
-   "heure_connue": true,
+   "titre": "Trondheim — Skiathlon 20 km",
+   "debut_utc": "2026-12-05T23:00:00+00:00",
+   "heure_connue": false,
    "diffuseurs": [
     "Eurosport"
    ],
@@ -79,69 +18,9 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "femmes",
+    "genre": "",
     "note": "diffuseur à confirmer",
-    "duree": 75
-   }
-  },
-  {
-   "id": "natation:wa-01-Finals:2026-12-06T11:38:35+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "Relais 4×100 m 4 nages femmes — Finale",
-   "debut_utc": "2026-12-06T11:38:35+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "probables": [],
-    "engages": [],
-    "session": "Finales",
-    "jour": 6,
-    "lieu": "Pékin",
-    "note": ""
-   }
-  },
-  {
-   "id": "natation:wa-01-Final:2026-12-06T11:57:51+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "Relais 4×100 m 4 nages hommes — Finale",
-   "debut_utc": "2026-12-06T11:57:51+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "France (relais)"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "France (relais)"
-    ],
-    "probables": [],
-    "engages": [
-     "France (relais)"
-    ],
-    "session": "Finales",
-    "jour": 6,
-    "lieu": "Pékin",
-    "note": "🇫🇷 France (relais)"
+    "niveau": ""
    }
   },
   {
@@ -5414,6 +5293,82 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "top14:604445:2026-12-27T15:00:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Perpignan – Lyon",
+   "debut_utc": "2026-12-27T15:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Perpignan",
+    "Lyon"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "top14:604446:2026-12-27T15:00:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Vannes – La Rochelle",
+   "debut_utc": "2026-12-27T15:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Vannes",
+    "La Rochelle"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "top14:604447:2026-12-27T15:00:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Castres Olympique – Bordeaux Begles",
+   "debut_utc": "2026-12-27T15:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Castres Olympique",
+    "Bordeaux Begles"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "top14:604448:2026-12-27T15:00:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Montpellier Herault – Bayonne",
+   "debut_utc": "2026-12-27T15:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Montpellier Herault",
+    "Bayonne"
+   ],
+   "joueurs": [],
+   "details": {}
   }
  ],
  "listes": {
@@ -5849,9 +5804,7 @@
    "Vitality.Bee",
    "ZYB Esport"
   ],
-  "natation_athletes": [
-   "Roman Fuchs"
-  ],
+  "natation_athletes": [],
   "ligue3": [
    "Amiens",
    "Bastia",
