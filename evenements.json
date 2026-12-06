@@ -1,28 +1,8 @@
 {
- "genere_le": "2026-12-06T11:02:35.219623+00:00",
- "debut": "2026-12-06T11:01:03.314986+00:00",
- "fin": "2026-12-27T11:01:03.314986+00:00",
+ "genere_le": "2026-12-06T12:02:18.672371+00:00",
+ "debut": "2026-12-06T12:01:00.422544+00:00",
+ "fin": "2026-12-27T12:01:00.422544+00:00",
  "evenements": [
-  {
-   "id": "ski_fond:fis-63003-2026-12-06T10:30:00+01:00-hommes:2026-12-06T09:30:00+00:00",
-   "sport": "ski_fond",
-   "competition": "Coupe du monde de ski de fond",
-   "type": "course",
-   "titre": "Trondheim — Skiathlon classique/libre (20 km) hommes",
-   "debut_utc": "2026-12-06T09:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "hommes",
-    "note": "diffuseur à confirmer",
-    "duree": 75
-   }
-  },
   {
    "id": "ski_fond:fis-63003-2026-12-06T10:30:00+01:00-hommes:2026-12-06T09:30:00+00:00",
    "sport": "ski_fond",
@@ -252,12 +232,12 @@
    }
   },
   {
-   "id": "natation:wa-01-Final:2026-12-06T10:57:00+00:00",
+   "id": "natation:wa-01-Final:2026-12-06T11:03:08+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "type": "course",
    "titre": "200 m nage libre femmes — Finale",
-   "debut_utc": "2026-12-06T10:57:00+00:00",
+   "debut_utc": "2026-12-06T11:03:08+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "France 3",
@@ -279,12 +259,12 @@
    }
   },
   {
-   "id": "natation:wa-01-Final:2026-12-06T11:11:00+00:00",
+   "id": "natation:wa-01-Final:2026-12-06T11:20:49+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "type": "course",
    "titre": "200 m nage libre hommes — Finale",
-   "debut_utc": "2026-12-06T11:11:00+00:00",
+   "debut_utc": "2026-12-06T11:20:49+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "France 3",
@@ -313,12 +293,52 @@
    }
   },
   {
-   "id": "natation:wa-01-Finals:2026-12-06T11:25:00+00:00",
+   "id": "ski_fond:fis-63003-2026-12-06T12:30:00+01:00-femmes:2026-12-06T11:30:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Trondheim — Skiathlon classique/libre (20 km) femmes",
+   "debut_utc": "2026-12-06T11:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "diffuseur à confirmer",
+    "duree": 75
+   }
+  },
+  {
+   "id": "ski_fond:fis-63003-2026-12-06T12:30:00+01:00-femmes:2026-12-06T11:30:00+00:00",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "type": "course",
+   "titre": "Trondheim — Skiathlon classique/libre (20 km) femmes",
+   "debut_utc": "2026-12-06T11:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "diffuseur à confirmer",
+    "duree": 75
+   }
+  },
+  {
+   "id": "natation:wa-01-Finals:2026-12-06T11:38:35+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "type": "course",
    "titre": "Relais 4×100 m 4 nages femmes — Finale",
-   "debut_utc": "2026-12-06T11:25:00+00:00",
+   "debut_utc": "2026-12-06T11:38:35+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "France 3",
@@ -340,52 +360,12 @@
    }
   },
   {
-   "id": "ski_fond:fis-63003-2026-12-06T12:30:00+01:00-femmes:2026-12-06T11:30:00+00:00",
-   "sport": "ski_fond",
-   "competition": "Coupe du monde de ski de fond",
-   "type": "course",
-   "titre": "Trondheim — Skiathlon classique/libre (20 km) femmes",
-   "debut_utc": "2026-12-06T11:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "femmes",
-    "note": "diffuseur à confirmer",
-    "duree": 75
-   }
-  },
-  {
-   "id": "ski_fond:fis-63003-2026-12-06T12:30:00+01:00-femmes:2026-12-06T11:30:00+00:00",
-   "sport": "ski_fond",
-   "competition": "Coupe du monde de ski de fond",
-   "type": "course",
-   "titre": "Trondheim — Skiathlon classique/libre (20 km) femmes",
-   "debut_utc": "2026-12-06T11:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "femmes",
-    "note": "diffuseur à confirmer",
-    "duree": 75
-   }
-  },
-  {
-   "id": "natation:wa-01-Final:2026-12-06T11:41:00+00:00",
+   "id": "natation:wa-01-Final:2026-12-06T11:57:51+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "type": "course",
    "titre": "Relais 4×100 m 4 nages hommes — Finale",
-   "debut_utc": "2026-12-06T11:41:00+00:00",
+   "debut_utc": "2026-12-06T11:57:51+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "France 3",
@@ -6120,6 +6100,79 @@
  },
  "resultats": [
   {
+   "id": "res:natation:wa-868a5d53-2630-4bd5-b6cd-2b53f82b1142:2026-12-06",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — Relais 4×100 m 4 nages femmes",
+   "date_utc": "2026-12-06T11:38:35+00:00",
+   "score": "",
+   "gagnant": "USA",
+   "lignes": [
+    "🥇 USA 3:37.97",
+    "🥈 CHN 3:46.31",
+    "🥉 CAN 3:47.65"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-1a3a1f93-2066-4729-83f9-eeccd122479d:2026-12-06",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 200 m nage libre hommes",
+   "date_utc": "2026-12-06T11:20:49+00:00",
+   "score": "",
+   "gagnant": "Luke Hobson",
+   "lignes": [
+    "🥇 Luke Hobson (USA) 1:39.39",
+    "🥈 Zhanshuo Zhang (CHN) 1:40.63",
+    "🥉 Chris Guiliano (USA) 1:40.78",
+    "🇫🇷 Roman Fuchs : 9e en 1:42.32"
+   ],
+   "equipes": [
+    "Roman Fuchs"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Roman Fuchs"
+    ],
+    "engages": [
+     "Roman Fuchs"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-d23b39f3-cf29-4dc6-8357-027000cc2e25:2026-12-06",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 200 m nage libre femmes",
+   "date_utc": "2026-12-06T11:03:08+00:00",
+   "score": "",
+   "gagnant": "Lani Pallister",
+   "lignes": [
+    "🥇 Lani Pallister (AUS) 1:50.35",
+    "🥈 Liberty Clark (USA) 1:50.56",
+    "🥉 Freya Colbert (GBR) 1:50.68"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
    "id": "res:natation:wa-e8c1a977-bdae-4898-aaab-28609302dc87:2026-12-06",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
@@ -6278,6 +6331,30 @@
     "engages": [
      "Beryl Gastaldello"
     ]
+   }
+  },
+  {
+   "id": "res:ski_fond:fis-52099:2026-12-06",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "titre": "Trondheim — Skiathlon classique/libre (20 km) hommes",
+   "date_utc": "2026-12-06T09:30:00+00:00",
+   "score": "",
+   "gagnant": "Johannes Hoesflot Klaebo",
+   "lignes": [
+    "🥇 Johannes Hoesflot Klaebo (NOR)",
+    "🥈 Andreas Fjorden Ree (NOR)",
+    "🥉 Martin Loewstroem Nyenget (NOR)",
+    "🇫🇷 Theo Schely : 5e",
+    "🇫🇷 Hugo Lapalus : 7e",
+    "🇫🇷 Mathis Desloges : 12e",
+    "🇫🇷 Remi Bourdin : 20e",
+    "🇫🇷 Jules Lapierre : 23e"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes"
    }
   },
   {
