@@ -1,216 +1,8 @@
 {
- "genere_le": "2026-12-06T13:02:22.223734+00:00",
- "debut": "2026-12-06T13:01:03.898521+00:00",
- "fin": "2026-12-27T13:01:03.898521+00:00",
+ "genere_le": "2026-12-06T14:02:36.316417+00:00",
+ "debut": "2026-12-06T14:01:09.121624+00:00",
+ "fin": "2026-12-27T14:01:09.121624+00:00",
  "evenements": [
-  {
-   "id": "natation:wa-01-Final:2026-12-06T10:04:57+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "50 m nage libre femmes — Finale",
-   "debut_utc": "2026-12-06T10:04:57+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Beryl Gastaldello"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "Beryl Gastaldello"
-    ],
-    "probables": [],
-    "engages": [
-     "Analia Pigree",
-     "Beryl Gastaldello"
-    ],
-    "session": "Finales",
-    "jour": 6,
-    "lieu": "Pékin",
-    "note": "🇫🇷 Beryl Gastaldello"
-   }
-  },
-  {
-   "id": "natation:wa-01-Final:2026-12-06T10:13:19+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "50 m nage libre hommes — Finale",
-   "debut_utc": "2026-12-06T10:13:19+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "probables": [],
-    "engages": [
-     "Maxime Grousset"
-    ],
-    "session": "Finales",
-    "jour": 6,
-    "lieu": "Pékin",
-    "note": ""
-   }
-  },
-  {
-   "id": "natation:wa-01-Final:2026-12-06T10:21:28+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "50 m brasse femmes — Finale",
-   "debut_utc": "2026-12-06T10:21:28+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "probables": [],
-    "engages": [],
-    "session": "Finales",
-    "jour": 6,
-    "lieu": "Pékin",
-    "note": ""
-   }
-  },
-  {
-   "id": "natation:wa-01-Final:2026-12-06T10:28:39+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "50 m brasse hommes — Finale",
-   "debut_utc": "2026-12-06T10:28:39+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "probables": [],
-    "engages": [],
-    "session": "Finales",
-    "jour": 6,
-    "lieu": "Pékin",
-    "note": ""
-   }
-  },
-  {
-   "id": "biathlon:Hochfilzen — Relais Femmes 4×6 km:2026-12-06T10:30:00+00:00",
-   "sport": "biathlon",
-   "competition": "Coupe du monde de biathlon",
-   "type": "course",
-   "titre": "Hochfilzen — Relais Femmes 4×6 km",
-   "debut_utc": "2026-12-06T10:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "La Chaîne L'Équipe",
-    "Eurosport"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "femmes"
-   }
-  },
-  {
-   "id": "natation:wa-01-Final:2026-12-06T10:36:22+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "200 m dos femmes — Finale",
-   "debut_utc": "2026-12-06T10:36:22+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Jeanne Lechevalier",
-    "Pauline Mahieu"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "Jeanne Lechevalier",
-     "Pauline Mahieu"
-    ],
-    "probables": [],
-    "engages": [
-     "Jeanne Lechevalier",
-     "Pauline Mahieu"
-    ],
-    "session": "Finales",
-    "jour": 6,
-    "lieu": "Pékin",
-    "note": "🇫🇷 Jeanne Lechevalier, Pauline Mahieu"
-   }
-  },
-  {
-   "id": "natation:wa-01-Final:2026-12-06T10:46:51+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "200 m dos hommes — Finale",
-   "debut_utc": "2026-12-06T10:46:51+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Mewen Tomac",
-    "Yohann Ndoye-Brouard"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "Mewen Tomac",
-     "Yohann Ndoye-Brouard"
-    ],
-    "probables": [],
-    "engages": [
-     "Mewen Tomac",
-     "Yohann Ndoye-Brouard"
-    ],
-    "session": "Finales",
-    "jour": 6,
-    "lieu": "Pékin",
-    "note": "🇫🇷 Mewen Tomac, Yohann Ndoye-Brouard"
-   }
-  },
   {
    "id": "natation:wa-01-Final:2026-12-06T11:03:08+00:00",
    "sport": "natation",
@@ -270,26 +62,6 @@
     "jour": 6,
     "lieu": "Pékin",
     "note": "🇫🇷 Roman Fuchs"
-   }
-  },
-  {
-   "id": "ski_fond:fis-63003-2026-12-06T12:30:00+01:00-femmes:2026-12-06T11:30:00+00:00",
-   "sport": "ski_fond",
-   "competition": "Coupe du monde de ski de fond",
-   "type": "course",
-   "titre": "Trondheim — Skiathlon classique/libre (20 km) femmes",
-   "debut_utc": "2026-12-06T11:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "femmes",
-    "note": "diffuseur à confirmer",
-    "duree": 75
    }
   },
   {
@@ -6078,12 +5850,7 @@
    "ZYB Esport"
   ],
   "natation_athletes": [
-   "Beryl Gastaldello",
-   "Jeanne Lechevalier",
-   "Mewen Tomac",
-   "Pauline Mahieu",
-   "Roman Fuchs",
-   "Yohann Ndoye-Brouard"
+   "Roman Fuchs"
   ],
   "ligue3": [
    "Amiens",
@@ -6146,6 +5913,29 @@
     "detail": true,
     "athletes": [],
     "engages": []
+   }
+  },
+  {
+   "id": "res:ski_fond:fis-52098:2026-12-06",
+   "sport": "ski_fond",
+   "competition": "Coupe du monde de ski de fond",
+   "titre": "Trondheim — Skiathlon classique/libre (20 km) femmes",
+   "date_utc": "2026-12-06T11:30:00+00:00",
+   "score": "",
+   "gagnant": "Frida Karlsson",
+   "lignes": [
+    "🥇 Frida Karlsson (SWE)",
+    "🥈 Ebba Andersson (SWE)",
+    "🥉 Heidi Weng (NOR)",
+    "🇫🇷 Delphine Claudel : 19e",
+    "🇫🇷 Julie Pierrel : 25e",
+    "🇫🇷 Lena Quintin : 31e",
+    "🇫🇷 Cloe Pagnier : 36e"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes"
    }
   },
   {
@@ -8561,22 +8351,6 @@
    "details": {
     "genre": "femmes"
    }
-  },
-  {
-   "id": "res:ligue1:401876393:2026-11-29",
-   "sport": "ligue1",
-   "competition": "Ligue 1",
-   "titre": "AJ Auxerre – Marseille",
-   "date_utc": "2026-11-29T14:00:00+00:00",
-   "score": "0 – 2",
-   "gagnant": "Marseille",
-   "lignes": [],
-   "equipes": [
-    "AJ Auxerre",
-    "Marseille"
-   ],
-   "joueurs": [],
-   "details": {}
   }
  ],
  "preferences": {
