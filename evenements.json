@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-06T17:02:12.731267+00:00",
- "debut": "2026-12-06T17:01:02.703640+00:00",
- "fin": "2026-12-27T17:01:02.703640+00:00",
+ "genere_le": "2026-12-06T18:02:36.837382+00:00",
+ "debut": "2026-12-06T18:01:01.822123+00:00",
+ "fin": "2026-12-27T18:01:01.822123+00:00",
  "evenements": [
   {
    "id": "ski_fond:Trondheim — Skiathlon 20 km:2026-12-05T23:00:00+00:00",
@@ -24,13 +24,13 @@
    }
   },
   {
-   "id": "saut:fis-63026-2026-12-06T15:40:00+01:00-hommes:2026-12-06T14:40:00+00:00",
+   "id": "saut:Wisła — Concours individuel:2026-12-05T23:00:00+00:00",
    "sport": "saut",
    "competition": "Coupe du monde de saut à ski",
    "type": "course",
-   "titre": "Wisła — Grand tremplin hommes",
-   "debut_utc": "2026-12-06T14:40:00+00:00",
-   "heure_connue": true,
+   "titre": "Wisła — Concours individuel",
+   "debut_utc": "2026-12-05T23:00:00+00:00",
+   "heure_connue": false,
    "diffuseurs": [
     "Eurosport"
    ],
@@ -38,9 +38,9 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "hommes",
+    "genre": "",
     "note": "diffuseur à confirmer",
-    "duree": 110
+    "niveau": ""
    }
   },
   {
@@ -5328,6 +5328,25 @@
    "equipes": [
     "Montpellier Herault",
     "Bayonne"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "top14:604450:2026-12-27T17:05:00+00:00",
+   "sport": "top14",
+   "competition": "Top 14",
+   "type": "match",
+   "titre": "Racing 92 – Stade Francais Paris",
+   "debut_utc": "2026-12-27T17:05:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Racing 92",
+    "Stade Francais Paris"
    ],
    "joueurs": [],
    "details": {}
