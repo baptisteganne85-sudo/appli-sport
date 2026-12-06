@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-06T16:02:37.944575+00:00",
- "debut": "2026-12-06T16:01:02.759579+00:00",
- "fin": "2026-12-27T16:01:02.759579+00:00",
+ "genere_le": "2026-12-06T17:02:12.731267+00:00",
+ "debut": "2026-12-06T17:01:02.703640+00:00",
+ "fin": "2026-12-27T17:01:02.703640+00:00",
  "evenements": [
   {
    "id": "ski_fond:Trondheim — Skiathlon 20 km:2026-12-05T23:00:00+00:00",
@@ -22,44 +22,6 @@
     "note": "diffuseur à confirmer",
     "niveau": ""
    }
-  },
-  {
-   "id": "biathlon:Hochfilzen — Relais Hommes 4×7,5 km:2026-12-06T13:15:00+00:00",
-   "sport": "biathlon",
-   "competition": "Coupe du monde de biathlon",
-   "type": "course",
-   "titre": "Hochfilzen — Relais Hommes 4×7,5 km",
-   "debut_utc": "2026-12-06T13:15:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "La Chaîne L'Équipe",
-    "Eurosport"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "hommes"
-   }
-  },
-  {
-   "id": "ligue1:401876377:2026-12-06T14:00:00+00:00",
-   "sport": "ligue1",
-   "competition": "Ligue 1",
-   "type": "match",
-   "titre": "Troyes – Lyon",
-   "debut_utc": "2026-12-06T14:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Ligue 1+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Troyes",
-    "Lyon"
-   ],
-   "joueurs": [],
-   "details": {}
   },
   {
    "id": "saut:fis-63026-2026-12-06T15:40:00+01:00-hommes:2026-12-06T14:40:00+00:00",
@@ -8257,45 +8219,6 @@
    "equipes": [
     "Lyon",
     "AS Monaco"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:ski_alpin:fis-131698:2026-11-29",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "titre": "Copper Mountain, CO — Géant hommes",
-   "date_utc": "2026-11-29T17:00:00+00:00",
-   "score": "",
-   "gagnant": "Lucas Pinheiro Braathen",
-   "lignes": [
-    "🥇 Lucas Pinheiro Braathen (BRA)",
-    "🥈 Stefan Brennsteiner (AUT)",
-    "🥉 Anton Grammel (GER)",
-    "🇫🇷 Alban Elezi Cannaferina : 5e",
-    "🇫🇷 Flavio Vitale : 6e",
-    "🇫🇷 Diego Orecchioni : 14e",
-    "🇫🇷 Loevan Parand : 27e"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "hommes"
-   }
-  },
-  {
-   "id": "res:ligue1:401876386:2026-11-29",
-   "sport": "ligue1",
-   "competition": "Ligue 1",
-   "titre": "Toulouse – Stade Rennais",
-   "date_utc": "2026-11-29T16:15:00+00:00",
-   "score": "3 – 2",
-   "gagnant": "Toulouse",
-   "lignes": [],
-   "equipes": [
-    "Toulouse",
-    "Stade Rennais"
    ],
    "joueurs": [],
    "details": {}
