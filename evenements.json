@@ -1,48 +1,8 @@
 {
- "genere_le": "2026-12-06T01:02:17.216067+00:00",
- "debut": "2026-12-06T01:01:03.923213+00:00",
- "fin": "2026-12-27T01:01:03.923213+00:00",
+ "genere_le": "2026-12-06T02:02:19.254266+00:00",
+ "debut": "2026-12-06T02:00:59.085340+00:00",
+ "fin": "2026-12-27T02:00:59.085340+00:00",
  "evenements": [
-  {
-   "id": "ski_fond:Trondheim — Sprint (libre):2026-12-04T23:00:00+00:00",
-   "sport": "ski_fond",
-   "competition": "Coupe du monde de ski de fond",
-   "type": "course",
-   "titre": "Trondheim — Sprint (libre)",
-   "debut_utc": "2026-12-04T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
-   "id": "saut:Wisła — Concours individuel:2026-12-04T23:00:00+00:00",
-   "sport": "saut",
-   "competition": "Coupe du monde de saut à ski",
-   "type": "course",
-   "titre": "Wisła — Concours individuel",
-   "debut_utc": "2026-12-04T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
   {
    "id": "nba:401909452:2026-12-06T00:30:00+00:00",
    "sport": "nba",
@@ -6469,8 +6429,8 @@
    "competition": "Top 14",
    "titre": "Stade Toulousain – Racing 92",
    "date_utc": "2026-12-05T13:30:00+00:00",
-   "score": "0 – 0",
-   "gagnant": "Match nul",
+   "score": "29 – 12",
+   "gagnant": "Stade Toulousain",
    "lignes": [],
    "equipes": [
     "Stade Toulousain",
@@ -8476,22 +8436,6 @@
    "details": {
     "genre": "hommes"
    }
-  },
-  {
-   "id": "res:nba:401910050:2026-11-29",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Houston Rockets – Philadelphia 76ers",
-   "date_utc": "2026-11-29T01:30:00+00:00",
-   "score": "131 – 93",
-   "gagnant": "Houston Rockets",
-   "lignes": [],
-   "equipes": [
-    "Houston Rockets",
-    "Philadelphia 76ers"
-   ],
-   "joueurs": [],
-   "details": {}
   }
  ],
  "preferences": {
