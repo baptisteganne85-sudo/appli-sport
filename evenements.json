@@ -1,63 +1,8 @@
 {
- "genere_le": "2026-12-06T05:01:54.461550+00:00",
- "debut": "2026-12-06T05:01:00.980628+00:00",
- "fin": "2026-12-27T05:01:00.980628+00:00",
+ "genere_le": "2026-12-06T06:02:13.747285+00:00",
+ "debut": "2026-12-06T06:00:59.130101+00:00",
+ "fin": "2026-12-27T06:00:59.130101+00:00",
  "evenements": [
-  {
-   "id": "natation:wa-1a3a1f93-2066-4729-83f9-eeccd122479d-series:2026-12-06T02:40:37+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "200 m nage libre hommes — Séries",
-   "debut_utc": "2026-12-06T02:40:37+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Maxime Grousset",
-    "Roman Fuchs"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "Maxime Grousset",
-     "Roman Fuchs"
-    ],
-    "probables": [],
-    "engages": [
-     "Maxime Grousset",
-     "Roman Fuchs"
-    ],
-    "session": "Séries",
-    "jour": 6,
-    "lieu": "Pékin",
-    "note": "🇫🇷 Maxime Grousset, Roman Fuchs"
-   }
-  },
-  {
-   "id": "nba:401909453:2026-12-06T03:00:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "Portland Trail Blazers – Memphis Grizzlies",
-   "debut_utc": "2026-12-06T03:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Portland Trail Blazers",
-    "Memphis Grizzlies"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
   {
    "id": "natation:wa-09f43653-ec49-4224-9b92-a92907880150-series:2026-12-06T03:02:38+00:00",
    "sport": "natation",
@@ -999,44 +944,6 @@
    "details": {}
   },
   {
-   "id": "nba:401937079:2026-12-08T05:00:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "Atlanta Hawks – Boston Celtics",
-   "debut_utc": "2026-12-08T05:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Atlanta Hawks",
-    "Boston Celtics"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "nba:401937080:2026-12-08T05:00:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "TBD – San Antonio Spurs",
-   "debut_utc": "2026-12-08T05:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "TBD",
-    "San Antonio Spurs"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
    "id": "ldc:401915290:2026-12-08T17:45:00+00:00",
    "sport": "ldc",
    "competition": "Ligue des champions",
@@ -1203,6 +1110,44 @@
    "equipes": [
     "Napoli",
     "Club Brugge"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937079:2026-12-09T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Atlanta Hawks – Boston Celtics",
+   "debut_utc": "2026-12-09T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Atlanta Hawks",
+    "Boston Celtics"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937080:2026-12-09T02:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Memphis Grizzlies – San Antonio Spurs",
+   "debut_utc": "2026-12-09T02:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Memphis Grizzlies",
+    "San Antonio Spurs"
    ],
    "joueurs": [],
    "details": {}
@@ -1710,6 +1655,25 @@
    "equipes": [
     "Milwaukee Bucks",
     "Toronto Raptors"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401938765:2026-12-11T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Dallas Mavericks – Portland Trail Blazers",
+   "debut_utc": "2026-12-11T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Dallas Mavericks",
+    "Portland Trail Blazers"
    ],
    "joueurs": [],
    "details": {}
@@ -6222,7 +6186,6 @@
   "natation_athletes": [
    "Beryl Gastaldello",
    "Jeanne Lechevalier",
-   "Maxime Grousset",
    "Mewen Tomac",
    "Pauline Mahieu",
    "Roman Fuchs",
@@ -6241,6 +6204,22 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:nba:401909453:2026-12-06",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Portland Trail Blazers – Memphis Grizzlies",
+   "date_utc": "2026-12-06T03:00:00+00:00",
+   "score": "88 – 102",
+   "gagnant": "Memphis Grizzlies",
+   "lignes": [],
+   "equipes": [
+    "Portland Trail Blazers",
+    "Memphis Grizzlies"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
   {
    "id": "res:nba:401909452:2026-12-06",
    "sport": "nba",
