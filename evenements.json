@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-06T10:01:46.069233+00:00",
- "debut": "2026-12-06T10:01:01.542172+00:00",
- "fin": "2026-12-27T10:01:01.542172+00:00",
+ "genere_le": "2026-12-06T11:02:35.219623+00:00",
+ "debut": "2026-12-06T11:01:03.314986+00:00",
+ "fin": "2026-12-27T11:01:03.314986+00:00",
  "evenements": [
   {
    "id": "ski_fond:fis-63003-2026-12-06T10:30:00+01:00-hommes:2026-12-06T09:30:00+00:00",
@@ -44,12 +44,12 @@
    }
   },
   {
-   "id": "natation:wa-01-Final:2026-12-06T10:02:00+00:00",
+   "id": "natation:wa-01-Final:2026-12-06T10:04:57+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "type": "course",
    "titre": "50 m nage libre femmes — Finale",
-   "debut_utc": "2026-12-06T10:02:00+00:00",
+   "debut_utc": "2026-12-06T10:04:57+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "France 3",
@@ -78,12 +78,12 @@
    }
   },
   {
-   "id": "natation:wa-01-Final:2026-12-06T10:10:00+00:00",
+   "id": "natation:wa-01-Final:2026-12-06T10:13:19+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "type": "course",
    "titre": "50 m nage libre hommes — Finale",
-   "debut_utc": "2026-12-06T10:10:00+00:00",
+   "debut_utc": "2026-12-06T10:13:19+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "France 3",
@@ -107,12 +107,12 @@
    }
   },
   {
-   "id": "natation:wa-01-Final:2026-12-06T10:18:00+00:00",
+   "id": "natation:wa-01-Final:2026-12-06T10:21:28+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "type": "course",
    "titre": "50 m brasse femmes — Finale",
-   "debut_utc": "2026-12-06T10:18:00+00:00",
+   "debut_utc": "2026-12-06T10:21:28+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "France 3",
@@ -134,12 +134,12 @@
    }
   },
   {
-   "id": "natation:wa-01-Final:2026-12-06T10:25:00+00:00",
+   "id": "natation:wa-01-Final:2026-12-06T10:28:39+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "type": "course",
    "titre": "50 m brasse hommes — Finale",
-   "debut_utc": "2026-12-06T10:25:00+00:00",
+   "debut_utc": "2026-12-06T10:28:39+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "France 3",
@@ -180,12 +180,12 @@
    }
   },
   {
-   "id": "natation:wa-01-Final:2026-12-06T10:32:00+00:00",
+   "id": "natation:wa-01-Final:2026-12-06T10:36:22+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "type": "course",
    "titre": "200 m dos femmes — Finale",
-   "debut_utc": "2026-12-06T10:32:00+00:00",
+   "debut_utc": "2026-12-06T10:36:22+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "France 3",
@@ -216,12 +216,12 @@
    }
   },
   {
-   "id": "natation:wa-01-Final:2026-12-06T10:42:00+00:00",
+   "id": "natation:wa-01-Final:2026-12-06T10:46:51+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "type": "course",
    "titre": "200 m dos hommes — Finale",
-   "debut_utc": "2026-12-06T10:42:00+00:00",
+   "debut_utc": "2026-12-06T10:46:51+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "France 3",
@@ -6120,6 +6120,167 @@
  },
  "resultats": [
   {
+   "id": "res:natation:wa-e8c1a977-bdae-4898-aaab-28609302dc87:2026-12-06",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 200 m dos hommes",
+   "date_utc": "2026-12-06T10:46:51+00:00",
+   "score": "",
+   "gagnant": "Hubert Kos",
+   "lignes": [
+    "🥇 Hubert Kos (HUN) 1:44.40",
+    "🥈 Jan Cejka (CZE) 1:47.30",
+    "🥉 Destin Lasco (USA) 1:47.89",
+    "🇫🇷 Yohann Ndoye-Brouard : 4e en 1:49.04",
+    "🇫🇷 Mewen Tomac : 9e en 1:50.60"
+   ],
+   "equipes": [
+    "Yohann Ndoye-Brouard",
+    "Mewen Tomac"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Yohann Ndoye-Brouard",
+     "Mewen Tomac"
+    ],
+    "engages": [
+     "Yohann Ndoye-Brouard",
+     "Mewen Tomac"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-09f43653-ec49-4224-9b92-a92907880150:2026-12-06",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 200 m dos femmes",
+   "date_utc": "2026-12-06T10:36:22+00:00",
+   "score": "",
+   "gagnant": "Claire Curzan",
+   "lignes": [
+    "🥇 Claire Curzan (USA) 1:56.85",
+    "🥈 Regan Smith (USA) 1:57.56",
+    "🥉 Ingrid Wilm (CAN) 2:00.34",
+    "🇫🇷 Pauline Mahieu : 4e en 2:00.65",
+    "🇫🇷 Jeanne Lechevalier : 10e en 2:03.77"
+   ],
+   "equipes": [
+    "Pauline Mahieu",
+    "Jeanne Lechevalier"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Pauline Mahieu",
+     "Jeanne Lechevalier"
+    ],
+    "engages": [
+     "Pauline Mahieu",
+     "Jeanne Lechevalier"
+    ]
+   }
+  },
+  {
+   "id": "res:natation:wa-6642c16b-1877-4fe3-ad52-32528caf95ab:2026-12-06",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 50 m brasse hommes",
+   "date_utc": "2026-12-06T10:28:39+00:00",
+   "score": "",
+   "gagnant": "Emre Sakci",
+   "lignes": [
+    "🥇 Emre Sakci (TUR) 25.14",
+    "🥈 Van Mathias (USA) 25.20",
+    "🥉 Simone Cerasuolo (ITA) 25.38"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-dc6dac44-72f3-4439-bca1-960b7b079f95:2026-12-06",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 50 m brasse femmes",
+   "date_utc": "2026-12-06T10:21:28+00:00",
+   "score": "",
+   "gagnant": "Qianting Tang",
+   "lignes": [
+    "🥇 Qianting Tang (CHN) 28.59",
+    "🥈 Eneli Jefimova (EST) 28.98",
+    "🥉 Ruta Meilutyte (LTU) 29.02"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-cb7faabb-2be5-4e1a-9032-c7c3029340d4:2026-12-06",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 50 m nage libre hommes",
+   "date_utc": "2026-12-06T10:13:19+00:00",
+   "score": "",
+   "gagnant": "Cameron Mcevoy",
+   "lignes": [
+    "🥇 Cameron Mcevoy (AUS) 20.12",
+    "🥈 Egor Kornev (RUS) 20.32",
+    "🥉 Jack Alexy (USA) 20.45"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [],
+    "engages": []
+   }
+  },
+  {
+   "id": "res:natation:wa-425e1561-25c5-4c51-886c-64a545deaf68:2026-12-06",
+   "sport": "natation",
+   "competition": "Mondiaux petit bassin",
+   "titre": "Pékin — 50 m nage libre femmes",
+   "date_utc": "2026-12-06T10:04:57+00:00",
+   "score": "",
+   "gagnant": "Kate Douglass",
+   "lignes": [
+    "🥇 Kate Douglass (USA) 22.57",
+    "🥈 Gretchen Walsh (USA) 22.69",
+    "🥉 Sara Curtis (ITA) 23.02",
+    "🇫🇷 Beryl Gastaldello : 5e en 23.42"
+   ],
+   "equipes": [
+    "Beryl Gastaldello"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "monde",
+    "detail": true,
+    "athletes": [
+     "Beryl Gastaldello"
+    ],
+    "engages": [
+     "Beryl Gastaldello"
+    ]
+   }
+  },
+  {
    "id": "res:nba:401909453:2026-12-06",
    "sport": "nba",
    "competition": "NBA",
@@ -8312,28 +8473,6 @@
    ],
    "joueurs": [],
    "details": {}
-  },
-  {
-   "id": "res:ski_fond:fis-52090:2026-11-29",
-   "sport": "ski_fond",
-   "competition": "Coupe du monde de ski de fond",
-   "titre": "Ruka — Mass start libre (20 km) femmes",
-   "date_utc": "2026-11-29T10:55:00+00:00",
-   "score": "",
-   "gagnant": "Linn Svahn",
-   "lignes": [
-    "🥇 Linn Svahn (SWE)",
-    "🥈 Moa Ilar (SWE)",
-    "🥉 Lisa Eriksson (SWE)",
-    "🇫🇷 Delphine Claudel : 20e",
-    "🇫🇷 Flora Dolci : 34e",
-    "🇫🇷 Cloe Pagnier : 41e"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "femmes"
-   }
   }
  ],
  "preferences": {
