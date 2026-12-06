@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-05T23:02:24.944442+00:00",
- "debut": "2026-12-05T23:01:03.446529+00:00",
- "fin": "2026-12-26T23:01:03.446529+00:00",
+ "genere_le": "2026-12-06T00:02:21.262429+00:00",
+ "debut": "2026-12-06T00:01:02.239368+00:00",
+ "fin": "2026-12-27T00:01:02.239368+00:00",
  "evenements": [
   {
    "id": "ski_fond:Trondheim — Sprint (libre):2026-12-04T23:00:00+00:00",
@@ -41,27 +41,6 @@
     "genre": "",
     "note": "diffuseur à confirmer",
     "niveau": ""
-   }
-  },
-  {
-   "id": "foot_edf:401930475:2026-12-05T20:10:00+00:00",
-   "sport": "foot_edf",
-   "competition": "Match amical",
-   "type": "match",
-   "titre": "France – Maroc",
-   "debut_utc": "2026-12-05T20:10:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "W9"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "France",
-    "Maroc"
-   ],
-   "joueurs": [],
-   "details": {
-    "genre": "femmes"
    }
   },
   {
@@ -655,24 +634,6 @@
    }
   },
   {
-   "id": "f1:Abu Dhabi Grand Prix — Course:2026-12-06T13:00:00+00:00",
-   "sport": "f1",
-   "competition": "Formule 1",
-   "type": "match",
-   "titre": "Abu Dhabi Grand Prix — Course",
-   "debut_utc": "2026-12-06T13:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Canal+"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "circuit": "Yas Marina Circuit"
-   }
-  },
-  {
    "id": "biathlon:Hochfilzen — Relais Hommes 4×7,5 km:2026-12-06T13:15:00+00:00",
    "sport": "biathlon",
    "competition": "Coupe du monde de biathlon",
@@ -1094,6 +1055,25 @@
    "equipes": [
     "New Orleans Pelicans",
     "Golden State Warriors"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401937080:2026-12-08T05:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "TBD – San Antonio Spurs",
+   "debut_utc": "2026-12-08T05:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "TBD",
+    "San Antonio Spurs"
    ],
    "joueurs": [],
    "details": {}
@@ -5751,6 +5731,25 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "nba:401910191:2026-12-27T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Orlando Magic – Toronto Raptors",
+   "debut_utc": "2026-12-27T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Orlando Magic",
+    "Toronto Raptors"
+   ],
+   "joueurs": [],
+   "details": {}
   }
  ],
  "listes": {
@@ -8358,25 +8357,6 @@
    "details": {}
   },
   {
-   "id": "res:f1:2026-22:2026-11-29",
-   "sport": "f1",
-   "competition": "Formule 1",
-   "titre": "Qatar Grand Prix — Course",
-   "date_utc": "2026-11-29T16:00:00+00:00",
-   "score": "",
-   "gagnant": "Andrea Kimi Antonelli",
-   "lignes": [
-    "🥇 Andrea Kimi Antonelli (Mercedes)",
-    "🥈 George Russell (Mercedes)",
-    "🥉 Oscar Piastri (McLaren)",
-    "🇫🇷 Isack Hadjar : 8e",
-    "🇫🇷 Pierre Gasly : 14e"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {}
-  },
-  {
    "id": "res:ski_alpin:fis-131584:2026-11-29",
    "sport": "ski_alpin",
    "competition": "Coupe du monde de ski alpin",
@@ -8590,5 +8570,8 @@
    "jours_avant_tournoi": 7
   }
  },
- "erreurs": []
+ "erreurs": [
+  "Formule 1 : source indisponible (HTTPError: HTTP Error 403: Forbidden)",
+  "Résultats F1 : source indisponible (HTTPError: HTTP Error 403: Forbidden)"
+ ]
 }
