@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-06T02:02:19.254266+00:00",
- "debut": "2026-12-06T02:00:59.085340+00:00",
- "fin": "2026-12-27T02:00:59.085340+00:00",
+ "genere_le": "2026-12-06T03:02:49.899584+00:00",
+ "debut": "2026-12-06T03:01:09.364740+00:00",
+ "fin": "2026-12-27T03:01:09.364740+00:00",
  "evenements": [
   {
    "id": "nba:401909452:2026-12-06T00:30:00+00:00",
@@ -23,12 +23,12 @@
    "details": {}
   },
   {
-   "id": "natation:wa-1a3a1f93-2066-4729-83f9-eeccd122479d-series:2026-12-06T02:41:00+00:00",
+   "id": "natation:wa-1a3a1f93-2066-4729-83f9-eeccd122479d-series:2026-12-06T02:40:37+00:00",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
    "type": "course",
    "titre": "200 m nage libre hommes — Séries",
-   "debut_utc": "2026-12-06T02:41:00+00:00",
+   "debut_utc": "2026-12-06T02:40:37+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "France 3",
@@ -470,19 +470,13 @@
     "France 4"
    ],
    "en_clair": true,
-   "equipes": [
-    "Maxime Grousset",
-    "Roman Fuchs"
-   ],
+   "equipes": [],
    "joueurs": [],
    "details": {
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "probables": [
-     "Maxime Grousset",
-     "Roman Fuchs"
-    ],
+    "probables": [],
     "engages": [
      "Maxime Grousset",
      "Roman Fuchs"
@@ -490,7 +484,7 @@
     "session": "Finales",
     "jour": 6,
     "lieu": "Pékin",
-    "note": "🇫🇷 si qualifié : Maxime Grousset, Roman Fuchs"
+    "note": ""
    }
   },
   {
