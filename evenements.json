@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-06T18:02:36.837382+00:00",
- "debut": "2026-12-06T18:01:01.822123+00:00",
- "fin": "2026-12-27T18:01:01.822123+00:00",
+ "genere_le": "2026-12-06T19:02:03.733644+00:00",
+ "debut": "2026-12-06T19:01:07.629984+00:00",
+ "fin": "2026-12-27T19:01:07.629984+00:00",
  "evenements": [
   {
    "id": "ski_fond:Trondheim — Skiathlon 20 km:2026-12-05T23:00:00+00:00",
@@ -41,26 +41,6 @@
     "genre": "",
     "note": "diffuseur à confirmer",
     "niveau": ""
-   }
-  },
-  {
-   "id": "ski_alpin:fis-62810-2026-12-06T10:30:00-05:00-femmes:2026-12-06T15:30:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Tremblant — Géant femmes",
-   "debut_utc": "2026-12-06T15:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "femmes",
-    "note": "1re manche 16:30 · 2e manche 19:30 · diffuseur à confirmer",
-    "duree": 240
    }
   },
   {
@@ -5799,6 +5779,45 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:ski_alpin:fis-131705:2026-12-06",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "titre": "Beaver Creek — Géant hommes",
+   "date_utc": "2026-12-06T17:00:00+00:00",
+   "score": "",
+   "gagnant": "Giovanni Franzoni",
+   "lignes": [
+    "🥇 Giovanni Franzoni (ITA)",
+    "🥈 Lukas Feurstein (AUT)",
+    "🥉 Fadri Janutin (SUI)",
+    "🇫🇷 Diego Orecchioni : 8e",
+    "🇫🇷 Leo Anguenot : 17e",
+    "🇫🇷 Flavio Vitale : 24e",
+    "🇫🇷 Thibaut Favrot : 29e"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes"
+   }
+  },
+  {
+   "id": "res:ligue1:401876380:2026-12-06",
+   "sport": "ligue1",
+   "competition": "Ligue 1",
+   "titre": "Stade Rennais – Brest",
+   "date_utc": "2026-12-06T16:15:00+00:00",
+   "score": "4 – 3",
+   "gagnant": "Stade Rennais",
+   "lignes": [],
+   "equipes": [
+    "Stade Rennais",
+    "Brest"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
   {
    "id": "res:ligue1:401876377:2026-12-06",
    "sport": "ligue1",
