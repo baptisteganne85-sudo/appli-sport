@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-06T22:02:26.132788+00:00",
- "debut": "2026-12-06T22:01:02.447972+00:00",
- "fin": "2026-12-27T22:01:02.447972+00:00",
+ "genere_le": "2026-12-06T23:02:21.571697+00:00",
+ "debut": "2026-12-06T23:01:04.814981+00:00",
+ "fin": "2026-12-27T23:01:04.814981+00:00",
  "evenements": [
   {
    "id": "ski_fond:Trondheim — Skiathlon 20 km:2026-12-05T23:00:00+00:00",
@@ -42,25 +42,6 @@
     "note": "diffuseur à confirmer",
     "niveau": ""
    }
-  },
-  {
-   "id": "ligue1:401876383:2026-12-06T19:45:00+00:00",
-   "sport": "ligue1",
-   "competition": "Ligue 1",
-   "type": "match",
-   "titre": "Marseille – Nice",
-   "debut_utc": "2026-12-06T19:45:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Ligue 1+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Marseille",
-    "Nice"
-   ],
-   "joueurs": [],
-   "details": {}
   },
   {
    "id": "top14:604436:2026-12-06T20:05:00+00:00",
@@ -5329,6 +5310,141 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "nba:401910196:2026-12-27T23:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Cleveland Cavaliers – Washington Wizards",
+   "debut_utc": "2026-12-27T23:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Cleveland Cavaliers",
+    "Washington Wizards"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910197:2026-12-27T23:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Miami Heat – Charlotte Hornets",
+   "debut_utc": "2026-12-27T23:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Miami Heat",
+    "Charlotte Hornets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910198:2026-12-27T23:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "New York Knicks – Brooklyn Nets",
+   "debut_utc": "2026-12-27T23:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "New York Knicks",
+    "Brooklyn Nets"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910199:2026-12-27T23:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Orlando Magic – Milwaukee Bucks",
+   "debut_utc": "2026-12-27T23:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Orlando Magic",
+    "Milwaukee Bucks"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910200:2026-12-27T23:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Sacramento Kings – Utah Jazz",
+   "debut_utc": "2026-12-27T23:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Sacramento Kings",
+    "Utah Jazz"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "ski_alpin:Bormio — Descente hommes:2026-12-27T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Bormio — Descente hommes",
+   "debut_utc": "2026-12-27T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
+  },
+  {
+   "id": "ski_alpin:Gosau — Géant femmes:2026-12-27T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Gosau — Géant femmes",
+   "debut_utc": "2026-12-27T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": ""
+   }
   }
  ],
  "listes": {
@@ -5778,6 +5894,22 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:nba:401937096:2026-12-06",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Houston Rockets – Phoenix Suns",
+   "date_utc": "2026-12-06T20:30:00+00:00",
+   "score": "121 – 110",
+   "gagnant": "Houston Rockets",
+   "lignes": [],
+   "equipes": [
+    "Houston Rockets",
+    "Phoenix Suns"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
   {
    "id": "res:top14:604436:2026-12-06",
    "sport": "top14",
@@ -8127,70 +8259,6 @@
    "equipes": [
     "Golden State Warriors",
     "LA Clippers"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:nba:401910055:2026-11-29",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Detroit Pistons – Orlando Magic",
-   "date_utc": "2026-11-29T23:00:00+00:00",
-   "score": "101 – 108",
-   "gagnant": "Orlando Magic",
-   "lignes": [],
-   "equipes": [
-    "Detroit Pistons",
-    "Orlando Magic"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:nba:401910056:2026-11-29",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "New York Knicks – Atlanta Hawks",
-   "date_utc": "2026-11-29T23:00:00+00:00",
-   "score": "108 – 132",
-   "gagnant": "Atlanta Hawks",
-   "lignes": [],
-   "equipes": [
-    "New York Knicks",
-    "Atlanta Hawks"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:nba:401910057:2026-11-29",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Toronto Raptors – Denver Nuggets",
-   "date_utc": "2026-11-29T23:00:00+00:00",
-   "score": "118 – 105",
-   "gagnant": "Toronto Raptors",
-   "lignes": [],
-   "equipes": [
-    "Toronto Raptors",
-    "Denver Nuggets"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:nba:401910058:2026-11-29",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Portland Trail Blazers – New Orleans Pelicans",
-   "date_utc": "2026-11-29T23:00:00+00:00",
-   "score": "112 – 109",
-   "gagnant": "Portland Trail Blazers",
-   "lignes": [],
-   "equipes": [
-    "Portland Trail Blazers",
-    "New Orleans Pelicans"
    ],
    "joueurs": [],
    "details": {}
