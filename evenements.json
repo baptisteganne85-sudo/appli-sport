@@ -1,113 +1,8 @@
 {
- "genere_le": "2026-12-06T06:02:13.747285+00:00",
- "debut": "2026-12-06T06:00:59.130101+00:00",
- "fin": "2026-12-27T06:00:59.130101+00:00",
+ "genere_le": "2026-12-06T07:01:51.416574+00:00",
+ "debut": "2026-12-06T07:00:59.945294+00:00",
+ "fin": "2026-12-27T07:00:59.945294+00:00",
  "evenements": [
-  {
-   "id": "natation:wa-09f43653-ec49-4224-9b92-a92907880150-series:2026-12-06T03:02:38+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "200 m dos femmes — Séries",
-   "debut_utc": "2026-12-06T03:02:38+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Jeanne Lechevalier",
-    "Pauline Mahieu"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "Jeanne Lechevalier",
-     "Pauline Mahieu"
-    ],
-    "probables": [],
-    "engages": [
-     "Jeanne Lechevalier",
-     "Pauline Mahieu"
-    ],
-    "session": "Séries",
-    "jour": 6,
-    "lieu": "Pékin",
-    "note": "🇫🇷 Jeanne Lechevalier, Pauline Mahieu"
-   }
-  },
-  {
-   "id": "natation:wa-e8c1a977-bdae-4898-aaab-28609302dc87-series:2026-12-06T03:16:32+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "200 m dos hommes — Séries",
-   "debut_utc": "2026-12-06T03:16:32+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Mewen Tomac",
-    "Yohann Ndoye-Brouard"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "Mewen Tomac",
-     "Yohann Ndoye-Brouard"
-    ],
-    "probables": [],
-    "engages": [
-     "Mewen Tomac",
-     "Yohann Ndoye-Brouard"
-    ],
-    "session": "Séries",
-    "jour": 6,
-    "lieu": "Pékin",
-    "note": "🇫🇷 Mewen Tomac, Yohann Ndoye-Brouard"
-   }
-  },
-  {
-   "id": "natation:wa-fe959954-6533-4073-ad33-70e78434ca81-series:2026-12-06T03:54:37+00:00",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "type": "course",
-   "titre": "Relais 4×100 m 4 nages hommes — Séries",
-   "debut_utc": "2026-12-06T03:54:37+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "France 3",
-    "France 4"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "France (relais)"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "France (relais)"
-    ],
-    "probables": [],
-    "engages": [
-     "France (relais)"
-    ],
-    "session": "Séries",
-    "jour": 6,
-    "lieu": "Pékin",
-    "note": "🇫🇷 France (relais)"
-   }
-  },
   {
    "id": "ski_fond:fis-63003-2026-12-06T10:30:00+01:00-hommes:2026-12-06T09:30:00+00:00",
    "sport": "ski_fond",
@@ -3354,6 +3249,26 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "ski_alpin:fis-62941-2026-12-17T11:45:00+01:00-hommes:2026-12-17T10:45:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Val Gardena-Groeden Südtirol — Descente hommes",
+   "debut_utc": "2026-12-17T10:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "diffuseur à confirmer",
+    "duree": 60
+   }
   },
   {
    "id": "euroligue:E2026_172:2026-12-17T19:00:00+00:00",
@@ -7185,30 +7100,6 @@
    ],
    "joueurs": [],
    "details": {}
-  },
-  {
-   "id": "res:ski_alpin:fis-131702:2026-12-03",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "titre": "Beaver Creek — Descente hommes",
-   "date_utc": "2026-12-03T20:00:00+00:00",
-   "score": "",
-   "gagnant": "Raphael Haaser",
-   "lignes": [
-    "🥇 Raphael Haaser (AUT)",
-    "🥈 Adrian Smiseth Sejersted (NOR)",
-    "🥉 Daniel Hemetsberger (AUT)",
-    "🇫🇷 Nils Allegre : 7e",
-    "🇫🇷 Cyprien Sarrazin : 8e",
-    "🇫🇷 Maxence Muzaton : 16e",
-    "🇫🇷 Nils Alphand : 30e",
-    "🇫🇷 Ken Caillot : 36e"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "hommes"
-   }
   },
   {
    "id": "res:euroligue:E2026_143:2026-12-03",
