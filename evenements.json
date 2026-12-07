@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-07T13:18:27.179782+00:00",
- "debut": "2026-12-07T13:17:35.692704+00:00",
- "fin": "2026-12-28T13:17:35.692704+00:00",
+ "genere_le": "2026-12-07T13:21:44.380680+00:00",
+ "debut": "2026-12-07T13:20:58.755477+00:00",
+ "fin": "2026-12-28T13:20:58.755477+00:00",
  "evenements": [
   {
    "id": "handball:France – Îles Féroé:2026-12-07T19:30:00+00:00",
@@ -844,7 +844,10 @@
    "details": {
     "tour": "Round 16",
     "ou": {
-     "site": "Arena 8888 Sofia"
+     "site": "Arena 8888 Sofia",
+     "ville": "Sofia",
+     "pays": "Bulgarie",
+     "iso": "BG"
     }
    }
   },
@@ -1594,8 +1597,8 @@
     "niveau": "",
     "ou": {
      "ville": "Titisee-Neustadt",
-     "pays": "États-Unis",
-     "iso": "US"
+     "pays": "Allemagne",
+     "iso": "DE"
     }
    }
   },
@@ -2155,8 +2158,8 @@
     "niveau": "",
     "ou": {
      "ville": "Titisee-Neustadt",
-     "pays": "États-Unis",
-     "iso": "US"
+     "pays": "Allemagne",
+     "iso": "DE"
     }
    }
   },
@@ -7846,7 +7849,6 @@
     "note": "1re manche 10:00 · 2e manche 13:00 · diffuseur à confirmer",
     "duree": 240,
     "ou": {
-     "ville": "Dachstein West / Gosau",
      "pays": "Autriche",
      "iso": "AT"
     }
@@ -11616,7 +11618,5 @@
    "jours_avant_tournoi": 7
   }
  },
- "erreurs": [
-  "MotoGP : source indisponible (AttributeError: 'str' object has no attribute 'get')"
- ]
+ "erreurs": []
 }
