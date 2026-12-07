@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-06T23:02:21.571697+00:00",
- "debut": "2026-12-06T23:01:04.814981+00:00",
- "fin": "2026-12-27T23:01:04.814981+00:00",
+ "genere_le": "2026-12-07T00:01:56.776668+00:00",
+ "debut": "2026-12-07T00:01:01.678530+00:00",
+ "fin": "2026-12-28T00:01:01.678530+00:00",
  "evenements": [
   {
    "id": "ski_fond:Trondheim — Skiathlon 20 km:2026-12-05T23:00:00+00:00",
@@ -42,44 +42,6 @@
     "note": "diffuseur à confirmer",
     "niveau": ""
    }
-  },
-  {
-   "id": "top14:604436:2026-12-06T20:05:00+00:00",
-   "sport": "top14",
-   "competition": "Top 14",
-   "type": "match",
-   "titre": "Toulon – Bordeaux Begles",
-   "debut_utc": "2026-12-06T20:05:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Canal+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Toulon",
-    "Bordeaux Begles"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "nba:401937096:2026-12-06T20:30:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "Houston Rockets – Phoenix Suns",
-   "debut_utc": "2026-12-06T20:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Houston Rockets",
-    "Phoenix Suns"
-   ],
-   "joueurs": [],
-   "details": {}
   },
   {
    "id": "nba:401937097:2026-12-06T22:00:00+00:00",
@@ -5445,6 +5407,44 @@
     "note": "diffuseur à confirmer",
     "niveau": ""
    }
+  },
+  {
+   "id": "nba:401910201:2026-12-28T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Detroit Pistons – Portland Trail Blazers",
+   "debut_utc": "2026-12-28T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Detroit Pistons",
+    "Portland Trail Blazers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910202:2026-12-28T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "San Antonio Spurs – Atlanta Hawks",
+   "debut_utc": "2026-12-28T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "San Antonio Spurs",
+    "Atlanta Hawks"
+   ],
+   "joueurs": [],
+   "details": {}
   }
  ],
  "listes": {
