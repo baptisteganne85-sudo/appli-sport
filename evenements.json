@@ -1,27 +1,8 @@
 {
- "genere_le": "2026-12-07T04:02:08.011675+00:00",
- "debut": "2026-12-07T04:01:02.456481+00:00",
- "fin": "2026-12-28T04:01:02.456481+00:00",
+ "genere_le": "2026-12-07T05:02:15.037784+00:00",
+ "debut": "2026-12-07T05:01:02.504941+00:00",
+ "fin": "2026-12-28T05:01:02.504941+00:00",
  "evenements": [
-  {
-   "id": "nba:401937102:2026-12-07T02:00:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "Denver Nuggets – Sacramento Kings",
-   "debut_utc": "2026-12-07T02:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Denver Nuggets",
-    "Sacramento Kings"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
   {
    "id": "handball:France – Îles Féroé:2026-12-07T19:30:00+00:00",
    "sport": "handball",
@@ -5835,6 +5816,22 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:nba:401937102:2026-12-07",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Denver Nuggets – Sacramento Kings",
+   "date_utc": "2026-12-07T02:00:00+00:00",
+   "score": "115 – 102",
+   "gagnant": "Denver Nuggets",
+   "lignes": [],
+   "equipes": [
+    "Denver Nuggets",
+    "Sacramento Kings"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
   {
    "id": "res:nba:401937100:2026-12-07",
    "sport": "nba",
