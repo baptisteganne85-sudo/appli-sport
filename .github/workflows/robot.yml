@@ -1,5 +1,5 @@
 # Robot de l'appli sport : une fois par heure (cron-job.org + secours GitHub)
-#  1. recupere les reglages envoyes par la page (preferences.json)
+#  1. recupere les reglages envoyes par la page (preferences.json) et les comptes (comptes/)
 #  2. met a jour evenements.json (si plus de 3 h depuis la derniere fois)
 #  3. programme chez ntfy les notifications de l'heure qui vient
 #  4. enregistre les changements dans le depot
@@ -34,6 +34,11 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python maj_preferences.py || echo "Reglages non recuperes (on continue)"
 
+      - name: Comptes (inscriptions et reglages des comptes)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python comptes.py || echo "Comptes non mis a jour (on continue)"
+
       - name: Mettre a jour le programme (toutes les 3 h)
         run: |
           AGE=$(python -c "import json,datetime as d;g=json.load(open('evenements.json'))['genere_le'];print(int((d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(g)).total_seconds()//60))" 2>/dev/null || echo 9999)
@@ -53,9 +58,10 @@ jobs:
         run: |
           git config user.name "robot-sport"
           git config user.email "robot-sport@users.noreply.github.com"
-          for f in evenements.json envoyes.json preferences.json reglages_appliques.txt; do
+          for f in evenements.json envoyes.json preferences.json reglages_appliques.txt comptes_etat.json comptes_envoyes.json; do
             [ -f "$f" ] && git add "$f"
           done
+          [ -d comptes ] && git add -A comptes
           if git diff --cached --quiet; then
             echo "Rien de neuf"
           else
