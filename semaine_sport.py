@@ -1416,6 +1416,142 @@ def res_esports(r: Resultats, p: Programme, debut, fin):
 SOURCES_RESULTATS.append(("Résultats e-sport", res_esports))
 
 
+# --------------------------------------------------------------------------- #
+# Ping-pong - programme officiel WTT (api du site worldtabletennis.com, sans cle)
+# Des que WTT publie l'ordre des matchs, chaque match apparait avec son horaire ;
+# avant, les lignes saisies a la main (« début », « finales ») restent affichees.
+# --------------------------------------------------------------------------- #
+
+WTT_CAL = "https://wtt-web-frontdoor-cthahjeqhbh6aqe3.a01.azurefd.net/websitestaticapifiles/general/{}_eventcalendar.json"
+WTT_PROG = "https://wtt-website-api-vm-frontdoor-hhaec5epbhdyfugz.a01.azurefd.net/liveeventsapi/api/cms/GetEventSchedule/{}"
+# type d'evenement WTT -> niveau du filtre de la page
+WTT_TYPES = {"WTT Finals": "circuit", "WTT Champions": "circuit", "WTT Grand Smash": "circuit",
+             "Singles World Cup": "circuit", "WTTC": "monde", "World Mixed Team Championships": "monde"}
+WTT_FUSEAUX = {"hong kong": "Asia/Hong_Kong", "china": "Asia/Shanghai", "macao": "Asia/Macau", "macau": "Asia/Macau",
+               "qatar": "Asia/Qatar", "singapore": "Asia/Singapore", "japan": "Asia/Tokyo", "korea": "Asia/Seoul",
+               "chinese taipei": "Asia/Taipei", "india": "Asia/Kolkata", "saudi arabia": "Asia/Riyadh",
+               "united arab emirates": "Asia/Dubai", "oman": "Asia/Muscat", "kazakhstan": "Asia/Almaty",
+               "thailand": "Asia/Bangkok", "malaysia": "Asia/Kuala_Lumpur", "indonesia": "Asia/Jakarta",
+               "england": "Europe/London", "great britain": "Europe/London", "france": "Europe/Paris",
+               "germany": "Europe/Berlin", "sweden": "Europe/Stockholm", "slovenia": "Europe/Ljubljana",
+               "italy": "Europe/Rome", "spain": "Europe/Madrid", "croatia": "Europe/Zagreb",
+               "czech republic": "Europe/Prague", "czechia": "Europe/Prague", "poland": "Europe/Warsaw",
+               "hungary": "Europe/Budapest", "austria": "Europe/Vienna", "portugal": "Europe/Lisbon",
+               "netherlands": "Europe/Amsterdam", "belgium": "Europe/Brussels", "switzerland": "Europe/Zurich",
+               "turkey": "Europe/Istanbul", "turkiye": "Europe/Istanbul", "tunisia": "Africa/Tunis",
+               "egypt": "Africa/Cairo", "brazil": "America/Sao_Paulo", "mexico": "America/Mexico_City",
+               "united states": "America/New_York", "usa": "America/New_York", "australia": "Australia/Sydney"}
+WTT_EPREUVES = {"Men's Singles": "Simple messieurs", "Women's Singles": "Simple dames", "Mixed Doubles": "Double mixte",
+                "Men's Doubles": "Double messieurs", "Women's Doubles": "Double dames",
+                "Men's Teams": "Équipes messieurs", "Women's Teams": "Équipes dames", "Mixed Teams": "Équipes mixtes"}
+WTT_TOURS = {"FNL": "Finale", "SFNL": "Demi-finale", "QFNL": "Quart de finale", "8FNL": "8e de finale",
+             "16FNL": "16e de finale", "32FNL": "32e de finale", "64FNL": "64e de finale"}
+WTT_GRANDS_TOURS = {"FNL", "SFNL", "QFNL", "8FNL"}
+WTT_NOM_D_ABORD = {"CHN", "TPE", "HKG", "KOR", "PRK", "MAC"}    # « Wang Chuqin », mais « Felix Lebrun »
+
+
+def wtt_joueur(a: dict) -> tuple[str, str]:
+    d = a.get("Description") or {}
+    nom, prenom, pays = (d.get("FamilyName") or "").strip(), (d.get("GivenName") or "").strip(), d.get("Organization") or ""
+    nom = nom.title() if nom.isupper() else nom
+    return (f"{nom} {prenom}" if pays in WTT_NOM_D_ABORD else f"{prenom} {nom}").strip(), pays
+
+
+def wtt_camp(start: dict) -> tuple[str, list[str], str]:
+    """(libelle court, joueurs, note) d'un camp : « Lebrun » / « Robles/Xiao »."""
+    c = start.get("Competitor") or {}
+    ath = [wtt_joueur(a) for a in ((c.get("Composition") or {}).get("Athlete") or [])]
+    if not ath:
+        return "", [], ""
+    noms = [n for n, _ in ath]
+    court = noms[0] if len(noms) == 1 else "/".join(n.split()[-1] if pays not in WTT_NOM_D_ABORD else n.split()[0]
+                                                    for n, pays in ath)
+    pays = "/".join(dict.fromkeys(p for _, p in ath if p))
+    tds = c.get("Seed")
+    note = f"{' / '.join(noms)} ({pays}{f', tête de série {tds}' if tds else ''})"
+    return court, noms, note
+
+
+def wtt_evenements(debut, fin) -> list[dict]:
+    vus, sortie = set(), []
+    for annee in sorted({debut.year, fin.year}):
+        try:
+            data = lire_json_url(WTT_CAL.format(annee)) or []
+        except Exception:
+            continue                # calendrier de l'annee suivante pas encore publie
+        for r in (data[0].get("rows", []) if data else []):
+            niveau = WTT_TYPES.get(r.get("EventType") or "")
+            d0, d1 = parse_utc(r.get("StartDateTime")), parse_utc(r.get("EndDateTime"))
+            if not niveau or not d0 or not d1 or r.get("EventId") in vus:
+                continue
+            if d1 + timedelta(days=2) < debut or d0 - timedelta(days=1) > fin:
+                continue
+            vus.add(r.get("EventId"))
+            sortie.append({**r, "niveau": niveau, "d0": d0, "d1": d1})
+    return sortie
+
+
+def wtt_nom_court(nom: str) -> str:
+    # « WTT Finals Hong Kong 2026 Presented by Hang Seng Bank » -> « WTT Finals Hong Kong 2026 »
+    return re.split(r"\s+(?:Presented|powered|Powered|by)\b", nom)[0].strip()
+
+
+def wtt_fuseau(ev: dict):
+    for txt in (ev.get("Country"), ev.get("City"), ev.get("EventName")):
+        t = normaliser(txt or "")
+        for cle, tz in WTT_FUSEAUX.items():
+            if cle in t:
+                return ZoneInfo(tz)
+    return None
+
+
+def pingpong(p: Programme, debut, fin):
+    chaines, clair = p.diffuseur("pingpong")
+    couverts = p.__dict__.setdefault("couverts", set())
+    for ev in wtt_evenements(debut, fin):
+        tz = wtt_fuseau(ev)
+        if tz is None:
+            continue
+        blocs = lire_json_url(WTT_PROG.format(ev["EventId"])) or []
+        unites = [u for b in blocs for u in ((b.get("Competition") or {}).get("Unit") or [])]
+        if not unites:
+            continue                # ordre des matchs pas encore publie : on garde la saisie manuelle
+        nom = wtt_nom_court(ev.get("EventName") or "WTT")
+        pays_ev = (ev.get("Country") or "").split(",")[0].strip()      # « Hong Kong, China » -> « Hong Kong »
+        for mot in (ev.get("City"), pays_ev):                          # « WTT Finals Hong Kong 2026 » -> « WTT Finals »
+            if mot:
+                nom = nom.replace(mot, "")
+        nom = " ".join(re.sub(r"\b20\d\d\b", "", nom).split()) or "WTT"
+        jours = set()
+        for u in unites:
+            if u.get("HideStartDate") or not u.get("StartDate"):
+                continue
+            local = datetime.fromisoformat(u["StartDate"]).replace(tzinfo=tz)
+            dt = local.astimezone(timezone.utc)
+            jours.add(dt.astimezone(ZoneInfo("Europe/Paris")).date().isoformat())
+            if not (debut - timedelta(hours=3) <= dt < fin) or (u.get("ScheduleStatus") or "") in ("Cancelled",):
+                continue
+            camps = [wtt_camp(s) for s in ((u.get("StartList") or {}).get("Start") or [])][:2]
+            francais = any("FRA" in c[2] for c in camps)
+            if u.get("Round") not in WTT_GRANDS_TOURS and not francais:
+                continue            # gros tableaux : premiers tours seulement avec un(e) Français(e)
+            epreuve = WTT_EPREUVES.get(u.get("SubEvent") or "", u.get("SubEvent") or "")
+            tour = WTT_TOURS.get(u.get("Round") or "") or next(
+                (x.get("Value") for x in u.get("ItemDescription") or [] if x.get("Language") == "ENG"), "")
+            if len(camps) == 2 and camps[0][0] and camps[1][0]:
+                titre = f"{camps[0][0]} – {camps[1][0]}"
+            else:
+                titre = f"{epreuve} · {tour} (joueurs à venir)"
+            vd = u.get("VenueDescription") or {}
+            table = (vd.get("LocationName") or "").strip()
+            note = " · ".join(x for x in [table] + [c[2] for c in camps if c[2]] if x)
+            p.ajouter("pingpong", f"{nom} · {epreuve}", titre, dt, chaines, clair,
+                      equipes=[n for c in camps for n in c[1]], cle=f"wtt{ev['EventId']}-{u.get('Code')}",
+                      details={"niveau": ev["niveau"], "tour": tour, "note": note, "francais": francais,
+                               "ou": lieu(vd.get("VenueName") or "", ev.get("City") or "", pays_ev)})
+        couverts.update(("pingpong", j) for j in jours)
+
+
 def ufc(p: Programme, debut, fin):
     chaines, clair = p.diffuseur("ufc")
     for m in mois_entre(debut, fin):
@@ -1487,6 +1623,7 @@ SOURCES = [
     ("nhl", "NHL", lambda p, d, f: football(p, d, f, "nhl")),
     ("nfl", "NFL", lambda p, d, f: football(p, d, f, "nfl")),
     ("ufc", "UFC", ufc),
+    ("pingpong", "Ping-pong (programme WTT)", pingpong),
     ("esport", "E-sport (CS2, Valorant, Rocket League)", esports),
     ("courses_us", "IndyCar / NASCAR", courses_us),
 ]

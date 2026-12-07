@@ -310,6 +310,12 @@
         "Twitch / YouTube"
       ],
       "en_clair": true
+    },
+    "pingpong": {
+      "chaines": [
+        "La Chaîne L'Équipe"
+      ],
+      "en_clair": true
     }
   },
   "tennis": {
