@@ -1276,6 +1276,146 @@ SOURCES_RESULTATS = [("Résultats foot / rugby / NBA", res_ligues), ("Résultats
 JOURS_RESULTATS = 7
 
 
+# --------------------------------------------------------------------------- #
+# E-sport CS2, Valorant, Rocket League - Liquipedia (API MediaWiki, sans cle)
+# Regles Liquipedia : User-Agent identifiable, gzip, 1 requete « parse » / 30 s,
+# pas de lecture des pages HTML. Donnees sous licence CC-BY-SA 3.0.
+# --------------------------------------------------------------------------- #
+
+LIQUI_UA = "AppliSport/1.0 (https://github.com/baptisteganne85-sudo/appli-sport)"
+# cle du sport -> (wiki Liquipedia, nom, mots des grands tournois)
+ESPORTS = {
+    "cs2": ("counterstrike", "Counter-Strike 2",
+            ["major", "iem ", "intel extreme", "blast", "esl pro league", "esports world cup", "pgl"]),
+    "valorant": ("valorant", "Valorant", ["vct", "champions", "masters", "esports world cup"]),
+    "rocketleague": ("rocketleague", "Rocket League", ["rlcs", "esports world cup"]),
+}
+_LIQUI: dict[str, str] = {}
+_LIQUI_DERNIER = [0.0]
+
+
+def liqui_html(wiki: str) -> str:
+    """Page Liquipedia:Matches du wiki (prochains matchs + derniers resultats), lue une fois par passage."""
+    if wiki in _LIQUI:
+        return _LIQUI[wiki]
+    url = (f"https://liquipedia.net/{wiki}/api.php?action=parse&page=Liquipedia:Matches"
+           "&format=json&prop=text&formatversion=2")
+    if CACHE is not None:
+        data = lire_json_url(url) or {}
+    else:
+        import gzip
+        import time
+        attente = 31 - (time.time() - _LIQUI_DERNIER[0])
+        if attente > 0:
+            time.sleep(attente)
+        req = urllib.request.Request(url, headers={"User-Agent": LIQUI_UA, "Accept-Encoding": "gzip"})
+        try:
+            with urllib.request.urlopen(req, timeout=40) as rep:
+                brut = rep.read()
+                if rep.headers.get("Content-Encoding") == "gzip":
+                    brut = gzip.decompress(brut)
+        finally:
+            _LIQUI_DERNIER[0] = time.time()
+        data = json.loads(brut.decode("utf-8"))
+    _LIQUI[wiki] = (data.get("parse") or {}).get("text") or ""
+    if not _LIQUI[wiki]:
+        raise RuntimeError(f"Liquipedia {wiki} : page vide")
+    return _LIQUI[wiki]
+
+
+def liqui_matchs(wiki: str) -> tuple[list[dict], list[dict]]:
+    """(a venir, termines) : listes de matchs lus dans les cartes du « match ticker »."""
+    import html as _html
+    texte = liqui_html(wiki)
+    i = texte.find('data-match-ticker-type="recent"')
+    parts = (texte, "") if i < 0 else (texte[:i], texte[i:])
+    sortie = []
+    for part in parts:
+        matchs = []
+        for carte in part.split('class="match-ticker-card" ')[1:]:
+            ts = re.search(r'data-match-timestamp="(\d+)"', carte)
+            if not ts:
+                continue
+            m = {"dt": datetime.fromtimestamp(int(ts.group(1)), timezone.utc)}
+            ent = re.search(r'</span></span><div>([^<]*)</div></div>', carte)
+            m["tour"] = _html.unescape(ent.group(1)).strip() if ent else ""
+            adv = re.split(r'match-ticker-card(?:__|&#95;&#95;)opponent(?=[ "])', carte)[1:3]
+            m["equipes"], m["scores"], m["gagnant"] = [], [], ""
+            for a in adv:
+                nom = re.search(r'<div class="team-name">([^<]*)</div>', a)
+                nom = _html.unescape(nom.group(1)).strip() if nom else "TBD"
+                sc = re.search(r'opponent-score">([^<]*)</div>', a)
+                m["equipes"].append(nom)
+                m["scores"].append(sc.group(1).strip() if sc else "")
+                if a.startswith(" winner"):
+                    m["gagnant"] = nom
+            tn = re.search(r'match-ticker-card-tournament-name"><a [^>]*>([^<]+)</a>', carte)
+            m["tournoi"] = _html.unescape(tn.group(1)).strip() if tn else ""
+            st = re.search(r'Special:Stream/(\w+)/([^"#]+)"', carte)
+            m["stream"] = (st.group(1), _html.unescape(st.group(2)).replace("_", " ")) if st else None
+            mid = re.search(r'Match:ID_([A-Za-z0-9_]+)', carte)
+            m["cle"] = mid.group(1) if mid else "-".join(m["equipes"]) + f"-{ts.group(1)}"
+            if len(m["equipes"]) == 2:
+                matchs.append(m)
+        sortie.append(matchs)
+    return sortie[0], sortie[1]
+
+
+def esport_niveau(sport: str, tournoi: str) -> str:
+    t = " " + normaliser(tournoi) + " "
+    return "top" if any(k in t for k in ESPORTS[sport][2]) else "autres"
+
+
+def esport_chaines(p: Programme, sport: str, m: dict):
+    chaines, clair = p.diffuseur(sport)
+    if m.get("stream"):
+        site, chaine = m["stream"]
+        chaines = [f"{site.capitalize()} ({chaine})"]
+    return chaines, clair
+
+
+def esports(p: Programme, debut, fin):
+    erreurs = []
+    for sport, (wiki, nom, _) in ESPORTS.items():
+        try:
+            a_venir, termines = liqui_matchs(wiki)
+        except Exception as e:      # un wiki en panne ne bloque pas les deux autres
+            erreurs.append(f"{nom} : {e}")
+            continue
+        equipes = set()
+        for m in a_venir + termines:
+            equipes.update(x for x in m["equipes"] if x != "TBD")
+        p.listes[sport] = sorted(equipes, key=normaliser)
+        for m in a_venir:
+            if not (debut - timedelta(hours=3) <= m["dt"] < fin) or m["equipes"] == ["TBD", "TBD"]:
+                continue
+            chaines, clair = esport_chaines(p, sport, m)
+            t1, t2 = m["equipes"]
+            p.ajouter(sport, m["tournoi"] or nom, f"{t1} – {t2}", m["dt"], chaines, clair, equipes=[t1, t2],
+                      cle=m["cle"], details={"niveau": esport_niveau(sport, m["tournoi"]), "tour": m["tour"],
+                                             "source": "Liquipedia (CC-BY-SA)"})
+    if erreurs:
+        raise RuntimeError(" ; ".join(erreurs))
+
+
+def res_esports(r: Resultats, p: Programme, debut, fin):
+    for sport, (wiki, nom, _) in ESPORTS.items():
+        try:
+            _, termines = liqui_matchs(wiki)
+        except Exception:
+            continue                # deja signale par esports()
+        for m in termines:
+            if not m["gagnant"] or not (debut <= m["dt"] < fin):
+                continue
+            t1, t2 = m["equipes"]
+            r.ajouter(sport, m["tournoi"] or nom, f"{t1} – {t2}", m["dt"],
+                      f"{m['scores'][0] or 0} – {m['scores'][1] or 0}", m["gagnant"], equipes=[t1, t2],
+                      cle=m["cle"], details={"niveau": esport_niveau(sport, m["tournoi"]), "tour": m["tour"]})
+
+
+SOURCES_RESULTATS.append(("Résultats e-sport", res_esports))
+
+
 def ufc(p: Programme, debut, fin):
     chaines, clair = p.diffuseur("ufc")
     for m in mois_entre(debut, fin):
@@ -1347,6 +1487,7 @@ SOURCES = [
     ("nhl", "NHL", lambda p, d, f: football(p, d, f, "nhl")),
     ("nfl", "NFL", lambda p, d, f: football(p, d, f, "nfl")),
     ("ufc", "UFC", ufc),
+    ("esport", "E-sport (CS2, Valorant, Rocket League)", esports),
     ("courses_us", "IndyCar / NASCAR", courses_us),
 ]
 SPORTS_MANUELS = {"ligue3", "rugby", "handball", "cyclisme", "basket", "volley", "pingpong", "badminton",

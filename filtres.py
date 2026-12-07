@@ -9,11 +9,12 @@ import unicodedata
 
 CLUBS = {"ldc", "ligue1", "ligue2", "ligue3", "top14", "nba",
          "europa", "conference", "coupe_france", "euroligue", "hand_ldc", "lol",
-         "premier_league", "liga", "serie_a", "bundesliga", "foot_fem", "ldc_fem", "champions_cup", "nfl", "nhl"}
+         "premier_league", "liga", "serie_a", "bundesliga", "foot_fem", "ldc_fem", "champions_cup", "nfl", "nhl",
+         "cs2", "valorant", "rocketleague"}
 # sports ajoutes le 7/12/2026 : affiches par defaut, mais pas d'alerte tant qu'ils ne sont pas actives
 SANS_ALERTE = {"premier_league", "liga", "serie_a", "bundesliga", "foot_fem", "ldc_fem", "champions_cup", "nfl", "nhl",
                "ufc", "judo", "formule_e", "indycar", "nascar", "combine_nordique", "snowboard", "freestyle", "snooker",
-               "course_route"}
+               "course_route", "cs2", "valorant", "rocketleague"}
 EQUIPES_DE_FRANCE = {"rugby", "handball", "basket", "volley", "badminton", "foot_edf"}
 # sports filtres par niveau : monde, europe, circuit (meetings, Coupe du monde), france
 PAR_NIVEAU = {"natation", "athletisme", "pingpong", "flechettes"}
@@ -67,7 +68,7 @@ def garder(e: dict, prefs: dict, listes: dict) -> bool:
     sport = e.get("sport")
     if not prefs.get("sports", {}).get(sport, True):
         return False
-    if sport == "lol" and prefs.get("niveaux", {}).get("lol", {}).get((e.get("details") or {}).get("niveau", ""), True) is False:
+    if sport in ("lol", "cs2", "valorant", "rocketleague") and prefs.get("niveaux", {}).get(sport, {}).get((e.get("details") or {}).get("niveau", ""), True) is False:
         return False              # ligue LoL desactivee (LFL, LEC, LCK, internationaux)
     if sport in CLUBS:
         choix = {norm(x) for x in prefs.get("equipes", {}).get(sport, [])}

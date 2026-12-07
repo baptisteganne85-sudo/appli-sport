@@ -47,7 +47,7 @@ ICONES = {"f1": "🏎️", "biathlon": "🎯", "ldc": "⚽", "ligue1": "⚽", "l
           "basket": "🏀", "volley": "🏐", "pingpong": "🏓", "badminton": "🏸", "natation": "🏊",
           "athletisme": "🏃", "europa": "⚽", "conference": "⚽", "coupe_france": "⚽", "foot_edf": "⚽",
           "euroligue": "🏀", "hand_ldc": "🤾", "motogp": "🏍️", "wrc": "🚗", "endurance": "🏁",
-          "ski_alpin": "⛷️", "ski_fond": "⛷️", "saut": "🎿", "patinage": "⛸️", "voile": "⛵", "golf": "⛳", "lol": "🎮", "flechettes": "🎯",
+          "ski_alpin": "⛷️", "ski_fond": "⛷️", "saut": "🎿", "patinage": "⛸️", "voile": "⛵", "golf": "⛳", "lol": "🎮", "cs2": "🎮", "valorant": "🎮", "rocketleague": "🎮", "flechettes": "🎯",
           "premier_league": "⚽", "liga": "⚽", "serie_a": "⚽", "bundesliga": "⚽", "foot_fem": "⚽", "ldc_fem": "⚽",
           "champions_cup": "🏉", "nfl": "🏈", "nhl": "🏒", "ufc": "🥊", "judo": "🥋", "formule_e": "🏎️", "indycar": "🏎️",
           "nascar": "🏁", "combine_nordique": "🎿", "snowboard": "🏂", "freestyle": "⛷️", "snooker": "🎱", "course_route": "🏃"}

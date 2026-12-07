@@ -292,6 +292,24 @@
         "Diffuseur à confirmer"
       ],
       "en_clair": false
+    },
+    "cs2": {
+      "chaines": [
+        "Twitch / YouTube"
+      ],
+      "en_clair": true
+    },
+    "valorant": {
+      "chaines": [
+        "Twitch / YouTube"
+      ],
+      "en_clair": true
+    },
+    "rocketleague": {
+      "chaines": [
+        "Twitch / YouTube"
+      ],
+      "en_clair": true
     }
   },
   "tennis": {

@@ -338,18 +338,25 @@ const SPORTS = [
   ["nfl","NFL (football américain)"],["nhl","NHL (hockey)"],["ufc","UFC (MMA)"],["judo","Judo"],
   ["formule_e","Formule E"],["indycar","IndyCar"],["nascar","NASCAR"],
   ["combine_nordique","Combiné nordique"],["snowboard","Snowboard"],["freestyle","Ski freestyle"],
-  ["snooker","Snooker"],["course_route","Marathon et trail"]];
+  ["snooker","Snooker"],["course_route","Marathon et trail"],
+  ["cs2","Counter-Strike 2"],["valorant","Valorant"],["rocketleague","Rocket League"]];
 // sports ajoutés le 7/12/2026 : affichés par défaut, mais sans alerte tant qu'on ne les active pas
-const SANS_ALERTE = new Set(["premier_league","liga","serie_a","bundesliga","foot_fem","ldc_fem","champions_cup","nfl","nhl","ufc","judo","formule_e","indycar","nascar","combine_nordique","snowboard","freestyle","snooker","course_route"]);
+const SANS_ALERTE = new Set(["premier_league","liga","serie_a","bundesliga","foot_fem","ldc_fem","champions_cup","nfl","nhl","ufc","judo","formule_e","indycar","nascar","combine_nordique","snowboard","freestyle","snooker","course_route","cs2","valorant","rocketleague"]);
 const sportOn = (pr, s) => pr?.sports?.[s] ?? !(pr === prefsNotif && SANS_ALERTE.has(s));
 const NOM = Object.fromEntries(SPORTS);
 const CLUBS = ["ldc","ligue1","ligue2","ligue3","top14","nba","europa","conference","coupe_france","euroligue","hand_ldc","lol",
-  "premier_league","liga","serie_a","bundesliga","foot_fem","ldc_fem","champions_cup","nfl","nhl"],
+  "premier_league","liga","serie_a","bundesliga","foot_fem","ldc_fem","champions_cup","nfl","nhl","cs2","valorant","rocketleague"],
   EDF = ["rugby","handball","basket","volley","badminton","foot_edf"];
 // natation et athlétisme : filtre par niveau de compétition
 const PAR_NIVEAU = ["natation","athletisme","pingpong","flechettes"];
 const NIVEAUX = [["monde","Championnats du monde"],["europe","Championnats d'Europe"],["circuit","Meetings, circuit et Coupe du monde"],["france","Championnats de France"]];
 const LIGUES_LOL = [["lfl","LFL (France)"],["lec","LEC (Europe)"],["lck","LCK (Corée)"],["inter","First Stand, MSI et Worlds"]];
+// compétitions filtrables par sport (e-sport)
+const LIGUES = {lol: LIGUES_LOL,
+  cs2: [["top","Grands tournois (Majors, IEM, BLAST, ESL Pro League, PGL)"],["autres","Autres compétitions"]],
+  valorant: [["top","VCT (Kickoff, Masters, Champions)"],["autres","Autres compétitions"]],
+  rocketleague: [["top","RLCS"],["autres","Autres compétitions"]]};
+const LIGUES_COURT = {lfl:"LFL",lec:"LEC",lck:"LCK",inter:"Internationaux",top:"Grands tournois",autres:"Autres"};
 // familles pour les filtres rapides, avec leur couleur (même teinte que la barre de chaque match)
 const FAMILLES = {f1:["F1","#E5484D"], moteur:["Moteur","#B45309"], foot:["Foot","#22A06B"], rugby:["Rugby","#14B8A6"], nba:["Basket","#8B5CF6"], hand:["Hand","#F43F5E"], biathlon:["Biathlon","#3B8BEB"], glisse:["Glisse","#7DD3FC"], autres:["Autres","#94A3B8"],
   tennis:["Tennis","#D4B106"], cyclisme:["Cyclisme","#EC4899"], edf:["Bleus","#F08C2E"],
@@ -358,7 +365,7 @@ const FAMILLES = {f1:["F1","#E5484D"], moteur:["Moteur","#B45309"], foot:["Foot"
 const famille = s => ["ldc","ligue1","ligue2","ligue3","europa","conference","coupe_france","premier_league","liga","serie_a","bundesliga","foot_fem","ldc_fem"].includes(s) ? "foot" : ["top14","rugby","champions_cup"].includes(s) ? "rugby" : EDF.includes(s) ? "edf"
   : ["motogp","wrc","endurance","formule_e","indycar","nascar"].includes(s) ? "moteur" : s === "euroligue" ? "nba" : s === "hand_ldc" ? "hand"
   : ["ski_alpin","ski_fond","saut","patinage","combine_nordique","snowboard","freestyle"].includes(s) ? "glisse" : ["voile","golf","snooker","course_route"].includes(s) ? "autres"
-  : s === "lol" ? "esport" : ["nfl","nhl"].includes(s) ? "us" : ["ufc","judo"].includes(s) ? "combat" : s;
+  : ["lol","cs2","valorant","rocketleague"].includes(s) ? "esport" : ["nfl","nhl"].includes(s) ? "us" : ["ufc","judo"].includes(s) ? "combat" : s;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s||"").normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[-.]/g," ").replace(/\s+/g," ").trim();
@@ -432,7 +439,7 @@ function aSuivreTournoi(pr){
 }
 function garder(e, pr){
   if(!sportOn(pr, e.sport)) return false;
-  if(e.sport === "lol" && pr.niveaux?.lol?.[e.details?.niveau] === false) return false;
+  if(LIGUES[e.sport] && pr.niveaux?.[e.sport]?.[e.details?.niveau] === false) return false;
   if(CLUBS.includes(e.sport)){ const c = (pr.equipes?.[e.sport]||[]).map(norm); return !c.length || e.equipes.some(x => c.includes(norm(x))); }
   if(e.sport === "tennis") return e.type === "tournoi" ? pr.tennis?.annonce_tournois !== false : e.joueurs.some(j => joueurSuivi(j, pr));
   if(EDF.includes(e.sport)) return pr.equipes_de_france?.[e.details?.genre] !== false;
@@ -483,7 +490,7 @@ function quand(d){
   return k === auj ? "Aujourd'hui" : k === dem ? "Demain" : maj(fJourCourt.format(d).replace(".","")) + " " + fNum.format(d);
 }
 // durée approximative (minutes) pour savoir si un événement est « en cours »
-const DUREE = {nfl:200, nhl:160, ufc:300, formule_e:90, indycar:180, nascar:210, snooker:600, judo:480, course_route:360, combine_nordique:120, snowboard:120, freestyle:120, champions_cup:120, flechettes:240, ski_alpin:90, ski_fond:75, saut:110, lol:150, f1:120, motogp:60, biathlon:70, tennis:180, nba:150, euroligue:120, endurance:360, golf:480, natation:150, athletisme:180, cyclisme:300};
+const DUREE = {cs2:150, valorant:150, rocketleague:90, nfl:200, nhl:160, ufc:300, formule_e:90, indycar:180, nascar:210, snooker:600, judo:480, course_route:360, combine_nordique:120, snowboard:120, freestyle:120, champions_cup:120, flechettes:240, ski_alpin:90, ski_fond:75, saut:110, lol:150, f1:120, motogp:60, biathlon:70, tennis:180, nba:150, euroligue:120, endurance:360, golf:480, natation:150, athletisme:180, cyclisme:300};
 const duree = e => e.details?.duree || (e.details?.detail ? 15 : (DUREE[e.sport] || 120));
 const etat = e => { if(e.heure_connue === false || e.type === "tournoi") return ""; const t = Date.now();
   return t < +e.date ? "" : t < +e.date + duree(e)*6e4 ? "direct" : "fini"; };
@@ -621,6 +628,7 @@ function lignesDetail(e){
   if(lieuTxt) l.push(`📍 ${esc(lieuTxt)}`);
   const phase = [d.tableau && e.sport === "tennis" ? "Tableau " + d.tableau.toLowerCase() : "", d.genre && !norm(e.titre).includes(norm(d.genre)) ? maj(d.genre) : ""].filter(Boolean).join(" · ");
   if(phase && e.sport === "tennis") l.push(`🏁 ${esc(phase)}`);
+  if(d.source) l.push(`<span class="aide">Données : <a href="https://liquipedia.net" target="_blank" rel="noopener">Liquipedia</a> (licence CC-BY-SA)</span>`);
   if(e.sport === "tennis" && (e.joueurs||[]).length === 2 && e.joueurs.some(j => j.pays)) l.push("🎾 " + e.joueurs.map(j => esc(j.nom) + (j.pays ? ` <span class="aide">(${esc(PAYS_FR[j.pays] || j.pays)})</span>` : "")).join(" – "));
   return l.map(x => `<p>${x}</p>`).join("");
 }
@@ -631,7 +639,7 @@ function carte(e){
   const chaines = esc(texteChaines(e, aConf)) + (e.en_clair ? " · <b>en clair</b>" : "");
   let libelle = (e.competition || NOM[e.sport] || e.sport).replace("Coupe du monde de biathlon", "Biathlon");
   // équipes de France : le nom du sport n'apparaît pas toujours dans la compétition (ex. « Euro féminin »)
-  if((EDF.includes(e.sport) || PAR_NIVEAU.includes(e.sport) || famille(e.sport) === "glisse") && !norm(libelle).includes(norm(NOM[e.sport]))) libelle = NOM[e.sport] + " · " + libelle;
+  if((EDF.includes(e.sport) || PAR_NIVEAU.includes(e.sport) || famille(e.sport) === "glisse" || ["cs2","valorant","rocketleague"].includes(e.sport)) && !norm(libelle).includes(norm(NOM[e.sport]))) libelle = NOM[e.sport] + " · " + libelle;
   libelle = esc(libelle);
   const actif = alerteActive(e);
   const cloche = `<button class="cloche" data-alerte="${esc(e.id)}" aria-pressed="${actif}" aria-label="${actif ? "Couper" : "Activer"} l'alerte : ${esc(e.titre)}">${CLOCHE}</button>`;
@@ -679,7 +687,7 @@ function carteRes(r){
   const cache = !!prefs.sans_spoil && !devoiles.has(r.id), visible = !cache;
   const aLignes = (r.lignes||[]).length > 0, ouvert = visible && aLignes && ouvertsRes.has(r.id);
   let libelle = r.competition || NOM[r.sport] || r.sport;
-  if(!norm(libelle).includes(norm(NOM[r.sport]||"")) && (EDF.includes(r.sport) || PAR_NIVEAU.includes(r.sport) || famille(r.sport) === "glisse" || r.sport === "lol")) libelle = NOM[r.sport] + " · " + libelle;
+  if(!norm(libelle).includes(norm(NOM[r.sport]||"")) && (EDF.includes(r.sport) || PAR_NIVEAU.includes(r.sport) || famille(r.sport) === "glisse" || famille(r.sport) === "esport")) libelle = NOM[r.sport] + " · " + libelle;
   const info = [r.details?.tour, r.details?.tableau].filter(Boolean).join(" · ");
   let droite;
   if(cache) droite = `<button class="voir" data-voir-res="${esc(r.id)}" aria-label="Voir le résultat : ${esc(r.titre)}">Voir ${aLignes ? "le podium" : "le score"}</button>`;
@@ -736,7 +744,7 @@ function resume(s){
   const p = P();
   if(!sportOn(p, s)) return "Désactivé";
   if(CLUBS.includes(s)){ const n = (p.equipes?.[s]||[]).length;
-    const lig = s === "lol" ? LIGUES_LOL.filter(([k]) => p.niveaux?.lol?.[k] !== false).map(([k]) => ({lfl:"LFL",lec:"LEC",lck:"LCK",inter:"Internationaux"})[k]).join(", ") + " · " : "";
+    const lig = LIGUES[s] ? (LIGUES[s].filter(([k]) => p.niveaux?.[s]?.[k] !== false).map(([k]) => LIGUES_COURT[k]).join(", ") || "Aucune compétition") + " · " : "";
     return lig + (n ? `${n} équipe${n>1?"s":""} suivie${n>1?"s":""}` : "Tous les matchs"); }
   if(s === "tennis"){ const t = p.tennis||{}; return [t.top10_atp&&"Top 10 H", t.top10_wta&&"Top 10 F", t.francais&&"Français", (t.joueurs||[]).length&&`+${t.joueurs.length}`].filter(Boolean).join(" · ") || "Aucun joueur"; }
   if(EDF.includes(s)){ const e = p.equipes_de_france||{}; return e.hommes!==false && e.femmes!==false ? "Bleus et Bleues" : e.hommes!==false ? "Bleus" : e.femmes!==false ? "Bleues" : "Aucun"; }
@@ -748,7 +756,7 @@ function contenu(s){
   if(CLUBS.includes(s)){
     const choisis = (p.equipes?.[s]||[]).map(norm), clubs = [...new Set([...(L[s]||[]), ...(p.equipes?.[s]||[])])];
     const fr = ["europa","conference","euroligue"].includes(s);
-    const ligues = s === "lol" ? `<p class="aide">Compétitions :</p>` + LIGUES_LOL.map(([k,l]) => `<div class="ligne"><span>${esc(l)}</span>${inter(`${pre}_niv_lol_${k}`, p.niveaux?.lol?.[k] !== false, l)}</div>`).join("") + `<p class="aide" style="margin-top:12px">Équipes :</p>` : "";
+    const ligues = LIGUES[s] ? `<p class="aide">Compétitions :</p>` + LIGUES[s].map(([k,l]) => `<div class="ligne"><span>${esc(l)}</span>${inter(`${pre}_niv_${s}_${k}`, p.niveaux?.[s]?.[k] !== false, l)}</div>`).join("") + `<p class="aide" style="margin-top:12px">Équipes :</p>` : "";
     return ligues + `<p class="aide">${fr ? "Seuls les clubs français sont suivis. Coche ceux que tu veux ; aucun coché = tous leurs matchs." : "Coche tes équipes. Aucune cochée = tous les matchs."}</p>
       <div class="choix" data-clubs="${s}">${clubs.map(c => `<label><input type="checkbox" value="${esc(c)}" ${choisis.includes(norm(c))?"checked":""}>${esc(c)}</label>`).join("") || `<span class="aide">Liste disponible après la prochaine mise à jour.</span>`}</div>`;
   }
@@ -1105,7 +1113,8 @@ const MOTS_SPORT = [
   ["formule e", ["formule_e"]], ["indycar|indy 500", ["indycar"]], ["nascar", ["nascar"]],
   ["combine nordique", ["combine_nordique"]], ["snowboard", ["snowboard"]], ["freestyle|ski cross|bosses", ["freestyle"]],
   ["snooker", ["snooker"]], ["marathon|trail|utmb", ["course_route"]],
-  ["league of legends|lol|lec|lfl|lck|worlds|msi|e sport|esport", ["lol"]]
+  ["league of legends|lol|lec|lfl|lck|worlds|msi", ["lol"]], ["counter strike|cs2|csgo|cs go|major de cs|iem|blast", ["cs2"]], ["valorant|vct", ["valorant"]], ["rocket league|rlcs", ["rocketleague"]],
+  ["e sport|esport", ["lol","cs2","valorant","rocketleague"]]
 ].map(([m, sp, genre]) => [m.split("|"), sp, genre]);
 const ALIAS = {"psg":"paris saint germain","om":"marseille","ol":"lyon","kc":"karmine corp","kcb":"karmine corp blue","barca":"barcelona","real":"real madrid",
   "bayern":"bayern munich","city":"manchester city","t1":"t1","g2":"g2 esports","vita":"team vitality","vitality":"team vitality","asvel":"ldlc asvel villeurbanne",
@@ -1197,7 +1206,7 @@ function repondre(question){
     sujet = noms[0].info?.nom || idx.get(noms[0].n)?.nom || noms[0].n.replace(/\b\w/g, c => c.toUpperCase());
   } else if(sp){
     evts = evts.filter(e => sp.sports.includes(e.sport) && (!sp.genre || (e.details?.genre || "") === sp.genre || e.sport === "foot_edf" && e.details?.genre === sp.genre));
-    const SIGLES = new Set(["f1","nba","ldc","lol","lec","lfl","lck","msi","wrc","wec"]);
+    const SIGLES = new Set(["f1","nba","ldc","lol","cs2","vct","rlcs","iem","lec","lfl","lck","msi","wrc","wec"]);
     sujet = sp.sports.includes("flechettes") ? "les fléchettes" : SIGLES.has(sp.mot) ? sp.mot.toUpperCase() : sp.mot === "bleus" || sp.mot === "bleues" ? "les " + maj(sp.mot)
       : /^[aeiouyh]/.test(sp.mot) ? "l'" + sp.mot
       : /^(natation|voile|ligue|coupe|formule|moto|f1|nba|euroligue|lec|lfl|lck)/.test(sp.mot) ? "la " + sp.mot : "le " + sp.mot;
