@@ -1143,7 +1143,7 @@ SOURCES = [
 ]
 SPORTS_MANUELS = {"ligue3", "rugby", "handball", "cyclisme", "basket", "volley", "pingpong", "badminton",
                   "natation", "athletisme", "hand_ldc", "ski_alpin", "ski_fond", "saut", "patinage",
-                  "wrc", "endurance", "voile", "golf"}
+                  "wrc", "endurance", "voile", "golf", "flechettes"}
 SPORTS_A_MATCHS = {"ligue3", "rugby", "handball", "basket", "volley", "pingpong", "badminton", "hand_ldc"}
 
 

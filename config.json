@@ -169,6 +169,12 @@
         "Eurosport"
       ],
       "en_clair": false
+    },
+    "flechettes": {
+      "chaines": [
+        "L'Équipe"
+      ],
+      "en_clair": true
     }
   },
   "tennis": {

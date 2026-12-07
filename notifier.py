@@ -25,6 +25,8 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -44,16 +46,54 @@ ICONES = {"f1": "🏎️", "biathlon": "🎯", "ldc": "⚽", "ligue1": "⚽", "l
           "basket": "🏀", "volley": "🏐", "pingpong": "🏓", "badminton": "🏸", "natation": "🏊",
           "athletisme": "🏃", "europa": "⚽", "conference": "⚽", "coupe_france": "⚽", "foot_edf": "⚽",
           "euroligue": "🏀", "hand_ldc": "🤾", "motogp": "🏍️", "wrc": "🚗", "endurance": "🏁",
-          "ski_alpin": "⛷️", "ski_fond": "⛷️", "saut": "🎿", "patinage": "⛸️", "voile": "⛵", "golf": "⛳", "lol": "🎮"}
+          "ski_alpin": "⛷️", "ski_fond": "⛷️", "saut": "🎿", "patinage": "⛸️", "voile": "⛵", "golf": "⛳", "lol": "🎮", "flechettes": "🎯"}
+
+
+class EnvoiImpossible(Exception):
+    pass
 
 
 def envoyer(topic: str, titre: str, message: str, a_quand: datetime | None = None):
+    """Confie le message a ntfy. ntfy limite le nombre d'envois par adresse (erreur 429,
+    frequente depuis les serveurs partages de GitHub) : on reessaie 3 fois, puis on
+    abandonne SANS planter, l'alerte sera retentee au passage suivant du robot."""
     corps = {"topic": topic, "title": titre, "message": message}
     if a_quand is not None:
         corps["delay"] = str(int(a_quand.timestamp()))   # ntfy delivre a cette heure-la
-    req = urllib.request.Request("https://ntfy.sh/", data=json.dumps(corps).encode("utf-8"),
-                                 headers={"Content-Type": "application/json"}, method="POST")
-    urllib.request.urlopen(req, timeout=20).read()
+    donnees = json.dumps(corps).encode("utf-8")
+    for essai, attente in enumerate((0, 10, 30, 60)):
+        if attente:
+            time.sleep(attente)
+        try:
+            req = urllib.request.Request("https://ntfy.sh/", data=donnees,
+                                         headers={"Content-Type": "application/json"}, method="POST")
+            urllib.request.urlopen(req, timeout=20).read()
+            return
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504):
+                raise EnvoiImpossible(f"ntfy a refuse ({e.code})") from e
+            print(f"ntfy occupe ({e.code}), nouvel essai...")
+        except (urllib.error.URLError, TimeoutError) as e:
+            print(f"ntfy injoignable ({e}), nouvel essai...")
+    raise EnvoiImpossible("ntfy indisponible apres 4 essais")
+
+
+BLOQUE = False
+
+
+def essayer(topic, titre, message, a_quand=None) -> bool:
+    """True si ntfy a accepte. Apres un echec, on n'insiste plus pendant ce passage :
+    les alertes restantes ne sont pas marquees envoyees et repartiront dans 1 h."""
+    global BLOQUE
+    if BLOQUE:
+        return False
+    try:
+        envoyer(topic, titre, message, a_quand)
+        return True
+    except EnvoiImpossible as e:
+        BLOQUE = True
+        print("ATTENTION", e, "- reessai au prochain passage")
+        return False
 
 
 def chaines(e):
@@ -204,7 +244,8 @@ def main():
             contenu = resume_du_jour(suivis, j, minutes_avant)
             if contenu:
                 programme = envoi > maintenant + timedelta(seconds=30)
-                envoyer(topic, contenu[0], contenu[1], envoi if programme else None)
+                if not essayer(topic, contenu[0], contenu[1], envoi if programme else None):
+                    continue
                 print(("Programme a 8h : " if programme else "Envoye : ") + contenu[0])
                 nb_programme += programme
                 nb_direct += not programme
@@ -234,7 +275,8 @@ def main():
         titre = f"🏊 {lieu or compet} — {session}{f' (jour {jour})' if jour else ''}"
         message = (f"Début à {premiere.astimezone(TZ):%H:%M} · 📺 {chaines(courses[0])}\n" + "\n".join(lignes[:12]))
         programme = envoi > maintenant + timedelta(seconds=30)
-        envoyer(topic, titre, message, envoi if programme else None)
+        if not essayer(topic, titre, message, envoi if programme else None):
+            continue
         envoyes[cle] = maintenant.isoformat()
         nb_programme += programme
         nb_direct += not programme
@@ -258,7 +300,8 @@ def main():
         programme = envoi > maintenant + timedelta(seconds=30)
         quand = envoi if programme else maintenant
         titre, message = texte(e, prefs, listes, quand)
-        envoyer(topic, titre, message, envoi if programme else None)
+        if not essayer(topic, titre, message, envoi if programme else None):
+            continue
         envoyes[e["id"]] = maintenant.isoformat()
         if programme:
             nb_programme += 1
@@ -276,7 +319,8 @@ def main():
                 envoyes[r["id"]] = maintenant.isoformat()     # trop ancien : on ne rattrape pas
                 continue
             titre, message = texte_resultat(r, prefs)
-            envoyer(topic, titre, message)
+            if not essayer(topic, titre, message):
+                break
             envoyes[r["id"]] = maintenant.isoformat()
             nb_direct += 1
             print("Resultat :", titre)

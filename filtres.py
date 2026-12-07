@@ -11,7 +11,7 @@ CLUBS = {"ldc", "ligue1", "ligue2", "ligue3", "top14", "nba",
          "europa", "conference", "coupe_france", "euroligue", "hand_ldc", "lol"}
 EQUIPES_DE_FRANCE = {"rugby", "handball", "basket", "volley", "badminton", "foot_edf"}
 # sports filtres par niveau : monde, europe, circuit (meetings, Coupe du monde), france
-PAR_NIVEAU = {"natation", "athletisme", "pingpong"}
+PAR_NIVEAU = {"natation", "athletisme", "pingpong", "flechettes"}
 
 
 def norm(t: str) -> str:
