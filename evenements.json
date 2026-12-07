@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-07T14:49:25.758620+00:00",
- "debut": "2026-12-07T14:46:46.494929+00:00",
- "fin": "2026-12-28T14:46:46.494929+00:00",
+ "genere_le": "2026-12-07T14:55:49.331857+00:00",
+ "debut": "2026-12-07T14:52:37.605902+00:00",
+ "fin": "2026-12-28T14:52:37.605902+00:00",
  "evenements": [
   {
    "id": "valorant:KickO27SEA_R01:2026-12-07T10:00:00+00:00",
@@ -27390,6 +27390,6 @@
   }
  },
  "erreurs": [
-  "Ping-pong (programme WTT) : source indisponible (UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc1 in position 3: invalid start byte)"
+  "Ping-pong (programme WTT) : source indisponible (ModuleNotFoundError: No module named 'brotli')"
  ]
 }
