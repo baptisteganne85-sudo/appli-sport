@@ -175,6 +175,123 @@
         "L'Équipe"
       ],
       "en_clair": true
+    },
+    "premier_league": {
+      "chaines": [
+        "Canal+"
+      ],
+      "en_clair": false
+    },
+    "liga": {
+      "chaines": [
+        "DAZN",
+        "Disney+"
+      ],
+      "en_clair": false
+    },
+    "serie_a": {
+      "chaines": [
+        "DAZN"
+      ],
+      "en_clair": false
+    },
+    "bundesliga": {
+      "chaines": [
+        "beIN Sports"
+      ],
+      "en_clair": false
+    },
+    "foot_fem": {
+      "chaines": [
+        "Canal+"
+      ],
+      "en_clair": false
+    },
+    "ldc_fem": {
+      "chaines": [
+        "Disney+"
+      ],
+      "en_clair": false
+    },
+    "champions_cup": {
+      "chaines": [
+        "beIN Sports",
+        "France 2 (certains matchs)"
+      ],
+      "en_clair": false
+    },
+    "nhl": {
+      "chaines": [
+        "beIN Sports (2 matchs par semaine)"
+      ],
+      "en_clair": false
+    },
+    "nfl": {
+      "chaines": [
+        "beIN Sports",
+        "L'Équipe (1 match le dimanche)"
+      ],
+      "en_clair": false
+    },
+    "ufc": {
+      "chaines": [
+        "RMC Sport"
+      ],
+      "en_clair": false
+    },
+    "indycar": {
+      "chaines": [
+        "Diffuseur à confirmer"
+      ],
+      "en_clair": false
+    },
+    "nascar": {
+      "chaines": [
+        "Diffuseur à confirmer"
+      ],
+      "en_clair": false
+    },
+    "combine_nordique": {
+      "chaines": [
+        "Eurosport"
+      ],
+      "en_clair": false
+    },
+    "snowboard": {
+      "chaines": [
+        "Eurosport"
+      ],
+      "en_clair": false
+    },
+    "freestyle": {
+      "chaines": [
+        "Eurosport"
+      ],
+      "en_clair": false
+    },
+    "formule_e": {
+      "chaines": [
+        "Disney+"
+      ],
+      "en_clair": false
+    },
+    "snooker": {
+      "chaines": [
+        "Eurosport"
+      ],
+      "en_clair": false
+    },
+    "judo": {
+      "chaines": [
+        "Diffuseur à confirmer"
+      ],
+      "en_clair": false
+    },
+    "course_route": {
+      "chaines": [
+        "Diffuseur à confirmer"
+      ],
+      "en_clair": false
     }
   },
   "tennis": {

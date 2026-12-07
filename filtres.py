@@ -8,7 +8,12 @@ from __future__ import annotations
 import unicodedata
 
 CLUBS = {"ldc", "ligue1", "ligue2", "ligue3", "top14", "nba",
-         "europa", "conference", "coupe_france", "euroligue", "hand_ldc", "lol"}
+         "europa", "conference", "coupe_france", "euroligue", "hand_ldc", "lol",
+         "premier_league", "liga", "serie_a", "bundesliga", "foot_fem", "ldc_fem", "champions_cup", "nfl", "nhl"}
+# sports ajoutes le 7/12/2026 : affiches par defaut, mais pas d'alerte tant qu'ils ne sont pas actives
+SANS_ALERTE = {"premier_league", "liga", "serie_a", "bundesliga", "foot_fem", "ldc_fem", "champions_cup", "nfl", "nhl",
+               "ufc", "judo", "formule_e", "indycar", "nascar", "combine_nordique", "snowboard", "freestyle", "snooker",
+               "course_route"}
 EQUIPES_DE_FRANCE = {"rugby", "handball", "basket", "volley", "badminton", "foot_edf"}
 # sports filtres par niveau : monde, europe, circuit (meetings, Coupe du monde), france
 PAR_NIVEAU = {"natation", "athletisme", "pingpong", "flechettes"}
@@ -98,4 +103,6 @@ def garder_notif(e: dict, prefs: dict, listes: dict) -> bool:
         return False
     if e.get("id") in (a.get("ajoutees") or []):
         return True
+    if e.get("sport") in SANS_ALERTE and e.get("sport") not in (prefs.get("sports") or {}):
+        return False
     return garder(e, prefs, listes)

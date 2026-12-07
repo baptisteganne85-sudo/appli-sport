@@ -55,7 +55,8 @@ _PAYS = [
     ("WS", "SAM WSM", "Samoa", "Samoa"), ("TO", "TGA TON", "Tonga", "Tonga"), ("PR", "PUR PRI", "Puerto Rico", "Porto Rico"),
     ("CU", "CUB", "Cuba", "Cuba"), ("JM", "JAM", "Jamaica", "Jamaïque"), ("DO", "DOM", "Dominican Republic", "République dominicaine"),
     ("PY", "PAR PRY", "Paraguay", "Paraguay"), ("BO", "BOL", "Bolivia", "Bolivie"), ("CR", "CRC CRI", "Costa Rica", "Costa Rica"),
-    ("FO", "FRO", "Faroe Islands", "Îles Féroé"),
+    ("FO", "FRO", "Faroe Islands", "Îles Féroé"), ("UZ", "UZB", "Uzbekistan", "Ouzbékistan"),
+    ("TJ", "TJK", "Tajikistan", "Tadjikistan"), ("MN", "MGL MNG", "Mongolia", "Mongolie"),
 ]
 
 ETATS_US = set("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR "
@@ -152,6 +153,10 @@ _PLUS = {"FR": "dunkerque sarrebourg le havre lievin metz rouen le puy la roche 
          "IT": "toblach dobbiaco imola rome san remo", "SE": "ulricehamn", "FI": "tampere", "JP": "fuji",
          "CN": "xiamen guangxi", "PL": "silesie chorzow", "MC": "monte carlo", "ES": "canaries san sebastian",
          "BG": "sofia", "GR": "acropole", "BE": "liege flandres flandre gand wevelgem brugge wallonne omloop e3", "NL": "amstel"}
+_PLUS3 = {"UZ": "tachkent", "GE": "tbilissi", "TJ": "douchanbe", "GB": "edimbourg telford brands hatch sheffield york",
+          "CN": "sanya"}
+for iso, liste in _PLUS3.items():
+    _PLUS[iso] = _PLUS.get(iso, "") + " " + liste
 _PLUS2 = {"US": "boston new york", "DE": "karlsruhe", "CZ": "ostrava", "PL": "torun", "ES": "catalogne pays basque",
           "IT": "lombardie strade bianche tirreno", "CH": "romandie", "AU": "down under cadel evans",
           "FR": "bretagne auvergne", "DK": "copenhagen copenhague"}
@@ -169,7 +174,7 @@ _COMPOSES = ["le grand bornand", "val d isere", "val thorens", "les menuires", "
              "alexandra palace", "milton keynes", "spa francorchamps", "le piree", "tel aviv", "abou dhabi", "abu dhabi",
              "phillip island", "sao paulo", "rio de janeiro", "milano cortina", "le havre", "le puy",
              "la roche sur yon", "sun valley", "san remo", "monte carlo", "san sebastian", "adare manor",
-             "new york", "pays basque", "strade bianche", "down under", "cadel evans"]
+             "new york", "pays basque", "strade bianche", "down under", "cadel evans", "brands hatch"]
 for iso, liste in _VILLES.items():
     reste = " " + liste + " "
     for c in _COMPOSES:

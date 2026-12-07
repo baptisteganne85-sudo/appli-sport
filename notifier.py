@@ -39,14 +39,18 @@ TZ = ZoneInfo("Europe/Paris")
 HORIZON = timedelta(minutes=70)   # un peu plus d'une heure : marge si le robot passe en retard
 CALME_DEBUT, CALME_FIN = 23, 7      # heures calmes (heure de Paris)
 # moment des alertes par sport (preferences > alerte_mode) : chaque | resume | session (natation)
-MODE_DEFAUT = {"ski_alpin": "resume", "ski_fond": "resume", "saut": "resume", "natation": "session"}
+MODE_DEFAUT = {"ski_alpin": "resume", "ski_fond": "resume", "saut": "resume", "natation": "session",
+               "combine_nordique": "resume", "snowboard": "resume", "freestyle": "resume"}
 HEURE_RESUME = 8
 ICONES = {"f1": "🏎️", "biathlon": "🎯", "ldc": "⚽", "ligue1": "⚽", "ligue2": "⚽", "ligue3": "⚽",
           "top14": "🏉", "rugby": "🏉", "nba": "🏀", "tennis": "🎾", "cyclisme": "🚴", "handball": "🤾",
           "basket": "🏀", "volley": "🏐", "pingpong": "🏓", "badminton": "🏸", "natation": "🏊",
           "athletisme": "🏃", "europa": "⚽", "conference": "⚽", "coupe_france": "⚽", "foot_edf": "⚽",
           "euroligue": "🏀", "hand_ldc": "🤾", "motogp": "🏍️", "wrc": "🚗", "endurance": "🏁",
-          "ski_alpin": "⛷️", "ski_fond": "⛷️", "saut": "🎿", "patinage": "⛸️", "voile": "⛵", "golf": "⛳", "lol": "🎮", "flechettes": "🎯"}
+          "ski_alpin": "⛷️", "ski_fond": "⛷️", "saut": "🎿", "patinage": "⛸️", "voile": "⛵", "golf": "⛳", "lol": "🎮", "flechettes": "🎯",
+          "premier_league": "⚽", "liga": "⚽", "serie_a": "⚽", "bundesliga": "⚽", "foot_fem": "⚽", "ldc_fem": "⚽",
+          "champions_cup": "🏉", "nfl": "🏈", "nhl": "🏒", "ufc": "🥊", "judo": "🥋", "formule_e": "🏎️", "indycar": "🏎️",
+          "nascar": "🏁", "combine_nordique": "🎿", "snowboard": "🏂", "freestyle": "⛷️", "snooker": "🎱", "course_route": "🏃"}
 
 
 class EnvoiImpossible(Exception):

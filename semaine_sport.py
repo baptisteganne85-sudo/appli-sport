@@ -210,7 +210,16 @@ LIGUES = {"ldc": ("soccer/uefa.champions", "Ligue des champions", "mois"),
           "nba": ("basketball/nba", "NBA", "jour"),
           "europa": ("soccer/uefa.europa", "Ligue Europa", "mois"),
           "conference": ("soccer/uefa.europa.conf", "Ligue Conférence", "mois"),
-          "coupe_france": ("soccer/fra.coupe_de_france", "Coupe de France", "mois")}
+          "coupe_france": ("soccer/fra.coupe_de_france", "Coupe de France", "mois"),
+          "premier_league": ("soccer/eng.1", "Premier League", "mois"),
+          "liga": ("soccer/esp.1", "Liga", "mois"),
+          "serie_a": ("soccer/ita.1", "Serie A", "mois"),
+          "bundesliga": ("soccer/ger.1", "Bundesliga", "mois"),
+          "foot_fem": ("soccer/fra.w.1", "Arkema Première Ligue", "mois"),
+          "ldc_fem": ("soccer/uefa.wchampions", "Ligue des champions féminine", "mois"),
+          "champions_cup": ("rugby/271937", "Champions Cup", "mois"),
+          "nhl": ("hockey/nhl", "NHL", "mois"),
+          "nfl": ("football/nfl", "NFL", "mois")}
 # coupes d'Europe : on ne garde que les matchs des clubs francais
 SEULEMENT_CLUBS_FRANCAIS = {"europa", "conference"}
 
@@ -729,9 +738,16 @@ def natation_detail(p: Programme, debut, fin):
 # --------------------------------------------------------------------------- #
 
 FIS = "https://www.fis-ski.com/DB/general"
-FIS_SECTEURS = {"AL": ("ski_alpin", "ski alpin"), "CC": ("ski_fond", "ski de fond"), "JP": ("saut", "saut à ski")}
+FIS_SECTEURS = {"AL": ("ski_alpin", "ski alpin"), "CC": ("ski_fond", "ski de fond"), "JP": ("saut", "saut à ski"),
+                "NK": ("combine_nordique", "combiné nordique"), "SB": ("snowboard", "snowboard"),
+                "FS": ("freestyle", "ski freestyle")}
+FIS_DUREE = {"ski_fond": 75, "saut": 110, "combine_nordique": 120, "snowboard": 120, "freestyle": 120}
 FIS_MOIS = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
-FIS_TRAD = [("Giant Slalom", "Géant"), ("Super G", "Super-G"), ("Downhill", "Descente"), ("Team Combined", "Combiné par équipes"),
+FIS_TRAD = [("Snowboard Cross", "Snowboard cross"), ("Ski Cross", "Ski cross"), ("Dual Moguls", "Bosses en parallèle"),
+            ("Moguls", "Bosses"), ("Aerials", "Sauts acrobatiques"), ("Big Air", "Big air"), ("Halfpipe", "Halfpipe"),
+            ("Slopestyle", "Slopestyle"), ("Individual Gundersen", "Gundersen individuel"),
+            ("Parallel Giant Slalom", "Géant parallèle"), ("Parallel Slalom", "Slalom parallèle"),
+            ("Giant Slalom", "Géant"), ("Super G", "Super-G"), ("Downhill", "Descente"), ("Team Combined", "Combiné par équipes"),
             ("Alpine Combined", "Combiné"), ("Parallel", "Parallèle"),
             ("Interval Start", "départ individuel"), ("Mass Start", "mass start"), ("Sprint Final", "sprint"),
             ("Team Sprint", "team sprint"), ("Skiathlon", "skiathlon"), ("Pursuit", "poursuite"), ("Relay", "relais"),
@@ -827,7 +843,7 @@ def fis(p: Programme, debut, fin):
                     note = (note + " · " if note else "") + "diffuseur à confirmer"
                     # duree estimee (minutes) pour l'affichage « En cours » : derniere manche + 1 h en alpin
                     derniere = max([x for x in manches if x] or [dt])
-                    duree = int((derniere - dt).total_seconds() // 60) + 60 if sport == "ski_alpin" else 75 if sport == "ski_fond" else 110
+                    duree = int((derniere - dt).total_seconds() // 60) + 60 if sport == "ski_alpin" else FIS_DUREE.get(sport, 110)
                     titre = f"{ville_fis} — {epreuve} {genre}".strip(" —")
                     p.ajouter(sport, nom_compet, titre, dt, chaines, clair,
                               type_="course", cle=f"fis-{m.group(1)}-{isos[0]}-{genre}",
@@ -1222,6 +1238,48 @@ SOURCES_RESULTATS = [("Résultats foot / rugby / NBA", res_ligues), ("Résultats
 JOURS_RESULTATS = 7
 
 
+def ufc(p: Programme, debut, fin):
+    chaines, clair = p.diffuseur("ufc")
+    for m in mois_entre(debut, fin):
+        for ev in (lire_json_url(f"{ESPN}/mma/ufc/scoreboard?dates={m}") or {}).get("events", []):
+            dt = parse_utc(ev.get("date"))
+            if not dt or not (debut - timedelta(hours=6) <= dt < fin):
+                continue
+            combats = ev.get("competitions") or []
+            fr, principal = [], None
+            for c in combats:
+                noms = [(x.get("athlete") or {}) for x in c.get("competitors", [])]
+                fr += [a.get("displayName") for a in noms if (a.get("flag") or {}).get("alt") == "France"]
+                principal = c
+            note = []
+            if principal and parse_utc(principal.get("date")):
+                note.append(f"combat principal vers {parse_utc(principal['date']).astimezone(ZoneInfo('Europe/Paris')):%H:%M}")
+            if fr:
+                note.append("🇫🇷 " + ", ".join(dict.fromkeys(fr)))
+            p.ajouter("ufc", "UFC", ev.get("name") or "UFC", dt, chaines, clair, type_="course", cle=ev.get("id"),
+                      details={"note": " · ".join(note), "duree": 300,
+                               "ou": lieu_espn(combats[0]) if combats else {}})
+
+
+COURSES_US = {"indycar": ("racing/irl", "IndyCar"), "nascar": ("racing/nascar-premier", "NASCAR")}
+
+
+def courses_us(p: Programme, debut, fin):
+    for sport, (code, nom) in COURSES_US.items():
+        chaines, clair = p.diffuseur(sport)
+        for m in mois_entre(debut, fin):
+            for ev in (lire_json_url(f"{ESPN}/{code}/scoreboard?dates={m}") or {}).get("events", []):
+                ci = ev.get("circuit") or {}
+                for c in ev.get("competitions") or []:
+                    lib = {"Race": "Course", "Qual": "Qualifications"}.get((c.get("type") or {}).get("abbreviation", ""))
+                    dt = parse_utc(c.get("date"))
+                    if lib and dt and debut <= dt < fin:
+                        p.ajouter(sport, nom, f"{nom_gp(ev.get('name') or nom)} — {lib}", dt, chaines, clair,
+                                  type_="course", cle=c.get("id"),
+                                  details={"ou": lieu(ci.get("fullName") or "", (ci.get("address") or {}).get("city") or "",
+                                                      (ci.get("address") or {}).get("country") or "United States")})
+
+
 SOURCES = [
     ("f1", "Formule 1", f1),
     ("biathlon", "Biathlon", biathlon),
@@ -1241,10 +1299,22 @@ SOURCES = [
     ("lol", "League of Legends", lol),
     ("natation", "Natation (programme détaillé)", natation_detail),
     ("ski", "Ski (FIS)", fis),
+    ("premier_league", "Premier League", lambda p, d, f: football(p, d, f, "premier_league")),
+    ("liga", "Liga", lambda p, d, f: football(p, d, f, "liga")),
+    ("serie_a", "Serie A", lambda p, d, f: football(p, d, f, "serie_a")),
+    ("bundesliga", "Bundesliga", lambda p, d, f: football(p, d, f, "bundesliga")),
+    ("foot_fem", "Arkema Première Ligue", lambda p, d, f: football(p, d, f, "foot_fem")),
+    ("ldc_fem", "Ligue des champions féminine", lambda p, d, f: football(p, d, f, "ldc_fem")),
+    ("champions_cup", "Champions Cup", lambda p, d, f: football(p, d, f, "champions_cup")),
+    ("nhl", "NHL", lambda p, d, f: football(p, d, f, "nhl")),
+    ("nfl", "NFL", lambda p, d, f: football(p, d, f, "nfl")),
+    ("ufc", "UFC", ufc),
+    ("courses_us", "IndyCar / NASCAR", courses_us),
 ]
 SPORTS_MANUELS = {"ligue3", "rugby", "handball", "cyclisme", "basket", "volley", "pingpong", "badminton",
                   "natation", "athletisme", "hand_ldc", "ski_alpin", "ski_fond", "saut", "patinage",
-                  "wrc", "endurance", "voile", "golf", "flechettes"}
+                  "wrc", "endurance", "voile", "golf", "flechettes", "formule_e", "snooker", "judo",
+                  "course_route"}
 SPORTS_A_MATCHS = {"ligue3", "rugby", "handball", "basket", "volley", "pingpong", "badminton", "hand_ldc"}
 
 
