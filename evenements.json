@@ -1,86 +1,8 @@
 {
- "genere_le": "2026-12-07T01:02:17.480145+00:00",
- "debut": "2026-12-07T01:01:01.538666+00:00",
- "fin": "2026-12-28T01:01:01.538666+00:00",
+ "genere_le": "2026-12-07T02:01:53.579131+00:00",
+ "debut": "2026-12-07T02:00:59.915437+00:00",
+ "fin": "2026-12-28T02:00:59.915437+00:00",
  "evenements": [
-  {
-   "id": "ski_fond:Trondheim — Skiathlon 20 km:2026-12-05T23:00:00+00:00",
-   "sport": "ski_fond",
-   "competition": "Coupe du monde de ski de fond",
-   "type": "course",
-   "titre": "Trondheim — Skiathlon 20 km",
-   "debut_utc": "2026-12-05T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
-   "id": "saut:Wisła — Concours individuel:2026-12-05T23:00:00+00:00",
-   "sport": "saut",
-   "competition": "Coupe du monde de saut à ski",
-   "type": "course",
-   "titre": "Wisła — Concours individuel",
-   "debut_utc": "2026-12-05T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
-   "id": "nba:401937098:2026-12-06T23:00:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "Cleveland Cavaliers – Orlando Magic",
-   "debut_utc": "2026-12-06T23:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Cleveland Cavaliers",
-    "Orlando Magic"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "nba:401937099:2026-12-06T23:00:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "New York Knicks – Washington Wizards",
-   "debut_utc": "2026-12-06T23:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "New York Knicks",
-    "Washington Wizards"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
   {
    "id": "nba:401937100:2026-12-07T00:00:00+00:00",
    "sport": "nba",
@@ -5445,6 +5367,63 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "nba:401910204:2026-12-28T01:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Golden State Warriors – Minnesota Timberwolves",
+   "debut_utc": "2026-12-28T01:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Golden State Warriors",
+    "Minnesota Timberwolves"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910205:2026-12-28T02:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "LA Clippers – Philadelphia 76ers",
+   "debut_utc": "2026-12-28T02:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "LA Clippers",
+    "Philadelphia 76ers"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "nba:401910206:2026-12-28T02:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Los Angeles Lakers – Memphis Grizzlies",
+   "debut_utc": "2026-12-28T02:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Los Angeles Lakers",
+    "Memphis Grizzlies"
+   ],
+   "joueurs": [],
+   "details": {}
   }
  ],
  "listes": {
@@ -5894,6 +5873,38 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:nba:401937098:2026-12-06",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Cleveland Cavaliers – Orlando Magic",
+   "date_utc": "2026-12-06T23:00:00+00:00",
+   "score": "105 – 118",
+   "gagnant": "Orlando Magic",
+   "lignes": [],
+   "equipes": [
+    "Cleveland Cavaliers",
+    "Orlando Magic"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
+   "id": "res:nba:401937099:2026-12-06",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "New York Knicks – Washington Wizards",
+   "date_utc": "2026-12-06T23:00:00+00:00",
+   "score": "112 – 115",
+   "gagnant": "Washington Wizards",
+   "lignes": [],
+   "equipes": [
+    "New York Knicks",
+    "Washington Wizards"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
   {
    "id": "res:nba:401937097:2026-12-06",
    "sport": "nba",
@@ -8243,38 +8254,6 @@
    "equipes": [
     "Detroit Pistons",
     "Denver Nuggets"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:nba:401910060:2026-11-30",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Sacramento Kings – Minnesota Timberwolves",
-   "date_utc": "2026-11-30T02:00:00+00:00",
-   "score": "98 – 116",
-   "gagnant": "Minnesota Timberwolves",
-   "lignes": [],
-   "equipes": [
-    "Sacramento Kings",
-    "Minnesota Timberwolves"
-   ],
-   "joueurs": [],
-   "details": {}
-  },
-  {
-   "id": "res:nba:401910059:2026-11-30",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Golden State Warriors – LA Clippers",
-   "date_utc": "2026-11-30T01:30:00+00:00",
-   "score": "105 – 103",
-   "gagnant": "Golden State Warriors",
-   "lignes": [],
-   "equipes": [
-    "Golden State Warriors",
-    "LA Clippers"
    ],
    "joueurs": [],
    "details": {}
