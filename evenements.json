@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-07T12:02:13.732800+00:00",
- "debut": "2026-12-07T12:01:04.811120+00:00",
- "fin": "2026-12-28T12:01:04.811120+00:00",
+ "genere_le": "2026-12-07T12:42:24.613323+00:00",
+ "debut": "2026-12-07T12:41:11.075868+00:00",
+ "fin": "2026-12-28T12:41:11.075868+00:00",
  "evenements": [
   {
    "id": "handball:France – Îles Féroé:2026-12-07T19:30:00+00:00",
@@ -5886,6 +5886,26 @@
     "genre": "hommes",
     "note": "diffuseur à confirmer",
     "duree": 60
+   }
+  },
+  {
+   "id": "flechettes:Ally Pally — 3e tour (après-midi):2026-12-28T12:30:00+00:00",
+   "sport": "flechettes",
+   "competition": "Championnat du monde PDC",
+   "type": "course",
+   "titre": "Ally Pally — 3e tour (après-midi)",
+   "debut_utc": "2026-12-28T12:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "3 matchs · diffuseur à confirmer",
+    "niveau": "monde"
    }
   }
  ],

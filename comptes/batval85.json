@@ -1,0 +1,172 @@
+{
+ "id": "batval85",
+ "pseudo": "Batval85",
+ "verif": "d666230dc928dfbe57d517a162d18f4f151221783c5c8864e2597e9ee861366e",
+ "canal": "principal",
+ "cree_le": "2026-12-07T12:41:10+00:00",
+ "horodatage": 1796647192414,
+ "sports": {
+  "sports": {
+   "f1": true,
+   "biathlon": true,
+   "ldc": true,
+   "ligue1": true,
+   "ligue2": true,
+   "ligue3": true,
+   "top14": true,
+   "rugby": true,
+   "tennis": true,
+   "cyclisme": true,
+   "handball": true,
+   "basket": true,
+   "volley": true,
+   "pingpong": true,
+   "badminton": true,
+   "nba": true
+  },
+  "equipes": {
+   "ldc": [
+    "Arsenal",
+    "Atlético Madrid",
+    "Barcelona",
+    "Bayern Munich",
+    "Lens",
+    "Lille",
+    "Manchester City",
+    "Paris Saint-Germain",
+    "Real Madrid"
+   ],
+   "ligue1": [
+    "Paris Saint-Germain",
+    "Marseille"
+   ],
+   "ligue2": [
+    "Nantes"
+   ],
+   "ligue3": [
+    "La Roche-sur-Yon"
+   ],
+   "top14": [
+    "Bordeaux Begles",
+    "La Rochelle",
+    "Stade Toulousain"
+   ],
+   "nba": [
+    "San Antonio Spurs",
+    "Toronto Raptors"
+   ],
+   "coupe_france": [
+    "Nantes",
+    "Paris Saint-Germain",
+    "Marseille"
+   ],
+   "europa": [],
+   "conference": [],
+   "euroligue": [],
+   "hand_ldc": [],
+   "lol": [
+    "Karmine Corp",
+    "Team Vitality",
+    "G2 Esports",
+    "T1"
+   ]
+  },
+  "tennis": {
+   "top10_atp": true,
+   "top10_wta": true,
+   "francais": true,
+   "joueurs": [],
+   "annonce_tournois": true
+  },
+  "equipes_de_france": {
+   "hommes": true,
+   "femmes": true
+  },
+  "notifications": {
+   "minutes_avant": 30,
+   "jours_avant_tournoi": 7
+  }
+ },
+ "notifs": {
+  "sports": {
+   "f1": true,
+   "biathlon": true,
+   "ldc": false,
+   "ligue1": false,
+   "ligue2": false,
+   "ligue3": false,
+   "top14": true,
+   "rugby": true,
+   "tennis": true,
+   "cyclisme": true,
+   "handball": true,
+   "basket": true,
+   "volley": true,
+   "pingpong": true,
+   "badminton": true,
+   "nba": true
+  },
+  "equipes": {
+   "ldc": [
+    "Arsenal",
+    "Atlético Madrid",
+    "Barcelona",
+    "Bayern Munich",
+    "Lens",
+    "Lille",
+    "Manchester City",
+    "Paris Saint-Germain",
+    "Real Madrid"
+   ],
+   "ligue1": [
+    "Paris Saint-Germain",
+    "Marseille"
+   ],
+   "ligue2": [
+    "Nantes"
+   ],
+   "ligue3": [
+    "La Roche-sur-Yon"
+   ],
+   "top14": [
+    "Bordeaux Begles",
+    "La Rochelle",
+    "Stade Toulousain"
+   ],
+   "nba": [
+    "San Antonio Spurs",
+    "Toronto Raptors"
+   ],
+   "coupe_france": [
+    "Nantes",
+    "Paris Saint-Germain",
+    "Marseille"
+   ],
+   "europa": [],
+   "conference": [],
+   "euroligue": [],
+   "hand_ldc": [],
+   "lol": [
+    "Karmine Corp",
+    "Team Vitality",
+    "G2 Esports",
+    "T1"
+   ]
+  },
+  "tennis": {
+   "top10_atp": true,
+   "top10_wta": true,
+   "francais": true,
+   "joueurs": [],
+   "annonce_tournois": true
+  },
+  "equipes_de_france": {
+   "hommes": true,
+   "femmes": true
+  },
+  "notifications": {
+   "minutes_avant": 30,
+   "jours_avant_tournoi": 7
+  }
+ }
+}
