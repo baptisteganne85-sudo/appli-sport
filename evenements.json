@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-07T08:43:17.744119+00:00",
- "debut": "2026-12-07T08:42:06.479820+00:00",
- "fin": "2026-12-28T08:42:06.479820+00:00",
+ "genere_le": "2026-12-07T09:02:36.841240+00:00",
+ "debut": "2026-12-07T09:01:12.647744+00:00",
+ "fin": "2026-12-28T09:01:12.647744+00:00",
  "evenements": [
   {
    "id": "handball:France – Îles Féroé:2026-12-07T19:30:00+00:00",
@@ -5735,46 +5735,6 @@
    "details": {}
   },
   {
-   "id": "ski_alpin:Bormio — Descente hommes:2026-12-27T23:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Bormio — Descente hommes",
-   "debut_utc": "2026-12-27T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
-   "id": "ski_alpin:Gosau — Géant femmes:2026-12-27T23:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Gosau — Géant femmes",
-   "debut_utc": "2026-12-27T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": ""
-   }
-  },
-  {
    "id": "nba:401910201:2026-12-28T00:00:00+00:00",
    "sport": "nba",
    "competition": "NBA",
@@ -5887,6 +5847,26 @@
    ],
    "joueurs": [],
    "details": {}
+  },
+  {
+   "id": "ski_alpin:fis-62814-2026-12-28T10:00:00+01:00-femmes:2026-12-28T09:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Dachstein West / Gosau — Géant femmes",
+   "debut_utc": "2026-12-28T09:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "1re manche 10:00 · 2e manche 13:00 · diffuseur à confirmer",
+    "duree": 240
+   }
   }
  ],
  "listes": {
