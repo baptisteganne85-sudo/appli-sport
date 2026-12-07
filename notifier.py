@@ -207,16 +207,14 @@ def texte_resultat(r, prefs):
     return f"{icone} {r['titre']}", f"{r['competition']}\n{corps}"
 
 
-def main():
-    topic = os.environ.get("NTFY_TOPIC", "").strip()
-    if not topic:
-        sys.exit("NTFY_TOPIC manquant : ajoute le secret dans GitHub.")
-    f = DOSSIER / "evenements.json"
-    if not f.exists():
-        print("Pas encore d'evenements.json")
-        return
-    donnees = json.loads(f.read_text(encoding="utf-8"))
-    prefs = json.loads((DOSSIER / "preferences.json").read_text(encoding="utf-8"))
+def purger(envoyes: dict, maintenant) -> dict:
+    seuil = maintenant - timedelta(days=10)
+    return {k: v for k, v in envoyes.items() if datetime.fromisoformat(v) > seuil}
+
+
+def traiter(nom: str, topic: str, prefs: dict, donnees: dict, envoyes: dict, maintenant) -> dict:
+    """Programme les alertes d'UNE personne (canal ntfy + reglages). Modifie et renvoie `envoyes`."""
+    print(f"--- {nom} ---")
     listes = donnees.get("listes", {})
     n = prefs.get("notifications", {})
     minutes_avant = int(n.get("minutes_avant", 30))
@@ -224,9 +222,6 @@ def main():
     resume = n.get("resume_matin", True) is not False
     calme = n.get("heures_calmes", True) is not False
 
-    f_env = DOSSIER / "envoyes.json"
-    envoyes = json.loads(f_env.read_text(encoding="utf-8")) if f_env.exists() else {}
-    maintenant = datetime.now(timezone.utc)
     nb_direct = nb_programme = 0
 
     suivis = [e for e in donnees.get("evenements", []) if garder_notif(e, prefs, listes)]
@@ -325,10 +320,61 @@ def main():
             nb_direct += 1
             print("Resultat :", titre)
 
-    seuil = maintenant - timedelta(days=10)
-    envoyes = {k: v for k, v in envoyes.items() if datetime.fromisoformat(v) > seuil}
-    f_env.write_text(json.dumps(envoyes, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{nb_direct} envoyee(s) tout de suite, {nb_programme} programmee(s) chez ntfy")
+    return envoyes
+
+
+def main():
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    f = DOSSIER / "evenements.json"
+    if not f.exists():
+        print("Pas encore d'evenements.json")
+        return
+    donnees = json.loads(f.read_text(encoding="utf-8"))
+    maintenant = datetime.now(timezone.utc)
+    comptes = lire_comptes()
+
+    # canal principal (secret NTFY_TOPIC) : reglages de preferences.json,
+    # sauf si un compte a repris ce canal (il en devient alors le seul maitre)
+    principal = next((c for c in comptes if c.get("canal") == "principal"), None)
+    if topic:
+        f_env = DOSSIER / "envoyes.json"
+        envoyes = json.loads(f_env.read_text(encoding="utf-8")) if f_env.exists() else {}
+        if principal:
+            prefs = principal.get("notifs") or {}
+            nom = f"compte {principal['pseudo']} (canal principal)"
+        else:
+            prefs = json.loads((DOSSIER / "preferences.json").read_text(encoding="utf-8"))
+            nom = "canal principal"
+        envoyes = traiter(nom, topic, prefs, donnees, envoyes, maintenant)
+        f_env.write_text(json.dumps(purger(envoyes, maintenant), ensure_ascii=False, indent=1), encoding="utf-8")
+    else:
+        print("NTFY_TOPIC absent : canal principal ignore")
+
+    # les autres comptes (famille, amis) : chacun son canal
+    f_ec = DOSSIER / "comptes_envoyes.json"
+    tous = json.loads(f_ec.read_text(encoding="utf-8")) if f_ec.exists() else {}
+    for c in comptes:
+        if c.get("canal") == "principal" or not c.get("canal"):
+            continue
+        env = traiter(f"compte {c['pseudo']}", c["canal"], c.get("notifs") or {}, donnees,
+                      tous.get(c["id"], {}), maintenant)
+        tous[c["id"]] = purger(env, maintenant)
+    tous = {k: v for k, v in tous.items() if any(c["id"] == k for c in comptes)}
+    f_ec.write_text(json.dumps(tous, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def lire_comptes() -> list[dict]:
+    d = DOSSIER / "comptes"
+    sortie = []
+    for f in sorted(d.glob("*.json")) if d.exists() else []:
+        try:
+            c = json.loads(f.read_text(encoding="utf-8"))
+            if isinstance(c, dict) and c.get("id") and c.get("pseudo"):
+                sortie.append(c)
+        except (OSError, json.JSONDecodeError):
+            print("Compte illisible :", f.name)
+    return sortie
 
 
 if __name__ == "__main__":
