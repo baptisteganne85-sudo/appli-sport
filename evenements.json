@@ -1,54 +1,8 @@
 {
- "genere_le": "2026-12-07T15:49:23.759591+00:00",
- "debut": "2026-12-07T15:46:13.555426+00:00",
- "fin": "2026-12-28T15:46:13.555426+00:00",
+ "genere_le": "2026-12-07T16:04:12.243566+00:00",
+ "debut": "2026-12-07T16:01:04.448328+00:00",
+ "fin": "2026-12-28T16:01:04.448328+00:00",
  "evenements": [
-  {
-   "id": "valorant:KickO27SEA_R01:2026-12-07T10:00:00+00:00",
-   "sport": "valorant",
-   "competition": "VCT Pacific: Kickoff - SEA",
-   "type": "match",
-   "titre": "GODX – Oasis Gaming",
-   "debut_utc": "2026-12-07T10:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch / YouTube"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "GODX",
-    "Oasis Gaming"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "valorant:PPUrVnyHIE_0003:2026-12-07T10:00:00+00:00",
-   "sport": "valorant",
-   "competition": "Radiant Intl. Invitational",
-   "type": "match",
-   "titre": "JD Gaming – All Gamers",
-   "debut_utc": "2026-12-07T10:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch (valorantesports cn)"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "JD Gaming",
-    "All Gamers"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Day 2 - Bo1",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
   {
    "id": "valorant:PPUrVnyHIE_0004:2026-12-07T11:00:00+00:00",
    "sport": "valorant",
