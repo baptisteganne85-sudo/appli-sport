@@ -850,13 +850,20 @@ def fis(p: Programme, debut, fin):
                     t = sans_balises('<div class="' + course)
                     if not isos:
                         isos = fis_heures_texte(t, dates, nation)   # combiné nordique : heures locales en texte
-                    if not isos:
-                        continue
+                    jour_seul = None
+                    if not isos:                                    # horaire pas encore publié : le jour seulement
+                        jm = re.search(r"\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b", t)
+                        if not jm or not dates:
+                            continue
+                        mo = FIS_MOIS[jm.group(2)]
+                        an = dates[0].year if mo >= dates[0].month else dates[1].year
+                        jour_seul = datetime(an, mo, int(jm.group(1)), tzinfo=ZoneInfo("Europe/Paris"))
+                        isos = [jour_seul.isoformat()]
                     cat = re.search(r"\b(WC|WSC|QUA|SPWQ|TRA|TCS|NC|COC)\s+(M|W|X|A|L)\b", t)
                     if not cat or cat.group(1) not in ("WC", "WSC", "TCS"):
                         continue                 # qualifications, entrainements...
                     dt = parse_utc(isos[0])
-                    if not dt or not (debut <= dt < fin):
+                    if not dt or not ((debut - timedelta(hours=24) if jour_seul else debut) <= dt < fin):
                         continue
                     disc = re.search(r'class="clip">\s*([^<]+?)\s*<', course)
                     if disc and re.search(r"Qualification|Training", disc.group(1)):
@@ -874,8 +881,11 @@ def fis(p: Programme, debut, fin):
                     duree = int((derniere - dt).total_seconds() // 60) + 60 if sport == "ski_alpin" else FIS_DUREE.get(sport, 110)
                     titre = f"{ville_fis} — {epreuve} {genre}".strip(" —")
                     p.ajouter(sport, nom_compet, titre, dt, chaines, clair,
-                              type_="course", cle=f"fis-{m.group(1)}-{isos[0]}-{genre}",
-                              details={"genre": genre, "note": note, "duree": duree, "ou": ou})
+                              type_="course", cle=f"fis-{m.group(1)}-{isos[0]}-{genre}", heure_connue=not jour_seul,
+                              details={"genre": genre, "note": note if not jour_seul else "horaire à venir · diffuseur à confirmer",
+                                       "duree": duree, "ou": ou})
+                    if jour_seul:
+                        continue                 # sans horaire officiel : on garde les lignes saisies a la main
                     couverts.add((sport, dt.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()))
 
 
