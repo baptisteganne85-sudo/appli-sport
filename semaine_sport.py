@@ -1432,7 +1432,7 @@ SOURCES_RESULTATS.append(("Résultats e-sport", res_esports))
 
 WTT_CAL = "https://wtt-web-frontdoor-cthahjeqhbh6aqe3.a01.azurefd.net/websitestaticapifiles/general/{}_eventcalendar.json"
 # fichier public mis en cache par le site (le meme que la page « Matches › Scheduled »)
-WTT_PROG = "https://wtt-web-frontdoor-withoutcache-cqakg0andqf5hchn.a01.azurefd.net/websitecacheddata/{}/schedule/schedule.json"
+WTT_PROG = "https://wtt-web-frontdoor-cthahjeqhbh6aqe3.a01.azurefd.net/websitecacheddata/{}/schedule/schedule.json"
 # type d'evenement WTT -> niveau du filtre de la page
 WTT_TYPES = {"WTT Finals": "circuit", "WTT Champions": "circuit", "WTT Grand Smash": "circuit",
              "Singles World Cup": "circuit", "WTTC": "monde", "World Mixed Team Championships": "monde"}
@@ -1526,11 +1526,14 @@ def pingpong(p: Programme, debut, fin):
         if tz is None:
             continue
         try:
-            blocs = lire_json_url(WTT_PROG.format(ev["EventId"])) or []
+            # « ?q=… » comme le fait le site, pour avoir la version de l'heure (et pas une copie ancienne)
+            blocs = lire_json_url(WTT_PROG.format(ev["EventId"]) + f"?q={datetime.now(timezone.utc):%Y-%m-%dT%H}") or []
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 continue            # ordre des matchs pas encore publie : on garde la saisie manuelle
             raise RuntimeError(f"programme du tournoi {ev['EventId']} refusé (HTTP {e.code})") from e
+        except ValueError as e:
+            raise RuntimeError(f"programme du tournoi {ev['EventId']} illisible (réponse vide ?)") from e
         unites = [u for b in blocs for u in ((b.get("Competition") or {}).get("Unit") or [])]
         if not unites:
             vides.append(str(ev["EventId"]))
