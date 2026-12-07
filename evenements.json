@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-07T13:02:24.792682+00:00",
- "debut": "2026-12-07T13:01:09.959361+00:00",
- "fin": "2026-12-28T13:01:09.959361+00:00",
+ "genere_le": "2026-12-07T13:18:27.179782+00:00",
+ "debut": "2026-12-07T13:17:35.692704+00:00",
+ "fin": "2026-12-28T13:17:35.692704+00:00",
  "evenements": [
   {
    "id": "handball:France – Îles Féroé:2026-12-07T19:30:00+00:00",
@@ -43,7 +43,14 @@
     "Stade de Reims"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Paul-Lignon",
+     "ville": "Rodez",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "pingpong:Hong Kong — WTT Finals (début):2026-12-07T23:00:00+00:00",
@@ -62,7 +69,11 @@
    "details": {
     "genre": "",
     "note": "Kai Tak Arena · 16 meilleurs mondiaux",
-    "niveau": "circuit"
+    "niveau": "circuit",
+    "ou": {
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
    }
   },
   {
@@ -82,7 +93,14 @@
     "Miami Heat"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Gainbridge Fieldhouse",
+     "ville": "Indianapolis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401937104:2026-12-08T00:30:00+00:00",
@@ -101,7 +119,14 @@
     "Charlotte Hornets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Scotiabank Arena",
+     "ville": "Toronto",
+     "pays": "Canada",
+     "iso": "CA"
+    }
+   }
   },
   {
    "id": "nba:401937105:2026-12-08T01:00:00+00:00",
@@ -120,7 +145,14 @@
     "Brooklyn Nets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "United Center",
+     "ville": "Chicago",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401937106:2026-12-08T01:00:00+00:00",
@@ -139,7 +171,14 @@
     "Golden State Warriors"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Smoothie King Center",
+     "ville": "New Orleans",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "ldc:401915290:2026-12-08T17:45:00+00:00",
@@ -158,7 +197,14 @@
     "Feyenoord Rotterdam"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Viking Stadion",
+     "ville": "Stavanger",
+     "pays": "Norvège",
+     "iso": "NO"
+    }
+   }
   },
   {
    "id": "ldc:401915372:2026-12-08T17:45:00+00:00",
@@ -177,7 +223,14 @@
     "Sabah FK"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Estadio de la Cerámica",
+     "ville": "Villarreal",
+     "pays": "Espagne",
+     "iso": "ES"
+    }
+   }
   },
   {
    "id": "ldc:401915289:2026-12-08T20:00:00+00:00",
@@ -196,7 +249,14 @@
     "Galatasaray"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "OPAP Arena",
+     "ville": "Athènes",
+     "pays": "Grèce",
+     "iso": "GR"
+    }
+   }
   },
   {
    "id": "ldc:401915288:2026-12-08T20:00:00+00:00",
@@ -215,7 +275,14 @@
     "Sporting CP"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Olimpico",
+     "ville": "Roma",
+     "pays": "Italie",
+     "iso": "IT"
+    }
+   }
   },
   {
    "id": "ldc:401915286:2026-12-08T20:00:00+00:00",
@@ -234,7 +301,14 @@
     "Paris Saint-Germain"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Villa Park",
+     "ville": "Birmingham",
+     "pays": "Angleterre",
+     "iso": "GB-ENG"
+    }
+   }
   },
   {
    "id": "ldc:401915285:2026-12-08T20:00:00+00:00",
@@ -253,7 +327,14 @@
     "Manchester City"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Spotify Camp Nou",
+     "ville": "Barcelone",
+     "pays": "Espagne",
+     "iso": "ES"
+    }
+   }
   },
   {
    "id": "ldc:401915284:2026-12-08T20:00:00+00:00",
@@ -272,7 +353,14 @@
     "Slavia Prague"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Allianz Arena",
+     "ville": "München",
+     "pays": "Allemagne",
+     "iso": "DE"
+    }
+   }
   },
   {
    "id": "ldc:401915371:2026-12-08T20:00:00+00:00",
@@ -291,7 +379,14 @@
     "RB Leipzig"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Old Trafford",
+     "ville": "Manchester",
+     "pays": "Angleterre",
+     "iso": "GB-ENG"
+    }
+   }
   },
   {
    "id": "ldc:401915287:2026-12-08T20:00:00+00:00",
@@ -310,7 +405,14 @@
     "Club Brugge"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stadio Diego Armando Maradona",
+     "ville": "Napoli",
+     "pays": "Italie",
+     "iso": "IT"
+    }
+   }
   },
   {
    "id": "nba:401937079:2026-12-09T00:00:00+00:00",
@@ -329,7 +431,14 @@
     "Boston Celtics"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "State Farm Arena",
+     "ville": "Atlanta",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401937080:2026-12-09T02:30:00+00:00",
@@ -348,7 +457,14 @@
     "San Antonio Spurs"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "FedExForum",
+     "ville": "Memphis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "ldc:401915283:2026-12-09T17:45:00+00:00",
@@ -367,7 +483,14 @@
     "Como"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Estadio La Cartuja",
+     "ville": "Sevilla",
+     "pays": "Espagne",
+     "iso": "ES"
+    }
+   }
   },
   {
    "id": "ldc:401915282:2026-12-09T17:45:00+00:00",
@@ -386,7 +509,14 @@
     "Shakhtar Donetsk"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Národny Futbalovy Stadión",
+     "ville": "Bratislava",
+     "pays": "Slovaquie",
+     "iso": "SK"
+    }
+   }
   },
   {
    "id": "handball:Ukraine – France:2026-12-09T19:30:00+00:00",
@@ -428,7 +558,14 @@
     "Real Madrid"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Emirates Stadium",
+     "ville": "Londres",
+     "pays": "Angleterre",
+     "iso": "GB-ENG"
+    }
+   }
   },
   {
    "id": "ldc:401915368:2026-12-09T20:00:00+00:00",
@@ -447,7 +584,14 @@
     "Internazionale"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Signal Iduna Park",
+     "ville": "Aue",
+     "pays": "Allemagne",
+     "iso": "DE"
+    }
+   }
   },
   {
    "id": "ldc:401915281:2026-12-09T20:00:00+00:00",
@@ -466,7 +610,14 @@
     "Fenerbahce"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Raiffeisen Arena",
+     "ville": "Linz",
+     "pays": "Autriche",
+     "iso": "AT"
+    }
+   }
   },
   {
    "id": "ldc:401915370:2026-12-09T20:00:00+00:00",
@@ -485,7 +636,14 @@
     "Bodo/Glimt"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Bollaert-Delelis",
+     "ville": "Lens",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "ldc:401915369:2026-12-09T20:00:00+00:00",
@@ -504,7 +662,14 @@
     "FC Porto"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Anfield",
+     "ville": "Liverpool",
+     "pays": "Angleterre",
+     "iso": "GB-ENG"
+    }
+   }
   },
   {
    "id": "ldc:401915366:2026-12-09T20:00:00+00:00",
@@ -523,7 +688,14 @@
     "Atlético Madrid"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Philips Stadion",
+     "ville": "Eindhoven",
+     "pays": "Pays-Bas",
+     "iso": "NL"
+    }
+   }
   },
   {
    "id": "ldc:401915365:2026-12-09T20:00:00+00:00",
@@ -542,7 +714,14 @@
     "Lille"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "MHPArena",
+     "ville": "Stuttgart",
+     "pays": "Allemagne",
+     "iso": "DE"
+    }
+   }
   },
   {
    "id": "patinage:Chongqing — Finale du Grand Prix (début):2026-12-09T23:00:00+00:00",
@@ -561,7 +740,12 @@
    "details": {
     "genre": "",
     "note": "",
-    "niveau": ""
+    "niveau": "",
+    "ou": {
+     "ville": "Chongqing",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -580,7 +764,12 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "femmes"
+    "genre": "femmes",
+    "ou": {
+     "ville": "Le Grand-Bornand",
+     "pays": "France",
+     "iso": "FR"
+    }
    }
   },
   {
@@ -600,7 +789,14 @@
     "Celta Vigo"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Vélodrome",
+     "ville": "Marseille",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "europa:401915497:2026-12-10T17:45:00+00:00",
@@ -619,7 +815,14 @@
     "Dinamo Zagreb"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Roazhon Park",
+     "ville": "Rennes",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "euroligue:E2026_151:2026-12-10T18:45:00+00:00",
@@ -639,7 +842,10 @@
    ],
    "joueurs": [],
    "details": {
-    "tour": "Round 16"
+    "tour": "Round 16",
+    "ou": {
+     "site": "Arena 8888 Sofia"
+    }
    }
   },
   {
@@ -660,7 +866,13 @@
    ],
    "joueurs": [],
    "details": {
-    "tour": "Round 16"
+    "tour": "Round 16",
+    "ou": {
+     "site": "Adidas Arena",
+     "ville": "Paris",
+     "pays": "France",
+     "iso": "FR"
+    }
    }
   },
   {
@@ -683,7 +895,12 @@
    "details": {
     "genre": "",
     "note": "tour principal",
-    "niveau": ""
+    "niveau": "",
+    "ou": {
+     "ville": "Paris",
+     "pays": "France",
+     "iso": "FR"
+    }
    }
   },
   {
@@ -703,7 +920,14 @@
     "Union St.-Gilloise"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Groupama Stadium",
+     "ville": "Lyon",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "conference:401915732:2026-12-10T20:00:00+00:00",
@@ -722,7 +946,14 @@
     "AS Monaco"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "American Express Stadium",
+     "ville": "Falmer",
+     "pays": "Angleterre",
+     "iso": "GB-ENG"
+    }
+   }
   },
   {
    "id": "nba:401937107:2026-12-11T00:00:00+00:00",
@@ -741,7 +972,14 @@
     "New York Knicks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Spectrum Center",
+     "ville": "Charlotte",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401937108:2026-12-11T00:00:00+00:00",
@@ -760,7 +998,14 @@
     "Chicago Bulls"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Kia Center",
+     "ville": "Orlando",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401937109:2026-12-11T00:00:00+00:00",
@@ -779,7 +1024,14 @@
     "Indiana Pacers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Capital One Arena",
+     "ville": "Washington",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401938680:2026-12-11T00:00:00+00:00",
@@ -798,7 +1050,14 @@
     "Detroit Pistons"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Xfinity Mobile Arena",
+     "ville": "Philadelphia",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401937110:2026-12-11T00:30:00+00:00",
@@ -817,7 +1076,14 @@
     "New Orleans Pelicans"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Barclays Center",
+     "ville": "Brooklyn",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401937111:2026-12-11T00:30:00+00:00",
@@ -836,7 +1102,14 @@
     "Cleveland Cavaliers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Kaseya Center",
+     "ville": "Miami",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401937112:2026-12-11T01:00:00+00:00",
@@ -855,7 +1128,14 @@
     "Toronto Raptors"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Fiserv Forum",
+     "ville": "Milwaukee",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401938765:2026-12-11T01:00:00+00:00",
@@ -874,7 +1154,14 @@
     "Portland Trail Blazers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "American Airlines Center",
+     "ville": "Dallas",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401937113:2026-12-11T02:00:00+00:00",
@@ -893,7 +1180,14 @@
     "Oklahoma City Thunder"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Mortgage Matchup Center",
+     "ville": "Phoenix",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401937114:2026-12-11T03:00:00+00:00",
@@ -912,7 +1206,14 @@
     "Denver Nuggets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Chase Center",
+     "ville": "San Francisco",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401937115:2026-12-11T03:00:00+00:00",
@@ -931,7 +1232,14 @@
     "Utah Jazz"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "crypto.com Arena",
+     "ville": "Los Angeles",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401937116:2026-12-11T03:00:00+00:00",
@@ -950,7 +1258,14 @@
     "Minnesota Timberwolves"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Golden 1 Center",
+     "ville": "Sacramento",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401937117:2026-12-11T03:30:00+00:00",
@@ -969,7 +1284,14 @@
     "Houston Rockets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Intuit Dome",
+     "ville": "Inglewood",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "biathlon:Le Grand-Bornand — Sprint Hommes 10 km:2026-12-11T13:15:00+00:00",
@@ -987,7 +1309,12 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "hommes"
+    "genre": "hommes",
+    "ou": {
+     "ville": "Le Grand-Bornand",
+     "pays": "France",
+     "iso": "FR"
+    }
    }
   },
   {
@@ -1007,7 +1334,12 @@
    "details": {
     "genre": "hommes",
     "note": "diffuseur à confirmer",
-    "duree": 75
+    "duree": 75,
+    "ou": {
+     "ville": "Davos",
+     "pays": "Suisse",
+     "iso": "CH"
+    }
    }
   },
   {
@@ -1027,7 +1359,12 @@
    "details": {
     "genre": "femmes",
     "note": "diffuseur à confirmer",
-    "duree": 75
+    "duree": 75,
+    "ou": {
+     "ville": "Davos",
+     "pays": "Suisse",
+     "iso": "CH"
+    }
    }
   },
   {
@@ -1047,7 +1384,12 @@
    "details": {
     "genre": "femmes",
     "note": "diffuseur à confirmer",
-    "duree": 60
+    "duree": 60,
+    "ou": {
+     "ville": "Beaver Creek",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
    }
   },
   {
@@ -1067,7 +1409,14 @@
     "Clermont Foot"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Marcel-Picot",
+     "ville": "Nancy",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "ligue2:401876673:2026-12-11T19:00:00+00:00",
@@ -1086,7 +1435,14 @@
     "Rodez Aveyron"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade de la Libération",
+     "ville": "Boulogne",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "ligue2:401876672:2026-12-11T19:00:00+00:00",
@@ -1105,7 +1461,14 @@
     "Dijon FCO"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Municipal de Roudourou",
+     "ville": "Guingamp",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "ligue2:401876668:2026-12-11T19:00:00+00:00",
@@ -1124,7 +1487,14 @@
     "Annecy"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade de la Beaujoire",
+     "ville": "Nantes",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "ligue2:401876671:2026-12-11T19:00:00+00:00",
@@ -1143,7 +1513,14 @@
     "Dunkerque"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Francis Le Basser",
+     "ville": "Laval",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "flechettes:Ally Pally — 1er tour (soirée):2026-12-11T19:00:00+00:00",
@@ -1162,7 +1539,13 @@
    "details": {
     "genre": "",
     "note": "Joe Cullen – Tommy Morris · Max Hopp – Greg Ritchie · Luke Littler – Christian Kist · Jeffrey de Graaf – David Fidler · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -1182,7 +1565,14 @@
     "Toulouse"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade de l'Abbé-Deschamps",
+     "ville": "Auxerre",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "saut:Titisee-Neustadt — Concours individuel:2026-12-11T23:00:00+00:00",
@@ -1201,7 +1591,12 @@
    "details": {
     "genre": "",
     "note": "diffuseur à confirmer",
-    "niveau": ""
+    "niveau": "",
+    "ou": {
+     "ville": "Titisee-Neustadt",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
    }
   },
   {
@@ -1221,7 +1616,12 @@
    "details": {
     "genre": "",
     "note": "",
-    "niveau": ""
+    "niveau": "",
+    "ou": {
+     "ville": "Chongqing",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -1241,7 +1641,12 @@
    "details": {
     "genre": "hommes",
     "note": "1re manche 10:00 · 2e manche 13:00 · diffuseur à confirmer",
-    "duree": 240
+    "duree": 240,
+    "ou": {
+     "ville": "Val d'Isère",
+     "pays": "France",
+     "iso": "FR"
+    }
    }
   },
   {
@@ -1260,7 +1665,12 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "femmes"
+    "genre": "femmes",
+    "ou": {
+     "ville": "Le Grand-Bornand",
+     "pays": "France",
+     "iso": "FR"
+    }
    }
   },
   {
@@ -1280,7 +1690,13 @@
    "details": {
     "genre": "",
     "note": "Scott Williams – Jeffrey de Zwaan · Cameron Menzies – Jack Drayton · Callan Rydz – Kaya Baysal · Wessel Nijman – Jamai van den Herik · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -1300,7 +1716,14 @@
     "Saint-Étienne"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Nouste Camp",
+     "ville": "Pau",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "ligue2:401876666:2026-12-12T13:00:00+00:00",
@@ -1319,7 +1742,14 @@
     "Grenoble"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Bauer",
+     "ville": "Saint-Ouen, Paris",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "biathlon:Le Grand-Bornand — Poursuite Hommes 12,5 km:2026-12-12T13:45:00+00:00",
@@ -1337,7 +1767,12 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "hommes"
+    "genre": "hommes",
+    "ou": {
+     "ville": "Le Grand-Bornand",
+     "pays": "France",
+     "iso": "FR"
+    }
    }
   },
   {
@@ -1360,7 +1795,12 @@
    "details": {
     "genre": "hommes",
     "note": "horaire à confirmer",
-    "niveau": ""
+    "niveau": "",
+    "ou": {
+     "ville": "La Roche-sur-Yon",
+     "pays": "France",
+     "iso": "FR"
+    }
    }
   },
   {
@@ -1380,7 +1820,12 @@
    "details": {
     "genre": "hommes",
     "note": "diffuseur à confirmer",
-    "duree": 75
+    "duree": 75,
+    "ou": {
+     "ville": "Davos",
+     "pays": "Suisse",
+     "iso": "CH"
+    }
    }
   },
   {
@@ -1400,7 +1845,12 @@
    "details": {
     "genre": "femmes",
     "note": "diffuseur à confirmer",
-    "duree": 75
+    "duree": 75,
+    "ou": {
+     "ville": "Davos",
+     "pays": "Suisse",
+     "iso": "CH"
+    }
    }
   },
   {
@@ -1420,7 +1870,14 @@
     "Paris FC"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Parc des Princes",
+     "ville": "Paris",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "ski_alpin:fis-62811-2026-12-12T11:00:00-07:00-femmes:2026-12-12T18:00:00+00:00",
@@ -1439,7 +1896,12 @@
    "details": {
     "genre": "femmes",
     "note": "diffuseur à confirmer",
-    "duree": 60
+    "duree": 60,
+    "ou": {
+     "ville": "Beaver Creek",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
    }
   },
   {
@@ -1459,7 +1921,14 @@
     "Stade de Reims"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Saint-Symphorien",
+     "ville": "Metz",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "flechettes:Ally Pally — 1er tour (soirée):2026-12-12T19:00:00+00:00",
@@ -1478,7 +1947,13 @@
    "details": {
     "genre": "",
     "note": "Maik Kuivenhoven – Adam Sevada · Niels Zonneveld – Gary Mawson · James Wade – Beau Greaves · Gabriel Clemens – Mal Cuming · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -1498,7 +1973,14 @@
     "Strasbourg"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Raymond Kopa",
+     "ville": "Angers",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "ligue1:401876374:2026-12-12T19:45:00+00:00",
@@ -1517,7 +1999,14 @@
     "Troyes"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Francis-Le Blé",
+     "ville": "Brest",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "ligue1:401876373:2026-12-12T19:45:00+00:00",
@@ -1536,7 +2025,14 @@
     "Le Mans"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Océane",
+     "ville": "Le Havre",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "ligue1:401876371:2026-12-12T19:45:00+00:00",
@@ -1555,7 +2051,14 @@
     "Lens"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Allianz Riviera",
+     "ville": "Nice",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "nba:401910090:2026-12-12T22:00:00+00:00",
@@ -1574,7 +2077,14 @@
     "Milwaukee Bucks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "FedExForum",
+     "ville": "Memphis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "athletisme:Belgrade — Cross-country:2026-12-12T23:00:00+00:00",
@@ -1593,7 +2103,12 @@
    "details": {
     "genre": "",
     "note": "en ligne, gratuit",
-    "niveau": "europe"
+    "niveau": "europe",
+    "ou": {
+     "ville": "Belgrade",
+     "pays": "Serbie",
+     "iso": "RS"
+    }
    }
   },
   {
@@ -1613,7 +2128,11 @@
    "details": {
     "genre": "",
     "note": "Kai Tak Arena · 16 meilleurs mondiaux",
-    "niveau": "circuit"
+    "niveau": "circuit",
+    "ou": {
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
    }
   },
   {
@@ -1633,7 +2152,12 @@
    "details": {
     "genre": "",
     "note": "diffuseur à confirmer",
-    "niveau": ""
+    "niveau": "",
+    "ou": {
+     "ville": "Titisee-Neustadt",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
    }
   },
   {
@@ -1653,7 +2177,14 @@
     "Charlotte Hornets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Capital One Arena",
+     "ville": "Washington",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910092:2026-12-13T00:30:00+00:00",
@@ -1672,7 +2203,14 @@
     "Orlando Magic"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Xfinity Mobile Arena",
+     "ville": "Philadelphia",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910093:2026-12-13T01:00:00+00:00",
@@ -1691,7 +2229,14 @@
     "Golden State Warriors"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Rocket Arena",
+     "ville": "Cleveland",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910094:2026-12-13T01:30:00+00:00",
@@ -1710,7 +2255,14 @@
     "New York Knicks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Kaseya Center",
+     "ville": "Miami",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910095:2026-12-13T02:00:00+00:00",
@@ -1729,7 +2281,14 @@
     "Minnesota Timberwolves"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Mortgage Matchup Center",
+     "ville": "Phoenix",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910096:2026-12-13T02:30:00+00:00",
@@ -1748,7 +2307,14 @@
     "Denver Nuggets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Delta Center",
+     "ville": "Salt Lake City",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910097:2026-12-13T03:00:00+00:00",
@@ -1767,7 +2333,14 @@
     "Atlanta Hawks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Moda Center",
+     "ville": "Portland",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "ski_alpin:fis-62940-2026-12-13T10:00:00+01:00-hommes:2026-12-13T09:00:00+00:00",
@@ -1786,7 +2359,12 @@
    "details": {
     "genre": "hommes",
     "note": "1re manche 10:00 · 2e manche 13:00 · diffuseur à confirmer",
-    "duree": 240
+    "duree": 240,
+    "ou": {
+     "ville": "Val d'Isère",
+     "pays": "France",
+     "iso": "FR"
+    }
    }
   },
   {
@@ -1806,7 +2384,12 @@
    "details": {
     "genre": "hommes",
     "note": "diffuseur à confirmer",
-    "duree": 75
+    "duree": 75,
+    "ou": {
+     "ville": "Davos",
+     "pays": "Suisse",
+     "iso": "CH"
+    }
    }
   },
   {
@@ -1825,7 +2408,12 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "femmes"
+    "genre": "femmes",
+    "ou": {
+     "ville": "Le Grand-Bornand",
+     "pays": "France",
+     "iso": "FR"
+    }
    }
   },
   {
@@ -1845,7 +2433,13 @@
    "details": {
     "genre": "",
     "note": "Ian White – Kam Weng Cheng · Connor Scutt – Carl Wilson · Andrew Gilding – Lok Yin Lee · Chris Dobey – Cor Dekker · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -1865,7 +2459,12 @@
    "details": {
     "genre": "femmes",
     "note": "diffuseur à confirmer",
-    "duree": 75
+    "duree": 75,
+    "ou": {
+     "ville": "Davos",
+     "pays": "Suisse",
+     "iso": "CH"
+    }
    }
   },
   {
@@ -1884,7 +2483,12 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "hommes"
+    "genre": "hommes",
+    "ou": {
+     "ville": "Le Grand-Bornand",
+     "pays": "France",
+     "iso": "FR"
+    }
    }
   },
   {
@@ -1904,7 +2508,14 @@
     "Lille"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade du Moustoir - Yves Allainmat",
+     "ville": "Lorient",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "ligue1:401876369:2026-12-13T16:15:00+00:00",
@@ -1923,7 +2534,14 @@
     "AS Monaco"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Roazhon Park",
+     "ville": "Rennes",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "ski_alpin:fis-62811-2026-12-13T11:00:00-07:00-femmes:2026-12-13T18:00:00+00:00",
@@ -1942,7 +2560,12 @@
    "details": {
     "genre": "femmes",
     "note": "diffuseur à confirmer",
-    "duree": 60
+    "duree": 60,
+    "ou": {
+     "ville": "Beaver Creek",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
    }
   },
   {
@@ -1962,7 +2585,13 @@
    "details": {
     "genre": "",
     "note": "Madars Razma – Paolo Nebrida · Lukas Wenig – Vicky Pruim · Gian van Veen – Fred Krueger · Gary Anderson – Jurjen van der Velde · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -1982,7 +2611,14 @@
     "Marseille"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Groupama Stadium",
+     "ville": "Lyon",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "nba:401910098:2026-12-13T20:00:00+00:00",
@@ -2001,7 +2637,14 @@
     "Boston Celtics"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Barclays Center",
+     "ville": "Brooklyn",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910099:2026-12-13T20:30:00+00:00",
@@ -2020,7 +2663,14 @@
     "Toronto Raptors"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Paycom Center",
+     "ville": "Oklahoma City",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910100:2026-12-13T22:00:00+00:00",
@@ -2039,7 +2689,14 @@
     "Detroit Pistons"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Gainbridge Fieldhouse",
+     "ville": "Indianapolis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910101:2026-12-13T23:00:00+00:00",
@@ -2058,7 +2715,14 @@
     "Houston Rockets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "United Center",
+     "ville": "Chicago",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910102:2026-12-14T00:00:00+00:00",
@@ -2077,7 +2741,14 @@
     "LA Clippers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Frost Bank Center",
+     "ville": "San Antonio",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910103:2026-12-14T02:00:00+00:00",
@@ -2096,7 +2767,14 @@
     "New Orleans Pelicans"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Golden 1 Center",
+     "ville": "Sacramento",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "flechettes:Ally Pally — 1er tour (après-midi):2026-12-14T12:30:00+00:00",
@@ -2115,7 +2793,13 @@
    "details": {
     "genre": "",
     "note": "Kim Huybrechts – Haruki Muramatsu · Rob Cross – Derek Coulson · Ross Smith – Rusty-Jake Rodriguez · Michael Smith – Brody Klinge · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -2135,7 +2819,13 @@
    "details": {
     "genre": "",
     "note": "Justin Hood – Daniel Larsson · Daryl Gurney – Andras Borbely · Alan Soutar – Alexander Merkx · Ryan Searle – Tom Sykes · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -2155,7 +2845,14 @@
     "Montpellier"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Bonal",
+     "ville": "Montbéliard",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "nba:401910104:2026-12-15T00:00:00+00:00",
@@ -2174,7 +2871,14 @@
     "Toronto Raptors"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Spectrum Center",
+     "ville": "Charlotte",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910105:2026-12-15T00:00:00+00:00",
@@ -2193,7 +2897,14 @@
     "Brooklyn Nets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Little Caesars Arena",
+     "ville": "Detroit",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910106:2026-12-15T00:00:00+00:00",
@@ -2212,7 +2923,14 @@
     "Philadelphia 76ers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Kia Center",
+     "ville": "Orlando",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910107:2026-12-15T00:30:00+00:00",
@@ -2231,7 +2949,14 @@
     "Washington Wizards"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "TD Garden",
+     "ville": "Boston",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910108:2026-12-15T01:00:00+00:00",
@@ -2250,7 +2975,14 @@
     "Miami Heat"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "United Center",
+     "ville": "Chicago",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910109:2026-12-15T01:00:00+00:00",
@@ -2269,7 +3001,14 @@
     "Milwaukee Bucks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "American Airlines Center",
+     "ville": "Dallas",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910110:2026-12-15T01:00:00+00:00",
@@ -2288,7 +3027,14 @@
     "Golden State Warriors"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "FedExForum",
+     "ville": "Memphis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910111:2026-12-15T01:30:00+00:00",
@@ -2307,7 +3053,14 @@
     "New York Knicks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Toyota Center",
+     "ville": "Houston",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910112:2026-12-15T02:00:00+00:00",
@@ -2326,7 +3079,14 @@
     "Atlanta Hawks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Mortgage Matchup Center",
+     "ville": "Phoenix",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910113:2026-12-15T02:00:00+00:00",
@@ -2345,7 +3105,14 @@
     "Minnesota Timberwolves"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Delta Center",
+     "ville": "Salt Lake City",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910114:2026-12-15T03:00:00+00:00",
@@ -2364,7 +3131,14 @@
     "New Orleans Pelicans"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "crypto.com Arena",
+     "ville": "Los Angeles",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "flechettes:Ally Pally — 1er tour (après-midi):2026-12-15T12:30:00+00:00",
@@ -2383,7 +3157,13 @@
    "details": {
     "genre": "",
     "note": "Cristo Reyes – Archie Self · James Hurrell – Charlie Manby · Jonny Clayton – Joe Hunt · Damon Heta – Anton Ostlund · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -2403,7 +3183,13 @@
    "details": {
     "genre": "",
     "note": "Sebastian Bialecki – Christian Perez · Rob Owen – David Cameron · Kevin Doets – Dawid Herberg · Josh Rock – Adam Gawlas · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -2424,7 +3210,13 @@
    ],
    "joueurs": [],
    "details": {
-    "tour": "Round 17"
+    "tour": "Round 17",
+    "ou": {
+     "site": "Virtus Arena",
+     "ville": "Bologna",
+     "pays": "Italie",
+     "iso": "IT"
+    }
    }
   },
   {
@@ -2445,7 +3237,13 @@
    ],
    "joueurs": [],
    "details": {
-    "tour": "Round 17"
+    "tour": "Round 17",
+    "ou": {
+     "site": "Adidas Arena",
+     "ville": "Paris",
+     "pays": "France",
+     "iso": "FR"
+    }
    }
   },
   {
@@ -2465,7 +3263,14 @@
     "San Antonio Spurs"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Rocket Arena",
+     "ville": "Cleveland",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910116:2026-12-16T04:00:00+00:00",
@@ -2484,7 +3289,14 @@
     "Denver Nuggets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Moda Center",
+     "ville": "Portland",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "flechettes:Ally Pally — 1er tour (après-midi):2026-12-16T12:30:00+00:00",
@@ -2503,7 +3315,13 @@
    "details": {
     "genre": "",
     "note": "Karel Sedlacek – David Munyua · Raymond van Barneveld – Gemma Hayter · Luke Humphries – Owen Bates · Niko Springer – Tom Bissell · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -2523,7 +3341,13 @@
    "details": {
     "genre": "",
     "note": "Mensur Suljovic – Stef Kosters · Ritchie Edhouse – Darius Labanauskas · Dirk van Duijvenbode – Rudie van Staden · Stephen Bunting – Motomu Sakai · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -2543,7 +3367,14 @@
     "Washington Wizards"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "TD Garden",
+     "ville": "Boston",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910118:2026-12-17T00:00:00+00:00",
@@ -2562,7 +3393,14 @@
     "LA Clippers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Spectrum Center",
+     "ville": "Charlotte",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910119:2026-12-17T00:00:00+00:00",
@@ -2581,7 +3419,14 @@
     "Phoenix Suns"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Little Caesars Arena",
+     "ville": "Detroit",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910120:2026-12-17T00:00:00+00:00",
@@ -2600,7 +3445,14 @@
     "Golden State Warriors"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Gainbridge Fieldhouse",
+     "ville": "Indianapolis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910121:2026-12-17T00:00:00+00:00",
@@ -2619,7 +3471,14 @@
     "Cleveland Cavaliers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Kia Center",
+     "ville": "Orlando",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910122:2026-12-17T00:30:00+00:00",
@@ -2638,7 +3497,14 @@
     "Dallas Mavericks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Barclays Center",
+     "ville": "Brooklyn",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910123:2026-12-17T00:30:00+00:00",
@@ -2657,7 +3523,14 @@
     "San Antonio Spurs"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Scotiabank Arena",
+     "ville": "Toronto",
+     "pays": "Canada",
+     "iso": "CA"
+    }
+   }
   },
   {
    "id": "nba:401910124:2026-12-17T01:00:00+00:00",
@@ -2676,7 +3549,14 @@
     "Utah Jazz"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "United Center",
+     "ville": "Chicago",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910125:2026-12-17T01:00:00+00:00",
@@ -2695,7 +3575,14 @@
     "Miami Heat"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "FedExForum",
+     "ville": "Memphis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910126:2026-12-17T01:00:00+00:00",
@@ -2714,7 +3601,14 @@
     "New York Knicks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Smoothie King Center",
+     "ville": "New Orleans",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910127:2026-12-17T01:00:00+00:00",
@@ -2733,7 +3627,14 @@
     "Sacramento Kings"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Paycom Center",
+     "ville": "Oklahoma City",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910128:2026-12-17T01:30:00+00:00",
@@ -2752,7 +3653,14 @@
     "Milwaukee Bucks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Toyota Center",
+     "ville": "Houston",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910129:2026-12-17T02:30:00+00:00",
@@ -2771,7 +3679,14 @@
     "Los Angeles Lakers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Target Center",
+     "ville": "Minneapolis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "ski_alpin:fis-62941-2026-12-17T12:00:00+01:00-hommes:2026-12-17T11:00:00+00:00",
@@ -2790,7 +3705,12 @@
    "details": {
     "genre": "hommes",
     "note": "diffuseur à confirmer",
-    "duree": 60
+    "duree": 60,
+    "ou": {
+     "ville": "Val Gardena-Groeden Südtirol",
+     "pays": "Italie",
+     "iso": "IT"
+    }
    }
   },
   {
@@ -2811,7 +3731,13 @@
    ],
    "joueurs": [],
    "details": {
-    "tour": "Round 18"
+    "tour": "Round 18",
+    "ou": {
+     "site": "Astroballe",
+     "ville": "Villeurbanne",
+     "pays": "France",
+     "iso": "FR"
+    }
    }
   },
   {
@@ -2831,7 +3757,13 @@
    "details": {
     "genre": "",
     "note": "Bradley Brooks – Paul Krohne · Jermaine Wattimena – Jesus Salate · Gerwyn Price – Raymond Smith · Ricky Evans – Darryl Pilgrim · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -2851,7 +3783,14 @@
     "Lincoln Red Imps"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Louis II",
+     "ville": "Monaco",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "nba:401910130:2026-12-18T00:00:00+00:00",
@@ -2870,7 +3809,14 @@
     "Portland Trail Blazers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Gainbridge Fieldhouse",
+     "ville": "Indianapolis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910131:2026-12-18T00:00:00+00:00",
@@ -2889,7 +3835,14 @@
     "Dallas Mavericks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Xfinity Mobile Arena",
+     "ville": "Philadelphia",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910132:2026-12-18T02:00:00+00:00",
@@ -2908,7 +3861,14 @@
     "Atlanta Hawks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Ball Arena",
+     "ville": "Denver",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "ski_alpin:fis-62812-2026-12-18T10:30:00+01:00-femmes:2026-12-18T09:30:00+00:00",
@@ -2927,7 +3887,12 @@
    "details": {
     "genre": "femmes",
     "note": "diffuseur à confirmer",
-    "duree": 60
+    "duree": 60,
+    "ou": {
+     "ville": "Saint-Moritz",
+     "pays": "Suisse",
+     "iso": "CH"
+    }
    }
   },
   {
@@ -2947,7 +3912,12 @@
    "details": {
     "genre": "hommes",
     "note": "diffuseur à confirmer",
-    "duree": 60
+    "duree": 60,
+    "ou": {
+     "ville": "Val Gardena-Groeden Südtirol",
+     "pays": "Italie",
+     "iso": "IT"
+    }
    }
   },
   {
@@ -2967,7 +3937,13 @@
    "details": {
     "genre": "",
     "note": "Brendan Dolan – Ryuta Arihara · Ryan Joyce – Leon Weber · Peter Wright – Henry Coates · Martin Schindler – Mario Vandenbogaerde · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -2987,7 +3963,13 @@
    "details": {
     "genre": "",
     "note": "Mickey Mansell – Cam Crabtree · Keane Barry – Fallon Sherrock · Michael van Gerwen – Jose Marques · William O'Connor – Lihao Wen · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -3008,7 +3990,13 @@
    ],
    "joueurs": [],
    "details": {
-    "tour": "Round 18"
+    "tour": "Round 18",
+    "ou": {
+     "site": "Buesa Arena",
+     "ville": "Vitoria",
+     "pays": "Espagne",
+     "iso": "ES"
+    }
    }
   },
   {
@@ -3028,7 +4016,14 @@
     "Angers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Didier-Deschamps",
+     "ville": "Bayonne",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937571:2026-12-18T19:45:00+00:00",
@@ -3047,7 +4042,14 @@
     "Red Star FC 93"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Gabriel-Montpied",
+     "ville": "Clermont",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937565:2026-12-18T19:45:00+00:00",
@@ -3066,7 +4068,14 @@
     "Toulouse"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Allianz Riviera",
+     "ville": "Nice",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937581:2026-12-18T19:45:00+00:00",
@@ -3085,7 +4094,14 @@
     "Strasbourg"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade de la Meinau",
+     "ville": "Strasbourg",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937579:2026-12-18T19:45:00+00:00",
@@ -3104,7 +4120,14 @@
     "Lorient"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Sainte-Germaine",
+     "ville": "Le Bouscat",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937593:2026-12-18T19:45:00+00:00",
@@ -3123,7 +4146,14 @@
     "Nantes"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Sébastien Charléty",
+     "ville": "Paris",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937563:2026-12-18T20:00:00+00:00",
@@ -3142,7 +4172,14 @@
     "Saint-Étienne"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Leo Lagrange",
+     "ville": "Besançon",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "saut:Engelberg — Concours individuel:2026-12-18T23:00:00+00:00",
@@ -3161,7 +4198,12 @@
    "details": {
     "genre": "",
     "note": "diffuseur à confirmer",
-    "niveau": ""
+    "niveau": "",
+    "ou": {
+     "ville": "Engelberg",
+     "pays": "Suisse",
+     "iso": "CH"
+    }
    }
   },
   {
@@ -3181,7 +4223,14 @@
     "Oklahoma City Thunder"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Spectrum Center",
+     "ville": "Charlotte",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910134:2026-12-19T00:00:00+00:00",
@@ -3200,7 +4249,14 @@
     "LA Clippers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Kaseya Center",
+     "ville": "Miami",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910135:2026-12-19T00:00:00+00:00",
@@ -3219,7 +4275,14 @@
     "New York Knicks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Capital One Arena",
+     "ville": "Washington",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910136:2026-12-19T00:30:00+00:00",
@@ -3238,7 +4301,14 @@
     "Utah Jazz"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "TD Garden",
+     "ville": "Boston",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910137:2026-12-19T00:30:00+00:00",
@@ -3257,7 +4327,14 @@
     "Orlando Magic"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Barclays Center",
+     "ville": "Brooklyn",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910138:2026-12-19T00:30:00+00:00",
@@ -3276,7 +4353,14 @@
     "Cleveland Cavaliers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Little Caesars Arena",
+     "ville": "Detroit",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910139:2026-12-19T00:30:00+00:00",
@@ -3295,7 +4379,14 @@
     "Golden State Warriors"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Scotiabank Arena",
+     "ville": "Toronto",
+     "pays": "Canada",
+     "iso": "CA"
+    }
+   }
   },
   {
    "id": "nba:401910140:2026-12-19T01:00:00+00:00",
@@ -3314,7 +4405,14 @@
     "Houston Rockets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "FedExForum",
+     "ville": "Memphis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910141:2026-12-19T01:00:00+00:00",
@@ -3333,7 +4431,14 @@
     "Phoenix Suns"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Fiserv Forum",
+     "ville": "Milwaukee",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910142:2026-12-19T01:00:00+00:00",
@@ -3352,7 +4457,14 @@
     "Los Angeles Lakers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Target Center",
+     "ville": "Minneapolis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910143:2026-12-19T01:00:00+00:00",
@@ -3371,7 +4483,14 @@
     "Sacramento Kings"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Smoothie King Center",
+     "ville": "New Orleans",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910144:2026-12-19T01:00:00+00:00",
@@ -3390,7 +4509,14 @@
     "Chicago Bulls"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Frost Bank Center",
+     "ville": "San Antonio",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "ski_alpin:fis-62812-2026-12-19T10:30:00+01:00-femmes:2026-12-19T09:30:00+00:00",
@@ -3409,7 +4535,12 @@
    "details": {
     "genre": "femmes",
     "note": "diffuseur à confirmer",
-    "duree": 60
+    "duree": 60,
+    "ou": {
+     "ville": "Saint-Moritz",
+     "pays": "Suisse",
+     "iso": "CH"
+    }
    }
   },
   {
@@ -3429,7 +4560,12 @@
    "details": {
     "genre": "hommes",
     "note": "diffuseur à confirmer",
-    "duree": 60
+    "duree": 60,
+    "ou": {
+     "ville": "Val Gardena-Groeden Südtirol",
+     "pays": "Italie",
+     "iso": "IT"
+    }
    }
   },
   {
@@ -3449,7 +4585,14 @@
     "US Quevilly"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Robert Sayer",
+     "ville": "Thaon-les-Vosges",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937598:2026-12-19T12:00:00+00:00",
@@ -3468,7 +4611,14 @@
     "St-Ouen L'Aumone"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Jean-Marc Salinier 1",
+     "ville": "Ulis",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "flechettes:Ally Pally — 1er tour (après-midi):2026-12-19T12:30:00+00:00",
@@ -3487,7 +4637,13 @@
    "details": {
     "genre": "",
     "note": "Richard Veenstra – Man Lok Leung · Dave Chisnall – Lisa Ashton · Krzysztof Ratajski – Jim Long · Danny Noppert – Brayden Hall · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -3507,7 +4663,14 @@
     "Toulon"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Matmut Stadium de Gerland",
+     "ville": "Lyon",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937595:2026-12-19T14:30:00+00:00",
@@ -3526,7 +4689,14 @@
     "Epinal"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Walter Luzi",
+     "ville": "Chambly",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937575:2026-12-19T14:30:00+00:00",
@@ -3545,7 +4715,14 @@
     "Annecy"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Courtois Fillot",
+     "ville": "Lyon",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937561:2026-12-19T14:30:00+00:00",
@@ -3564,7 +4741,14 @@
     "La Tamponnaise"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade de la Mosson",
+     "ville": "Montpellier",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937562:2026-12-19T14:30:00+00:00",
@@ -3583,7 +4767,14 @@
     "AS Cannes"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade des Antonins",
+     "ville": "Nîmes",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937567:2026-12-19T14:30:00+00:00",
@@ -3602,7 +4793,14 @@
     "Orléans"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade du Grand Clos",
+     "ville": "Saint-Pryvé-Saint-Mesmin",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937597:2026-12-19T14:30:00+00:00",
@@ -3621,7 +4819,14 @@
     "Rouen"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Auguste Delaune",
+     "ville": "Reims",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "top14:604438:2026-12-19T15:35:00+00:00",
@@ -3640,7 +4845,14 @@
     "Perpignan"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Jean Dauger",
+     "ville": "Bayonne",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "top14:604440:2026-12-19T15:35:00+00:00",
@@ -3659,7 +4871,14 @@
     "Montpellier Herault"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Marcel Michelin",
+     "ville": "Clermont-Ferrand",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "top14:604441:2026-12-19T15:35:00+00:00",
@@ -3678,7 +4897,14 @@
     "Castres Olympique"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Marcel-Deflandre",
+     "ville": "La Rochelle",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "top14:604444:2026-12-19T15:35:00+00:00",
@@ -3697,7 +4923,14 @@
     "Vannes"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Paris La Defense Arena",
+     "ville": "Nanterre",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937572:2026-12-19T17:00:00+00:00",
@@ -3716,7 +4949,14 @@
     "Brest"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade de la Ville en Bois",
+     "ville": "Châteaubriant",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937576:2026-12-19T17:00:00+00:00",
@@ -3735,7 +4975,14 @@
     "Le Mans"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade René-Guillou",
+     "ville": "Lannion",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937582:2026-12-19T17:00:00+00:00",
@@ -3754,7 +5001,14 @@
     "Le Havre AC"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Léo-Lagrange",
+     "ville": "Paris",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937560:2026-12-19T17:00:00+00:00",
@@ -3773,7 +5027,14 @@
     "Troyes"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Geoffroy Guichard",
+     "ville": "Saint-Etienne",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937564:2026-12-19T17:00:00+00:00",
@@ -3792,7 +5053,14 @@
     "AJ Auxerre"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade de l'Abbé-Deschamps",
+     "ville": "Auxerre",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "flechettes:Ally Pally — 1er tour (soirée):2026-12-19T19:00:00+00:00",
@@ -3811,7 +5079,13 @@
    "details": {
     "genre": "",
     "note": "Mike De Decker – Nitin Kumar · Ricardo Pietreczko – Daniel Klose · Nathan Aspinall – Jimmy van Schie · Luke Woodhouse – Ben Robb · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -3831,7 +5105,12 @@
     "Stade Toulousain"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade de France",
+     "ville": "Saint-Denis"
+    }
+   }
   },
   {
    "id": "coupe_france:401937577:2026-12-19T20:00:00+00:00",
@@ -3850,7 +5129,14 @@
     "Paris Saint-Germain"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Francis-Le Blé",
+     "ville": "Brest",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "nba:401910145:2026-12-19T23:00:00+00:00",
@@ -3869,7 +5155,14 @@
     "Portland Trail Blazers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Spectrum Center",
+     "ville": "Charlotte",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "saut:Engelberg — Concours individuel:2026-12-19T23:00:00+00:00",
@@ -3888,7 +5181,12 @@
    "details": {
     "genre": "",
     "note": "diffuseur à confirmer",
-    "niveau": ""
+    "niveau": "",
+    "ou": {
+     "ville": "Engelberg",
+     "pays": "Suisse",
+     "iso": "CH"
+    }
    }
   },
   {
@@ -3908,7 +5206,14 @@
     "Orlando Magic"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "State Farm Arena",
+     "ville": "Atlanta",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910147:2026-12-20T01:00:00+00:00",
@@ -3927,7 +5232,14 @@
     "Chicago Bulls"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "American Airlines Center",
+     "ville": "Dallas",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910148:2026-12-20T02:00:00+00:00",
@@ -3946,7 +5258,14 @@
     "Los Angeles Lakers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Ball Arena",
+     "ville": "Denver",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "ski_alpin:fis-62812-2026-12-20T09:30:00+01:00-femmes:2026-12-20T08:30:00+00:00",
@@ -3965,7 +5284,12 @@
    "details": {
     "genre": "femmes",
     "note": "1re manche 09:30 · 2e manche 12:30 · diffuseur à confirmer",
-    "duree": 240
+    "duree": 240,
+    "ou": {
+     "ville": "Saint-Moritz",
+     "pays": "Suisse",
+     "iso": "CH"
+    }
    }
   },
   {
@@ -3985,7 +5309,12 @@
    "details": {
     "genre": "hommes",
     "note": "1re manche 10:30 · 2e manche 13:30 · diffuseur à confirmer",
-    "duree": 240
+    "duree": 240,
+    "ou": {
+     "ville": "Alta Badia",
+     "pays": "Italie",
+     "iso": "IT"
+    }
    }
   },
   {
@@ -4005,7 +5334,13 @@
    "details": {
     "genre": "",
     "note": "4 matchs · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -4025,7 +5360,14 @@
     "Marseille"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stadium Municipal de Toulouse",
+     "ville": "Toulouse",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937584:2026-12-20T13:45:00+00:00",
@@ -4044,7 +5386,14 @@
     "AS Nancy Lorraine"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Groupama Stadium",
+     "ville": "Lyon",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937599:2026-12-20T13:45:00+00:00",
@@ -4063,7 +5412,14 @@
     "Sochaux"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Jean Bouin",
+     "ville": "Paris",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937568:2026-12-20T13:45:00+00:00",
@@ -4082,7 +5438,14 @@
     "Stade Rennais"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Rémy Lambert",
+     "ville": "Sablé-sur-Sarthe",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937596:2026-12-20T13:45:00+00:00",
@@ -4101,7 +5464,14 @@
     "Lille"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade du Hainaut",
+     "ville": "Valenciennes",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937570:2026-12-20T16:30:00+00:00",
@@ -4120,7 +5490,14 @@
     "Anglet Genets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Alain Metayer",
+     "ville": "Bressuire",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937578:2026-12-20T16:30:00+00:00",
@@ -4139,7 +5516,14 @@
     "Concarneau"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Robert Bobin",
+     "ville": "Bondoufle",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937583:2026-12-20T16:30:00+00:00",
@@ -4158,7 +5542,14 @@
     "Racing Besancon"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Gaston Bonnet",
+     "ville": "Saint-Omer",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "coupe_france:401937573:2026-12-20T16:30:00+00:00",
@@ -4196,7 +5587,14 @@
     "Bourg-Peronnas"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Malpasse",
+     "ville": "Marseille",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "flechettes:Ally Pally — 2e tour (soirée):2026-12-20T19:00:00+00:00",
@@ -4215,7 +5613,13 @@
    "details": {
     "genre": "",
     "note": "4 matchs · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -4235,7 +5639,14 @@
     "Washington Wizards"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Barclays Center",
+     "ville": "Brooklyn",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "coupe_france:401937580:2026-12-20T20:00:00+00:00",
@@ -4254,7 +5665,14 @@
     "Reipertswiller"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Bollaert-Delelis",
+     "ville": "Lens",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "top14:604439:2026-12-20T20:05:00+00:00",
@@ -4273,7 +5691,14 @@
     "Pau"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Matmut-Atlantique",
+     "ville": "Bordeaux",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "nba:401910150:2026-12-20T20:30:00+00:00",
@@ -4292,7 +5717,14 @@
     "Houston Rockets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Scotiabank Arena",
+     "ville": "Toronto",
+     "pays": "Canada",
+     "iso": "CA"
+    }
+   }
   },
   {
    "id": "nba:401910151:2026-12-20T21:00:00+00:00",
@@ -4311,7 +5743,14 @@
     "Phoenix Suns"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "FedExForum",
+     "ville": "Memphis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910152:2026-12-20T23:00:00+00:00",
@@ -4330,7 +5769,14 @@
     "Utah Jazz"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Rocket Arena",
+     "ville": "Cleveland",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910153:2026-12-20T23:00:00+00:00",
@@ -4349,7 +5795,14 @@
     "Sacramento Kings"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Kaseya Center",
+     "ville": "Miami",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910154:2026-12-21T00:00:00+00:00",
@@ -4368,7 +5821,14 @@
     "Oklahoma City Thunder"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "State Farm Arena",
+     "ville": "Atlanta",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910155:2026-12-21T00:00:00+00:00",
@@ -4387,7 +5847,14 @@
     "San Antonio Spurs"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Smoothie King Center",
+     "ville": "New Orleans",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910156:2026-12-21T01:00:00+00:00",
@@ -4406,7 +5873,14 @@
     "Detroit Pistons"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "TD Garden",
+     "ville": "Boston",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910157:2026-12-21T01:00:00+00:00",
@@ -4425,7 +5899,14 @@
     "Golden State Warriors"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Fiserv Forum",
+     "ville": "Milwaukee",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910158:2026-12-21T03:00:00+00:00",
@@ -4444,7 +5925,14 @@
     "Indiana Pacers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Intuit Dome",
+     "ville": "Inglewood",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "flechettes:Ally Pally — 2e tour (après-midi):2026-12-21T12:30:00+00:00",
@@ -4463,7 +5951,13 @@
    "details": {
     "genre": "",
     "note": "4 matchs · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -4483,7 +5977,12 @@
    "details": {
     "genre": "hommes",
     "note": "1re manche 17:45 · 2e manche 21:00 · diffuseur à confirmer",
-    "duree": 255
+    "duree": 255,
+    "ou": {
+     "ville": "Alta Badia",
+     "pays": "Italie",
+     "iso": "IT"
+    }
    }
   },
   {
@@ -4503,7 +6002,13 @@
    "details": {
     "genre": "",
     "note": "4 matchs · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -4523,7 +6028,14 @@
     "Philadelphia 76ers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Spectrum Center",
+     "ville": "Charlotte",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910160:2026-12-22T00:00:00+00:00",
@@ -4542,7 +6054,14 @@
     "New York Knicks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Rocket Arena",
+     "ville": "Cleveland",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910161:2026-12-22T00:00:00+00:00",
@@ -4561,7 +6080,14 @@
     "Sacramento Kings"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Kia Center",
+     "ville": "Orlando",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910162:2026-12-22T00:30:00+00:00",
@@ -4580,7 +6106,14 @@
     "Portland Trail Blazers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Barclays Center",
+     "ville": "Brooklyn",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910163:2026-12-22T00:30:00+00:00",
@@ -4599,7 +6132,14 @@
     "Chicago Bulls"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Kaseya Center",
+     "ville": "Miami",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910164:2026-12-22T01:00:00+00:00",
@@ -4618,7 +6158,14 @@
     "Phoenix Suns"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Target Center",
+     "ville": "Minneapolis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910165:2026-12-22T01:00:00+00:00",
@@ -4637,7 +6184,14 @@
     "Memphis Grizzlies"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Smoothie King Center",
+     "ville": "New Orleans",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910166:2026-12-22T01:00:00+00:00",
@@ -4656,7 +6210,14 @@
     "Milwaukee Bucks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Frost Bank Center",
+     "ville": "San Antonio",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910167:2026-12-22T03:00:00+00:00",
@@ -4675,7 +6236,14 @@
     "Indiana Pacers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "crypto.com Arena",
+     "ville": "Los Angeles",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910168:2026-12-22T03:30:00+00:00",
@@ -4694,7 +6262,14 @@
     "Denver Nuggets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Intuit Dome",
+     "ville": "Inglewood",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "flechettes:Ally Pally — 2e tour (après-midi):2026-12-22T12:30:00+00:00",
@@ -4713,7 +6288,13 @@
    "details": {
     "genre": "",
     "note": "4 matchs · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -4733,7 +6314,12 @@
    "details": {
     "genre": "femmes",
     "note": "1re manche 17:45 · 2e manche 20:45 · diffuseur à confirmer",
-    "duree": 240
+    "duree": 240,
+    "ou": {
+     "ville": "Courchevel",
+     "pays": "France",
+     "iso": "FR"
+    }
    }
   },
   {
@@ -4754,7 +6340,11 @@
    ],
    "joueurs": [],
    "details": {
-    "tour": "Round 19"
+    "tour": "Round 19",
+    "ou": {
+     "site": "Ldlc Arena",
+     "ville": "Décines-Charpieu - France"
+    }
    }
   },
   {
@@ -4774,7 +6364,13 @@
    "details": {
     "genre": "",
     "note": "4 matchs · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -4794,7 +6390,14 @@
     "Toronto Raptors"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Capital One Arena",
+     "ville": "Washington",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910170:2026-12-23T01:00:00+00:00",
@@ -4813,7 +6416,14 @@
     "Detroit Pistons"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Paycom Center",
+     "ville": "Oklahoma City",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910171:2026-12-23T03:30:00+00:00",
@@ -4832,7 +6442,14 @@
     "Dallas Mavericks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Chase Center",
+     "ville": "San Francisco",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "flechettes:Ally Pally — 2e tour (après-midi):2026-12-23T12:30:00+00:00",
@@ -4851,7 +6468,13 @@
    "details": {
     "genre": "",
     "note": "4 matchs · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -4871,7 +6494,12 @@
    "details": {
     "genre": "hommes",
     "note": "1re manche 17:45 · 2e manche 21:00 · diffuseur à confirmer",
-    "duree": 255
+    "duree": 255,
+    "ou": {
+     "ville": "Madonna di Campiglio",
+     "pays": "Italie",
+     "iso": "IT"
+    }
    }
   },
   {
@@ -4891,7 +6519,13 @@
    "details": {
     "genre": "",
     "note": "4 matchs · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -4912,7 +6546,11 @@
    ],
    "joueurs": [],
    "details": {
-    "tour": "Round 19"
+    "tour": "Round 19",
+    "ou": {
+     "site": "Unipol Forum",
+     "ville": "Assago"
+    }
    }
   },
   {
@@ -4932,7 +6570,14 @@
     "Detroit Pistons"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "State Farm Arena",
+     "ville": "Atlanta",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910173:2026-12-24T00:00:00+00:00",
@@ -4951,7 +6596,14 @@
     "Charlotte Hornets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Kia Center",
+     "ville": "Orlando",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910174:2026-12-24T00:00:00+00:00",
@@ -4970,7 +6622,14 @@
     "Cleveland Cavaliers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Capital One Arena",
+     "ville": "Washington",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910175:2026-12-24T00:30:00+00:00",
@@ -4989,7 +6648,14 @@
     "Portland Trail Blazers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "TD Garden",
+     "ville": "Boston",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910176:2026-12-24T00:30:00+00:00",
@@ -5008,7 +6674,14 @@
     "San Antonio Spurs"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Barclays Center",
+     "ville": "Brooklyn",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910177:2026-12-24T00:30:00+00:00",
@@ -5027,7 +6700,14 @@
     "Chicago Bulls"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Kaseya Center",
+     "ville": "Miami",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910178:2026-12-24T00:30:00+00:00",
@@ -5046,7 +6726,14 @@
     "Utah Jazz"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Madison Square Garden",
+     "ville": "New York",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910179:2026-12-24T00:30:00+00:00",
@@ -5065,7 +6752,14 @@
     "Houston Rockets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Xfinity Mobile Arena",
+     "ville": "Philadelphia",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910180:2026-12-24T01:00:00+00:00",
@@ -5084,7 +6778,14 @@
     "Toronto Raptors"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "FedExForum",
+     "ville": "Memphis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910181:2026-12-24T01:00:00+00:00",
@@ -5103,7 +6804,14 @@
     "Minnesota Timberwolves"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Fiserv Forum",
+     "ville": "Milwaukee",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910182:2026-12-24T01:00:00+00:00",
@@ -5122,7 +6830,14 @@
     "Oklahoma City Thunder"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Smoothie King Center",
+     "ville": "New Orleans",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910183:2026-12-24T02:00:00+00:00",
@@ -5141,7 +6856,14 @@
     "Indiana Pacers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Mortgage Matchup Center",
+     "ville": "Phoenix",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910184:2026-12-24T03:00:00+00:00",
@@ -5160,7 +6882,14 @@
     "Denver Nuggets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "crypto.com Arena",
+     "ville": "Los Angeles",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910185:2026-12-24T03:00:00+00:00",
@@ -5179,7 +6908,14 @@
     "Dallas Mavericks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Golden 1 Center",
+     "ville": "Sacramento",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910186:2026-12-24T03:30:00+00:00",
@@ -5198,7 +6934,14 @@
     "Golden State Warriors"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Intuit Dome",
+     "ville": "Inglewood",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401909097:2026-12-25T17:00:00+00:00",
@@ -5217,7 +6960,14 @@
     "San Antonio Spurs"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Madison Square Garden",
+     "ville": "New York",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401909098:2026-12-25T19:30:00+00:00",
@@ -5236,7 +6986,14 @@
     "Miami Heat"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "TD Garden",
+     "ville": "Boston",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401909099:2026-12-25T22:00:00+00:00",
@@ -5255,7 +7012,14 @@
     "Philadelphia 76ers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "crypto.com Arena",
+     "ville": "Los Angeles",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401909100:2026-12-26T01:00:00+00:00",
@@ -5274,7 +7038,14 @@
     "Oklahoma City Thunder"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Target Center",
+     "ville": "Minneapolis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401909101:2026-12-26T03:30:00+00:00",
@@ -5293,7 +7064,14 @@
     "Denver Nuggets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Chase Center",
+     "ville": "San Francisco",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910187:2026-12-26T18:00:00+00:00",
@@ -5312,7 +7090,14 @@
     "Portland Trail Blazers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Capital One Arena",
+     "ville": "Washington",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910188:2026-12-26T20:30:00+00:00",
@@ -5331,7 +7116,14 @@
     "Charlotte Hornets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "State Farm Arena",
+     "ville": "Atlanta",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910189:2026-12-26T22:00:00+00:00",
@@ -5350,7 +7142,14 @@
     "Indiana Pacers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Delta Center",
+     "ville": "Salt Lake City",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910190:2026-12-26T23:00:00+00:00",
@@ -5369,7 +7168,14 @@
     "New Orleans Pelicans"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Barclays Center",
+     "ville": "Brooklyn",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910191:2026-12-27T00:00:00+00:00",
@@ -5388,7 +7194,14 @@
     "Toronto Raptors"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Kia Center",
+     "ville": "Orlando",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910192:2026-12-27T01:00:00+00:00",
@@ -5407,7 +7220,14 @@
     "Detroit Pistons"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "United Center",
+     "ville": "Chicago",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910193:2026-12-27T01:00:00+00:00",
@@ -5426,7 +7246,14 @@
     "Phoenix Suns"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "American Airlines Center",
+     "ville": "Dallas",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910194:2026-12-27T03:30:00+00:00",
@@ -5445,7 +7272,14 @@
     "Memphis Grizzlies"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Intuit Dome",
+     "ville": "Inglewood",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "flechettes:Ally Pally — 3e tour (après-midi):2026-12-27T12:30:00+00:00",
@@ -5464,7 +7298,13 @@
    "details": {
     "genre": "",
     "note": "3 matchs · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -5484,7 +7324,14 @@
     "Clermont Auvergne"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade du Hameau",
+     "ville": "Pau",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "top14:604445:2026-12-27T15:00:00+00:00",
@@ -5503,7 +7350,14 @@
     "Lyon"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Aime Giral",
+     "ville": "Perpignan",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "top14:604446:2026-12-27T15:00:00+00:00",
@@ -5522,7 +7376,14 @@
     "La Rochelle"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade de la Rabine",
+     "ville": "Vannes",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "top14:604447:2026-12-27T15:00:00+00:00",
@@ -5541,7 +7402,14 @@
     "Bordeaux Begles"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Pierre Fabre",
+     "ville": "Castres",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "top14:604448:2026-12-27T15:00:00+00:00",
@@ -5560,7 +7428,14 @@
     "Bayonne"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Septeo Stadium",
+     "ville": "Montpellier",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "top14:604450:2026-12-27T17:05:00+00:00",
@@ -5579,7 +7454,14 @@
     "Stade Francais Paris"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Paris La Defense Arena",
+     "ville": "Nanterre",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "flechettes:Ally Pally — 3e tour (soirée):2026-12-27T19:00:00+00:00",
@@ -5598,7 +7480,13 @@
    "details": {
     "genre": "",
     "note": "3 matchs · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   },
   {
@@ -5618,7 +7506,14 @@
     "Toulon"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stadium de Toulouse",
+     "ville": "Toulouse",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "nba:401910195:2026-12-27T20:30:00+00:00",
@@ -5637,7 +7532,14 @@
     "Oklahoma City Thunder"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Toyota Center",
+     "ville": "Houston",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910196:2026-12-27T23:00:00+00:00",
@@ -5656,7 +7558,14 @@
     "Washington Wizards"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Rocket Arena",
+     "ville": "Cleveland",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910197:2026-12-27T23:00:00+00:00",
@@ -5675,7 +7584,14 @@
     "Charlotte Hornets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Kaseya Center",
+     "ville": "Miami",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910198:2026-12-27T23:00:00+00:00",
@@ -5694,7 +7610,14 @@
     "Brooklyn Nets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Madison Square Garden",
+     "ville": "New York",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910199:2026-12-27T23:00:00+00:00",
@@ -5713,7 +7636,14 @@
     "Milwaukee Bucks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Kia Center",
+     "ville": "Orlando",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910200:2026-12-27T23:00:00+00:00",
@@ -5732,7 +7662,14 @@
     "Utah Jazz"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Golden 1 Center",
+     "ville": "Sacramento",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910201:2026-12-28T00:00:00+00:00",
@@ -5751,7 +7688,14 @@
     "Portland Trail Blazers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Little Caesars Arena",
+     "ville": "Detroit",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910202:2026-12-28T00:00:00+00:00",
@@ -5770,7 +7714,14 @@
     "Atlanta Hawks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Frost Bank Center",
+     "ville": "San Antonio",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910203:2026-12-28T01:00:00+00:00",
@@ -5789,7 +7740,14 @@
     "Indiana Pacers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Ball Arena",
+     "ville": "Denver",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910204:2026-12-28T01:30:00+00:00",
@@ -5808,7 +7766,14 @@
     "Minnesota Timberwolves"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Chase Center",
+     "ville": "San Francisco",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910205:2026-12-28T02:00:00+00:00",
@@ -5827,7 +7792,14 @@
     "Philadelphia 76ers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Intuit Dome",
+     "ville": "Inglewood",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "nba:401910206:2026-12-28T02:00:00+00:00",
@@ -5846,7 +7818,14 @@
     "Memphis Grizzlies"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "crypto.com Arena",
+     "ville": "Los Angeles",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "ski_alpin:fis-62814-2026-12-28T10:00:00+01:00-femmes:2026-12-28T09:00:00+00:00",
@@ -5865,7 +7844,12 @@
    "details": {
     "genre": "femmes",
     "note": "1re manche 10:00 · 2e manche 13:00 · diffuseur à confirmer",
-    "duree": 240
+    "duree": 240,
+    "ou": {
+     "ville": "Dachstein West / Gosau",
+     "pays": "Autriche",
+     "iso": "AT"
+    }
    }
   },
   {
@@ -5885,7 +7869,12 @@
    "details": {
     "genre": "hommes",
     "note": "diffuseur à confirmer",
-    "duree": 60
+    "duree": 60,
+    "ou": {
+     "ville": "Bormio",
+     "pays": "Italie",
+     "iso": "IT"
+    }
    }
   },
   {
@@ -5905,7 +7894,13 @@
    "details": {
     "genre": "",
     "note": "3 matchs · diffuseur à confirmer",
-    "niveau": "monde"
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
    }
   }
  ],
@@ -6370,7 +8365,14 @@
     "Sacramento Kings"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Ball Arena",
+     "ville": "Denver",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401937100:2026-12-07",
@@ -6386,7 +8388,14 @@
     "LA Clippers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Target Center",
+     "ville": "Minneapolis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401937101:2026-12-07",
@@ -6402,7 +8411,14 @@
     "Los Angeles Lakers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Paycom Center",
+     "ville": "Oklahoma City",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401937098:2026-12-06",
@@ -6418,7 +8434,14 @@
     "Orlando Magic"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Rocket Arena",
+     "ville": "Cleveland",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401937099:2026-12-06",
@@ -6434,7 +8457,14 @@
     "Washington Wizards"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Madison Square Garden",
+     "ville": "New York",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401937097:2026-12-06",
@@ -6450,7 +8480,14 @@
     "Milwaukee Bucks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Delta Center",
+     "ville": "Salt Lake City",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401937096:2026-12-06",
@@ -6466,7 +8503,14 @@
     "Phoenix Suns"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Toyota Center",
+     "ville": "Houston",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:top14:604436:2026-12-06",
@@ -6482,7 +8526,14 @@
     "Bordeaux Begles"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Mayol",
+     "ville": "Toulon",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:ligue1:401876383:2026-12-06",
@@ -6498,7 +8549,14 @@
     "Nice"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Vélodrome",
+     "ville": "Marseille",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:ski_alpin:fis-131705:2026-12-06",
@@ -6519,7 +8577,12 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "hommes"
+    "genre": "hommes",
+    "ou": {
+     "ville": "Beaver Creek",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
    }
   },
   {
@@ -6536,7 +8599,14 @@
     "Brest"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Roazhon Park",
+     "ville": "Rennes",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:ligue1:401876377:2026-12-06",
@@ -6552,7 +8622,14 @@
     "Lyon"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade de l'Aube",
+     "ville": "Paris",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:f1:espn-401839147:2026-12-06",
@@ -6571,7 +8648,13 @@
    ],
    "equipes": [],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "ville": "Abu Dhabi Grand Prix",
+     "pays": "Émirats arabes unis",
+     "iso": "AE"
+    }
+   }
   },
   {
    "id": "res:natation:wa-fe959954-6533-4073-ad33-70e78434ca81:2026-12-06",
@@ -6598,7 +8681,12 @@
     ],
     "engages": [
      "France (relais)"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -6620,7 +8708,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -6643,7 +8736,12 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "femmes"
+    "genre": "femmes",
+    "ou": {
+     "ville": "Trondheim",
+     "pays": "Norvège",
+     "iso": "NO"
+    }
    }
   },
   {
@@ -6672,7 +8770,12 @@
     ],
     "engages": [
      "Roman Fuchs"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -6694,7 +8797,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -6727,7 +8835,12 @@
     "engages": [
      "Yohann Ndoye-Brouard",
      "Mewen Tomac"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -6760,7 +8873,12 @@
     "engages": [
      "Pauline Mahieu",
      "Jeanne Lechevalier"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -6782,7 +8900,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -6804,7 +8927,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -6826,7 +8954,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -6855,7 +8988,12 @@
     ],
     "engages": [
      "Beryl Gastaldello"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -6879,7 +9017,12 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "hommes"
+    "genre": "hommes",
+    "ou": {
+     "ville": "Trondheim",
+     "pays": "Norvège",
+     "iso": "NO"
+    }
    }
   },
   {
@@ -6896,7 +9039,14 @@
     "Memphis Grizzlies"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Moda Center",
+     "ville": "Portland",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401909452:2026-12-06",
@@ -6912,7 +9062,14 @@
     "Boston Celtics"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Little Caesars Arena",
+     "ville": "Detroit",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:foot_edf:401930475:2026-12-05",
@@ -6929,7 +9086,13 @@
    ],
    "joueurs": [],
    "details": {
-    "genre": "femmes"
+    "genre": "femmes",
+    "ou": {
+     "site": "Stade Bonal",
+     "ville": "Montbéliard",
+     "pays": "France",
+     "iso": "FR"
+    }
    }
   },
   {
@@ -6946,7 +9109,14 @@
     "Stade Francais Paris"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade du Hameau",
+     "ville": "Pau",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:ligue1:401876382:2026-12-05",
@@ -6962,7 +9132,14 @@
     "Angers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Louis II",
+     "ville": "Monaco",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:ligue1:401876385:2026-12-05",
@@ -6978,7 +9155,14 @@
     "Le Havre AC"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Bollaert-Delelis",
+     "ville": "Lens",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:ligue1:401876381:2026-12-05",
@@ -6994,7 +9178,14 @@
     "Le Mans"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Jean Bouin",
+     "ville": "Paris",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:ligue1:401876379:2026-12-05",
@@ -7010,7 +9201,14 @@
     "Lorient"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade de la Meinau",
+     "ville": "Strasbourg",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:ligue2:401876674:2026-12-05",
@@ -7026,7 +9224,14 @@
     "AS Nancy Lorraine"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Geoffroy Guichard",
+     "ville": "Saint-Etienne",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:ski_alpin:fis-131704:2026-12-05",
@@ -7049,7 +9254,12 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "hommes"
+    "genre": "hommes",
+    "ou": {
+     "ville": "Beaver Creek",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
    }
   },
   {
@@ -7066,7 +9276,14 @@
     "AJ Auxerre"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Decathlon Arena - Stade Pierre-Mauroy",
+     "ville": "Lille",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:top14:604431:2026-12-05",
@@ -7082,7 +9299,14 @@
     "Clermont Auvergne"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Aime Giral",
+     "ville": "Perpignan",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:top14:604432:2026-12-05",
@@ -7098,7 +9322,14 @@
     "Bayonne"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade de la Rabine",
+     "ville": "Vannes",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:top14:604433:2026-12-05",
@@ -7114,7 +9345,14 @@
     "Lyon"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Pierre Fabre",
+     "ville": "Castres",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:top14:604434:2026-12-05",
@@ -7130,7 +9368,14 @@
     "La Rochelle"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Septeo Stadium",
+     "ville": "Montpellier",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:top14:604437:2026-12-05",
@@ -7146,7 +9391,14 @@
     "Racing 92"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Ernest-Wallon",
+     "ville": "Toulouse",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:natation:wa-9256a269-755c-4c2d-a292-22c9903ac127:2026-12-05",
@@ -7167,7 +9419,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7184,7 +9441,14 @@
     "Red Star FC 93"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Marcel-Tribut",
+     "ville": "Dunkerque",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:natation:wa-972c557d-41f0-4f3b-9aa2-8914638ddb7a:2026-12-05",
@@ -7216,7 +9480,12 @@
     "engages": [
      "David Aubry",
      "Damien Joly"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7240,7 +9509,12 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "hommes"
+    "genre": "hommes",
+    "ou": {
+     "ville": "Trondheim",
+     "pays": "Norvège",
+     "iso": "NO"
+    }
    }
   },
   {
@@ -7268,7 +9542,12 @@
     ],
     "engages": [
      "Leon Marchand"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7290,7 +9569,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7313,7 +9597,12 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "femmes"
+    "genre": "femmes",
+    "ou": {
+     "ville": "Trondheim",
+     "pays": "Norvège",
+     "iso": "NO"
+    }
    }
   },
   {
@@ -7341,7 +9630,12 @@
     ],
     "engages": [
      "Maxime Grousset"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7363,7 +9657,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7380,7 +9679,14 @@
     "San Antonio Spurs"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "American Airlines Center",
+     "ville": "Dallas",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401909450:2026-12-05",
@@ -7396,7 +9702,14 @@
     "Philadelphia 76ers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "State Farm Arena",
+     "ville": "Atlanta",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:ligue1:401876378:2026-12-04",
@@ -7412,7 +9725,14 @@
     "Paris Saint-Germain"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stadium Municipal de Toulouse",
+     "ville": "Toulouse",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:euroligue:E2026_150:2026-12-04",
@@ -7444,7 +9764,14 @@
     "Stade Laval"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Parc des Sports",
+     "ville": "Annecy",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:ligue2:401876681:2026-12-04",
@@ -7460,7 +9787,14 @@
     "Pau"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade de la Libération",
+     "ville": "Boulogne",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:ligue2:401876680:2026-12-04",
@@ -7476,7 +9810,14 @@
     "Metz"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Gabriel-Montpied",
+     "ville": "Clermont",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:ligue2:401876679:2026-12-04",
@@ -7492,7 +9833,14 @@
     "Sochaux"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade Gaston-Gérard",
+     "ville": "Dijon",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:ligue2:401876677:2026-12-04",
@@ -7508,7 +9856,14 @@
     "Guingamp"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade des Alpes",
+     "ville": "Grenoble",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:ligue2:401876676:2026-12-04",
@@ -7524,7 +9879,14 @@
     "Nantes"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Stade de la Mosson",
+     "ville": "Montpellier",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
   },
   {
    "id": "res:ski_alpin:fis-131703:2026-12-04",
@@ -7547,7 +9909,12 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "hommes"
+    "genre": "hommes",
+    "ou": {
+     "ville": "Beaver Creek",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
    }
   },
   {
@@ -7575,7 +9942,12 @@
     ],
     "engages": [
      "France (relais)"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7597,7 +9969,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7619,7 +9996,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7641,7 +10023,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7670,7 +10057,12 @@
     ],
     "engages": [
      "Lysander Osman"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7699,7 +10091,12 @@
     ],
     "engages": [
      "Mary-Ambre Moluh"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7721,7 +10118,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7745,7 +10147,12 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "hommes"
+    "genre": "hommes",
+    "ou": {
+     "ville": "Trondheim",
+     "pays": "Norvège",
+     "iso": "NO"
+    }
    }
   },
   {
@@ -7767,7 +10174,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7789,7 +10201,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7813,7 +10230,12 @@
    "equipes": [],
    "joueurs": [],
    "details": {
-    "genre": "femmes"
+    "genre": "femmes",
+    "ou": {
+     "ville": "Trondheim",
+     "pays": "Norvège",
+     "iso": "NO"
+    }
    }
   },
   {
@@ -7830,7 +10252,14 @@
     "Utah Jazz"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Moda Center",
+     "ville": "Portland",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910087:2026-12-04",
@@ -7846,7 +10275,14 @@
     "Cleveland Cavaliers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "United Center",
+     "ville": "Chicago",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910086:2026-12-04",
@@ -7862,7 +10298,14 @@
     "Washington Wizards"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Kaseya Center",
+     "ville": "Miami",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:euroligue:E2026_143:2026-12-03",
@@ -7899,7 +10342,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7928,7 +10376,12 @@
     ],
     "engages": [
      "Roman Fuchs"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7950,7 +10403,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -7972,7 +10430,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -8000,7 +10463,12 @@
     ],
     "engages": [
      "Leon Marchand"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -8022,7 +10490,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -8051,7 +10524,12 @@
     ],
     "engages": [
      "Maxime Grousset"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -8080,7 +10558,12 @@
     ],
     "engages": [
      "Beryl Gastaldello"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -8097,7 +10580,14 @@
     "Minnesota Timberwolves"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Intuit Dome",
+     "ville": "Inglewood",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910083:2026-12-03",
@@ -8113,7 +10603,14 @@
     "Sacramento Kings"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Mortgage Matchup Center",
+     "ville": "Phoenix",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910079:2026-12-03",
@@ -8129,7 +10626,14 @@
     "Orlando Magic"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "American Airlines Center",
+     "ville": "Dallas",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910080:2026-12-03",
@@ -8145,7 +10649,14 @@
     "New York Knicks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Fiserv Forum",
+     "ville": "Milwaukee",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910081:2026-12-03",
@@ -8161,7 +10672,14 @@
     "Los Angeles Lakers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Smoothie King Center",
+     "ville": "New Orleans",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910082:2026-12-03",
@@ -8177,7 +10695,14 @@
     "Brooklyn Nets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Paycom Center",
+     "ville": "Oklahoma City",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910085:2026-12-03",
@@ -8193,7 +10718,14 @@
     "Indiana Pacers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "State Farm Arena",
+     "ville": "Atlanta",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910088:2026-12-03",
@@ -8209,7 +10741,14 @@
     "Toronto Raptors"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Frost Bank Center",
+     "ville": "San Antonio",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910078:2026-12-03",
@@ -8225,7 +10764,14 @@
     "Charlotte Hornets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "TD Garden",
+     "ville": "Boston",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910076:2026-12-03",
@@ -8241,7 +10787,14 @@
     "Memphis Grizzlies"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Little Caesars Arena",
+     "ville": "Detroit",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910077:2026-12-03",
@@ -8257,7 +10810,14 @@
     "Denver Nuggets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Xfinity Mobile Arena",
+     "ville": "Philadelphia",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:natation:wa-382b00ee-2a1e-402f-ace9-9f8408fde920:2026-12-02",
@@ -8278,7 +10838,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -8300,7 +10865,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -8329,7 +10899,12 @@
     ],
     "engages": [
      "Maxime Grousset"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -8358,7 +10933,12 @@
     ],
     "engages": [
      "Beryl Gastaldello"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -8387,7 +10967,12 @@
     ],
     "engages": [
      "Yohann Ndoye-Brouard"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -8416,7 +11001,12 @@
     ],
     "engages": [
      "Mary-Ambre Moluh"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -8433,7 +11023,14 @@
     "Minnesota Timberwolves"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Moda Center",
+     "ville": "Portland",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910075:2026-12-02",
@@ -8449,7 +11046,14 @@
     "Utah Jazz"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Chase Center",
+     "ville": "San Francisco",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910073:2026-12-02",
@@ -8465,7 +11069,14 @@
     "LA Clippers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Mortgage Matchup Center",
+     "ville": "Phoenix",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910072:2026-12-02",
@@ -8481,7 +11092,14 @@
     "Toronto Raptors"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Toyota Center",
+     "ville": "Houston",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910071:2026-12-02",
@@ -8497,7 +11115,14 @@
     "New York Knicks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "United Center",
+     "ville": "Chicago",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910070:2026-12-02",
@@ -8513,7 +11138,14 @@
     "Atlanta Hawks"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Kaseya Center",
+     "ville": "Miami",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910068:2026-12-02",
@@ -8529,7 +11161,14 @@
     "Indiana Pacers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Rocket Arena",
+     "ville": "Cleveland",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910069:2026-12-02",
@@ -8545,7 +11184,14 @@
     "Memphis Grizzlies"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Xfinity Mobile Arena",
+     "ville": "Philadelphia",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:natation:wa-8d534fec-82c6-4c32-a0ca-02851abf8e2a:2026-12-01",
@@ -8566,7 +11212,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -8588,7 +11239,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -8621,7 +11277,12 @@
     "engages": [
      "David Aubry",
      "Damien Joly"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -8649,7 +11310,12 @@
     ],
     "engages": [
      "Leon Marchand"
-    ]
+    ],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -8671,7 +11337,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -8693,7 +11364,12 @@
     "niveau": "monde",
     "detail": true,
     "athletes": [],
-    "engages": []
+    "engages": [],
+    "ou": {
+     "ville": "Pékin",
+     "pays": "Chine",
+     "iso": "CN"
+    }
    }
   },
   {
@@ -8710,7 +11386,14 @@
     "New Orleans Pelicans"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Golden 1 Center",
+     "ville": "Sacramento",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910065:2026-12-01",
@@ -8726,7 +11409,14 @@
     "Boston Celtics"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "American Airlines Center",
+     "ville": "Dallas",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910066:2026-12-01",
@@ -8742,7 +11432,14 @@
     "San Antonio Spurs"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Fiserv Forum",
+     "ville": "Milwaukee",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910063:2026-12-01",
@@ -8758,7 +11455,14 @@
     "Oklahoma City Thunder"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Barclays Center",
+     "ville": "Brooklyn",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910064:2026-12-01",
@@ -8774,7 +11478,14 @@
     "Los Angeles Lakers"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Toyota Center",
+     "ville": "Houston",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910061:2026-12-01",
@@ -8790,7 +11501,14 @@
     "Washington Wizards"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Spectrum Center",
+     "ville": "Charlotte",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   },
   {
    "id": "res:nba:401910062:2026-12-01",
@@ -8806,7 +11524,14 @@
     "Denver Nuggets"
    ],
    "joueurs": [],
-   "details": {}
+   "details": {
+    "ou": {
+     "site": "Little Caesars Arena",
+     "ville": "Detroit",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   }
  ],
  "preferences": {
@@ -8891,5 +11616,7 @@
    "jours_avant_tournoi": 7
   }
  },
- "erreurs": []
+ "erreurs": [
+  "MotoGP : source indisponible (AttributeError: 'str' object has no attribute 'get')"
+ ]
 }
