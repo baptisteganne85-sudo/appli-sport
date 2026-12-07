@@ -1488,7 +1488,7 @@ def wtt_evenements(debut, fin) -> list[dict]:
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 continue            # calendrier de l'annee suivante pas encore publie
-            raise
+            raise RuntimeError(f"calendrier WTT {annee} refusé (HTTP {e.code})") from e
         for r in (data[0].get("rows", []) if data else []):
             niveau = WTT_TYPES.get(r.get("EventType") or "")
             d0, d1 = parse_utc(r.get("StartDateTime")), parse_utc(r.get("EndDateTime"))
@@ -1524,7 +1524,10 @@ def pingpong(p: Programme, debut, fin):
         tz = wtt_fuseau(ev)
         if tz is None:
             continue
-        blocs = lire_json_url(WTT_PROG.format(ev["EventId"])) or []
+        try:
+            blocs = lire_json_url(WTT_PROG.format(ev["EventId"])) or []
+        except urllib.error.HTTPError as e:
+            raise RuntimeError(f"programme du tournoi {ev['EventId']} refusé (HTTP {e.code})") from e
         unites = [u for b in blocs for u in ((b.get("Competition") or {}).get("Unit") or [])]
         if not unites:
             vides.append(str(ev["EventId"]))
