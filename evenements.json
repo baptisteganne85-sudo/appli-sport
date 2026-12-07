@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-07T18:04:20.820447+00:00",
- "debut": "2026-12-07T18:01:10.127861+00:00",
- "fin": "2026-12-28T18:01:10.127861+00:00",
+ "genere_le": "2026-12-07T19:03:43.517705+00:00",
+ "debut": "2026-12-07T19:01:16.311047+00:00",
+ "fin": "2026-12-28T19:01:16.311047+00:00",
  "evenements": [
   {
    "id": "cs2:Team Nemesis-IC Academy-1796652000:2026-12-07T14:00:00+00:00",
@@ -1427,7 +1427,6 @@
     "note": "6 matchs",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -2338,7 +2337,6 @@
     "note": "8 matchs · 🇫🇷 Felix Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -3550,7 +3548,6 @@
     "note": "6 matchs · 🇫🇷 Alexis Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -18782,6 +18779,58 @@
    "type": "course",
    "titre": "Ally Pally — 3e tour (après-midi)",
    "debut_utc": "2026-12-28T12:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "3 matchs · diffuseur à confirmer",
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
+   }
+  },
+  {
+   "id": "nhl:401893012:2026-12-28T19:00:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "Minnesota Wild – Vegas Golden Knights",
+   "debut_utc": "2026-12-28T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Minnesota Wild",
+    "Vegas Golden Knights"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Grand Casino Arena",
+     "ville": "Saint Paul",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "flechettes:Ally Pally — 3e tour (soirée):2026-12-28T19:00:00+00:00",
+   "sport": "flechettes",
+   "competition": "Championnat du monde PDC",
+   "type": "course",
+   "titre": "Ally Pally — 3e tour (soirée)",
+   "debut_utc": "2026-12-28T19:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "L'Équipe"
