@@ -69,6 +69,12 @@ jobs:
             echo "Rien de neuf"
           else
             git commit -m "Robot : mise a jour"
-            git pull --rebase
-            git push
+            # si le depot a bouge entre-temps : on rejoue notre commit par-dessus,
+            # nos fichiers generes l'emportent en cas de conflit ; 3 essais
+            for i in 1 2 3; do
+              git pull --rebase -X theirs && git push && exit 0
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 10))
+            done
+            echo "::warning::Changements non enregistres (depot occupe), ils le seront au prochain passage"
           fi
