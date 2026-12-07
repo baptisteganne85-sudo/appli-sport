@@ -151,7 +151,7 @@ _PLUS = {"FR": "dunkerque sarrebourg le havre lievin metz rouen le puy la roche 
          "AT": "gosau", "US": "sun valley eugene austin", "NO": "drammen", "CH": "engadine lausanne",
          "IT": "toblach dobbiaco imola rome san remo", "SE": "ulricehamn", "FI": "tampere", "JP": "fuji",
          "CN": "xiamen guangxi", "PL": "silesie chorzow", "MC": "monte carlo", "ES": "canaries san sebastian",
-         "GR": "acropole", "BE": "liege flandres flandre gand wevelgem brugge wallonne omloop e3", "NL": "amstel"}
+         "BG": "sofia", "GR": "acropole", "BE": "liege flandres flandre gand wevelgem brugge wallonne omloop e3", "NL": "amstel"}
 _PLUS2 = {"US": "boston new york", "DE": "karlsruhe", "CZ": "ostrava", "PL": "torun", "ES": "catalogne pays basque",
           "IT": "lombardie strade bianche tirreno", "CH": "romandie", "AU": "down under cadel evans",
           "FR": "bretagne auvergne", "DK": "copenhagen copenhague"}
@@ -192,10 +192,6 @@ def pays_de(texte: str) -> tuple[str, str] | None:
     t = (texte or "").strip()
     if not t:
         return None
-    if t.upper() in ETATS_US and len(t) == 2:
-        return PAYS["us"]
-    if t in PROVINCES_CA:
-        return PAYS["ca"]
     return PAYS.get(_norm(t))
 
 
@@ -263,5 +259,6 @@ def lieu_depuis_titre(titre: str, sport: str = "") -> dict:
 def lieu_espn(comp: dict) -> dict:
     v = (comp or {}).get("venue") or {}
     a = v.get("address") or {}
-    pays = a.get("country") or a.get("state") or ""
+    etat = a.get("state") or ""
+    pays = a.get("country") or ("United States" if etat in ETATS_US else "Canada" if etat in PROVINCES_CA else etat)
     return lieu(v.get("fullName") or "", a.get("city") or "", pays)

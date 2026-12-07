@@ -456,8 +456,10 @@ def motogp(p: Programme, debut, fin):
             if "GRAND PRIX" not in nom.upper() or re.search(r"\bTESTS?\b", nom.upper()):
                 continue
             gp = " ".join(m.capitalize() if m not in ("OF", "DE", "DI") else m.lower() for m in nom.split())
-            ci = ev.get("circuit") or {}
-            ou = lieu(ci.get("name") or "", ci.get("place") or "", (ev.get("country") or {}).get("name") or ci.get("nation") or "")
+            ci = ev.get("circuit") if isinstance(ev.get("circuit"), dict) else {}
+            pays_ev = ev.get("country")
+            pays_ev = pays_ev.get("name") or pays_ev.get("iso") if isinstance(pays_ev, dict) else (pays_ev or "")
+            ou = lieu(ci.get("name") or "", ci.get("place") or "", pays_ev or ci.get("nation") or "")
             sessions = [b for b in ev.get("broadcasts") or []
                         if (b.get("category") or {}).get("acronym") == "MGP" and b.get("shortname") in SESSIONS_MOTOGP]
             if sessions:
@@ -482,6 +484,8 @@ def lieu_euroligue(v: dict) -> dict:
     adr = (v.get("address") or "").strip()
     m = re.search(r"\b\d{4,6}\s+([^,\d]+?)\s*(?:,|$)", adr)
     ville = m.group(1).strip() if m else (adr.split(",")[-1].strip() if "," in adr else "")
+    if not ville:                       # « Arena 8888 Sofia » : la ville est dans le nom de la salle
+        ville = next((w for w in (v.get("name") or "").title().split() if lieu("", w, "").get("pays")), "")
     return lieu(v.get("name") or "", ville.title() if ville.isupper() else ville, "")
 
 
@@ -799,7 +803,7 @@ def fis(p: Programme, debut, fin):
                 lieu_ = re.search(r"\d{4}\s+(?:live\s+[\d\-]+\s*\w{3}(?:\s*\d{4})?(?:-[\d]+\s*\w{3})?\s+\d{4}\s+)?(.+?)\s+(?:WC|WSC)\b", texte)
                 ville_fis = lieu_.group(1).strip() if lieu_ else ""
                 ville_fis = FIS_LIEUX.get(ville_fis, ville_fis)
-                ou = lieu("", ville_fis, nation)
+                ou = lieu_depuis_titre(f"{ville_fis} — x") or lieu("", ville_fis, nation)
                 details = lire_json_texte(f"{FIS}/event-details.html?sectorcode={code}&eventid={m.group(1)}&seasoncode={saison}")
                 for course in details.split('class="table-row reset-padding')[1:]:
                     isos = re.findall(r'data-iso-date="([^"]+)"', course)
