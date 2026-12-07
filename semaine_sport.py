@@ -1477,8 +1477,10 @@ def wtt_evenements(debut, fin) -> list[dict]:
     for annee in sorted({debut.year, fin.year}):
         try:
             data = lire_json_url(WTT_CAL.format(annee)) or []
-        except Exception:
-            continue                # calendrier de l'annee suivante pas encore publie
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                continue            # calendrier de l'annee suivante pas encore publie
+            raise
         for r in (data[0].get("rows", []) if data else []):
             niveau = WTT_TYPES.get(r.get("EventType") or "")
             d0, d1 = parse_utc(r.get("StartDateTime")), parse_utc(r.get("EndDateTime"))
@@ -1508,13 +1510,16 @@ def wtt_fuseau(ev: dict):
 def pingpong(p: Programme, debut, fin):
     chaines, clair = p.diffuseur("pingpong")
     couverts = p.__dict__.setdefault("couverts", set())
-    for ev in wtt_evenements(debut, fin):
+    evs, vides = wtt_evenements(debut, fin), []
+    print(f"WTT : tournois dans la fenêtre {[e.get('EventId') for e in evs]}")
+    for ev in evs:
         tz = wtt_fuseau(ev)
         if tz is None:
             continue
         blocs = lire_json_url(WTT_PROG.format(ev["EventId"])) or []
         unites = [u for b in blocs for u in ((b.get("Competition") or {}).get("Unit") or [])]
         if not unites:
+            vides.append(str(ev["EventId"]))
             continue                # ordre des matchs pas encore publie : on garde la saisie manuelle
         nom = wtt_nom_court(ev.get("EventName") or "WTT")
         pays_ev = (ev.get("Country") or "").split(",")[0].strip()      # « Hong Kong, China » -> « Hong Kong »
