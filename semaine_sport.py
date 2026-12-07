@@ -114,7 +114,22 @@ SESSIONS_F1 = [("FirstPractice", "Essais libres 1"), ("SecondPractice", "Essais 
                ("Qualifying", "Qualifications")]
 
 
-def f1(p: Programme, debut, fin):
+SESSIONS_F1_ESPN = {"FP1": "Essais libres 1", "FP2": "Essais libres 2", "FP3": "Essais libres 3",
+                    "SS": "Qualifications sprint", "SQ": "Qualifications sprint", "Sprint": "Sprint",
+                    "SR": "Sprint", "Qual": "Qualifications", "Race": "Course"}
+SPONSORS_F1 = ["Etihad Airways", "Qatar Airways", "Heineken", "Aramco", "Lenovo", "Pirelli", "MSC Cruises",
+               "Crypto.com", "AWS", "Louis Vuitton", "Gulf Air", "STC", "Rolex", "Singapore Airlines",
+               "Formula 1", "Moët & Chandon", "Tag Heuer", "TAG Heuer", "Qatar Airways", "Grand Prix de"]
+
+
+def nom_gp(nom: str) -> str:
+    """'Etihad Airways Abu Dhabi Grand Prix' -> 'Abu Dhabi Grand Prix'"""
+    for sp in SPONSORS_F1:
+        nom = nom.replace(sp + " ", "")
+    return " ".join(nom.split())
+
+
+def f1_jolpica(p: Programme, debut, fin):
     chaines, clair = p.diffuseur("f1")
     for annee in sorted({debut.year, fin.year}):
         donnees = lire_json_url(f"https://api.jolpi.ca/ergast/f1/{annee}.json?limit=100") or {}
@@ -128,6 +143,33 @@ def f1(p: Programme, debut, fin):
                 if dt and debut <= dt < fin:
                     p.ajouter("f1", "Formule 1", f"{gp.get('raceName', 'Grand Prix')} — {libelle}",
                               dt, chaines, clair, details={"circuit": gp.get("Circuit", {}).get("circuitName")})
+
+
+def f1_espn(p: Programme, debut, fin):
+    """Secours : ESPN (memes sessions, sans les ecuries)."""
+    chaines, clair = p.diffuseur("f1")
+    vus = set()
+    for m in mois_entre(debut - timedelta(days=4), fin):
+        for ev in (lire_json_url(f"{ESPN}/racing/f1/scoreboard?dates={m}") or {}).get("events", []):
+            gp = nom_gp(ev.get("name") or "Grand Prix")
+            for c in ev.get("competitions", []):
+                lib = SESSIONS_F1_ESPN.get((c.get("type") or {}).get("abbreviation", ""))
+                dt = parse_utc(c.get("date"))
+                if not lib or not dt or not (debut <= dt < fin) or c.get("id") in vus:
+                    continue
+                vus.add(c.get("id"))
+                p.ajouter("f1", "Formule 1", f"{gp} — {lib}", dt, chaines, clair,
+                          details={"circuit": (ev.get("circuit") or {}).get("fullName")})
+
+
+def f1(p: Programme, debut, fin):
+    avant = len(p.evenements)
+    try:
+        f1_jolpica(p, debut, fin)
+    except Exception as e:                       # Jolpica refuse parfois les serveurs de GitHub (403)
+        print("F1 : Jolpica indisponible, secours ESPN", e)
+    if len(p.evenements) == avant:
+        f1_espn(p, debut, fin)
 
 
 # --------------------------------------------------------------------------- #
@@ -937,7 +979,7 @@ def rang_fr(n) -> str:
     return "1er" if n == 1 else f"{n}e"
 
 
-def res_f1(r: Resultats, p: Programme, debut, fin):
+def res_f1_jolpica(r: Resultats, p: Programme, debut, fin):
     for annee in sorted({debut.year, fin.year}):
         donnees = lire_json_url(f"https://api.jolpi.ca/ergast/f1/{annee}/results.json?limit=100&offset=0") or {}
         courses = donnees.get("MRData", {}).get("RaceTable", {}).get("Races", [])
@@ -959,6 +1001,36 @@ def res_f1(r: Resultats, p: Programme, debut, fin):
                   if x["Driver"].get("nationality") == "French" and int(x["position"]) > 3]
             r.ajouter("f1", "Formule 1", f"{gp.get('raceName', 'Grand Prix')} — Course", dt,
                       gagnant=pilote(res[0]), lignes=lignes + fr, cle=f"{annee}-{gp.get('round')}")
+
+
+def res_f1_espn(r: Resultats, p: Programme, debut, fin):
+    for m in mois_entre(debut, fin):
+        for ev in (lire_json_url(f"{ESPN}/racing/f1/scoreboard?dates={m}") or {}).get("events", []):
+            for c in ev.get("competitions", []):
+                if (c.get("type") or {}).get("abbreviation") != "Race":
+                    continue
+                dt = parse_utc(c.get("date"))
+                if not dt or not (debut <= dt < fin) or not ((c.get("status") or {}).get("type") or {}).get("completed"):
+                    continue
+                cl = sorted([x for x in c.get("competitors", []) if x.get("order")], key=lambda x: int(x["order"]))
+                if len(cl) < 3:
+                    continue
+                nom = lambda x: (x.get("athlete") or {}).get("displayName", "?")
+                lignes = [f"{['🥇', '🥈', '🥉'][i]} {nom(x)}" for i, x in enumerate(cl[:3])]
+                lignes += [f"🇫🇷 {nom(x)} : {rang_fr(x['order'])}" for x in cl[3:]
+                           if ((x.get("athlete") or {}).get("flag") or {}).get("alt") == "France"]
+                r.ajouter("f1", "Formule 1", f"{nom_gp(ev.get('name') or 'Grand Prix')} — Course", dt,
+                          gagnant=nom(cl[0]), lignes=lignes, cle=f"espn-{c.get('id')}")
+
+
+def res_f1(r: Resultats, p: Programme, debut, fin):
+    avant = len(r.liste)
+    try:
+        res_f1_jolpica(r, p, debut, fin)
+    except Exception as e:
+        print("Resultats F1 : Jolpica indisponible, secours ESPN", e)
+    if len(r.liste) == avant:
+        res_f1_espn(r, p, debut, fin)
 
 
 def res_euroligue(r: Resultats, p: Programme, debut, fin):
