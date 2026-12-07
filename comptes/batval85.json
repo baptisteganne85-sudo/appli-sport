@@ -4,10 +4,10 @@
  "verif": "d666230dc928dfbe57d517a162d18f4f151221783c5c8864e2597e9ee861366e",
  "canal": "principal",
  "cree_le": "2026-12-07T12:41:10+00:00",
- "horodatage": 1796647192414,
+ "horodatage": 1796653907163,
  "sports": {
   "sports": {
-   "f1": true,
+   "f1": false,
    "biathlon": true,
    "ldc": true,
    "ligue1": true,
@@ -22,7 +22,48 @@
    "volley": true,
    "pingpong": true,
    "badminton": true,
-   "nba": true
+   "nba": true,
+   "motogp": false,
+   "wrc": false,
+   "endurance": false,
+   "formule_e": false,
+   "indycar": false,
+   "nascar": false,
+   "ski_alpin": true,
+   "ski_fond": true,
+   "saut": false,
+   "patinage": false,
+   "foot_edf": true,
+   "europa": false,
+   "conference": false,
+   "coupe_france": false,
+   "euroligue": false,
+   "hand_ldc": true,
+   "natation": true,
+   "athletisme": true,
+   "flechettes": true,
+   "voile": true,
+   "golf": false,
+   "lol": true,
+   "premier_league": false,
+   "liga": true,
+   "serie_a": false,
+   "bundesliga": false,
+   "foot_fem": true,
+   "ldc_fem": true,
+   "champions_cup": true,
+   "nfl": false,
+   "nhl": false,
+   "ufc": true,
+   "judo": true,
+   "combine_nordique": false,
+   "snowboard": true,
+   "freestyle": true,
+   "snooker": false,
+   "course_route": true,
+   "cs2": false,
+   "valorant": false,
+   "rocketleague": true
   },
   "equipes": {
    "ldc": [
@@ -37,8 +78,7 @@
     "Real Madrid"
    ],
    "ligue1": [
-    "Paris Saint-Germain",
-    "Marseille"
+    "Paris Saint-Germain"
    ],
    "ligue2": [
     "Nantes"
@@ -49,7 +89,10 @@
    "top14": [
     "Bordeaux Begles",
     "La Rochelle",
-    "Stade Toulousain"
+    "Montpellier Herault",
+    "Pau",
+    "Stade Toulousain",
+    "Vannes"
    ],
    "nba": [
     "San Antonio Spurs",
@@ -65,10 +108,43 @@
    "euroligue": [],
    "hand_ldc": [],
    "lol": [
-    "Karmine Corp",
-    "Team Vitality",
+    "Bilibili Gaming",
     "G2 Esports",
-    "T1"
+    "Gen.G",
+    "Hanwha Life Esports",
+    "Karmine Corp",
+    "T1",
+    "Team Vitality"
+   ],
+   "premier_league": [
+    "Arsenal",
+    "Chelsea",
+    "Liverpool",
+    "Manchester City",
+    "Manchester United"
+   ],
+   "liga": [
+    "Barcelona",
+    "Real Madrid"
+   ],
+   "foot_fem": [
+    "Nantes",
+    "OL Lyonnes"
+   ],
+   "ldc_fem": [
+    "OL Lyonnes"
+   ],
+   "champions_cup": [
+    "Bordeaux Begles",
+    "La Rochelle",
+    "Montpellier Herault",
+    "Pau",
+    "Stade Toulousain"
+   ],
+   "rocketleague": [
+    "Gentle Mates",
+    "Karmine Corp",
+    "Team Vitality"
    ]
   },
   "tennis": {
@@ -89,12 +165,12 @@
  },
  "notifs": {
   "sports": {
-   "f1": true,
+   "f1": false,
    "biathlon": true,
-   "ldc": false,
-   "ligue1": false,
-   "ligue2": false,
-   "ligue3": false,
+   "ldc": true,
+   "ligue1": true,
+   "ligue2": true,
+   "ligue3": true,
    "top14": true,
    "rugby": true,
    "tennis": true,
@@ -104,7 +180,48 @@
    "volley": true,
    "pingpong": true,
    "badminton": true,
-   "nba": true
+   "nba": true,
+   "motogp": false,
+   "wrc": false,
+   "endurance": false,
+   "formule_e": false,
+   "indycar": false,
+   "nascar": false,
+   "ski_alpin": true,
+   "ski_fond": true,
+   "saut": false,
+   "patinage": false,
+   "foot_edf": true,
+   "europa": false,
+   "conference": false,
+   "coupe_france": false,
+   "euroligue": false,
+   "hand_ldc": true,
+   "natation": true,
+   "athletisme": true,
+   "flechettes": true,
+   "voile": true,
+   "golf": false,
+   "lol": true,
+   "premier_league": false,
+   "liga": true,
+   "serie_a": false,
+   "bundesliga": false,
+   "foot_fem": true,
+   "ldc_fem": true,
+   "champions_cup": true,
+   "nfl": false,
+   "nhl": false,
+   "ufc": true,
+   "judo": true,
+   "combine_nordique": false,
+   "snowboard": true,
+   "freestyle": true,
+   "snooker": false,
+   "course_route": true,
+   "cs2": false,
+   "valorant": false,
+   "rocketleague": true
   },
   "equipes": {
    "ldc": [
@@ -119,8 +236,7 @@
     "Real Madrid"
    ],
    "ligue1": [
-    "Paris Saint-Germain",
-    "Marseille"
+    "Paris Saint-Germain"
    ],
    "ligue2": [
     "Nantes"
@@ -131,7 +247,10 @@
    "top14": [
     "Bordeaux Begles",
     "La Rochelle",
-    "Stade Toulousain"
+    "Montpellier Herault",
+    "Pau",
+    "Stade Toulousain",
+    "Vannes"
    ],
    "nba": [
     "San Antonio Spurs",
@@ -147,10 +266,43 @@
    "euroligue": [],
    "hand_ldc": [],
    "lol": [
-    "Karmine Corp",
-    "Team Vitality",
+    "Bilibili Gaming",
     "G2 Esports",
-    "T1"
+    "Gen.G",
+    "Hanwha Life Esports",
+    "Karmine Corp",
+    "T1",
+    "Team Vitality"
+   ],
+   "premier_league": [
+    "Arsenal",
+    "Chelsea",
+    "Liverpool",
+    "Manchester City",
+    "Manchester United"
+   ],
+   "liga": [
+    "Barcelona",
+    "Real Madrid"
+   ],
+   "foot_fem": [
+    "Nantes",
+    "OL Lyonnes"
+   ],
+   "ldc_fem": [
+    "OL Lyonnes"
+   ],
+   "champions_cup": [
+    "Bordeaux Begles",
+    "La Rochelle",
+    "Montpellier Herault",
+    "Pau",
+    "Stade Toulousain"
+   ],
+   "rocketleague": [
+    "Gentle Mates",
+    "Karmine Corp",
+    "Team Vitality"
    ]
   },
   "tennis": {
@@ -168,5 +320,6 @@
    "minutes_avant": 30,
    "jours_avant_tournoi": 7
   }
- }
+ },
+ "maj_le": "2026-12-07T14:40:37+00:00"
 }

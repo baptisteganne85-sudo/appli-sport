@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-07T14:16:55.942061+00:00",
- "debut": "2026-12-07T14:13:42.645013+00:00",
- "fin": "2026-12-28T14:13:42.645013+00:00",
+ "genere_le": "2026-12-07T14:43:30.645545+00:00",
+ "debut": "2026-12-07T14:40:37.852166+00:00",
+ "fin": "2026-12-28T14:40:37.852166+00:00",
  "evenements": [
   {
    "id": "valorant:KickO27SEA_R01:2026-12-07T10:00:00+00:00",
@@ -362,30 +362,6 @@
     "niveau": "autres",
     "tour": "Bo3",
     "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "pingpong:Hong Kong — WTT Finals (début):2026-12-07T23:00:00+00:00",
-   "sport": "pingpong",
-   "competition": "WTT Finals",
-   "type": "match",
-   "titre": "Hong Kong — WTT Finals (début)",
-   "debut_utc": "2026-12-07T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "La Chaîne L'Équipe"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "Kai Tak Arena · 16 meilleurs mondiaux",
-    "niveau": "circuit",
-    "ou": {
-     "pays": "Hong Kong",
-     "iso": "HK"
-    }
    }
   },
   {
@@ -1105,6 +1081,30 @@
     "niveau": "autres",
     "tour": "Bo3",
     "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "pingpong:Hong Kong — WTT Finals (début):2026-12-08T23:00:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals",
+   "type": "match",
+   "titre": "Hong Kong — WTT Finals (début)",
+   "debut_utc": "2026-12-08T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "Kai Tak Arena · 16 meilleurs mondiaux",
+    "niveau": "circuit",
+    "ou": {
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
    }
   },
   {
