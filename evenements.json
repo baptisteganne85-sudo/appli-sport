@@ -1,110 +1,8 @@
 {
- "genere_le": "2026-12-07T22:04:15.099090+00:00",
- "debut": "2026-12-07T22:01:07.158256+00:00",
- "fin": "2026-12-28T22:01:07.158256+00:00",
+ "genere_le": "2026-12-07T23:04:34.334035+00:00",
+ "debut": "2026-12-07T23:01:08.714160+00:00",
+ "fin": "2026-12-28T23:01:08.714160+00:00",
  "evenements": [
-  {
-   "id": "handball:France – Îles Féroé:2026-12-07T19:30:00+00:00",
-   "sport": "handball",
-   "competition": "Euro féminin 2026",
-   "type": "match",
-   "titre": "France – Îles Féroé",
-   "debut_utc": "2026-12-07T19:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "France",
-    "Îles Féroé"
-   ],
-   "joueurs": [],
-   "details": {
-    "genre": "femmes",
-    "note": "tour préliminaire",
-    "niveau": ""
-   }
-  },
-  {
-   "id": "ligue2:401876675:2026-12-07T19:45:00+00:00",
-   "sport": "ligue2",
-   "competition": "Ligue 2",
-   "type": "match",
-   "titre": "Rodez Aveyron – Stade de Reims",
-   "debut_utc": "2026-12-07T19:45:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Rodez Aveyron",
-    "Stade de Reims"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Stade Paul-Lignon",
-     "ville": "Rodez",
-     "pays": "France",
-     "iso": "FR"
-    }
-   }
-  },
-  {
-   "id": "serie_a:401875107:2026-12-07T19:45:00+00:00",
-   "sport": "serie_a",
-   "competition": "Serie A",
-   "type": "match",
-   "titre": "Fiorentina – Cagliari",
-   "debut_utc": "2026-12-07T19:45:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "DAZN"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Fiorentina",
-    "Cagliari"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Stadio Artemio Franchi",
-     "ville": "Firenze",
-     "pays": "Italie",
-     "iso": "IT"
-    }
-   }
-  },
-  {
-   "id": "liga:401882778:2026-12-07T20:00:00+00:00",
-   "sport": "liga",
-   "competition": "Liga",
-   "type": "match",
-   "titre": "Sevilla – Málaga",
-   "debut_utc": "2026-12-07T20:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "DAZN",
-    "Disney+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Sevilla",
-    "Málaga"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Ramón Sánchez Pizjuán Stadium",
-     "ville": "Sevilla",
-     "pays": "Espagne",
-     "iso": "ES"
-    }
-   }
-  },
   {
    "id": "cs2:DENDELE CS-Alka Esports-1796680800:2026-12-07T22:00:00+00:00",
    "sport": "cs2",
@@ -18706,6 +18604,106 @@
      "ville": "Londres",
      "pays": "Royaume-Uni",
      "iso": "GB"
+    }
+   }
+  },
+  {
+   "id": "saut:fis-63030-2026-12-29T00:00:00+01:00-hommes:2026-12-28T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Oberstdorf — Grand tremplin hommes",
+   "debut_utc": "2026-12-28T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 110,
+    "ou": {
+     "ville": "Oberstdorf",
+     "pays": "Allemagne",
+     "iso": "DE"
+    }
+   }
+  },
+  {
+   "id": "ski_alpin:Bormio — Super-G hommes:2026-12-28T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Bormio — Super-G hommes",
+   "debut_utc": "2026-12-28T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": "",
+    "ou": {
+     "ville": "Bormio",
+     "pays": "Italie",
+     "iso": "IT"
+    }
+   }
+  },
+  {
+   "id": "ski_alpin:Gosau — Slalom femmes:2026-12-28T23:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Gosau — Slalom femmes",
+   "debut_utc": "2026-12-28T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": "",
+    "ou": {
+     "ville": "Gosau",
+     "pays": "Autriche",
+     "iso": "AT"
+    }
+   }
+  },
+  {
+   "id": "saut:Oberstdorf — Concours:2026-12-28T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Tournée des Quatre Tremplins",
+   "type": "course",
+   "titre": "Oberstdorf — Concours",
+   "debut_utc": "2026-12-28T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "diffuseur à confirmer",
+    "niveau": "",
+    "ou": {
+     "ville": "Oberstdorf",
+     "pays": "Allemagne",
+     "iso": "DE"
     }
    }
   }
