@@ -196,6 +196,33 @@ details.bloc summary .nom{flex:1}
   </div></details>
 </div></section>
 
+<div id="accueil" role="dialog" aria-modal="true" aria-labelledby="accTitre" hidden>
+  <div class="acc-boite">
+    <h2 id="accTitre">Bienvenue 👋</h2>
+    <p class="aide" id="accSous">Connecte-toi pour retrouver tes sports, tes équipes et tes alertes.</p>
+    <input class="champ" id="aPseudo" placeholder="Pseudo" autocomplete="username" autocapitalize="off" spellcheck="false" aria-label="Pseudo" maxlength="24">
+    <input class="champ" id="aEmail" type="email" placeholder="Adresse e-mail" autocomplete="email" aria-label="Adresse e-mail" hidden>
+    <input class="champ" id="aCode" type="password" placeholder="Code secret" autocomplete="current-password" aria-label="Code secret">
+    <input class="champ" id="aCode2" type="password" placeholder="Confirme le code" autocomplete="new-password" aria-label="Confirmation du code" hidden>
+    <label class="ligne" id="aLigneLier" style="justify-content:flex-start;gap:10px" hidden><input type="checkbox" id="aLier" checked style="width:20px;height:20px"> Garder mon canal de notifications actuel</label>
+    <label class="ligne" style="justify-content:flex-start;gap:10px"><input type="checkbox" id="aRester" checked style="width:20px;height:20px"> Rester connecté</label>
+    <button class="bt" id="aValider" style="width:100%;background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:600">Se connecter</button>
+    <p class="statut" id="aStatut" role="status"></p>
+    <p class="aide" id="aAideCreation" hidden>Code d'au moins 6 caractères : retiens-le bien, il n'est jamais envoyé par e-mail. N'utilise pas un vrai mot de passe.</p>
+    <button class="lien" id="aBascule">Pas encore de compte ? Créer un compte</button><br>
+    <button class="lien" id="aPlusTard" style="color:var(--mute);font-weight:500">Continuer sans compte</button>
+  </div>
+</div>
+<style>
+#accueil{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+#accueil[hidden]{display:none}
+.acc-boite{background:var(--surface);border-radius:20px;padding:20px;width:100%;max-width:380px;max-height:100%;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.acc-boite h2{margin:0 0 4px;font-size:24px}
+.acc-boite .champ{display:block;width:100%;margin:8px 0;box-sizing:border-box}
+.acc-boite .ligne{margin:6px 0}
+.acc-boite [hidden]{display:none!important}
+#accueil input[type=checkbox],#carteCompte input[type=checkbox]{accent-color:var(--acc)}
+</style>
 <section class="vue" id="vReglages" hidden><div class="wrap">
   <div class="carte" id="carteCompte"><h2>Mon compte</h2>
     <div id="compteDeconnecte">
@@ -204,11 +231,13 @@ details.bloc summary .nom{flex:1}
         <button data-compte="connexion" aria-pressed="true">Se connecter</button><button data-compte="creation" aria-pressed="false">Créer un compte</button>
       </div>
       <div class="ajout"><input class="champ" id="cPseudo" placeholder="Pseudo" autocomplete="username" autocapitalize="off" spellcheck="false" aria-label="Pseudo" maxlength="24"></div>
+      <div class="ajout" id="ligneEmail" hidden><input class="champ" id="cEmail" type="email" placeholder="Adresse e-mail" autocomplete="email" aria-label="Adresse e-mail"></div>
       <div class="ajout"><input class="champ" id="cCode" type="password" placeholder="Code secret (6 caractères ou plus)" autocomplete="current-password" aria-label="Code secret"></div>
       <div class="ajout" id="ligneCode2" hidden><input class="champ" id="cCode2" type="password" placeholder="Confirme le code" autocomplete="new-password" aria-label="Confirmation du code"></div>
       <div class="ligne" id="ligneLier" hidden><span>Garder mon canal de notifications actuel<br><span class="aide">Tes alertes continuent d'arriver là où tu les reçois déjà.</span></span><span class="inter"><input type="checkbox" id="cLier" checked aria-label="Garder mon canal actuel"><span></span></span></div>
+      <label class="ligne" style="justify-content:flex-start;gap:10px"><input type="checkbox" id="cRester" checked style="width:20px;height:20px"> Rester connecté sur cet appareil</label>
       <button class="bt" id="bCompte" style="margin-top:8px;background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:600">Se connecter</button>
-      <p class="aide" id="aideCreation" hidden>Pas d'e-mail : retiens bien ton code, il ne peut pas être récupéré. N'utilise pas un vrai mot de passe : la protection est simple, pensée pour la famille et les amis. Tes réglages actuels deviennent ceux du compte.</p>
+      <p class="aide" id="aideCreation" hidden>Retiens bien ton code : il n'est jamais envoyé par e-mail. N'utilise pas un vrai mot de passe : la protection est simple, pensée pour la famille et les amis. Tes réglages actuels deviennent ceux du compte.</p>
     </div>
     <div id="compteConnecte" hidden>
       <p><b id="cNom"></b> <span class="aide" id="cEtat"></span></p>
@@ -332,9 +361,22 @@ let jours = 7, jourChoisi = null, familleChoisie = "tout", vueActive = "vProgram
 const lire = (k, def) => { try{ const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); }catch(e){ return def; } };
 const ecrire = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
 const lireTexte = k => { try{ return localStorage.getItem(k) || ""; }catch(e){ return ""; } };
+// session de compte : localStorage si « rester connecté », sinon sessionStorage (oubliée à la fermeture)
+const lireSession = () => { try{ const v = localStorage.getItem("compteSport") || sessionStorage.getItem("compteSport"); return v ? JSON.parse(v) : null; }catch(e){ return null; } };
+function ecrireSession(o, rester){
+  try{
+    const garder = rester ?? !sessionStorage.getItem("compteSport");
+    localStorage.removeItem("compteSport"); sessionStorage.removeItem("compteSport");
+    (garder ? localStorage : sessionStorage).setItem("compteSport", JSON.stringify(o));
+  }catch(e){}
+}
+function oublierSession(){
+  try{ sessionStorage.removeItem("compteSport"); }catch(e){}
+  oublierSession();
+}
 function sauver(){
   ecrire("prefsSport", prefs); ecrire("prefsNotif", prefsNotif); ecrire("joursSport", jours);
-  const session = lire("compteSport", null);
+  const session = lireSession();
   if(session && prefs && prefsNotif){
     const t = JSON.stringify([prefs, prefsNotif]);
     if(t !== lireTexte("instantCompte")){ try{ localStorage.setItem("instantCompte", t); }catch(e){} ecrire("modifSport", Date.now()); planifierCompte(); }
@@ -785,7 +827,7 @@ $("bResetAlertes").addEventListener("click", () => { prefsNotif = clone(prefsSer
 /* ---------- synchro des alertes vers le robot (canal ntfy privé) ---------- */
 const lireCode = () => lireTexte("codeNtfy");
 function majCode(){ const c = lireCode(); $("code").value = c; $("resumeCode").textContent = c ? "Activé : tes alertes sont envoyées au robot automatiquement." : "À activer une seule fois pour que tes alertes suivent tes choix."; }
-function majStatut(texte){ $("statutAlertes").textContent = texte ?? (lireCode() || lire("compteSport", null) ? "" : "Pour que ces choix s'appliquent, crée un compte (Réglages › Mon compte) ou saisis ton code de canal."); }
+function majStatut(texte){ $("statutAlertes").textContent = texte ?? (lireCode() || lireSession() ? "" : "Pour que ces choix s'appliquent, crée un compte (Réglages › Mon compte) ou saisis ton code de canal."); }
 $("bCode").addEventListener("click", () => {
   const c = $("code").value.trim();
   if(!/^[A-Za-z0-9_-]{6,64}$/.test(c)){ $("statutReglages").textContent = "Code invalide : copie-le depuis l'appli ntfy."; return; }
@@ -795,7 +837,7 @@ $("bCode").addEventListener("click", () => {
 let minuteur = null;
 function planifierEnvoi(){ clearTimeout(minuteur); minuteur = setTimeout(envoyerReglages, 1500); }
 async function envoyerReglages(){
-  if(lire("compteSport", null)) return envoyerCompte();
+  if(lireSession()) return envoyerCompte();
   const code = lireCode(); if(!code || !prefsNotif){ majStatut(); return; }
   const texte = JSON.stringify(prefsNotif);
   if(texte === lireTexte("dernierEnvoi")) return;
@@ -811,6 +853,14 @@ addEventListener("pagehide", () => { if(minuteur){ clearTimeout(minuteur); envoy
 
 /* ---------- comptes « pseudo + code » ---------- */
 const INBOX = "appli-sport-comptes-k7q2m9x4wd";      // même valeur dans comptes.py
+// e-mail de bienvenue : script Google (Gmail) du propriétaire ; vide = pas d'e-mail demandé
+const MAIL_URL = "";
+const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+function envoyerBienvenue(id, pseudo, email){
+  if(!MAIL_URL) return;
+  // l'adresse part uniquement vers le script Google (jamais sur GitHub ni sur ntfy)
+  fetch(MAIL_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({id, pseudo, email})}).catch(() => {});
+}
 const idDe = p => (p || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 async function sha(t){ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
 const jetonDe = (id, code) => sha(`appli-sport|${id}|${code}`);
@@ -829,7 +879,7 @@ const statutCompte = t => { $("statutCompte").textContent = t || ""; };
 function planifierCompte(){ clearTimeout(minuteurCompte); minuteurCompte = setTimeout(envoyerCompte, 1500); }
 async function envoyerCompte(){
   clearTimeout(minuteurCompte); minuteurCompte = null;
-  const s = lire("compteSport", null); if(!s || !prefs || !prefsNotif) return;
+  const s = lireSession(); if(!s || !prefs || !prefsNotif) return;
   const h = +lire("modifSport", Date.now()), texte = JSON.stringify([h, prefs, prefsNotif]);
   if(texte === lireTexte("dernierEnvoiCompte")) return;
   try{
@@ -850,11 +900,12 @@ function adopter(c, s){
   try{ localStorage.setItem("instantCompte", JSON.stringify([prefs, prefsNotif])); localStorage.setItem("dernierEnvoiCompte", JSON.stringify([+c.horodatage || 0, prefs, prefsNotif])); }catch(e){}
 }
 function majCompte(){
-  const s = lire("compteSport", null);
+  const s = lireSession();
   $("compteDeconnecte").hidden = !!s; $("compteConnecte").hidden = !s; $("carteLien").hidden = !!s;
   const creation = modeCompte === "creation";
   for(const b of $("segCompte").querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.compte === modeCompte);
   $("ligneCode2").hidden = $("aideCreation").hidden = !creation;
+  $("ligneEmail").hidden = !creation || !MAIL_URL;
   $("ligneLier").hidden = !creation || !lireCode();
   $("bCompte").textContent = creation ? "Créer mon compte" : "Se connecter";
   $("cCode").autocomplete = creation ? "new-password" : "current-password";
@@ -869,63 +920,96 @@ function majCompte(){
   }
 }
 $("segCompte").addEventListener("click", ev => { const b = ev.target.closest("[data-compte]"); if(b){ modeCompte = b.dataset.compte; statutCompte(""); majCompte(); } });
-$("bCompte").addEventListener("click", async () => {
-  const pseudo = $("cPseudo").value.trim(), id = idDe(pseudo), code = $("cCode").value;
-  if(id.length < 3 || id.length > 20) return statutCompte("Pseudo : 3 à 20 lettres ou chiffres.");
-  if(code.length < 6) return statutCompte("Le code doit faire au moins 6 caractères.");
-  $("bCompte").disabled = true;
+// connexion / création, partagées par la carte « Mon compte » et la fenêtre d'accueil
+async function soumettreCompte({mode, pseudo, code, code2, lier, rester, statut, email}){
+  const id = idDe(pseudo);
+  if(id.length < 3 || id.length > 20) return statut("Pseudo : 3 à 20 lettres ou chiffres."), false;
+  if(code.length < 6) return statut("Le code doit faire au moins 6 caractères."), false;
   try{
     const jeton = await jetonDe(id, code), c = await lireCompte(id);
-    if(modeCompte === "creation"){
-      if(code !== $("cCode2").value) return statutCompte("Les deux codes ne correspondent pas.");
-      if(c) return statutCompte("Ce pseudo est déjà pris. Choisis-en un autre, ou connecte-toi s'il est à toi.");
+    if(mode === "creation"){
+      if(code !== code2) return statut("Les deux codes ne correspondent pas."), false;
+      if(MAIL_URL && !emailOk((email || "").trim())) return statut("Indique une adresse e-mail valide : tu recevras la confirmation de création."), false;
+      if(c) return statut("Ce pseudo est déjà pris. Choisis-en un autre, ou connecte-toi s'il est à toi."), false;
       const canal = "appli-sport-" + [...crypto.getRandomValues(new Uint8Array(10))].map(x => "abcdefghijklmnopqrstuvwxyz0123456789"[x % 36]).join("");
-      const lier = !$("ligneLier").hidden && $("cLier").checked ? await sha(lireCode()) : null;
+      const hashLier = lier && lireCode() ? await sha(lireCode()) : null;
       const h = Date.now();
-      await posterInbox({type:"inscription", id, pseudo, verif: await sha(jeton), canal, lier, horodatage:h, sports:prefs, notifs:prefsNotif});
-      ecrire("compteSport", {id, pseudo, jeton, canal, lier: !!lier, attente:true});
+      await posterInbox({type:"inscription", id, pseudo, verif: await sha(jeton), canal, lier: hashLier, horodatage:h, sports:prefs, notifs:prefsNotif});
+      ecrireSession({id, pseudo, jeton, canal, lier: !!hashLier, attente:true}, rester);
       ecrire("modifSport", h);
       try{ localStorage.setItem("instantCompte", JSON.stringify([prefs, prefsNotif])); localStorage.setItem("dernierEnvoiCompte", JSON.stringify([h, prefs, prefsNotif])); }catch(e){}
-      statutCompte("Compte demandé ✓ Il sera prêt au prochain passage du robot (moins d'une heure). Tu peux déjà continuer à régler tes filtres.");
+      envoyerBienvenue(id, pseudo, (email || "").trim());
+      statut("Compte demandé ✓ Il sera prêt d'ici une heure." + (MAIL_URL ? " Un e-mail de confirmation arrive dans ta boîte." : "") + " Tu peux déjà continuer à régler tes filtres.");
     }else{
-      if(!c) return statutCompte("Pseudo inconnu. S'il vient d'être créé, il apparaît au prochain passage du robot (moins d'une heure).");
-      if(await sha(jeton) !== c.verif) return statutCompte("Code incorrect.");
+      if(!c) return statut("Pseudo inconnu. S'il vient d'être créé, il apparaît au prochain passage du robot (moins d'une heure)."), false;
+      if(await sha(jeton) !== c.verif) return statut("Code incorrect."), false;
       adopter(c);
-      ecrire("compteSport", {id, pseudo: c.pseudo, jeton, canal: c.canal, attente:false});
-      statutCompte("Connecté ✓ Tes filtres et tes alertes sont chargés.");
+      ecrireSession({id, pseudo: c.pseudo, jeton, canal: c.canal, attente:false}, rester);
+      statut("Connecté ✓ Tes filtres et tes alertes sont chargés.");
     }
-    $("cCode").value = $("cCode2").value = "";
     majCompte(); majStatut();
-  }catch(e){ statutCompte("Impossible pour l'instant (connexion ?). Réessaie dans un moment."); }
-  finally{ $("bCompte").disabled = false; }
+    return true;
+  }catch(e){ statut("Impossible pour l'instant (connexion ?). Réessaie dans un moment."); return false; }
+}
+$("bCompte").addEventListener("click", async () => {
+  $("bCompte").disabled = true;
+  const ok = await soumettreCompte({mode: modeCompte, pseudo: $("cPseudo").value.trim(), code: $("cCode").value, code2: $("cCode2").value,
+    lier: !$("ligneLier").hidden && $("cLier").checked, rester: $("cRester").checked, statut: statutCompte, email: $("cEmail").value});
+  if(ok){ $("cCode").value = $("cCode2").value = ""; if(vueActive) montrer(vueActive); }
+  $("bCompte").disabled = false;
 });
 $("bDeconnexion").addEventListener("click", async () => {
   if(minuteurCompte) await envoyerCompte();
-  for(const k of ["compteSport", "instantCompte", "dernierEnvoiCompte", "modifSport"]) try{ localStorage.removeItem(k); }catch(e){}
+  oublierSession();
   confirmeSuppr = false; statutCompte("Déconnecté. Les réglages restent sur cet appareil."); majCompte(); majStatut();
 });
 $("bSupprimer").addEventListener("click", async () => {
   if(!confirmeSuppr){ confirmeSuppr = true; majCompte(); statutCompte("Touche encore une fois pour supprimer ton compte (les réglages restent sur cet appareil)."); return; }
-  const s = lire("compteSport", null); if(!s) return;
+  const s = lireSession(); if(!s) return;
   try{
     await posterInbox({type:"suppression", id:s.id, jeton:s.jeton});
-    for(const k of ["compteSport", "instantCompte", "dernierEnvoiCompte", "modifSport"]) try{ localStorage.removeItem(k); }catch(e){}
+    oublierSession();
     confirmeSuppr = false; statutCompte("Suppression demandée ✓ Elle sera faite au prochain passage du robot."); majCompte();
   }catch(e){ statutCompte("Impossible pour l'instant (connexion ?)."); }
 });
 $("bCopierCanal").addEventListener("click", async () => { try{ await navigator.clipboard.writeText($("cCanalTxt").value); statutCompte("Canal copié."); }catch(e){ $("cCanalTxt").select(); } });
+let modeAccueil = "connexion";
+function majAccueil(){
+  const cr = modeAccueil === "creation";
+  $("accTitre").textContent = cr ? "Créer ton compte" : "Bienvenue 👋";
+  $("accSous").textContent = cr ? "Tes réglages actuels deviendront ceux du compte." : "Connecte-toi pour retrouver tes sports, tes équipes et tes alertes.";
+  $("aCode2").hidden = $("aAideCreation").hidden = !cr;
+  $("aEmail").hidden = !cr || !MAIL_URL;
+  $("aLigneLier").hidden = !cr || !lireCode();
+  $("aValider").textContent = cr ? "Créer mon compte" : "Se connecter";
+  $("aCode").autocomplete = cr ? "new-password" : "current-password";
+  $("aBascule").textContent = cr ? "J'ai déjà un compte : me connecter" : "Pas encore de compte ? Créer un compte";
+  $("aStatut").textContent = "";
+}
+function ouvrirAccueil(){ modeAccueil = "connexion"; majAccueil(); $("accueil").hidden = false; setTimeout(() => $("aPseudo").focus(), 50); }
+function fermerAccueil(){ $("accueil").hidden = true; }
+$("aBascule").addEventListener("click", () => { modeAccueil = modeAccueil === "creation" ? "connexion" : "creation"; majAccueil(); });
+$("aPlusTard").addEventListener("click", () => { try{ sessionStorage.setItem("accueilVu", "1"); }catch(e){} fermerAccueil(); });
+$("accueil").addEventListener("keydown", ev => { if(ev.key === "Escape") $("aPlusTard").click(); if(ev.key === "Enter" && ev.target.tagName === "INPUT" && ev.target.type !== "checkbox") $("aValider").click(); });
+$("aValider").addEventListener("click", async () => {
+  $("aValider").disabled = true;
+  const ok = await soumettreCompte({mode: modeAccueil, pseudo: $("aPseudo").value.trim(), code: $("aCode").value, code2: $("aCode2").value,
+    lier: !$("aLigneLier").hidden && $("aLier").checked, rester: $("aRester").checked, statut: t => { $("aStatut").textContent = t; }, email: $("aEmail").value});
+  $("aValider").disabled = false;
+  if(ok){ $("aCode").value = $("aCode2").value = ""; setTimeout(fermerAccueil, modeAccueil === "creation" ? 2500 : 600); if(vueActive) montrer(vueActive); }
+});
 async function verifierCompte(){
   // au chargement : reprend les changements faits sur un autre appareil
-  const s = lire("compteSport", null); if(!s) return;
+  const s = lireSession(); if(!s) return;
   try{
     const c = await lireCompte(s.id);
     if(!c){ if(!s.attente) statutCompte("Ton compte n'existe plus sur le serveur."); return; }
     if(await sha(s.jeton) !== c.verif){
-      for(const k of ["compteSport", "instantCompte", "dernierEnvoiCompte", "modifSport"]) try{ localStorage.removeItem(k); }catch(e){}
+      oublierSession();
       statutCompte("Ce pseudo a été pris par quelqu'un d'autre juste avant toi : crée un compte avec un autre pseudo.");
       return;
     }
-    ecrire("compteSport", {...s, pseudo: c.pseudo, canal: c.canal, attente:false});
+    ecrireSession({...s, pseudo: c.pseudo, canal: c.canal, attente:false});
     if((+c.horodatage || 0) > (+lire("modifSport", 0) || 0) && !minuteurCompte){ adopter(c); if(vueActive) montrer(vueActive); }
   }catch(e){}
 }
@@ -947,6 +1031,8 @@ async function charger(){
   jours = +lire("joursSport", 7) || 7;
   await verifierCompte();
   montrer(vueActive);
+  let vu = false; try{ vu = !!sessionStorage.getItem("accueilVu"); }catch(e){}
+  if(!lireSession() && !vu && $("accueil").hidden) ouvrirAccueil();
 }
 $("bRafraichir").addEventListener("click", charger);
 charger();
