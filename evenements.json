@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-07T15:18:12.043539+00:00",
- "debut": "2026-12-07T15:14:45.447583+00:00",
- "fin": "2026-12-28T15:14:45.447583+00:00",
+ "genere_le": "2026-12-07T15:24:21.367621+00:00",
+ "debut": "2026-12-07T15:21:00.667638+00:00",
+ "fin": "2026-12-28T15:21:00.667638+00:00",
  "evenements": [
   {
    "id": "valorant:KickO27SEA_R01:2026-12-07T10:00:00+00:00",
@@ -1084,30 +1084,6 @@
    }
   },
   {
-   "id": "pingpong:Hong Kong — WTT Finals (début):2026-12-08T23:00:00+00:00",
-   "sport": "pingpong",
-   "competition": "WTT Finals",
-   "type": "match",
-   "titre": "Hong Kong — WTT Finals (début)",
-   "debut_utc": "2026-12-08T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "La Chaîne L'Équipe"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "Kai Tak Arena · 16 meilleurs mondiaux",
-    "niveau": "circuit",
-    "ou": {
-     "pays": "Hong Kong",
-     "iso": "HK"
-    }
-   }
-  },
-  {
    "id": "snooker:Blackpool — Shoot Out (début):2026-12-08T23:00:00+00:00",
    "sport": "snooker",
    "competition": "Snooker",
@@ -1445,6 +1421,98 @@
    }
   },
   {
+   "id": "pingpong:wtt3255-TTEXDOUBLES-----------QFNL000100--:2026-12-09T04:00:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Double mixte",
+   "type": "match",
+   "titre": "Lim/Shin – Calderano/Takahashi",
+   "debut_utc": "2026-12-09T04:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Lim Jonghoon",
+    "Shin Yubin",
+    "Hugo Calderano",
+    "Bruna Takahashi"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "Quart de finale",
+    "note": "Table 1 · Lim Jonghoon / Shin Yubin (KOR, tête de série 1) · Hugo Calderano / Bruna Takahashi (BRA, tête de série 3)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
+   }
+  },
+  {
+   "id": "pingpong:wtt3255-TTEMSINGLES-----------8FNL000700--:2026-12-09T04:40:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Simple messieurs",
+   "type": "match",
+   "titre": "Lin Shidong – Shunsuke Togami",
+   "debut_utc": "2026-12-09T04:40:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Lin Shidong",
+    "Shunsuke Togami"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "8e de finale",
+    "note": "Table 1 · Lin Shidong (CHN, tête de série 9) · Shunsuke Togami (JPN, tête de série 12)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
+   }
+  },
+  {
+   "id": "pingpong:wtt3255-TTEWSINGLES-----------8FNL000400--:2026-12-09T05:30:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Simple dames",
+   "type": "match",
+   "titre": "Hitomi Sato – Shi Xunyao",
+   "debut_utc": "2026-12-09T05:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Hitomi Sato",
+    "Shi Xunyao"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "8e de finale",
+    "note": "Table 1 · Hitomi Sato (JPN, tête de série 9) · Shi Xunyao (CHN, tête de série 15)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
+   }
+  },
+  {
    "id": "valorant:KickO27SEA_R01:2026-12-09T08:00:00+00:00",
    "sport": "valorant",
    "competition": "VCT Pacific: Kickoff - SEA",
@@ -1465,6 +1533,98 @@
     "niveau": "top",
     "tour": "Bo3",
     "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "pingpong:wtt3255-TTEXDOUBLES-----------QFNL000200--:2026-12-09T10:00:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Double mixte",
+   "type": "match",
+   "titre": "Qiu/Winter – Wang/Sun",
+   "debut_utc": "2026-12-09T10:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Dang Qiu",
+    "Sabine Winter",
+    "Wang Chuqin",
+    "Sun Yingsha"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "Quart de finale",
+    "note": "Table 1 · Dang Qiu / Sabine Winter (GER, tête de série 8) · Wang Chuqin / Sun Yingsha (CHN, tête de série 6)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
+   }
+  },
+  {
+   "id": "pingpong:wtt3255-TTEWSINGLES-----------8FNL000300--:2026-12-09T10:40:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Simple dames",
+   "type": "match",
+   "titre": "Miwa Harimoto – Satsuki Odo",
+   "debut_utc": "2026-12-09T10:40:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Miwa Harimoto",
+    "Satsuki Odo"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "8e de finale",
+    "note": "Table 1 · Miwa Harimoto (JPN, tête de série 3) · Satsuki Odo (JPN, tête de série 10)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
+   }
+  },
+  {
+   "id": "pingpong:wtt3255-TTEMSINGLES-----------8FNL000800--:2026-12-09T11:30:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Simple messieurs",
+   "type": "match",
+   "titre": "Lin Yun-Ju – Tomokazu Harimoto",
+   "debut_utc": "2026-12-09T11:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Lin Yun-Ju",
+    "Tomokazu Harimoto"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "8e de finale",
+    "note": "Table 1 · Lin Yun-Ju (TPE, tête de série 5) · Tomokazu Harimoto (JPN, tête de série 2)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
    }
   },
   {
@@ -2223,6 +2383,128 @@
    }
   },
   {
+   "id": "pingpong:wtt3255-TTEXDOUBLES-----------QFNL000300--:2026-12-10T04:00:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Double mixte",
+   "type": "match",
+   "titre": "Robles/Xiao – Lin/Cheng",
+   "debut_utc": "2026-12-10T04:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Alvaro Robles",
+    "Maria Xiao",
+    "Lin Yun-Ju",
+    "Cheng I-Ching"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "Quart de finale",
+    "note": "Table 1 · Alvaro Robles / Maria Xiao (ESP, tête de série 5) · Lin Yun-Ju / Cheng I-Ching (TPE, tête de série 7)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
+   }
+  },
+  {
+   "id": "pingpong:wtt3255-TTEMSINGLES-----------8FNL000200--:2026-12-10T04:40:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Simple messieurs",
+   "type": "match",
+   "titre": "Zhou Qihao – Hugo Calderano",
+   "debut_utc": "2026-12-10T04:40:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Zhou Qihao",
+    "Hugo Calderano"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "8e de finale",
+    "note": "Table 1 · Zhou Qihao (CHN, tête de série 13) · Hugo Calderano (BRA, tête de série 7)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
+   }
+  },
+  {
+   "id": "pingpong:wtt3255-TTEWSINGLES-----------8FNL000600--:2026-12-10T05:30:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Simple dames",
+   "type": "match",
+   "titre": "Shin Yubin – Kuai Man",
+   "debut_utc": "2026-12-10T05:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Shin Yubin",
+    "Kuai Man"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "8e de finale",
+    "note": "Table 1 · Shin Yubin (KOR, tête de série 14) · Kuai Man (CHN, tête de série 4)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
+   }
+  },
+  {
+   "id": "pingpong:wtt3255-TTEMSINGLES-----------8FNL000400--:2026-12-10T06:20:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Simple messieurs",
+   "type": "match",
+   "titre": "Patrick Franziska – Dang Qiu",
+   "debut_utc": "2026-12-10T06:20:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Patrick Franziska",
+    "Dang Qiu"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "8e de finale",
+    "note": "Table 1 · Patrick Franziska (GER, tête de série 11) · Dang Qiu (GER, tête de série 16)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
+   }
+  },
+  {
    "id": "cs2:G2 Esports-Ninjas in Pyjamas-1796893200:2026-12-10T09:00:00+00:00",
    "sport": "cs2",
    "competition": "PGL Major Singapore 2026",
@@ -2243,6 +2525,68 @@
     "niveau": "top",
     "tour": "Bo3",
     "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "pingpong:wtt3255-TTEXDOUBLES-----------QFNL000400--:2026-12-10T10:00:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Double mixte",
+   "type": "match",
+   "titre": "Shah/Chitale – Wong/Doo",
+   "debut_utc": "2026-12-10T10:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Manush Shah",
+    "Diya Chitale",
+    "Wong Chun Ting",
+    "Doo Hoi Kem"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "Quart de finale",
+    "note": "Table 1 · Manush Shah / Diya Chitale (IND, tête de série 4) · Wong Chun Ting / Doo Hoi Kem (HKG, tête de série 2)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
+   }
+  },
+  {
+   "id": "pingpong:wtt3255-TTEWSINGLES-----------8FNL000700--:2026-12-10T10:40:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Simple dames",
+   "type": "match",
+   "titre": "Honoka Hashimoto – Sabine Winter",
+   "debut_utc": "2026-12-10T10:40:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Honoka Hashimoto",
+    "Sabine Winter"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "8e de finale",
+    "note": "Table 1 · Honoka Hashimoto (JPN, tête de série 13) · Sabine Winter (GER, tête de série 11)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
    }
   },
   {
@@ -2296,6 +2640,36 @@
    }
   },
   {
+   "id": "pingpong:wtt3255-TTEMSINGLES-----------8FNL000600--:2026-12-10T11:30:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Simple messieurs",
+   "type": "match",
+   "titre": "Truls Moregardh – Felix Lebrun",
+   "debut_utc": "2026-12-10T11:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Truls Moregardh",
+    "Felix Lebrun"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "8e de finale",
+    "note": "Table 1 · Truls Moregardh (SWE, tête de série 6) · Felix Lebrun (FRA, tête de série 4)",
+    "francais": true,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
+   }
+  },
+  {
    "id": "cs2:Natus Vincere-FUT Esports-1796904000:2026-12-10T12:00:00+00:00",
    "sport": "cs2",
    "competition": "PGL Major Singapore 2026",
@@ -2316,6 +2690,36 @@
     "niveau": "top",
     "tour": "Bo3",
     "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "pingpong:wtt3255-TTEWSINGLES-----------8FNL000800--:2026-12-10T12:20:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Simple dames",
+   "type": "match",
+   "titre": "Chen Xingtong – Sun Yingsha",
+   "debut_utc": "2026-12-10T12:20:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Chen Xingtong",
+    "Sun Yingsha"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "8e de finale",
+    "note": "Table 1 · Chen Xingtong (CHN, tête de série 7) · Sun Yingsha (CHN, tête de série 2)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
    }
   },
   {
@@ -3328,6 +3732,96 @@
    }
   },
   {
+   "id": "pingpong:wtt3255-TTEWSINGLES-----------8FNL000100--:2026-12-11T04:40:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Simple dames",
+   "type": "match",
+   "titre": "Wang Manyu – Hina Hayata",
+   "debut_utc": "2026-12-11T04:40:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Wang Manyu",
+    "Hina Hayata"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "8e de finale",
+    "note": "Table 1 · Wang Manyu (CHN, tête de série 1) · Hina Hayata (JPN, tête de série 6)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
+   }
+  },
+  {
+   "id": "pingpong:wtt3255-TTEMSINGLES-----------8FNL000500--:2026-12-11T05:30:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Simple messieurs",
+   "type": "match",
+   "titre": "Wen Ruibo – Jang Woojin",
+   "debut_utc": "2026-12-11T05:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Wen Ruibo",
+    "Jang Woojin"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "8e de finale",
+    "note": "Table 1 · Wen Ruibo (CHN, tête de série 14) · Jang Woojin (KOR, tête de série 8)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
+   }
+  },
+  {
+   "id": "pingpong:wtt3255-TTEWSINGLES-----------8FNL000200--:2026-12-11T06:20:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Simple dames",
+   "type": "match",
+   "titre": "Joo Cheonhui – Wang Yidi",
+   "debut_utc": "2026-12-11T06:20:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Joo Cheonhui",
+    "Wang Yidi"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "8e de finale",
+    "note": "Table 1 · Joo Cheonhui (KOR, tête de série 16) · Wang Yidi (CHN, tête de série 5)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
+   }
+  },
+  {
    "id": "valorant:suuktUlJrX_R04:2026-12-11T08:00:00+00:00",
    "sport": "valorant",
    "competition": "VCT Pacific: Kickoff - Japan",
@@ -3424,6 +3918,66 @@
    }
   },
   {
+   "id": "pingpong:wtt3255-TTEMSINGLES-----------8FNL000100--:2026-12-11T10:40:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Simple messieurs",
+   "type": "match",
+   "titre": "Sora Matsushima – Darko Jorgic",
+   "debut_utc": "2026-12-11T10:40:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Sora Matsushima",
+    "Darko Jorgic"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "8e de finale",
+    "note": "Table 1 · Sora Matsushima (JPN, tête de série 1) · Darko Jorgic (SLO, tête de série 15)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
+   }
+  },
+  {
+   "id": "pingpong:wtt3255-TTEWSINGLES-----------8FNL000500--:2026-12-11T11:30:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Simple dames",
+   "type": "match",
+   "titre": "Chen Yi – Zhu Yuling",
+   "debut_utc": "2026-12-11T11:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Chen Yi",
+    "Zhu Yuling"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "8e de finale",
+    "note": "Table 1 · Chen Yi (CHN, tête de série 8) · Zhu Yuling (MAC, tête de série 12)",
+    "francais": false,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
+   }
+  },
+  {
    "id": "cs2:FURIA-Team Spirit-1796990400:2026-12-11T12:00:00+00:00",
    "sport": "cs2",
    "competition": "PGL Major Singapore 2026",
@@ -3444,6 +3998,36 @@
     "niveau": "top",
     "tour": "Bo3",
     "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "pingpong:wtt3255-TTEMSINGLES-----------8FNL000300--:2026-12-11T12:20:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals · Simple messieurs",
+   "type": "match",
+   "titre": "Wang Chuqin – Alexis Lebrun",
+   "debut_utc": "2026-12-11T12:20:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Wang Chuqin",
+    "Alexis Lebrun"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "tour": "8e de finale",
+    "note": "Table 1 · Wang Chuqin (CHN, tête de série 3) · Alexis Lebrun (FRA, tête de série 10)",
+    "francais": true,
+    "ou": {
+     "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
+     "pays": "Hong Kong",
+     "iso": "HK"
+    }
    }
   },
   {
@@ -27389,7 +27973,5 @@
    "jours_avant_tournoi": 7
   }
  },
- "erreurs": [
-  "Ping-pong (programme WTT) : source indisponible (JSONDecodeError: Expecting value: line 1 column 1 (char 0))"
- ]
+ "erreurs": []
 }
