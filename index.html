@@ -854,7 +854,7 @@ addEventListener("pagehide", () => { if(minuteur){ clearTimeout(minuteur); envoy
 /* ---------- comptes « pseudo + code » ---------- */
 const INBOX = "appli-sport-comptes-k7q2m9x4wd";      // même valeur dans comptes.py
 // e-mail de bienvenue : script Google (Gmail) du propriétaire ; vide = pas d'e-mail demandé
-const MAIL_URL = "";
+const MAIL_URL = "https://script.google.com/macros/s/AKfycbwlLWDW7d7pKuasUlZGvk1p-04-ZlgoUz7P34QUAOH82sPp_D2mqgndiW2dNstvD2f3gQ/exec";
 const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 function envoyerBienvenue(id, pseudo, email){
   if(!MAIL_URL) return;
