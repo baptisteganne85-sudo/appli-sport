@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-07T15:10:40.223260+00:00",
- "debut": "2026-12-07T15:08:12.041677+00:00",
- "fin": "2026-12-28T15:08:12.041677+00:00",
+ "genere_le": "2026-12-07T15:18:12.043539+00:00",
+ "debut": "2026-12-07T15:14:45.447583+00:00",
+ "fin": "2026-12-28T15:14:45.447583+00:00",
  "evenements": [
   {
    "id": "valorant:KickO27SEA_R01:2026-12-07T10:00:00+00:00",
@@ -27390,6 +27390,6 @@
   }
  },
  "erreurs": [
-  "Ping-pong (programme WTT) : source indisponible (RuntimeError: programme du tournoi 3255 refusé (HTTP 422))"
+  "Ping-pong (programme WTT) : source indisponible (JSONDecodeError: Expecting value: line 1 column 1 (char 0))"
  ]
 }
