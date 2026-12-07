@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-07T09:02:36.841240+00:00",
- "debut": "2026-12-07T09:01:12.647744+00:00",
- "fin": "2026-12-28T09:01:12.647744+00:00",
+ "genere_le": "2026-12-07T09:09:53.131285+00:00",
+ "debut": "2026-12-07T09:08:39.540743+00:00",
+ "fin": "2026-12-28T09:08:39.540743+00:00",
  "evenements": [
   {
    "id": "handball:France – Îles Féroé:2026-12-07T19:30:00+00:00",
@@ -6515,6 +6515,25 @@
    "details": {}
   },
   {
+   "id": "res:f1:espn-401839147:2026-12-06",
+   "sport": "f1",
+   "competition": "Formule 1",
+   "titre": "Abu Dhabi Grand Prix — Course",
+   "date_utc": "2026-12-06T13:00:00+00:00",
+   "score": "",
+   "gagnant": "Max Verstappen",
+   "lignes": [
+    "🥇 Max Verstappen",
+    "🥈 Oscar Piastri",
+    "🥉 Kimi Antonelli",
+    "🇫🇷 Isack Hadjar : 8e",
+    "🇫🇷 Pierre Gasly : 9e"
+   ],
+   "equipes": [],
+   "joueurs": [],
+   "details": {}
+  },
+  {
    "id": "res:natation:wa-fe959954-6533-4073-ad33-70e78434ca81:2026-12-06",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
@@ -8832,8 +8851,5 @@
    "jours_avant_tournoi": 7
   }
  },
- "erreurs": [
-  "Formule 1 : source indisponible (HTTPError: HTTP Error 403: Forbidden)",
-  "Résultats F1 : source indisponible (HTTPError: HTTP Error 403: Forbidden)"
- ]
+ "erreurs": []
 }
