@@ -1,31 +1,8 @@
 {
- "genere_le": "2026-12-07T16:04:12.243566+00:00",
- "debut": "2026-12-07T16:01:04.448328+00:00",
- "fin": "2026-12-28T16:01:04.448328+00:00",
+ "genere_le": "2026-12-07T17:03:39.663265+00:00",
+ "debut": "2026-12-07T17:01:11.642989+00:00",
+ "fin": "2026-12-28T17:01:11.642989+00:00",
  "evenements": [
-  {
-   "id": "valorant:PPUrVnyHIE_0004:2026-12-07T11:00:00+00:00",
-   "sport": "valorant",
-   "competition": "Radiant Intl. Invitational",
-   "type": "match",
-   "titre": "Gen.G Esports – All Gamers",
-   "debut_utc": "2026-12-07T11:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch (valorantesports cn)"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Gen.G Esports",
-    "All Gamers"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Day 2 - Bo1",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
   {
    "id": "valorant:PPUrVnyHIE_0005:2026-12-07T12:00:00+00:00",
    "sport": "valorant",
@@ -1473,7 +1450,6 @@
     "note": "6 matchs",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -2384,7 +2360,6 @@
     "note": "8 matchs · 🇫🇷 Felix Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -3596,7 +3571,6 @@
     "note": "6 matchs · 🇫🇷 Alexis Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
