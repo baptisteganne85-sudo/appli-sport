@@ -29,6 +29,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from lieux import lieu, lieu_depuis_titre, lieu_espn
+
 DOSSIER = Path(__file__).resolve().parent
 USER_AGENT = "Mozilla/5.0 (appli-sport perso)"
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
@@ -142,7 +144,10 @@ def f1_jolpica(p: Programme, debut, fin):
                 dt = parse_utc(f"{d}T{h}")
                 if dt and debut <= dt < fin:
                     p.ajouter("f1", "Formule 1", f"{gp.get('raceName', 'Grand Prix')} — {libelle}",
-                              dt, chaines, clair, details={"circuit": gp.get("Circuit", {}).get("circuitName")})
+                              dt, chaines, clair, details={"circuit": gp.get("Circuit", {}).get("circuitName"),
+                                                           "ou": lieu(gp.get("Circuit", {}).get("circuitName") or "",
+                                                                      (gp.get("Circuit", {}).get("Location") or {}).get("locality") or "",
+                                                                      (gp.get("Circuit", {}).get("Location") or {}).get("country") or "")})
 
 
 def f1_espn(p: Programme, debut, fin):
@@ -158,8 +163,11 @@ def f1_espn(p: Programme, debut, fin):
                 if not lib or not dt or not (debut <= dt < fin) or c.get("id") in vus:
                     continue
                 vus.add(c.get("id"))
+                ci = ev.get("circuit") or {}
                 p.ajouter("f1", "Formule 1", f"{gp} — {lib}", dt, chaines, clair,
-                          details={"circuit": (ev.get("circuit") or {}).get("fullName")})
+                          details={"circuit": ci.get("fullName"),
+                                   "ou": lieu(ci.get("fullName") or "", (ci.get("address") or {}).get("city") or "",
+                                              (ci.get("address") or {}).get("country") or "")})
 
 
 def f1(p: Programme, debut, fin):
@@ -258,7 +266,7 @@ def football(p: Programme, debut, fin, sport):
                 continue          # affiche pas encore connue (phases finales) : inutile tant que les equipes manquent
             chaines, clair = chaines_a_la_date(p, sport, dt)
             p.ajouter(sport, nom, f"{dom} – {ext}", dt, chaines, clair,
-                      equipes=[dom, ext], cle=ev.get("id"))
+                      equipes=[dom, ext], cle=ev.get("id"), details={"ou": lieu_espn(comp)})
     # liste complete des clubs pour les filtres de la page
     if francais is not None:
         p.listes[sport] = sorted(equipes_vues, key=normaliser)
@@ -321,6 +329,8 @@ def tennis(p: Programme, debut, fin):
                     continue
                 chaines = chaines_tennis(ev, niveau, cfg)
                 nom = NOMS_FR_TOURNOIS.get(ev.get("name"), ev.get("name"))
+                v = ((ev.get("venue") or {}).get("displayName") or "").rsplit(",", 1)
+                ou = lieu("", v[0], v[1] if len(v) > 1 else "")
                 d_tournoi = parse_utc(ev.get("date"))
                 f_tournoi = parse_utc(ev.get("endDate"))
                 # 1) annonce du tournoi (une seule fois, meme s'il est ATP et WTA)
@@ -329,7 +339,7 @@ def tennis(p: Programme, debut, fin):
                     jour_fin = (f_tournoi - timedelta(hours=6)) if f_tournoi else None
                     p.ajouter("tennis", nom, f"{nom} — début du tournoi", d_tournoi, chaines, False,
                               heure_connue=False, type_="tournoi", cle=f"tournoi-{nom}",
-                              details={"niveau": niveau, "fin": jour_fin.date().isoformat() if jour_fin else None})
+                              details={"niveau": niveau, "fin": jour_fin.date().isoformat() if jour_fin else None, "ou": ou})
                 # 2) matchs de simple deja programmes
                 for g in ev.get("groupings", []):
                     slug = (g.get("grouping") or {}).get("slug", "")
@@ -354,7 +364,7 @@ def tennis(p: Programme, debut, fin):
                         tour = (match.get("round") or {}).get("displayName", "")
                         titre = f"{joueurs[0]['nom']} – {joueurs[1]['nom']}"
                         p.ajouter("tennis", nom, titre, dt, chaines, False, joueurs=joueurs,
-                                  cle=match.get("id"), details={"niveau": niveau, "tour": tour,
+                                  cle=match.get("id"), details={"niveau": niveau, "tour": tour, "ou": ou,
                                                                 "tableau": "Femmes" if circuit == "wta" else "Hommes"})
 
 
@@ -408,7 +418,7 @@ def matchs_de_la_france(p: Programme, debut, fin, code, nom, sport, genre, chain
             dom, ext = (PAYS_FR.get(eq.get("home", "?"), eq.get("home", "?")),
                         PAYS_FR.get(eq.get("away", "?"), eq.get("away", "?")))
             p.ajouter(sport, nom, f"{dom} – {ext}", dt, chaines, clair, equipes=[dom, ext],
-                      details={"genre": genre}, cle=ev.get("id"))
+                      details={"genre": genre, "ou": lieu_espn(comp)}, cle=ev.get("id"))
 
 
 def bleus_foot(p: Programme, debut, fin):
@@ -446,6 +456,8 @@ def motogp(p: Programme, debut, fin):
             if "GRAND PRIX" not in nom.upper() or re.search(r"\bTESTS?\b", nom.upper()):
                 continue
             gp = " ".join(m.capitalize() if m not in ("OF", "DE", "DI") else m.lower() for m in nom.split())
+            ci = ev.get("circuit") or {}
+            ou = lieu(ci.get("name") or "", ci.get("place") or "", (ev.get("country") or {}).get("name") or ci.get("nation") or "")
             sessions = [b for b in ev.get("broadcasts") or []
                         if (b.get("category") or {}).get("acronym") == "MGP" and b.get("shortname") in SESSIONS_MOTOGP]
             if sessions:
@@ -453,18 +465,25 @@ def motogp(p: Programme, debut, fin):
                     dt = parse_utc(fuseau_iso(b.get("date_start")))
                     if dt and debut <= dt < fin:
                         p.ajouter("motogp", "MotoGP", f"{gp} — {SESSIONS_MOTOGP[b['shortname']]}", dt,
-                                  chaines, clair, type_="course")
+                                  chaines, clair, type_="course", details={"ou": ou})
             else:  # horaires pas encore publies : le jour de la course, sans heure
                 fin_gp = parse_utc(fuseau_iso(ev.get("date_end")))
                 if fin_gp and debut - timedelta(hours=24) <= fin_gp < fin:
                     jour = fin_gp.astimezone(ZoneInfo("Europe/Paris")).replace(hour=0, minute=0, second=0, microsecond=0)
                     p.ajouter("motogp", "MotoGP", f"{gp} — Course", jour.astimezone(timezone.utc), chaines, clair,
-                              type_="course", heure_connue=False, details={"note": "horaires à venir"})
+                              type_="course", heure_connue=False, details={"note": "horaires à venir", "ou": ou})
 
 
 # --------------------------------------------------------------------------- #
 # Euroligue de basket - flux officiel (clubs francais seulement)
 # --------------------------------------------------------------------------- #
+
+def lieu_euroligue(v: dict) -> dict:
+    adr = (v.get("address") or "").strip()
+    m = re.search(r"\b\d{4,6}\s+([^,\d]+?)\s*(?:,|$)", adr)
+    ville = m.group(1).strip() if m else (adr.split(",")[-1].strip() if "," in adr else "")
+    return lieu(v.get("name") or "", ville.title() if ville.isupper() else ville, "")
+
 
 def euroligue(p: Programme, debut, fin):
     defaut, clair = p.diffuseur("euroligue")
@@ -485,7 +504,7 @@ def euroligue(p: Programme, debut, fin):
               if b.get("countryCode") == "FR" and b.get("name")]
         p.ajouter("euroligue", "Euroligue", f"{dom} – {ext}", dt, fr or defaut, clair,
                   equipes=[dom, ext], cle=g.get("identifier"),
-                  details={"tour": (g.get("round") or {}).get("name", "")})
+                  details={"tour": (g.get("round") or {}).get("name", ""), "ou": lieu_euroligue(g.get("venue") or {})})
     p.listes["euroligue"] = sorted(vus or francais, key=normaliser)
 
 
@@ -494,6 +513,7 @@ def euroligue(p: Programme, debut, fin):
 # --------------------------------------------------------------------------- #
 
 LOL_API = "https://lol.fandom.com/api.php"
+LIEUX_LOL = {"lec": lieu("Riot Games Arena", "Berlin", "DE"), "lck": lieu("LoL Park", "Séoul", "KR")}
 # (cle de filtre, condition sur OverviewPage)
 LOL_LIGUES = [("lfl", 'OverviewPage LIKE "LFL/%"'), ("lec", 'OverviewPage LIKE "LEC/%"'),
               ("lck", 'OverviewPage LIKE "LCK/%"'), ("inter", 'OverviewPage LIKE "%First Stand%"'),
@@ -548,7 +568,7 @@ def lol(p: Programme, debut, fin):
         chaines, clair = p.diffuseur(f"lol_{ligue}")
         bo = m.get("BestOf") or ""
         p.ajouter("lol", lol_competition(page), f"{t1} – {t2}", dt, chaines, clair, equipes=[t1, t2],
-                  cle=cle, details={"niveau": ligue, "tour": f"BO{bo}" if bo else ""})
+                  cle=cle, details={"niveau": ligue, "tour": f"BO{bo}" if bo else "", "ou": LIEUX_LOL.get(ligue, {})})
     # equipes des 8 derniers mois et a venir, pour le filtre de la page
     depuis = debut - timedelta(days=240)
     equipes = set()
@@ -684,6 +704,7 @@ def natation_detail(p: Programme, debut, fin):
                               details={"niveau": niveau, "detail": True, "athletes": fr, "probables": probables,
                                        "engages": engages, "session": "Finales",
                                        "jour": ((dt + decal).date() - jour1).days + 1 if jour1 else None, "lieu": ville,
+                                       "ou": lieu("", ville, evts.get("CountryCode") or evts.get("CountryName") or ""),
                                        "note": note})
                 if premiere_serie:
                     francais.update(x for x in series_fr if "relais" not in x)
@@ -692,7 +713,8 @@ def natation_detail(p: Programme, debut, fin):
                               details={"niveau": niveau, "detail": True, "athletes": series_fr, "probables": [],
                                        "engages": series_fr, "session": "Séries",
                                        "jour": ((premiere_serie + decal).date() - jour1).days + 1 if jour1 else None,
-                                       "lieu": ville, "note": "🇫🇷 " + ", ".join(series_fr)})
+                                       "lieu": ville, "note": "🇫🇷 " + ", ".join(series_fr),
+                                       "ou": lieu("", ville, evts.get("CountryCode") or evts.get("CountryName") or "")})
     p.listes["natation_athletes"] = sorted(francais, key=normaliser)
 
 
@@ -773,9 +795,11 @@ def fis(p: Programme, debut, fin):
                 if not dates or dates[1] < (debut - timedelta(days=1)).date() or dates[0] > fin.date():
                     continue
                 vus.add(m.group(1))
-                lieu = re.search(r"\d{4}\s+(?:live\s+[\d\-]+\s*\w{3}(?:\s*\d{4})?(?:-[\d]+\s*\w{3})?\s+\d{4}\s+)?(.+?)\s+(?:WC|WSC)\b", texte)
-                lieu = lieu.group(1).strip() if lieu else ""
-                lieu = FIS_LIEUX.get(lieu, lieu)
+                nation = (re.search(r'country__name-short">\s*([A-Z]{3})', bloc) or [None, ""])[1]
+                lieu_ = re.search(r"\d{4}\s+(?:live\s+[\d\-]+\s*\w{3}(?:\s*\d{4})?(?:-[\d]+\s*\w{3})?\s+\d{4}\s+)?(.+?)\s+(?:WC|WSC)\b", texte)
+                ville_fis = lieu_.group(1).strip() if lieu_ else ""
+                ville_fis = FIS_LIEUX.get(ville_fis, ville_fis)
+                ou = lieu("", ville_fis, nation)
                 details = lire_json_texte(f"{FIS}/event-details.html?sectorcode={code}&eventid={m.group(1)}&seasoncode={saison}")
                 for course in details.split('class="table-row reset-padding')[1:]:
                     isos = re.findall(r'data-iso-date="([^"]+)"', course)
@@ -800,10 +824,10 @@ def fis(p: Programme, debut, fin):
                     # duree estimee (minutes) pour l'affichage « En cours » : derniere manche + 1 h en alpin
                     derniere = max([x for x in manches if x] or [dt])
                     duree = int((derniere - dt).total_seconds() // 60) + 60 if sport == "ski_alpin" else 75 if sport == "ski_fond" else 110
-                    titre = f"{lieu} — {epreuve[:1].lower() + epreuve[1:] if False else epreuve} {genre}".strip(" —")
+                    titre = f"{ville_fis} — {epreuve} {genre}".strip(" —")
                     p.ajouter(sport, nom_compet, titre, dt, chaines, clair,
                               type_="course", cle=f"fis-{m.group(1)}-{isos[0]}-{genre}",
-                              details={"genre": genre, "note": note, "duree": duree})
+                              details={"genre": genre, "note": note, "duree": duree, "ou": ou})
                     couverts.add((sport, dt.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()))
 
 
@@ -912,7 +936,8 @@ def res_ligues(r: Resultats, p: Programme, debut, fin):
                 dom, ext, score, gagnant = espn_score(comp)
                 if francais is not None and not ({dom, ext} & francais):
                     continue
-                r.ajouter(sport, nom, f"{dom} – {ext}", dt, score, gagnant, equipes=[dom, ext], cle=ev.get("id"))
+                r.ajouter(sport, nom, f"{dom} – {ext}", dt, score, gagnant, equipes=[dom, ext], cle=ev.get("id"),
+                          details={"ou": lieu_espn(comp)})
 
 
 def res_bleus(r: Resultats, p: Programme, debut, fin):
@@ -931,7 +956,7 @@ def res_bleus(r: Resultats, p: Programme, debut, fin):
                     continue
                 dom, ext, score, gagnant = espn_score(comp, lambda x: PAYS_FR.get(x, x))
                 r.ajouter(sport, nom, f"{dom} – {ext}", dt, score, gagnant, equipes=[dom, ext],
-                          details={"genre": genre}, cle=ev.get("id"))
+                          details={"genre": genre, "ou": lieu_espn(comp)}, cle=ev.get("id"))
 
 
 def res_tennis(r: Resultats, p: Programme, debut, fin):
@@ -1250,6 +1275,14 @@ def main():
         erreurs.append(f"Calendrier manuel : illisible ({e})")
 
     p.evenements.sort(key=lambda e: e["debut_utc"])
+    for e in p.evenements:                     # lieu deduit du titre (« Val d'Isère — … ») quand la source n'en donne pas
+        d = e.setdefault("details", {})
+        if not d.get("ou"):
+            ou = lieu_depuis_titre(e["titre"], e["sport"])
+            if ou:
+                d["ou"] = ou
+            else:
+                d.pop("ou", None)
 
     # resultats des 7 derniers jours
     r = Resultats()
@@ -1261,6 +1294,10 @@ def main():
         except Exception as e:
             erreurs.append(f"{nom} : source indisponible ({type(e).__name__}: {e})")
     r.liste.sort(key=lambda x: x["date_utc"], reverse=True)
+    for x in r.liste:
+        d = x.setdefault("details", {})
+        if not d.get("ou") and lieu_depuis_titre(x["titre"], x["sport"]):
+            d["ou"] = lieu_depuis_titre(x["titre"], x["sport"])
     Path(args.sortie).write_text(json.dumps({
         "genere_le": datetime.now(timezone.utc).isoformat(),
         "debut": debut.isoformat(), "fin": fin.isoformat(),

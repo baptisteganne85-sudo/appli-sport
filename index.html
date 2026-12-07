@@ -516,9 +516,11 @@ function afficherProgramme(){
   $("infoRobot").textContent = $("pied").textContent;
 }
 const ouvertsEv = new Set();
+const TOURS_FR = {"final":"Finale","semifinal":"Demi-finale","semifinals":"Demi-finales","quarterfinal":"Quart de finale","quarterfinals":"Quarts de finale","round of 16":"8e de finale","round of 32":"16e de finale","round of 64":"32e de finale","round of 128":"1er tour","1st round":"1er tour","2nd round":"2e tour","3rd round":"3e tour","4th round":"8e de finale","round 1":"1er tour","round 2":"2e tour","round 3":"3e tour","round 4":"4e tour","qualifying":"Qualifications"};
+const trTour = t => TOURS_FR[(t || "").toLowerCase().trim()] || t || "";
 function notes(e){
   // « diffuseur à confirmer » va à côté de la chaîne plutôt que sur une ligne à part
-  const brut = [e.details?.tour, e.details?.note].filter(Boolean).join(" · ");
+  const brut = [trTour(e.details?.tour), e.details?.note].filter(Boolean).join(" · ");
   const aConf = /diffuseur à confirmer/i.test(brut);
   const reste = brut.replace(/\s*·?\s*diffuseur à confirmer\s*·?\s*/i, " · ").replace(/^ · | · $/g, "").trim();
   return {aConf, note: reste === "·" ? "" : reste};
@@ -537,7 +539,7 @@ function icsEvenement(e){
     : `DTSTART:${z(e.date)}\r\nDTEND:${z(fin)}`;
   return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Ma semaine sport//FR","BEGIN:VEVENT",
     `UID:${e.id.replace(/[^A-Za-z0-9]/g,"")}@ma-semaine-sport`, `DTSTAMP:${z(new Date())}`, quandL,
-    `SUMMARY:${ech(e.titre)}`, `DESCRIPTION:${ech((e.competition||"") + " · " + e.diffuseurs.join(" / "))}`,
+    `SUMMARY:${ech(e.titre)}`, ...(texteLieu(e.details?.ou) ? [`LOCATION:${ech(texteLieu(e.details.ou).replace(" · ", ", "))}`] : []), `DESCRIPTION:${ech((e.competition||"") + " · " + e.diffuseurs.join(" / "))}`,
     "BEGIN:VALARM","TRIGGER:-PT30M","ACTION:DISPLAY",`DESCRIPTION:${ech(e.titre)}`,"END:VALARM",
     "END:VEVENT","END:VCALENDAR"].join("\r\n");
 }
@@ -576,14 +578,36 @@ function carteGroupe(g){
   const ouvert = ouvertsEv.has(g.cle);
   const h = `<span class="h cond">${esc(fHeure.format(g.date))}${enCours ? `<span class="direct">En cours</span>` : ""}</span>`;
   const resume = `${g.restantes.length} course${g.restantes.length > 1 ? "s" : ""} ${g.restantes.length > 1 ? "restantes" : "restante"}${fr.length ? " · 🇫🇷 " + fr.slice(0,4).join(", ") + (fr.length > 4 ? "…" : "") : ""}`;
-  const detail = ouvert ? `<div class="detail">${g.restantes.map(c => { const a = alerteActive(c);
+  const ouG = g.restantes[0]?.details?.ou;
+  const detail = ouvert ? `<div class="detail">${ouG ? `<p>📍 ${esc(texteLieu(ouG))}</p>` : ""}${g.restantes.map(c => { const a = alerteActive(c);
       const nn = noteNageurs(c, prefs);
       return `<div class="course"><b class="cond">${esc(fHeure.format(c.date))}</b><span>${esc(c.titre)}${nn ? `<br><small>${esc(nn)}</small>` : ""}</span>
         <button class="cloche" data-alerte="${esc(c.id)}" aria-pressed="${a}" aria-label="${a ? "Couper" : "Activer"} l'alerte : ${esc(c.titre)}">${CLOCHE}</button></div>`; }).join("")}</div>` : "";
   return `<div class="ev" data-ev="${esc(g.cle)}" aria-expanded="${ouvert}">${h}<span class="barre" style="background:${coul}"></span><div class="txt"><p class="ti">${esc(titre)}</p>
-    <p class="me">${esc(NOM[g.sport])} · ${esc(g.competition)} · ${esc(g.diffuseurs.map(court).join(" / "))}${g.en_clair ? " · <b>en clair</b>" : ""}</p><p class="me">${esc(resume)}</p></div>
+    <p class="me">${esc(NOM[g.sport])} · ${esc(g.competition)}${ouG?.pays ? " · " + esc(ouG.pays) : ""} · ${esc(g.diffuseurs.map(court).join(" / "))}${g.en_clair ? " · <b>en clair</b>" : ""}</p><p class="me">${esc(resume)}</p></div>
     <span class="chev-ev" aria-hidden="true">${ouvert ? "▴" : "▾"}</span>${detail}</div>`;
 }
+// lieu : « Stade Ernest-Wallon · Toulouse, France »
+const VOYAGE = new Set(["f1","motogp","wrc","endurance","ski_alpin","ski_fond","saut","biathlon","patinage","tennis","natation","athletisme","golf","voile","cyclisme","pingpong","flechettes"]);
+function texteLieu(ou){
+  if(!ou) return "";
+  const vp = [ou.ville, ou.pays].filter(Boolean).join(", ");
+  return [ou.site, vp].filter(Boolean).join(" · ");
+}
+function paysCourt(e){
+  const ou = e.details?.ou; if(!ou?.pays || !VOYAGE.has(e.sport)) return "";
+  return norm(e.titre).includes(norm(ou.pays)) ? "" : ou.pays;
+}
+function lignesDetail(e){
+  const d = e.details || {}, l = [];
+  const lieuTxt = texteLieu(d.ou);
+  if(lieuTxt) l.push(`📍 ${esc(lieuTxt)}`);
+  const phase = [d.tableau && e.sport === "tennis" ? "Tableau " + d.tableau.toLowerCase() : "", d.genre && !norm(e.titre).includes(norm(d.genre)) ? maj(d.genre) : ""].filter(Boolean).join(" · ");
+  if(phase && e.sport === "tennis") l.push(`🏁 ${esc(phase)}`);
+  if(e.sport === "tennis" && (e.joueurs||[]).length === 2 && e.joueurs.some(j => j.pays)) l.push("🎾 " + e.joueurs.map(j => esc(j.nom) + (j.pays ? ` <span class="aide">(${esc(PAYS_FR[j.pays] || j.pays)})</span>` : "")).join(" – "));
+  return l.map(x => `<p>${x}</p>`).join("");
+}
+const PAYS_FR = {"France":"France","Spain":"Espagne","Italy":"Italie","Germany":"Allemagne","USA":"États-Unis","United States":"États-Unis","Great Britain":"Royaume-Uni","United Kingdom":"Royaume-Uni","Switzerland":"Suisse","Serbia":"Serbie","Russia":"Russie","Australia":"Australie","Canada":"Canada","Norway":"Norvège","Greece":"Grèce","Denmark":"Danemark","Poland":"Pologne","Belarus":"Biélorussie","Czechia":"Tchéquie","Czech Republic":"Tchéquie","Kazakhstan":"Kazakhstan","China":"Chine","Japan":"Japon","Argentina":"Argentine","Brazil":"Brésil","Belgium":"Belgique","Netherlands":"Pays-Bas","Austria":"Autriche","Croatia":"Croatie","Chile":"Chili","Ukraine":"Ukraine","Tunisia":"Tunisie","Latvia":"Lettonie","Bulgaria":"Bulgarie","Hungary":"Hongrie","Portugal":"Portugal","Romania":"Roumanie","Sweden":"Suède","Finland":"Finlande","Colombia":"Colombie","Mexico":"Mexique","New Zealand":"Nouvelle-Zélande","South Africa":"Afrique du Sud","Monaco":"Monaco","Slovakia":"Slovaquie","Slovenia":"Slovénie","Estonia":"Estonie","Lithuania":"Lituanie","Turkey":"Turquie","Egypt":"Égypte","Philippines":"Philippines","Korea":"Corée du Sud","South Korea":"Corée du Sud"};
 function carte(e){
   const coul = FAMILLES[famille(e.sport)]?.[1] || "var(--mute)";
   const {aConf, note} = notes(e);
@@ -597,7 +621,7 @@ function carte(e){
   if(e.type === "tournoi"){
     const suivre = aSuivreTournoi(prefs);
     return `<div class="ev tournoi"><span class="barre" style="background:${coul}"></span><div class="txt"><p class="ti">${esc(e.titre)}</p>
-      <p class="me">${esc(e.details?.niveau||"")} · ${chaines}</p>${suivre.length ? `<p class="me">À suivre : ${esc(suivre.slice(0,12).join(", "))}</p>` : ""}</div>${cloche}</div>`;
+      <p class="me">${esc(e.details?.niveau||"")}${e.details?.ou ? " · " + esc([e.details.ou.ville, e.details.ou.pays].filter(Boolean).join(", ")) : ""} · ${chaines}</p>${suivre.length ? `<p class="me">À suivre : ${esc(suivre.slice(0,12).join(", "))}</p>` : ""}</div>${cloche}</div>`;
   }
   const st = etat(e);
   const h = e.heure_connue === false ? `<span class="h petit cond" title="Horaire pas encore connu">Jour</span>`
@@ -605,11 +629,11 @@ function carte(e){
   const ouvert = ouvertsEv.has(e.id);
   const detail = ouvert ? `<div class="detail">
       <p><b>${esc(maj(fJour.format(e.date)))}</b>${e.heure_connue === false ? " · horaire pas encore connu" : " à " + esc(fHeure.format(e.date))}</p>
-      <p>${libelle}</p><p>📺 ${chaines}</p>${note ? `<p>${esc(note)}</p>` : ""}
+      <p>${libelle}</p>${lignesDetail(e)}<p>📺 ${chaines}</p>${note ? `<p>${esc(note)}</p>` : ""}
       <div class="actions"><button class="bt" data-ics="${esc(e.id)}">Ajouter à mon agenda</button>
       <button class="bt" data-alerte="${esc(e.id)}">${actif ? "Couper l'alerte" : "Activer l'alerte"}</button></div></div>` : "";
   return `<div class="ev${st === "fini" ? " fini" : ""}" data-ev="${esc(e.id)}" aria-expanded="${ouvert}">${h}<span class="barre" style="background:${coul}"></span><div class="txt"><p class="ti">${esc(e.titre)}</p>
-    <p class="me">${libelle} · ${chaines}</p>${note && !ouvert ? `<p class="me">${esc(note)}</p>` : ""}</div>${cloche}${detail}</div>`;
+    <p class="me">${libelle}${paysCourt(e) ? " · " + esc(paysCourt(e)) : ""} · ${chaines}</p>${note && !ouvert ? `<p class="me">${esc(note)}</p>` : ""}</div>${cloche}${detail}</div>`;
 }
 $("jours").addEventListener("click", ev => { const b = ev.target.closest("[data-jour]"); if(b){ jourChoisi = b.dataset.jour; afficherProgramme(); } });
 $("sports").addEventListener("click", ev => { const b = ev.target.closest("[data-fam]"); if(b){ familleChoisie = b.dataset.fam; afficherProgramme(); } });
