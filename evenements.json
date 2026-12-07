@@ -1,60 +1,8 @@
 {
- "genere_le": "2026-12-07T20:03:29.368380+00:00",
- "debut": "2026-12-07T20:01:05.887376+00:00",
- "fin": "2026-12-28T20:01:05.887376+00:00",
+ "genere_le": "2026-12-07T21:04:23.019943+00:00",
+ "debut": "2026-12-07T21:01:13.531342+00:00",
+ "fin": "2026-12-28T21:01:13.531342+00:00",
  "evenements": [
-  {
-   "id": "serie_a:401875011:2026-12-07T17:30:00+00:00",
-   "sport": "serie_a",
-   "competition": "Serie A",
-   "type": "match",
-   "titre": "Venezia – Sassuolo",
-   "debut_utc": "2026-12-07T17:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "DAZN"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Venezia",
-    "Sassuolo"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Stadio Pier Luigi Penzo",
-     "ville": "Venezia",
-     "pays": "Italie",
-     "iso": "IT"
-    }
-   }
-  },
-  {
-   "id": "nhl:401892877:2026-12-07T18:00:00+00:00",
-   "sport": "nhl",
-   "competition": "NHL",
-   "type": "match",
-   "titre": "New York Islanders – Colorado Avalanche",
-   "debut_utc": "2026-12-07T18:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports (2 matchs par semaine)"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "New York Islanders",
-    "Colorado Avalanche"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "UBS Arena",
-     "ville": "Elmont",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
   {
    "id": "handball:France – Îles Féroé:2026-12-07T19:30:00+00:00",
    "sport": "handball",
@@ -19605,6 +19553,29 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:nhl:401892877:2026-12-07",
+   "sport": "nhl",
+   "competition": "NHL",
+   "titre": "New York Islanders – Colorado Avalanche",
+   "date_utc": "2026-12-07T18:00:00+00:00",
+   "score": "1 – 2",
+   "gagnant": "Colorado Avalanche",
+   "lignes": [],
+   "equipes": [
+    "New York Islanders",
+    "Colorado Avalanche"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "UBS Arena",
+     "ville": "Elmont",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
   {
    "id": "res:serie_a:401875011:2026-12-07",
    "sport": "serie_a",
