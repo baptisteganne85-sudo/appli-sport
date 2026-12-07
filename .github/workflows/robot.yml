@@ -29,6 +29,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Module brotli (reponses compressees du site WTT)
+        run: pip install --quiet brotli || echo "brotli non installe (on continue)"
+
       - name: Recuperer les reglages envoyes par la page
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
