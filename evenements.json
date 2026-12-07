@@ -1,100 +1,8 @@
 {
- "genere_le": "2026-12-07T19:03:43.517705+00:00",
- "debut": "2026-12-07T19:01:16.311047+00:00",
- "fin": "2026-12-28T19:01:16.311047+00:00",
+ "genere_le": "2026-12-07T20:03:29.368380+00:00",
+ "debut": "2026-12-07T20:01:05.887376+00:00",
+ "fin": "2026-12-28T20:01:05.887376+00:00",
  "evenements": [
-  {
-   "id": "cs2:Team Nemesis-IC Academy-1796652000:2026-12-07T14:00:00+00:00",
-   "sport": "cs2",
-   "competition": "ECL Season 52: EU Cup #14",
-   "type": "match",
-   "titre": "Team Nemesis – IC Academy",
-   "debut_utc": "2026-12-07T14:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch / YouTube"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Team Nemesis",
-    "IC Academy"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Group B - Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "cs2:Virtus.pro-Johnny Speeds-1796652000:2026-12-07T14:00:00+00:00",
-   "sport": "cs2",
-   "competition": "ECL Season 52: EU Cup #14",
-   "type": "match",
-   "titre": "Virtus.pro – Johnny Speeds",
-   "debut_utc": "2026-12-07T14:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch / YouTube"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Virtus.pro",
-    "Johnny Speeds"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Group A - Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "cs2:magic-WhiteBIT Academy-1796652000:2026-12-07T14:00:00+00:00",
-   "sport": "cs2",
-   "competition": "ECL Season 52: EU Cup #14",
-   "type": "match",
-   "titre": "magic – WhiteBIT Academy",
-   "debut_utc": "2026-12-07T14:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch / YouTube"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "magic",
-    "WhiteBIT Academy"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Group C - Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "cs2:Alliance-Lazer Cats-1796652000:2026-12-07T14:00:00+00:00",
-   "sport": "cs2",
-   "competition": "ECL Season 52: EU Cup #14",
-   "type": "match",
-   "titre": "Alliance – Lazer Cats",
-   "debut_utc": "2026-12-07T14:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch / YouTube"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Alliance",
-    "Lazer Cats"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Group C - Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
   {
    "id": "serie_a:401875011:2026-12-07T17:30:00+00:00",
    "sport": "serie_a",
@@ -19698,6 +19606,29 @@
  },
  "resultats": [
   {
+   "id": "res:serie_a:401875011:2026-12-07",
+   "sport": "serie_a",
+   "competition": "Serie A",
+   "titre": "Venezia – Sassuolo",
+   "date_utc": "2026-12-07T17:30:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "Venezia",
+   "lignes": [],
+   "equipes": [
+    "Venezia",
+    "Sassuolo"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Stadio Pier Luigi Penzo",
+     "ville": "Venezia",
+     "pays": "Italie",
+     "iso": "IT"
+    }
+   }
+  },
+  {
    "id": "res:valorant:PPUrVnyHIE_0002:2026-12-07",
    "sport": "valorant",
    "competition": "Radiant Intl. Invitational",
@@ -27489,52 +27420,6 @@
      "ville": "Pittsburgh",
      "pays": "États-Unis",
      "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:liga:401882792:2026-11-30",
-   "sport": "liga",
-   "competition": "Liga",
-   "titre": "Espanyol – Getafe",
-   "date_utc": "2026-11-30T20:00:00+00:00",
-   "score": "0 – 0",
-   "gagnant": "Match nul",
-   "lignes": [],
-   "equipes": [
-    "Espanyol",
-    "Getafe"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "RCDE Stadium",
-     "ville": "Barcelone",
-     "pays": "Espagne",
-     "iso": "ES"
-    }
-   }
-  },
-  {
-   "id": "res:serie_a:401875019:2026-11-30",
-   "sport": "serie_a",
-   "competition": "Serie A",
-   "titre": "Cagliari – AC Milan",
-   "date_utc": "2026-11-30T19:45:00+00:00",
-   "score": "0 – 1",
-   "gagnant": "AC Milan",
-   "lignes": [],
-   "equipes": [
-    "Cagliari",
-    "AC Milan"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Unipol Domus",
-     "ville": "Cagliari",
-     "pays": "Italie",
-     "iso": "IT"
     }
    }
   }
