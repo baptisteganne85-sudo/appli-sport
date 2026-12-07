@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-07T13:50:40.336373+00:00",
- "debut": "2026-12-07T13:48:35.839479+00:00",
- "fin": "2026-12-28T13:48:35.839479+00:00",
+ "genere_le": "2026-12-07T13:55:28.731313+00:00",
+ "debut": "2026-12-07T13:54:02.613609+00:00",
+ "fin": "2026-12-28T13:54:02.613609+00:00",
  "evenements": [
   {
    "id": "serie_a:401875011:2026-12-07T17:30:00+00:00",
@@ -1609,6 +1609,81 @@
    }
   },
   {
+   "id": "saut:fis-63027-2026-12-11T00:00:00+01:00-hommes:2026-12-10T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Titisee-Neustadt — Grand tremplin par équipes hommes",
+   "debut_utc": "2026-12-10T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 110,
+    "ou": {
+     "ville": "Titisee-Neustadt",
+     "pays": "Allemagne",
+     "iso": "DE"
+    }
+   }
+  },
+  {
+   "id": "combine_nordique:fis-63015-2026-12-11T00:00:00+01:00-hommes:2026-12-10T23:00:00+00:00",
+   "sport": "combine_nordique",
+   "competition": "Coupe du monde de combiné nordique",
+   "type": "course",
+   "titre": "Val di Fiemme — Compact individuel grand tremplin/7.5 km hommes",
+   "debut_utc": "2026-12-10T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 120,
+    "ou": {
+     "ville": "Val di Fiemme",
+     "pays": "Italie",
+     "iso": "IT"
+    }
+   }
+  },
+  {
+   "id": "combine_nordique:fis-63015-2026-12-11T00:00:00+01:00-femmes:2026-12-10T23:00:00+00:00",
+   "sport": "combine_nordique",
+   "competition": "Coupe du monde de combiné nordique",
+   "type": "course",
+   "titre": "Val di Fiemme — Compact individuel grand tremplin/5 km femmes",
+   "debut_utc": "2026-12-10T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 120,
+    "ou": {
+     "ville": "Val di Fiemme",
+     "pays": "Italie",
+     "iso": "IT"
+    }
+   }
+  },
+  {
    "id": "nba:401937107:2026-12-11T00:00:00+00:00",
    "sport": "nba",
    "competition": "NBA",
@@ -2796,6 +2871,106 @@
      "ville": "Paris",
      "pays": "France",
      "iso": "FR"
+    }
+   }
+  },
+  {
+   "id": "saut:fis-63027-2026-12-12T00:00:00+01:00-hommes:2026-12-11T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Titisee-Neustadt — Grand tremplin hommes",
+   "debut_utc": "2026-12-11T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 110,
+    "ou": {
+     "ville": "Titisee-Neustadt",
+     "pays": "Allemagne",
+     "iso": "DE"
+    }
+   }
+  },
+  {
+   "id": "saut:fis-63027-2026-12-12T00:00:00+01:00-femmes:2026-12-11T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Titisee-Neustadt — Grand tremplin femmes",
+   "debut_utc": "2026-12-11T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 110,
+    "ou": {
+     "ville": "Titisee-Neustadt",
+     "pays": "Allemagne",
+     "iso": "DE"
+    }
+   }
+  },
+  {
+   "id": "combine_nordique:fis-63015-2026-12-12T00:00:00+01:00-hommes:2026-12-11T23:00:00+00:00",
+   "sport": "combine_nordique",
+   "competition": "Coupe du monde de combiné nordique",
+   "type": "course",
+   "titre": "Val di Fiemme — Gundersen individuel grand tremplin/10 km hommes",
+   "debut_utc": "2026-12-11T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 120,
+    "ou": {
+     "ville": "Val di Fiemme",
+     "pays": "Italie",
+     "iso": "IT"
+    }
+   }
+  },
+  {
+   "id": "combine_nordique:fis-63015-2026-12-12T00:00:00+01:00-femmes:2026-12-11T23:00:00+00:00",
+   "sport": "combine_nordique",
+   "competition": "Coupe du monde de combiné nordique",
+   "type": "course",
+   "titre": "Val di Fiemme — Gundersen individuel grand tremplin/5 km femmes",
+   "debut_utc": "2026-12-11T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 120,
+    "ou": {
+     "ville": "Val di Fiemme",
+     "pays": "Italie",
+     "iso": "IT"
     }
    }
   },
@@ -4555,6 +4730,81 @@
      "ville": "Las Vegas",
      "pays": "États-Unis",
      "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "saut:fis-63027-2026-12-13T00:00:00+01:00-hommes:2026-12-12T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Titisee-Neustadt — Grand tremplin hommes",
+   "debut_utc": "2026-12-12T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 110,
+    "ou": {
+     "ville": "Titisee-Neustadt",
+     "pays": "Allemagne",
+     "iso": "DE"
+    }
+   }
+  },
+  {
+   "id": "saut:fis-63027-2026-12-13T00:00:00+01:00-femmes:2026-12-12T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Titisee-Neustadt — Grand tremplin femmes",
+   "debut_utc": "2026-12-12T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 110,
+    "ou": {
+     "ville": "Titisee-Neustadt",
+     "pays": "Allemagne",
+     "iso": "DE"
+    }
+   }
+  },
+  {
+   "id": "combine_nordique:fis-63015-2026-12-13T00:00:00+01:00-mixte:2026-12-12T23:00:00+00:00",
+   "sport": "combine_nordique",
+   "competition": "Coupe du monde de combiné nordique",
+   "type": "course",
+   "titre": "Val di Fiemme — Par équipes grand tremplin/15 km mixte",
+   "debut_utc": "2026-12-12T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "mixte",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 120,
+    "ou": {
+     "ville": "Val di Fiemme",
+     "pays": "Italie",
+     "iso": "IT"
     }
    }
   },
@@ -8564,6 +8814,56 @@
    }
   },
   {
+   "id": "combine_nordique:fis-63016-2026-12-18T00:00:00+01:00-hommes:2026-12-17T23:00:00+00:00",
+   "sport": "combine_nordique",
+   "competition": "Coupe du monde de combiné nordique",
+   "type": "course",
+   "titre": "Ramsau — Individual mass start petit tremplin/10 km hommes",
+   "debut_utc": "2026-12-17T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 120,
+    "ou": {
+     "ville": "Ramsau",
+     "pays": "Autriche",
+     "iso": "AT"
+    }
+   }
+  },
+  {
+   "id": "combine_nordique:fis-63016-2026-12-18T00:00:00+01:00-femmes:2026-12-17T23:00:00+00:00",
+   "sport": "combine_nordique",
+   "competition": "Coupe du monde de combiné nordique",
+   "type": "course",
+   "titre": "Ramsau — Individual mass start petit tremplin/5 km femmes",
+   "debut_utc": "2026-12-17T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 120,
+    "ou": {
+     "ville": "Ramsau",
+     "pays": "Autriche",
+     "iso": "AT"
+    }
+   }
+  },
+  {
    "id": "nba:401910130:2026-12-18T00:00:00+00:00",
    "sport": "nba",
    "competition": "NBA",
@@ -9314,6 +9614,106 @@
      "ville": "Martigues",
      "pays": "France",
      "iso": "FR"
+    }
+   }
+  },
+  {
+   "id": "saut:fis-63028-2026-12-19T00:00:00+01:00-hommes:2026-12-18T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Engelberg — Grand tremplin hommes",
+   "debut_utc": "2026-12-18T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 110,
+    "ou": {
+     "ville": "Engelberg",
+     "pays": "Suisse",
+     "iso": "CH"
+    }
+   }
+  },
+  {
+   "id": "saut:fis-63028-2026-12-19T00:00:00+01:00-femmes:2026-12-18T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Engelberg — Grand tremplin femmes",
+   "debut_utc": "2026-12-18T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 110,
+    "ou": {
+     "ville": "Engelberg",
+     "pays": "Suisse",
+     "iso": "CH"
+    }
+   }
+  },
+  {
+   "id": "combine_nordique:fis-63016-2026-12-19T00:00:00+01:00-hommes:2026-12-18T23:00:00+00:00",
+   "sport": "combine_nordique",
+   "competition": "Coupe du monde de combiné nordique",
+   "type": "course",
+   "titre": "Ramsau — Gundersen individuel petit tremplin/10 km hommes",
+   "debut_utc": "2026-12-18T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 120,
+    "ou": {
+     "ville": "Ramsau",
+     "pays": "Autriche",
+     "iso": "AT"
+    }
+   }
+  },
+  {
+   "id": "combine_nordique:fis-63016-2026-12-19T00:00:00+01:00-femmes:2026-12-18T23:00:00+00:00",
+   "sport": "combine_nordique",
+   "competition": "Coupe du monde de combiné nordique",
+   "type": "course",
+   "titre": "Ramsau — Gundersen individuel petit tremplin/5 km femmes",
+   "debut_utc": "2026-12-18T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 120,
+    "ou": {
+     "ville": "Ramsau",
+     "pays": "Autriche",
+     "iso": "AT"
     }
    }
   },
@@ -11310,6 +11710,56 @@
      "ville": "Charlotte",
      "pays": "États-Unis",
      "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "saut:fis-63028-2026-12-20T00:00:00+01:00-hommes:2026-12-19T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Engelberg — Grand tremplin hommes",
+   "debut_utc": "2026-12-19T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 110,
+    "ou": {
+     "ville": "Engelberg",
+     "pays": "Suisse",
+     "iso": "CH"
+    }
+   }
+  },
+  {
+   "id": "saut:fis-63028-2026-12-20T00:00:00+01:00-femmes:2026-12-19T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Engelberg — Grand tremplin femmes",
+   "debut_utc": "2026-12-19T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 110,
+    "ou": {
+     "ville": "Engelberg",
+     "pays": "Suisse",
+     "iso": "CH"
     }
    }
   },
@@ -16602,6 +17052,31 @@
      "ville": "Sacramento",
      "pays": "États-Unis",
      "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "saut:fis-63030-2026-12-28T00:00:00+01:00-femmes:2026-12-27T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "Oberstdorf — Grand tremplin femmes",
+   "debut_utc": "2026-12-27T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 110,
+    "ou": {
+     "ville": "Oberstdorf",
+     "pays": "Allemagne",
+     "iso": "DE"
     }
    }
   },
