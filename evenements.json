@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-07T21:04:23.019943+00:00",
- "debut": "2026-12-07T21:01:13.531342+00:00",
- "fin": "2026-12-28T21:01:13.531342+00:00",
+ "genere_le": "2026-12-07T22:04:15.099090+00:00",
+ "debut": "2026-12-07T22:01:07.158256+00:00",
+ "fin": "2026-12-28T22:01:07.158256+00:00",
  "evenements": [
   {
    "id": "handball:France – Îles Féroé:2026-12-07T19:30:00+00:00",
@@ -1283,6 +1283,7 @@
     "note": "6 matchs",
     "ou": {
      "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -2193,6 +2194,7 @@
     "note": "8 matchs · 🇫🇷 Felix Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -3404,6 +3406,7 @@
     "note": "6 matchs · 🇫🇷 Alexis Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -19553,6 +19556,75 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:liga:401882778:2026-12-07",
+   "sport": "liga",
+   "competition": "Liga",
+   "titre": "Sevilla – Málaga",
+   "date_utc": "2026-12-07T20:00:00+00:00",
+   "score": "6 – 1",
+   "gagnant": "Sevilla",
+   "lignes": [],
+   "equipes": [
+    "Sevilla",
+    "Málaga"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Ramón Sánchez Pizjuán Stadium",
+     "ville": "Sevilla",
+     "pays": "Espagne",
+     "iso": "ES"
+    }
+   }
+  },
+  {
+   "id": "res:ligue2:401876675:2026-12-07",
+   "sport": "ligue2",
+   "competition": "Ligue 2",
+   "titre": "Rodez Aveyron – Stade de Reims",
+   "date_utc": "2026-12-07T19:45:00+00:00",
+   "score": "0 – 1",
+   "gagnant": "Stade de Reims",
+   "lignes": [],
+   "equipes": [
+    "Rodez Aveyron",
+    "Stade de Reims"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Stade Paul-Lignon",
+     "ville": "Rodez",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
+  },
+  {
+   "id": "res:serie_a:401875107:2026-12-07",
+   "sport": "serie_a",
+   "competition": "Serie A",
+   "titre": "Fiorentina – Cagliari",
+   "date_utc": "2026-12-07T19:45:00+00:00",
+   "score": "3 – 1",
+   "gagnant": "Fiorentina",
+   "lignes": [],
+   "equipes": [
+    "Fiorentina",
+    "Cagliari"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Stadio Artemio Franchi",
+     "ville": "Firenze",
+     "pays": "Italie",
+     "iso": "IT"
+    }
+   }
+  },
   {
    "id": "res:nhl:401892877:2026-12-07",
    "sport": "nhl",
