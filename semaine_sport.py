@@ -1544,7 +1544,7 @@ def pingpong(p: Programme, debut, fin):
             if mot:
                 nom = nom.replace(mot, "")
         nom = " ".join(re.sub(r"\b20\d\d\b", "", nom).split()) or "WTT"
-        jours = set()
+        jours, par_jour = set(), {}
         for u in unites:
             if u.get("HideStartDate") or not u.get("StartDate"):
                 continue
@@ -1565,12 +1565,25 @@ def pingpong(p: Programme, debut, fin):
             else:
                 titre = f"{epreuve} · {tour} (joueurs à venir)"
             vd = u.get("VenueDescription") or {}
-            table = (vd.get("LocationName") or "").strip()
-            note = " · ".join(x for x in [table] + [c[2] for c in camps if c[2]] if x)
-            p.ajouter("pingpong", f"{nom} · {epreuve}", titre, dt, chaines, clair,
-                      equipes=[n for c in camps for n in c[1]], cle=f"wtt{ev['EventId']}-{u.get('Code')}",
-                      details={"niveau": ev["niveau"], "tour": tour, "note": note, "francais": francais,
-                               "ou": lieu(vd.get("VenueName") or "", ev.get("City") or "", pays_ev)})
+            jour = dt.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()
+            par_jour.setdefault(jour, []).append({
+                "debut_utc": dt.isoformat(), "titre": titre, "epreuve": epreuve, "tour": tour,
+                "table": (vd.get("LocationName") or "").strip(), "joueurs": [c[2] for c in camps if c[2]],
+                "francais": francais, "salle": vd.get("VenueName") or ""})
+        # une seule ligne par jour (« Hong Kong — WTT Finals », a l'heure du 1er match) ;
+        # la liste des matchs avec leurs horaires n'apparait qu'en ouvrant le detail
+        for jour, matchs in sorted(par_jour.items()):
+            matchs.sort(key=lambda m: m["debut_utc"])
+            fr = list(dict.fromkeys(j.split(" (")[0] for m in matchs if m["francais"]
+                                    for j in m["joueurs"] if "FRA" in j))
+            ville = ev.get("City") or pays_ev
+            p.ajouter("pingpong", nom, f"{ville} — {nom}" if ville else nom,
+                      datetime.fromisoformat(matchs[0]["debut_utc"]), chaines, clair, type_="course",
+                      equipes=fr, cle=f"wtt{ev['EventId']}-{jour}",
+                      details={"niveau": ev["niveau"], "matchs": matchs,
+                               "note": f"{len(matchs)} match{'s' if len(matchs) > 1 else ''}"
+                                       + (f" · 🇫🇷 {', '.join(fr)}" if fr else ""),
+                               "ou": lieu(matchs[0]["salle"], ev.get("City") or "", pays_ev)})
         couverts.update(("pingpong", j) for j in jours)
 
 

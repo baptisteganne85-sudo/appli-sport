@@ -630,7 +630,11 @@ function lignesDetail(e){
   if(phase && e.sport === "tennis") l.push(`🏁 ${esc(phase)}`);
   if(d.source) l.push(`<span class="aide">Données : <a href="https://liquipedia.net" target="_blank" rel="noopener">Liquipedia</a> (licence CC-BY-SA)</span>`);
   if(e.sport === "tennis" && (e.joueurs||[]).length === 2 && e.joueurs.some(j => j.pays)) l.push("🎾 " + e.joueurs.map(j => esc(j.nom) + (j.pays ? ` <span class="aide">(${esc(PAYS_FR[j.pays] || j.pays)})</span>` : "")).join(" – "));
-  return l.map(x => `<p>${x}</p>`).join("");
+  const out = l.map(x => `<p>${x}</p>`).join("");
+  // ping-pong : une ligne par jour, les matchs et leurs horaires seulement dans le détail
+  const m = Array.isArray(d.matchs) ? d.matchs : [];
+  return out + (m.length ? `<p class="aide" style="margin-top:6px">Programme du jour :</p>` + m.map(x =>
+    `<div class="course"><b class="cond">${esc(fHeure.format(new Date(x.debut_utc)))}</b><span>${esc(x.titre)}${x.francais ? " 🇫🇷" : ""}<br><small>${esc([x.epreuve, trTour(x.tour) || x.tour].filter(Boolean).join(" · "))}</small></span></div>`).join("") : "");
 }
 const PAYS_FR = {"France":"France","Spain":"Espagne","Italy":"Italie","Germany":"Allemagne","USA":"États-Unis","United States":"États-Unis","Great Britain":"Royaume-Uni","United Kingdom":"Royaume-Uni","Switzerland":"Suisse","Serbia":"Serbie","Russia":"Russie","Australia":"Australie","Canada":"Canada","Norway":"Norvège","Greece":"Grèce","Denmark":"Danemark","Poland":"Pologne","Belarus":"Biélorussie","Czechia":"Tchéquie","Czech Republic":"Tchéquie","Kazakhstan":"Kazakhstan","China":"Chine","Japan":"Japon","Argentina":"Argentine","Brazil":"Brésil","Belgium":"Belgique","Netherlands":"Pays-Bas","Austria":"Autriche","Croatia":"Croatie","Chile":"Chili","Ukraine":"Ukraine","Tunisia":"Tunisie","Latvia":"Lettonie","Bulgaria":"Bulgarie","Hungary":"Hongrie","Portugal":"Portugal","Romania":"Roumanie","Sweden":"Suède","Finland":"Finlande","Colombia":"Colombie","Mexico":"Mexique","New Zealand":"Nouvelle-Zélande","South Africa":"Afrique du Sud","Monaco":"Monaco","Slovakia":"Slovaquie","Slovenia":"Slovénie","Estonia":"Estonie","Lithuania":"Lituanie","Turkey":"Turquie","Egypt":"Égypte","Philippines":"Philippines","Korea":"Corée du Sud","South Korea":"Corée du Sud"};
 function carte(e){
