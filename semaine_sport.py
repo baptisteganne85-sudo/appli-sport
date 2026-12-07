@@ -743,7 +743,10 @@ FIS_SECTEURS = {"AL": ("ski_alpin", "ski alpin"), "CC": ("ski_fond", "ski de fon
                 "FS": ("freestyle", "ski freestyle")}
 FIS_DUREE = {"ski_fond": 75, "saut": 110, "combine_nordique": 120, "snowboard": 120, "freestyle": 120}
 FIS_MOIS = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
-FIS_TRAD = [("Snowboard Cross", "Snowboard cross"), ("Ski Cross", "Ski cross"), ("Dual Moguls", "Bosses en parallèle"),
+FIS_TRAD = [("Individual Compact", "Compact individuel"), ("Individual Gundersen", "Gundersen individuel"),
+            ("Team Sprint Large Hill", "Team sprint grand tremplin"), ("Team Large Hill/", "Par équipes grand tremplin/"),
+            ("Large Hill/", "grand tremplin/"), ("Normal Hill/", "petit tremplin/"),
+            ("Snowboard Cross", "Snowboard cross"), ("Ski Cross", "Ski cross"), ("Dual Moguls", "Bosses en parallèle"),
             ("Moguls", "Bosses"), ("Aerials", "Sauts acrobatiques"), ("Big Air", "Big air"), ("Halfpipe", "Halfpipe"),
             ("Slopestyle", "Slopestyle"), ("Individual Gundersen", "Gundersen individuel"),
             ("Parallel Giant Slalom", "Géant parallèle"), ("Parallel Slalom", "Slalom parallèle"),
@@ -782,6 +785,27 @@ FIS_LIEUX = {"Wisla": "Wisła", "Val d'Isere": "Val d'Isère", "Kitzbuehel": "Ki
              "Garmisch-Partenkirchen": "Garmisch-Partenkirchen", "St. Moritz": "Saint-Moritz", "Les Rousses": "Les Rousses",
              "Falun": "Falun", "Lahti": "Lahti", "Kuusamo": "Ruka", "Toblach": "Toblach", "Engadin": "Engadine",
              "Oslo": "Oslo", "Holmenkollen": "Holmenkollen", "Planica": "Planica", "Courchevel": "Courchevel"}
+
+
+FUSEAUX_FIS = {"FIN": "Europe/Helsinki", "EST": "Europe/Tallinn", "USA": "America/Denver", "CAN": "America/Edmonton",
+               "JPN": "Asia/Tokyo", "CHN": "Asia/Shanghai", "KOR": "Asia/Seoul"}
+
+
+def fis_heures_texte(t: str, dates, nation: str) -> list[str]:
+    """« 10 Dec 15:15 … 1st 15:15 … 2nd 13:50 » -> départs ISO (heure locale du lieu)."""
+    m = re.search(r"\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2}):(\d{2})", t)
+    if not m or not dates:
+        return []
+    mois = FIS_MOIS[m.group(2)]
+    annee = dates[0].year if mois >= dates[0].month else dates[1].year
+    tz = ZoneInfo(FUSEAUX_FIS.get(nation, "Europe/Paris"))
+    d = datetime(annee, mois, int(m.group(1)), tzinfo=tz)
+    heures = [m.group(3) + ":" + m.group(4)] + re.findall(r"\b(?:1st|2nd|3rd)\s+(\d{1,2}:\d{2})", t)[1:]
+    sortie = []
+    for h in dict.fromkeys(heures):
+        hh, mm = map(int, h.split(":"))
+        sortie.append(d.replace(hour=hh, minute=mm).isoformat())
+    return sortie
 
 
 def fis_epreuve(nom: str) -> str:
@@ -823,9 +847,11 @@ def fis(p: Programme, debut, fin):
                 details = lire_json_texte(f"{FIS}/event-details.html?sectorcode={code}&eventid={m.group(1)}&seasoncode={saison}")
                 for course in details.split('class="table-row reset-padding')[1:]:
                     isos = re.findall(r'data-iso-date="([^"]+)"', course)
+                    t = sans_balises('<div class="' + course)
+                    if not isos:
+                        isos = fis_heures_texte(t, dates, nation)   # combiné nordique : heures locales en texte
                     if not isos:
                         continue
-                    t = sans_balises('<div class="' + course)
                     cat = re.search(r"\b(WC|WSC|QUA|SPWQ|TRA|TCS|NC|COC)\s+(M|W|X|A|L)\b", t)
                     if not cat or cat.group(1) not in ("WC", "WSC", "TCS"):
                         continue                 # qualifications, entrainements...
@@ -840,6 +866,8 @@ def fis(p: Programme, debut, fin):
                     manches = [parse_utc(x) for x in dict.fromkeys(isos[1:])]
                     note = " · ".join(f"{i}{'re' if i == 1 else 'e'} manche {x.astimezone(ZoneInfo('Europe/Paris')):%H:%M}"
                                       for i, x in enumerate([x for x in manches if x], 1)) if sport == "ski_alpin" and len(manches) > 1 else ""
+                    if sport == "combine_nordique" and len(isos) > 1:
+                        note = f"saut {parse_utc(isos[0]).astimezone(ZoneInfo('Europe/Paris')):%H:%M} · ski de fond {parse_utc(isos[1]).astimezone(ZoneInfo('Europe/Paris')):%H:%M}"
                     note = (note + " · " if note else "") + "diffuseur à confirmer"
                     # duree estimee (minutes) pour l'affichage « En cours » : derniere manche + 1 h en alpin
                     derniere = max([x for x in manches if x] or [dt])
