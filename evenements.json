@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-07T10:01:50.681771+00:00",
- "debut": "2026-12-07T10:01:06.009099+00:00",
- "fin": "2026-12-28T10:01:06.009099+00:00",
+ "genere_le": "2026-12-07T11:01:57.346812+00:00",
+ "debut": "2026-12-07T11:01:06.298938+00:00",
+ "fin": "2026-12-28T11:01:06.298938+00:00",
  "evenements": [
   {
    "id": "handball:France – Îles Féroé:2026-12-07T19:30:00+00:00",
@@ -2774,12 +2774,12 @@
    "details": {}
   },
   {
-   "id": "ski_alpin:fis-62941-2026-12-17T11:45:00+01:00-hommes:2026-12-17T10:45:00+00:00",
+   "id": "ski_alpin:fis-62941-2026-12-17T12:00:00+01:00-hommes:2026-12-17T11:00:00+00:00",
    "sport": "ski_alpin",
    "competition": "Coupe du monde de ski alpin",
    "type": "course",
    "titre": "Val Gardena-Groeden Südtirol — Descente hommes",
-   "debut_utc": "2026-12-17T10:45:00+00:00",
+   "debut_utc": "2026-12-17T11:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "Eurosport"
@@ -5866,6 +5866,26 @@
     "genre": "femmes",
     "note": "1re manche 10:00 · 2e manche 13:00 · diffuseur à confirmer",
     "duree": 240
+   }
+  },
+  {
+   "id": "ski_alpin:fis-62997-2026-12-28T11:30:00+01:00-hommes:2026-12-28T10:30:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Bormio — Descente hommes",
+   "debut_utc": "2026-12-28T10:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "diffuseur à confirmer",
+    "duree": 60
    }
   }
  ],
