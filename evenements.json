@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-08T11:04:09.348128+00:00",
- "debut": "2026-12-08T11:01:08.787821+00:00",
- "fin": "2026-12-29T11:01:08.787821+00:00",
+ "genere_le": "2026-12-08T12:04:00.840262+00:00",
+ "debut": "2026-12-08T12:01:04.610743+00:00",
+ "fin": "2026-12-29T12:01:04.610743+00:00",
  "evenements": [
   {
    "id": "valorant:gLjsj8KbVb_0003:2026-12-08T08:00:00+00:00",
@@ -27558,66 +27558,6 @@
      "David Aubry",
      "Damien Joly"
     ],
-    "ou": {
-     "ville": "Pékin",
-     "pays": "Chine",
-     "iso": "CN"
-    }
-   }
-  },
-  {
-   "id": "res:natation:wa-bc992b9a-3251-4d08-bb0d-aba0c4017692:2026-12-01",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 200 m 4 nages hommes",
-   "date_utc": "2026-12-01T11:42:00+00:00",
-   "score": "",
-   "gagnant": "Leon Marchand",
-   "lignes": [
-    "🥇 Leon Marchand (FRA) 1:46.98",
-    "🥈 Hubert Kos (HUN) 1:49.72",
-    "🥉 Alberto Razzetti (ITA) 1:50.08"
-   ],
-   "equipes": [
-    "Leon Marchand"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "Leon Marchand"
-    ],
-    "engages": [
-     "Leon Marchand"
-    ],
-    "ou": {
-     "ville": "Pékin",
-     "pays": "Chine",
-     "iso": "CN"
-    }
-   }
-  },
-  {
-   "id": "res:natation:wa-6051bbe6-4947-4766-85e1-85f2c7c54c85:2026-12-01",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 200 m 4 nages femmes",
-   "date_utc": "2026-12-01T11:33:00+00:00",
-   "score": "",
-   "gagnant": "Kate Douglass",
-   "lignes": [
-    "🥇 Kate Douglass (USA) 2:00.55",
-    "🥈 Yiting Yu (CHN) 2:02.00",
-    "🥉 Alex Walsh (USA) 2:03.36"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "engages": [],
     "ou": {
      "ville": "Pékin",
      "pays": "Chine",
