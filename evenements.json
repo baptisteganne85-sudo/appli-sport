@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-08T20:04:15.667688+00:00",
- "debut": "2026-12-08T20:01:07.502102+00:00",
- "fin": "2026-12-29T20:01:07.502102+00:00",
+ "genere_le": "2026-12-08T21:04:08.560660+00:00",
+ "debut": "2026-12-08T21:01:05.126554+00:00",
+ "fin": "2026-12-29T21:01:05.126554+00:00",
  "evenements": [
   {
    "id": "rocketleague:AKA HERO-FlyBack eSports-1796751000:2026-12-08T17:30:00+00:00",
@@ -24,58 +24,6 @@
     "niveau": "autres",
     "tour": "Week 9",
     "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "ldc:401915290:2026-12-08T17:45:00+00:00",
-   "sport": "ldc",
-   "competition": "Ligue des champions",
-   "type": "match",
-   "titre": "Viking FK – Feyenoord Rotterdam",
-   "debut_utc": "2026-12-08T17:45:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Canal+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Viking FK",
-    "Feyenoord Rotterdam"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Viking Stadion",
-     "ville": "Stavanger",
-     "pays": "Norvège",
-     "iso": "NO"
-    }
-   }
-  },
-  {
-   "id": "ldc:401915372:2026-12-08T17:45:00+00:00",
-   "sport": "ldc",
-   "competition": "Ligue des champions",
-   "type": "match",
-   "titre": "Villarreal – Sabah FK",
-   "debut_utc": "2026-12-08T17:45:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Canal+"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Villarreal",
-    "Sabah FK"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Estadio de la Cerámica",
-     "ville": "Villarreal",
-     "pays": "Espagne",
-     "iso": "ES"
-    }
    }
   },
   {
@@ -18930,6 +18878,32 @@
      "iso": "GB-ENG"
     }
    }
+  },
+  {
+   "id": "premier_league:401879192:2026-12-29T20:15:00+00:00",
+   "sport": "premier_league",
+   "competition": "Premier League",
+   "type": "match",
+   "titre": "Everton – Manchester City",
+   "debut_utc": "2026-12-29T20:15:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Everton",
+    "Manchester City"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Hill Dickinson Stadium",
+     "ville": "Liverpool",
+     "pays": "Angleterre",
+     "iso": "GB-ENG"
+    }
+   }
   }
  ],
  "listes": {
@@ -27296,25 +27270,6 @@
      "pays": "États-Unis",
      "iso": "US"
     }
-   }
-  },
-  {
-   "id": "res:rocketleague:Entropy Gaming-Austrian Force-1796158200:2026-12-01",
-   "sport": "rocketleague",
-   "competition": "Rival Rush S3: Hinrunde",
-   "titre": "Entropy Gaming – Austrian Force",
-   "date_utc": "2026-12-01T20:50:00+00:00",
-   "score": "3 – 0",
-   "gagnant": "Entropy Gaming",
-   "lignes": [],
-   "equipes": [
-    "Entropy Gaming",
-    "Austrian Force"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Week 8"
    }
   }
  ],
