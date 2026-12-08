@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-08T21:04:08.560660+00:00",
- "debut": "2026-12-08T21:01:05.126554+00:00",
- "fin": "2026-12-29T21:01:05.126554+00:00",
+ "genere_le": "2026-12-08T22:04:47.459172+00:00",
+ "debut": "2026-12-08T22:01:08.308385+00:00",
+ "fin": "2026-12-29T22:01:08.308385+00:00",
  "evenements": [
   {
    "id": "rocketleague:AKA HERO-FlyBack eSports-1796751000:2026-12-08T17:30:00+00:00",
@@ -19747,6 +19747,167 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:ldc:401915289:2026-12-08",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "titre": "AEK Athens – Galatasaray",
+   "date_utc": "2026-12-08T20:00:00+00:00",
+   "score": "3 – 3",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "AEK Athens",
+    "Galatasaray"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "OPAP Arena",
+     "ville": "Athènes",
+     "pays": "Grèce",
+     "iso": "GR"
+    }
+   }
+  },
+  {
+   "id": "res:ldc:401915288:2026-12-08",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "titre": "AS Roma – Sporting CP",
+   "date_utc": "2026-12-08T20:00:00+00:00",
+   "score": "0 – 0",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "AS Roma",
+    "Sporting CP"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Olimpico",
+     "ville": "Roma",
+     "pays": "Italie",
+     "iso": "IT"
+    }
+   }
+  },
+  {
+   "id": "res:ldc:401915286:2026-12-08",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "titre": "Aston Villa – Paris Saint-Germain",
+   "date_utc": "2026-12-08T20:00:00+00:00",
+   "score": "1 – 1",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "Aston Villa",
+    "Paris Saint-Germain"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Villa Park",
+     "ville": "Birmingham",
+     "pays": "Angleterre",
+     "iso": "GB-ENG"
+    }
+   }
+  },
+  {
+   "id": "res:ldc:401915285:2026-12-08",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "titre": "Barcelona – Manchester City",
+   "date_utc": "2026-12-08T20:00:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "Barcelona",
+   "lignes": [],
+   "equipes": [
+    "Barcelona",
+    "Manchester City"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Spotify Camp Nou",
+     "ville": "Barcelone",
+     "pays": "Espagne",
+     "iso": "ES"
+    }
+   }
+  },
+  {
+   "id": "res:ldc:401915284:2026-12-08",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "titre": "Bayern Munich – Slavia Prague",
+   "date_utc": "2026-12-08T20:00:00+00:00",
+   "score": "3 – 5",
+   "gagnant": "Slavia Prague",
+   "lignes": [],
+   "equipes": [
+    "Bayern Munich",
+    "Slavia Prague"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Allianz Arena",
+     "ville": "München",
+     "pays": "Allemagne",
+     "iso": "DE"
+    }
+   }
+  },
+  {
+   "id": "res:ldc:401915371:2026-12-08",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "titre": "Manchester United – RB Leipzig",
+   "date_utc": "2026-12-08T20:00:00+00:00",
+   "score": "1 – 1",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "Manchester United",
+    "RB Leipzig"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Old Trafford",
+     "ville": "Manchester",
+     "pays": "Angleterre",
+     "iso": "GB-ENG"
+    }
+   }
+  },
+  {
+   "id": "res:ldc:401915287:2026-12-08",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "titre": "Napoli – Club Brugge",
+   "date_utc": "2026-12-08T20:00:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "Napoli",
+   "lignes": [],
+   "equipes": [
+    "Napoli",
+    "Club Brugge"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Stadio Diego Armando Maradona",
+     "ville": "Napoli",
+     "pays": "Italie",
+     "iso": "IT"
+    }
+   }
+  },
   {
    "id": "res:ldc:401915290:2026-12-08",
    "sport": "ldc",
