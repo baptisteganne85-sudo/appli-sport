@@ -1,31 +1,8 @@
 {
- "genere_le": "2026-12-08T14:06:15.866631+00:00",
- "debut": "2026-12-08T14:01:11.970435+00:00",
- "fin": "2026-12-29T14:01:11.970435+00:00",
+ "genere_le": "2026-12-08T15:03:36.093832+00:00",
+ "debut": "2026-12-08T15:01:05.040943+00:00",
+ "fin": "2026-12-29T15:01:05.040943+00:00",
  "evenements": [
-  {
-   "id": "valorant:KickO27SEA_R01:2026-12-08T09:00:00+00:00",
-   "sport": "valorant",
-   "competition": "VCT Pacific: Kickoff - SEA",
-   "type": "match",
-   "titre": "Jade Lions – Sharper Esports",
-   "debut_utc": "2026-12-08T09:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch (VALORANT Pacific)"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Jade Lions",
-    "Sharper Esports"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
   {
    "id": "valorant:8nBqAp5F2x_0003:2026-12-08T10:00:00+00:00",
    "sport": "valorant",
