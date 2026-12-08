@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-08T08:03:26.553003+00:00",
- "debut": "2026-12-08T08:01:03.283164+00:00",
- "fin": "2026-12-29T08:01:03.283164+00:00",
+ "genere_le": "2026-12-08T09:04:27.320993+00:00",
+ "debut": "2026-12-08T09:01:08.206028+00:00",
+ "fin": "2026-12-29T09:01:08.206028+00:00",
  "evenements": [
   {
    "id": "valorant:KickO27SEA_R01:2026-12-08T06:00:00+00:00",
@@ -1018,6 +1018,7 @@
     "note": "6 matchs",
     "ou": {
      "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -1928,6 +1929,7 @@
     "note": "8 matchs · 🇫🇷 Felix Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -3139,6 +3141,7 @@
     "note": "6 matchs · 🇫🇷 Alexis Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -10105,6 +10108,32 @@
    }
   },
   {
+   "id": "coupe_france:401937565:2026-12-18T17:00:00+00:00",
+   "sport": "coupe_france",
+   "competition": "Coupe de France",
+   "type": "match",
+   "titre": "Nice – Toulouse",
+   "debut_utc": "2026-12-18T17:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Nice",
+    "Toulouse"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Allianz Riviera",
+     "ville": "Nice",
+     "pays": "France",
+     "iso": "FR"
+    }
+   }
+  },
+  {
    "id": "serie_a:401875016:2026-12-18T17:30:00+00:00",
    "sport": "serie_a",
    "competition": "Serie A",
@@ -10282,32 +10311,6 @@
     "ou": {
      "site": "Stade Gabriel-Montpied",
      "ville": "Clermont",
-     "pays": "France",
-     "iso": "FR"
-    }
-   }
-  },
-  {
-   "id": "coupe_france:401937565:2026-12-18T19:45:00+00:00",
-   "sport": "coupe_france",
-   "competition": "Coupe de France",
-   "type": "match",
-   "titre": "Nice – Toulouse",
-   "debut_utc": "2026-12-18T19:45:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Nice",
-    "Toulouse"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Allianz Riviera",
-     "ville": "Nice",
      "pays": "France",
      "iso": "FR"
     }
@@ -18513,56 +18516,6 @@
    }
   },
   {
-   "id": "ski_alpin:Bormio — Super-G hommes:2026-12-28T23:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Bormio — Super-G hommes",
-   "debut_utc": "2026-12-28T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": "",
-    "ou": {
-     "ville": "Bormio",
-     "pays": "Italie",
-     "iso": "IT"
-    }
-   }
-  },
-  {
-   "id": "ski_alpin:Gosau — Slalom femmes:2026-12-28T23:00:00+00:00",
-   "sport": "ski_alpin",
-   "competition": "Coupe du monde de ski alpin",
-   "type": "course",
-   "titre": "Gosau — Slalom femmes",
-   "debut_utc": "2026-12-28T23:00:00+00:00",
-   "heure_connue": false,
-   "diffuseurs": [
-    "Eurosport"
-   ],
-   "en_clair": false,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "genre": "",
-    "note": "diffuseur à confirmer",
-    "niveau": "",
-    "ou": {
-     "ville": "Gosau",
-     "pays": "Autriche",
-     "iso": "AT"
-    }
-   }
-  },
-  {
    "id": "saut:Oberstdorf — Concours:2026-12-28T23:00:00+00:00",
    "sport": "saut",
    "competition": "Tournée des Quatre Tremplins",
@@ -18871,6 +18824,30 @@
      "ville": "Denver",
      "pays": "États-Unis",
      "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "ski_alpin:fis-62814-2026-12-29T10:00:00+01:00-femmes:2026-12-29T09:00:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Dachstein West / Gosau — Slalom femmes",
+   "debut_utc": "2026-12-29T09:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "1re manche 10:00 · 2e manche 13:00 · diffuseur à confirmer",
+    "duree": 240,
+    "ou": {
+     "pays": "Autriche",
+     "iso": "AT"
     }
    }
   }
