@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-08T00:04:33.274722+00:00",
- "debut": "2026-12-08T00:01:05.925787+00:00",
- "fin": "2026-12-29T00:01:05.925787+00:00",
+ "genere_le": "2026-12-08T01:04:12.991580+00:00",
+ "debut": "2026-12-08T01:01:06.889385+00:00",
+ "fin": "2026-12-29T01:01:06.889385+00:00",
  "evenements": [
   {
    "id": "cs2:DENDELE CS-Alka Esports-1796680800:2026-12-07T22:00:00+00:00",
@@ -351,6 +351,29 @@
    }
   },
   {
+   "id": "cs2:IC Academy-Team Nemesis-1796738400:2026-12-08T14:00:00+00:00",
+   "sport": "cs2",
+   "competition": "ECL Season 52: EU Cup #14",
+   "type": "match",
+   "titre": "IC Academy – Team Nemesis",
+   "debut_utc": "2026-12-08T14:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch / YouTube"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "IC Academy",
+    "Team Nemesis"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Group B - Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
    "id": "cs2:TYLOO-Avengers-1796738400:2026-12-08T14:00:00+00:00",
    "sport": "cs2",
    "competition": "ECL Season 52: AS Cup #4",
@@ -446,6 +469,52 @@
      "pays": "Espagne",
      "iso": "ES"
     }
+   }
+  },
+  {
+   "id": "cs2:Virtus.pro-TBD-1796752800:2026-12-08T18:00:00+00:00",
+   "sport": "cs2",
+   "competition": "ECL Season 52: EU Cup #14",
+   "type": "match",
+   "titre": "Virtus.pro – TBD",
+   "debut_utc": "2026-12-08T18:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch / YouTube"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Virtus.pro",
+    "TBD"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Playoffs - Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "cs2:magic-TBD-1796752800:2026-12-08T18:00:00+00:00",
+   "sport": "cs2",
+   "competition": "ECL Season 52: EU Cup #14",
+   "type": "match",
+   "titre": "magic – TBD",
+   "debut_utc": "2026-12-08T18:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch / YouTube"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "magic",
+    "TBD"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Playoffs - Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
    }
   },
   {
@@ -1181,6 +1250,7 @@
     "note": "6 matchs",
     "ou": {
      "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -2091,6 +2161,7 @@
     "note": "8 matchs · 🇫🇷 Felix Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -3302,6 +3373,7 @@
     "note": "6 matchs · 🇫🇷 Alexis Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -18853,6 +18925,84 @@
      "iso": "US"
     }
    }
+  },
+  {
+   "id": "nba:401910207:2026-12-29T00:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Toronto Raptors – New Orleans Pelicans",
+   "debut_utc": "2026-12-29T00:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Toronto Raptors",
+    "New Orleans Pelicans"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Scotiabank Arena",
+     "ville": "Toronto",
+     "pays": "Canada",
+     "iso": "CA"
+    }
+   }
+  },
+  {
+   "id": "nba:401910208:2026-12-29T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Boston Celtics – Cleveland Cavaliers",
+   "debut_utc": "2026-12-29T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Boston Celtics",
+    "Cleveland Cavaliers"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "TD Garden",
+     "ville": "Boston",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nhl:401893017:2026-12-29T01:00:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "Winnipeg Jets – San Jose Sharks",
+   "debut_utc": "2026-12-29T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Winnipeg Jets",
+    "San Jose Sharks"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Canada Life Centre",
+     "ville": "Winnipeg",
+     "pays": "Canada",
+     "iso": "CA"
+    }
+   }
   }
  ],
  "listes": {
@@ -19549,6 +19699,7 @@
    "Prestige Esport",
    "PRIVATE",
    "Procyon Team",
+   "QUAZAR",
    "RED Canids Academy",
    "Sangal Esports",
    "SAW",
@@ -19794,6 +19945,82 @@
    }
   },
   {
+   "id": "res:cs2:Team Nemesis-QUAZAR-1796666400:2026-12-07",
+   "sport": "cs2",
+   "competition": "ECL Season 52: EU Cup #14",
+   "titre": "Team Nemesis – QUAZAR",
+   "date_utc": "2026-12-07T18:00:00+00:00",
+   "score": "2 – 0",
+   "gagnant": "Team Nemesis",
+   "lignes": [],
+   "equipes": [
+    "Team Nemesis",
+    "QUAZAR"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Group B - Bo3"
+   }
+  },
+  {
+   "id": "res:cs2:Virtus.pro-INFINITE-1796666400:2026-12-07",
+   "sport": "cs2",
+   "competition": "ECL Season 52: EU Cup #14",
+   "titre": "Virtus.pro – INFINITE",
+   "date_utc": "2026-12-07T18:00:00+00:00",
+   "score": "2 – 0",
+   "gagnant": "Virtus.pro",
+   "lignes": [],
+   "equipes": [
+    "Virtus.pro",
+    "INFINITE"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Group A - Bo3"
+   }
+  },
+  {
+   "id": "res:cs2:magic-Lazer Cats-1796666400:2026-12-07",
+   "sport": "cs2",
+   "competition": "ECL Season 52: EU Cup #14",
+   "titre": "magic – Lazer Cats",
+   "date_utc": "2026-12-07T18:00:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "magic",
+   "lignes": [],
+   "equipes": [
+    "magic",
+    "Lazer Cats"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Group C - Bo3"
+   }
+  },
+  {
+   "id": "res:cs2:WhiteBIT Academy-Alliance-1796666400:2026-12-07",
+   "sport": "cs2",
+   "competition": "ECL Season 52: EU Cup #14",
+   "titre": "WhiteBIT Academy – Alliance",
+   "date_utc": "2026-12-07T18:00:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "WhiteBIT Academy",
+   "lignes": [],
+   "equipes": [
+    "WhiteBIT Academy",
+    "Alliance"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Group C - Bo3"
+   }
+  },
+  {
    "id": "res:serie_a:401875011:2026-12-07",
    "sport": "serie_a",
    "competition": "Serie A",
@@ -19814,6 +20041,82 @@
      "pays": "Italie",
      "iso": "IT"
     }
+   }
+  },
+  {
+   "id": "res:cs2:Team Nemesis-IC Academy-1796652000:2026-12-07",
+   "sport": "cs2",
+   "competition": "ECL Season 52: EU Cup #14",
+   "titre": "Team Nemesis – IC Academy",
+   "date_utc": "2026-12-07T14:00:00+00:00",
+   "score": "0 – 2",
+   "gagnant": "IC Academy",
+   "lignes": [],
+   "equipes": [
+    "Team Nemesis",
+    "IC Academy"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Group B - Bo3"
+   }
+  },
+  {
+   "id": "res:cs2:Virtus.pro-Johnny Speeds-1796652000:2026-12-07",
+   "sport": "cs2",
+   "competition": "ECL Season 52: EU Cup #14",
+   "titre": "Virtus.pro – Johnny Speeds",
+   "date_utc": "2026-12-07T14:00:00+00:00",
+   "score": "2 – 0",
+   "gagnant": "Virtus.pro",
+   "lignes": [],
+   "equipes": [
+    "Virtus.pro",
+    "Johnny Speeds"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Group A - Bo3"
+   }
+  },
+  {
+   "id": "res:cs2:magic-WhiteBIT Academy-1796652000:2026-12-07",
+   "sport": "cs2",
+   "competition": "ECL Season 52: EU Cup #14",
+   "titre": "magic – WhiteBIT Academy",
+   "date_utc": "2026-12-07T14:00:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "magic",
+   "lignes": [],
+   "equipes": [
+    "magic",
+    "WhiteBIT Academy"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Group C - Bo3"
+   }
+  },
+  {
+   "id": "res:cs2:Alliance-Lazer Cats-1796652000:2026-12-07",
+   "sport": "cs2",
+   "competition": "ECL Season 52: EU Cup #14",
+   "titre": "Alliance – Lazer Cats",
+   "date_utc": "2026-12-07T14:00:00+00:00",
+   "score": "0 – 2",
+   "gagnant": "Lazer Cats",
+   "lignes": [],
+   "equipes": [
+    "Alliance",
+    "Lazer Cats"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Group C - Bo3"
    }
   },
   {
@@ -25655,158 +25958,6 @@
    }
   },
   {
-   "id": "res:cs2:BIG-EYEBALLERS-1796295600:2026-12-03",
-   "sport": "cs2",
-   "competition": "Journey Winter 2026",
-   "titre": "BIG – EYEBALLERS",
-   "date_utc": "2026-12-03T11:00:00+00:00",
-   "score": "2 – 0",
-   "gagnant": "BIG",
-   "lignes": [],
-   "equipes": [
-    "BIG",
-    "EYEBALLERS"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Group D - Bo3"
-   }
-  },
-  {
-   "id": "res:cs2:GamerLegion-SAW-1796295600:2026-12-03",
-   "sport": "cs2",
-   "competition": "Journey Winter 2026",
-   "titre": "GamerLegion – SAW",
-   "date_utc": "2026-12-03T11:00:00+00:00",
-   "score": "2 – 0",
-   "gagnant": "GamerLegion",
-   "lignes": [],
-   "equipes": [
-    "GamerLegion",
-    "SAW"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Group D - Bo3"
-   }
-  },
-  {
-   "id": "res:cs2:Team Vitality-Astralis-1796294700:2026-12-03",
-   "sport": "cs2",
-   "competition": "PGL Major Singapore 2026",
-   "titre": "Team Vitality – Astralis",
-   "date_utc": "2026-12-03T10:45:00+00:00",
-   "score": "2 – 0",
-   "gagnant": "Team Vitality",
-   "lignes": [],
-   "equipes": [
-    "Team Vitality",
-    "Astralis"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Round 2 - Bo3"
-   }
-  },
-  {
-   "id": "res:cs2:Team Falcons-The One-1796286900:2026-12-03",
-   "sport": "cs2",
-   "competition": "PGL Major Singapore 2026",
-   "titre": "Team Falcons – The One",
-   "date_utc": "2026-12-03T08:35:00+00:00",
-   "score": "0 – 2",
-   "gagnant": "The One",
-   "lignes": [],
-   "equipes": [
-    "Team Falcons",
-    "The One"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Round 2 - Bo3"
-   }
-  },
-  {
-   "id": "res:cs2:BB Team-Legacy-1796281800:2026-12-03",
-   "sport": "cs2",
-   "competition": "PGL Major Singapore 2026",
-   "titre": "BB Team – Legacy",
-   "date_utc": "2026-12-03T07:10:00+00:00",
-   "score": "1 – 2",
-   "gagnant": "Legacy",
-   "lignes": [],
-   "equipes": [
-    "BB Team",
-    "Legacy"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Round 2 - Bo3"
-   }
-  },
-  {
-   "id": "res:cs2:FUT Esports-G2 Esports-1796279400:2026-12-03",
-   "sport": "cs2",
-   "competition": "PGL Major Singapore 2026",
-   "titre": "FUT Esports – G2 Esports",
-   "date_utc": "2026-12-03T06:30:00+00:00",
-   "score": "2 – 0",
-   "gagnant": "FUT Esports",
-   "lignes": [],
-   "equipes": [
-    "FUT Esports",
-    "G2 Esports"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Round 2 - Bo3"
-   }
-  },
-  {
-   "id": "res:cs2:MOUZ-100 Thieves-1796270400:2026-12-03",
-   "sport": "cs2",
-   "competition": "PGL Major Singapore 2026",
-   "titre": "MOUZ – 100 Thieves",
-   "date_utc": "2026-12-03T04:00:00+00:00",
-   "score": "2 – 1",
-   "gagnant": "MOUZ",
-   "lignes": [],
-   "equipes": [
-    "MOUZ",
-    "100 Thieves"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Round 2 - Bo3"
-   }
-  },
-  {
-   "id": "res:cs2:Team Spirit-Nemiga Gaming-1796270400:2026-12-03",
-   "sport": "cs2",
-   "competition": "PGL Major Singapore 2026",
-   "titre": "Team Spirit – Nemiga Gaming",
-   "date_utc": "2026-12-03T04:00:00+00:00",
-   "score": "2 – 0",
-   "gagnant": "Team Spirit",
-   "lignes": [],
-   "equipes": [
-    "Team Spirit",
-    "Nemiga Gaming"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Round 2 - Bo3"
-   }
-  },
-  {
    "id": "res:nba:401910084:2026-12-03",
    "sport": "nba",
    "competition": "NBA",
@@ -27330,98 +27481,6 @@
     "ou": {
      "site": "Golden 1 Center",
      "ville": "Sacramento",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nba:401910065:2026-12-01",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Dallas Mavericks – Boston Celtics",
-   "date_utc": "2026-12-01T01:00:00+00:00",
-   "score": "101 – 125",
-   "gagnant": "Boston Celtics",
-   "lignes": [],
-   "equipes": [
-    "Dallas Mavericks",
-    "Boston Celtics"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "American Airlines Center",
-     "ville": "Dallas",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nba:401910066:2026-12-01",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Milwaukee Bucks – San Antonio Spurs",
-   "date_utc": "2026-12-01T01:00:00+00:00",
-   "score": "132 – 125",
-   "gagnant": "Milwaukee Bucks",
-   "lignes": [],
-   "equipes": [
-    "Milwaukee Bucks",
-    "San Antonio Spurs"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Fiserv Forum",
-     "ville": "Milwaukee",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nba:401910063:2026-12-01",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Brooklyn Nets – Oklahoma City Thunder",
-   "date_utc": "2026-12-01T00:30:00+00:00",
-   "score": "101 – 109",
-   "gagnant": "Oklahoma City Thunder",
-   "lignes": [],
-   "equipes": [
-    "Brooklyn Nets",
-    "Oklahoma City Thunder"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Barclays Center",
-     "ville": "Brooklyn",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nba:401910064:2026-12-01",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Houston Rockets – Los Angeles Lakers",
-   "date_utc": "2026-12-01T00:30:00+00:00",
-   "score": "110 – 105",
-   "gagnant": "Houston Rockets",
-   "lignes": [],
-   "equipes": [
-    "Houston Rockets",
-    "Los Angeles Lakers"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Toyota Center",
-     "ville": "Houston",
      "pays": "États-Unis",
      "iso": "US"
     }
