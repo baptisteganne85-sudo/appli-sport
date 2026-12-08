@@ -1,54 +1,8 @@
 {
- "genere_le": "2026-12-08T19:04:09.992195+00:00",
- "debut": "2026-12-08T19:01:02.611563+00:00",
- "fin": "2026-12-29T19:01:02.611563+00:00",
+ "genere_le": "2026-12-08T20:04:15.667688+00:00",
+ "debut": "2026-12-08T20:01:07.502102+00:00",
+ "fin": "2026-12-29T20:01:07.502102+00:00",
  "evenements": [
-  {
-   "id": "cs2:IC Academy-Team Nemesis-1796738400:2026-12-08T14:00:00+00:00",
-   "sport": "cs2",
-   "competition": "ECL Season 52: EU Cup #14",
-   "type": "match",
-   "titre": "IC Academy – Team Nemesis",
-   "debut_utc": "2026-12-08T14:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch / YouTube"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "IC Academy",
-    "Team Nemesis"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Group B - Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "cs2:TYLOO-Avengers-1796738400:2026-12-08T14:00:00+00:00",
-   "sport": "cs2",
-   "competition": "ECL Season 52: AS Cup #4",
-   "type": "match",
-   "titre": "TYLOO – Avengers",
-   "debut_utc": "2026-12-08T14:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch / YouTube"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "TYLOO",
-    "Avengers"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
   {
    "id": "rocketleague:AKA HERO-FlyBack eSports-1796751000:2026-12-08T17:30:00+00:00",
    "sport": "rocketleague",
@@ -18924,6 +18878,58 @@
      "iso": "GB"
     }
    }
+  },
+  {
+   "id": "premier_league:401879190:2026-12-29T19:30:00+00:00",
+   "sport": "premier_league",
+   "competition": "Premier League",
+   "type": "match",
+   "titre": "Hull City – Leeds United",
+   "debut_utc": "2026-12-29T19:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Hull City",
+    "Leeds United"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "The MKM Stadium",
+     "ville": "Hull",
+     "pays": "Angleterre",
+     "iso": "GB-ENG"
+    }
+   }
+  },
+  {
+   "id": "premier_league:401879186:2026-12-29T19:30:00+00:00",
+   "sport": "premier_league",
+   "competition": "Premier League",
+   "type": "match",
+   "titre": "Tottenham Hotspur – Brighton & Hove Albion",
+   "debut_utc": "2026-12-29T19:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Canal+"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Tottenham Hotspur",
+    "Brighton & Hove Albion"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Tottenham Hotspur Stadium",
+     "ville": "Londres",
+     "pays": "Angleterre",
+     "iso": "GB-ENG"
+    }
+   }
   }
  ],
  "listes": {
@@ -19767,6 +19773,52 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:ldc:401915290:2026-12-08",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "titre": "Viking FK – Feyenoord Rotterdam",
+   "date_utc": "2026-12-08T17:45:00+00:00",
+   "score": "3 – 2",
+   "gagnant": "Viking FK",
+   "lignes": [],
+   "equipes": [
+    "Viking FK",
+    "Feyenoord Rotterdam"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Viking Stadion",
+     "ville": "Stavanger",
+     "pays": "Norvège",
+     "iso": "NO"
+    }
+   }
+  },
+  {
+   "id": "res:ldc:401915372:2026-12-08",
+   "sport": "ldc",
+   "competition": "Ligue des champions",
+   "titre": "Villarreal – Sabah FK",
+   "date_utc": "2026-12-08T17:45:00+00:00",
+   "score": "4 – 2",
+   "gagnant": "Villarreal",
+   "lignes": [],
+   "equipes": [
+    "Villarreal",
+    "Sabah FK"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estadio de la Cerámica",
+     "ville": "Villarreal",
+     "pays": "Espagne",
+     "iso": "ES"
+    }
+   }
+  },
   {
    "id": "res:valorant:8nBqAp5F2x_0002:2026-12-08",
    "sport": "valorant",
@@ -27258,67 +27310,6 @@
    "equipes": [
     "Entropy Gaming",
     "Austrian Force"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Week 8"
-   }
-  },
-  {
-   "id": "res:premier_league:401879221:2026-12-01",
-   "sport": "premier_league",
-   "competition": "Premier League",
-   "titre": "Coventry City – Ipswich Town",
-   "date_utc": "2026-12-01T20:00:00+00:00",
-   "score": "2 – 0",
-   "gagnant": "Coventry City",
-   "lignes": [],
-   "equipes": [
-    "Coventry City",
-    "Ipswich Town"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Coventry Building Society Arena",
-     "ville": "Coventry",
-     "pays": "Angleterre",
-     "iso": "GB-ENG"
-    }
-   }
-  },
-  {
-   "id": "res:rocketleague:Exceptional Gaming-ReckenRockets H-1796154900:2026-12-01",
-   "sport": "rocketleague",
-   "competition": "Rival Rush S3: Hinrunde",
-   "titre": "Exceptional Gaming – ReckenRockets H",
-   "date_utc": "2026-12-01T19:55:00+00:00",
-   "score": "3 – 2",
-   "gagnant": "Exceptional Gaming",
-   "lignes": [],
-   "equipes": [
-    "Exceptional Gaming",
-    "ReckenRockets H"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Week 8"
-   }
-  },
-  {
-   "id": "res:rocketleague:RIZON-AKA HERO-1796152200:2026-12-01",
-   "sport": "rocketleague",
-   "competition": "Rival Rush S3: Hinrunde",
-   "titre": "RIZON – AKA HERO",
-   "date_utc": "2026-12-01T19:10:00+00:00",
-   "score": "0 – 3",
-   "gagnant": "AKA HERO",
-   "lignes": [],
-   "equipes": [
-    "RIZON",
-    "AKA HERO"
    ],
    "joueurs": [],
    "details": {
