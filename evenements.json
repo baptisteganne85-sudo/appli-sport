@@ -1,31 +1,8 @@
 {
- "genere_le": "2026-12-08T15:03:36.093832+00:00",
- "debut": "2026-12-08T15:01:05.040943+00:00",
- "fin": "2026-12-29T15:01:05.040943+00:00",
+ "genere_le": "2026-12-08T16:04:08.455124+00:00",
+ "debut": "2026-12-08T16:01:04.854326+00:00",
+ "fin": "2026-12-29T16:01:04.854326+00:00",
  "evenements": [
-  {
-   "id": "valorant:8nBqAp5F2x_0003:2026-12-08T10:00:00+00:00",
-   "sport": "valorant",
-   "competition": "Radiant Intl. Invitational",
-   "type": "match",
-   "titre": "Trace Esports – JD Gaming",
-   "debut_utc": "2026-12-08T10:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch (valorantesports cn)"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Trace Esports",
-    "JD Gaming"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Day 3 - Bo1",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
   {
    "id": "valorant:8nBqAp5F2x_0004:2026-12-08T11:00:00+00:00",
    "sport": "valorant",
