@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-08T02:03:46.846331+00:00",
- "debut": "2026-12-08T02:01:02.239417+00:00",
- "fin": "2026-12-29T02:01:02.239417+00:00",
+ "genere_le": "2026-12-08T03:04:17.096912+00:00",
+ "debut": "2026-12-08T03:01:08.960050+00:00",
+ "fin": "2026-12-29T03:01:08.960050+00:00",
  "evenements": [
   {
    "id": "cs2:DENDELE CS-Alka Esports-1796680800:2026-12-07T22:00:00+00:00",
@@ -24,84 +24,6 @@
     "niveau": "autres",
     "tour": "Bo3",
     "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "nba:401937103:2026-12-08T00:00:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "Indiana Pacers – Miami Heat",
-   "debut_utc": "2026-12-08T00:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Indiana Pacers",
-    "Miami Heat"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Gainbridge Fieldhouse",
-     "ville": "Indianapolis",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "nhl:401892878:2026-12-08T00:00:00+00:00",
-   "sport": "nhl",
-   "competition": "NHL",
-   "type": "match",
-   "titre": "Tampa Bay Lightning – Columbus Blue Jackets",
-   "debut_utc": "2026-12-08T00:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports (2 matchs par semaine)"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Tampa Bay Lightning",
-    "Columbus Blue Jackets"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Benchmark International Arena",
-     "ville": "Tampa",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "nhl:401892879:2026-12-08T00:00:00+00:00",
-   "sport": "nhl",
-   "competition": "NHL",
-   "type": "match",
-   "titre": "New York Rangers – New Jersey Devils",
-   "debut_utc": "2026-12-08T00:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports (2 matchs par semaine)"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "New York Rangers",
-    "New Jersey Devils"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Madison Square Garden",
-     "ville": "New York",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
    }
   },
   {
@@ -19053,6 +18975,32 @@
      "iso": "US"
     }
    }
+  },
+  {
+   "id": "nhl:401893018:2026-12-29T02:30:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "Vancouver Canucks – Los Angeles Kings",
+   "debut_utc": "2026-12-29T02:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Vancouver Canucks",
+    "Los Angeles Kings"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Rogers Arena",
+     "ville": "Vancouver",
+     "pays": "Canada",
+     "iso": "CA"
+    }
+   }
   }
  ],
  "listes": {
@@ -19902,6 +19850,75 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:nba:401937103:2026-12-08",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Indiana Pacers – Miami Heat",
+   "date_utc": "2026-12-08T00:00:00+00:00",
+   "score": "138 – 110",
+   "gagnant": "Indiana Pacers",
+   "lignes": [],
+   "equipes": [
+    "Indiana Pacers",
+    "Miami Heat"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Gainbridge Fieldhouse",
+     "ville": "Indianapolis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "res:nhl:401892878:2026-12-08",
+   "sport": "nhl",
+   "competition": "NHL",
+   "titre": "Tampa Bay Lightning – Columbus Blue Jackets",
+   "date_utc": "2026-12-08T00:00:00+00:00",
+   "score": "2 – 3",
+   "gagnant": "Columbus Blue Jackets",
+   "lignes": [],
+   "equipes": [
+    "Tampa Bay Lightning",
+    "Columbus Blue Jackets"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Benchmark International Arena",
+     "ville": "Tampa",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "res:nhl:401892879:2026-12-08",
+   "sport": "nhl",
+   "competition": "NHL",
+   "titre": "New York Rangers – New Jersey Devils",
+   "date_utc": "2026-12-08T00:00:00+00:00",
+   "score": "2 – 9",
+   "gagnant": "New Jersey Devils",
+   "lignes": [],
+   "equipes": [
+    "New York Rangers",
+    "New Jersey Devils"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Madison Square Garden",
+     "ville": "New York",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
   {
    "id": "res:liga:401882778:2026-12-07",
    "sport": "liga",
@@ -27510,29 +27527,6 @@
      "ville": "Pékin",
      "pays": "Chine",
      "iso": "CN"
-    }
-   }
-  },
-  {
-   "id": "res:nba:401910067:2026-12-01",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Sacramento Kings – New Orleans Pelicans",
-   "date_utc": "2026-12-01T03:00:00+00:00",
-   "score": "105 – 113",
-   "gagnant": "New Orleans Pelicans",
-   "lignes": [],
-   "equipes": [
-    "Sacramento Kings",
-    "New Orleans Pelicans"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Golden 1 Center",
-     "ville": "Sacramento",
-     "pays": "États-Unis",
-     "iso": "US"
     }
    }
   }
