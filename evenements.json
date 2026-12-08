@@ -1,31 +1,8 @@
 {
- "genere_le": "2026-12-08T13:04:09.912441+00:00",
- "debut": "2026-12-08T13:01:09.772053+00:00",
- "fin": "2026-12-29T13:01:09.772053+00:00",
+ "genere_le": "2026-12-08T14:06:15.866631+00:00",
+ "debut": "2026-12-08T14:01:11.970435+00:00",
+ "fin": "2026-12-29T14:01:11.970435+00:00",
  "evenements": [
-  {
-   "id": "valorant:gLjsj8KbVb_0003:2026-12-08T08:00:00+00:00",
-   "sport": "valorant",
-   "competition": "Radiant Intl. Invitational",
-   "type": "match",
-   "titre": "TE & VIT – JDG & GEN",
-   "debut_utc": "2026-12-08T08:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch (valorantesports cn)"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "TE & VIT",
-    "JDG & GEN"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Overall Series",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
   {
    "id": "valorant:KickO27SEA_R01:2026-12-08T09:00:00+00:00",
    "sport": "valorant",
@@ -1064,7 +1041,6 @@
     "note": "6 matchs",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -2021,7 +1997,6 @@
     "note": "8 matchs · 🇫🇷 Felix Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -3233,7 +3208,6 @@
     "note": "6 matchs · 🇫🇷 Alexis Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
