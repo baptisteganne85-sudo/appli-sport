@@ -1,54 +1,8 @@
 {
- "genere_le": "2026-12-08T10:03:27.885038+00:00",
- "debut": "2026-12-08T10:01:07.457443+00:00",
- "fin": "2026-12-29T10:01:07.457443+00:00",
+ "genere_le": "2026-12-08T11:04:09.348128+00:00",
+ "debut": "2026-12-08T11:01:08.787821+00:00",
+ "fin": "2026-12-29T11:01:08.787821+00:00",
  "evenements": [
-  {
-   "id": "valorant:KickO27SEA_R01:2026-12-08T06:00:00+00:00",
-   "sport": "valorant",
-   "competition": "VCT Pacific: Kickoff - SEA",
-   "type": "match",
-   "titre": "Fancy United Esports – M&M",
-   "debut_utc": "2026-12-08T06:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch / YouTube"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Fancy United Esports",
-    "M&M"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "valorant:KickO27SEA_R01:2026-12-08T08:00:00+00:00",
-   "sport": "valorant",
-   "competition": "VCT Pacific: Kickoff - SEA",
-   "type": "match",
-   "titre": "Jade Lions – Sharper Esports",
-   "debut_utc": "2026-12-08T08:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch / YouTube"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Jade Lions",
-    "Sharper Esports"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
   {
    "id": "valorant:gLjsj8KbVb_0003:2026-12-08T08:00:00+00:00",
    "sport": "valorant",
@@ -73,20 +27,89 @@
    }
   },
   {
-   "id": "valorant:KickO27SEA_R02:2026-12-08T10:00:00+00:00",
+   "id": "valorant:KickO27SEA_R01:2026-12-08T09:00:00+00:00",
    "sport": "valorant",
    "competition": "VCT Pacific: Kickoff - SEA",
    "type": "match",
-   "titre": "Xipto Esports – TBD",
+   "titre": "Jade Lions – Sharper Esports",
+   "debut_utc": "2026-12-08T09:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch (VALORANT Pacific)"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Jade Lions",
+    "Sharper Esports"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "valorant:8nBqAp5F2x_0003:2026-12-08T10:00:00+00:00",
+   "sport": "valorant",
+   "competition": "Radiant Intl. Invitational",
+   "type": "match",
+   "titre": "Trace Esports – JD Gaming",
    "debut_utc": "2026-12-08T10:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
-    "Twitch / YouTube"
+    "Twitch (valorantesports cn)"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Trace Esports",
+    "JD Gaming"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Day 3 - Bo1",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "valorant:8nBqAp5F2x_0004:2026-12-08T11:00:00+00:00",
+   "sport": "valorant",
+   "competition": "Radiant Intl. Invitational",
+   "type": "match",
+   "titre": "Team Vitality – JD Gaming",
+   "debut_utc": "2026-12-08T11:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch (valorantesports cn)"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Team Vitality",
+    "JD Gaming"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Day 3 - Bo1",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "valorant:KickO27SEA_R02:2026-12-08T11:00:00+00:00",
+   "sport": "valorant",
+   "competition": "VCT Pacific: Kickoff - SEA",
+   "type": "match",
+   "titre": "Xipto Esports – Oasis Gaming",
+   "debut_utc": "2026-12-08T11:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch (VALORANT Pacific)"
    ],
    "en_clair": true,
    "equipes": [
     "Xipto Esports",
-    "TBD"
+    "Oasis Gaming"
    ],
    "joueurs": [],
    "details": {
@@ -115,6 +138,29 @@
    "details": {
     "niveau": "autres",
     "tour": "Group D - Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "valorant:8nBqAp5F2x_0005:2026-12-08T12:00:00+00:00",
+   "sport": "valorant",
+   "competition": "Radiant Intl. Invitational",
+   "type": "match",
+   "titre": "Team Vitality – JD Gaming",
+   "debut_utc": "2026-12-08T12:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch (valorantesports cn)"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Team Vitality",
+    "JD Gaming"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Day 3 - Bo1",
     "source": "Liquipedia (CC-BY-SA)"
    }
   },
@@ -1024,19 +1070,65 @@
    }
   },
   {
+   "id": "valorant:KickO27SEA_R02:2026-12-09T06:00:00+00:00",
+   "sport": "valorant",
+   "competition": "VCT Pacific: Kickoff - SEA",
+   "type": "match",
+   "titre": "Fancy United Esports – TBD",
+   "debut_utc": "2026-12-09T06:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch (VALORANT Pacific)"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Fancy United Esports",
+    "TBD"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
    "id": "valorant:KickO27SEA_R01:2026-12-09T08:00:00+00:00",
    "sport": "valorant",
    "competition": "VCT Pacific: Kickoff - SEA",
    "type": "match",
-   "titre": "Team Secret x BOOM Esports – TBD",
+   "titre": "Team Secret x BOOM Esports – GODX",
    "debut_utc": "2026-12-09T08:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch (VALORANT Pacific)"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Team Secret x BOOM Esports",
+    "GODX"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "valorant:KickO27SEA_R01:2026-12-09T10:00:00+00:00",
+   "sport": "valorant",
+   "competition": "VCT Pacific: Kickoff - SEA",
+   "type": "match",
+   "titre": "M&M – TBD",
+   "debut_utc": "2026-12-09T10:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "Twitch / YouTube"
    ],
    "en_clair": true,
    "equipes": [
-    "Team Secret x BOOM Esports",
+    "M&M",
     "TBD"
    ],
    "joueurs": [],
@@ -1070,11 +1162,11 @@
    }
   },
   {
-   "id": "rocketleague:FaZe Clan-NOT-1796828400:2026-12-09T15:00:00+00:00",
+   "id": "rocketleague:FaZe Clan-Team Vision-1796828400:2026-12-09T15:00:00+00:00",
    "sport": "rocketleague",
    "competition": "RLCS 2027 - Kick-Off",
    "type": "match",
-   "titre": "FaZe Clan – NOT",
+   "titre": "FaZe Clan – Team Vision",
    "debut_utc": "2026-12-09T15:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -1083,7 +1175,7 @@
    "en_clair": true,
    "equipes": [
     "FaZe Clan",
-    "NOT"
+    "Team Vision"
    ],
    "joueurs": [],
    "details": {
@@ -9587,6 +9679,29 @@
    }
   },
   {
+   "id": "valorant:S98oeq5Ho2_0001:2026-12-17T18:00:00+00:00",
+   "sport": "valorant",
+   "competition": "VCT Americas: Kickoff LCQ",
+   "type": "match",
+   "titre": "YFP – Elevate",
+   "debut_utc": "2026-12-17T18:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch / YouTube"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "YFP",
+    "Elevate"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Group Stage - Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
    "id": "euroligue:E2026_172:2026-12-17T19:00:00+00:00",
    "sport": "euroligue",
    "competition": "Euroligue",
@@ -9663,6 +9778,29 @@
      "pays": "France",
      "iso": "FR"
     }
+   }
+  },
+  {
+   "id": "valorant:S98oeq5Ho2_0002:2026-12-17T21:00:00+00:00",
+   "sport": "valorant",
+   "competition": "VCT Americas: Kickoff LCQ",
+   "type": "match",
+   "titre": "TBD – YFP",
+   "debut_utc": "2026-12-17T21:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch / YouTube"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "TBD",
+    "YFP"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Group Stage - Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
    }
   },
   {
@@ -9895,6 +10033,29 @@
      "pays": "États-Unis",
      "iso": "US"
     }
+   }
+  },
+  {
+   "id": "valorant:S98oeq5Ho2_0003:2026-12-18T00:00:00+00:00",
+   "sport": "valorant",
+   "competition": "VCT Americas: Kickoff LCQ",
+   "type": "match",
+   "titre": "TBD – Elevate",
+   "debut_utc": "2026-12-18T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch / YouTube"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "TBD",
+    "Elevate"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Group Stage - Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
    }
   },
   {
@@ -18847,6 +19008,31 @@
      "iso": "AT"
     }
    }
+  },
+  {
+   "id": "ski_alpin:fis-62997-2026-12-29T11:30:00+01:00-hommes:2026-12-29T10:30:00+00:00",
+   "sport": "ski_alpin",
+   "competition": "Coupe du monde de ski alpin",
+   "type": "course",
+   "titre": "Bormio — Super-G hommes",
+   "debut_utc": "2026-12-29T10:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "diffuseur à confirmer",
+    "duree": 60,
+    "ou": {
+     "ville": "Bormio",
+     "pays": "Italie",
+     "iso": "IT"
+    }
+   }
   }
  ],
  "listes": {
@@ -19566,11 +19752,9 @@
    "AG & LEV",
    "All Gamers",
    "Any Questions",
-   "Barça eSports",
    "Bilibili Gaming",
    "bONF1RE",
    "CGN Esports",
-   "Chivas esports",
    "Contra",
    "DetonatioN FocusMe",
    "DMY",
@@ -19580,11 +19764,9 @@
    "Elevate",
    "ENVY",
    "Eternal Fire",
-   "F9 EICAR",
    "Fancy United Esports",
    "FENNEL",
    "Fnatic",
-   "Frankie's Friends",
    "Fuego",
    "FunPlus Phoenix",
    "Galatasaray Esports",
@@ -19607,10 +19789,8 @@
    "Oafs",
    "Oasis Gaming",
    "OverPowered Youths",
-   "PCIFIC Esports",
    "QT DIG∞",
    "REJECT",
-   "Salamander",
    "SCARZ",
    "Seventh Letter Gaming",
    "Sharper Esports",
@@ -19659,7 +19839,6 @@
    "Man City Esports",
    "Ninjas in Pyjamas",
    "Northampton Kinetix",
-   "NOT",
    "NRG",
    "Paderborn E-Sports Crimson",
    "PCS Stride",
@@ -19675,6 +19854,7 @@
    "SSC Serpents",
    "Team Falcons",
    "Team Heretics",
+   "Team Vision",
    "Team Vitality",
    "Twisted Minds",
    "UMH ESPORTS",
@@ -19696,6 +19876,63 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:valorant:8nBqAp5F2x_0002:2026-12-08",
+   "sport": "valorant",
+   "competition": "Radiant Intl. Invitational",
+   "titre": "Trace Esports – Gen.G Esports",
+   "date_utc": "2026-12-08T09:00:00+00:00",
+   "score": "9 – 13",
+   "gagnant": "Gen.G Esports",
+   "lignes": [],
+   "equipes": [
+    "Trace Esports",
+    "Gen.G Esports"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Day 3 - Bo1"
+   }
+  },
+  {
+   "id": "res:valorant:8nBqAp5F2x_0001:2026-12-08",
+   "sport": "valorant",
+   "competition": "Radiant Intl. Invitational",
+   "titre": "Team Vitality – Gen.G Esports",
+   "date_utc": "2026-12-08T08:00:00+00:00",
+   "score": "13 – 7",
+   "gagnant": "Team Vitality",
+   "lignes": [],
+   "equipes": [
+    "Team Vitality",
+    "Gen.G Esports"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Day 3 - Bo1"
+   }
+  },
+  {
+   "id": "res:valorant:KickO27SEA_R01:2026-12-08",
+   "sport": "valorant",
+   "competition": "VCT Pacific: Kickoff - SEA",
+   "titre": "Fancy United Esports – M&M",
+   "date_utc": "2026-12-08T06:00:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "Fancy United Esports",
+   "lignes": [],
+   "equipes": [
+    "Fancy United Esports",
+    "M&M"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Bo3"
+   }
+  },
   {
    "id": "res:nhl:401892880:2026-12-08",
    "sport": "nhl",
@@ -20148,6 +20385,82 @@
    }
   },
   {
+   "id": "res:valorant:PPUrVnyHIE_0005:2026-12-07",
+   "sport": "valorant",
+   "competition": "Radiant Intl. Invitational",
+   "titre": "Gen.G Esports – Leviatán",
+   "date_utc": "2026-12-07T12:00:00+00:00",
+   "score": "14 – 16",
+   "gagnant": "Leviatán",
+   "lignes": [],
+   "equipes": [
+    "Gen.G Esports",
+    "Leviatán"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Day 2 - Bo1"
+   }
+  },
+  {
+   "id": "res:valorant:PPUrVnyHIE_0004:2026-12-07",
+   "sport": "valorant",
+   "competition": "Radiant Intl. Invitational",
+   "titre": "Gen.G Esports – All Gamers",
+   "date_utc": "2026-12-07T11:00:00+00:00",
+   "score": "13 – 11",
+   "gagnant": "Gen.G Esports",
+   "lignes": [],
+   "equipes": [
+    "Gen.G Esports",
+    "All Gamers"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Day 2 - Bo1"
+   }
+  },
+  {
+   "id": "res:valorant:KickO27SEA_R01:2026-12-07",
+   "sport": "valorant",
+   "competition": "VCT Pacific: Kickoff - SEA",
+   "titre": "GODX – Oasis Gaming",
+   "date_utc": "2026-12-07T10:00:00+00:00",
+   "score": "0 – 2",
+   "gagnant": "Oasis Gaming",
+   "lignes": [],
+   "equipes": [
+    "GODX",
+    "Oasis Gaming"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Bo3"
+   }
+  },
+  {
+   "id": "res:valorant:PPUrVnyHIE_0003:2026-12-07",
+   "sport": "valorant",
+   "competition": "Radiant Intl. Invitational",
+   "titre": "JD Gaming – All Gamers",
+   "date_utc": "2026-12-07T10:00:00+00:00",
+   "score": "7 – 13",
+   "gagnant": "All Gamers",
+   "lignes": [],
+   "equipes": [
+    "JD Gaming",
+    "All Gamers"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Day 2 - Bo1"
+   }
+  },
+  {
    "id": "res:valorant:PPUrVnyHIE_0002:2026-12-07",
    "sport": "valorant",
    "competition": "Radiant Intl. Invitational",
@@ -20167,25 +20480,6 @@
    }
   },
   {
-   "id": "res:valorant:KickO27SEA_R01:2026-12-07",
-   "sport": "valorant",
-   "competition": "VCT Pacific: Kickoff - SEA",
-   "titre": "Team Secret x BOOM Esports – Xipto Esports",
-   "date_utc": "2026-12-07T08:00:00+00:00",
-   "score": "0 – 2",
-   "gagnant": "Xipto Esports",
-   "lignes": [],
-   "equipes": [
-    "Team Secret x BOOM Esports",
-    "Xipto Esports"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Bo3"
-   }
-  },
-  {
    "id": "res:valorant:PPUrVnyHIE_0001:2026-12-07",
    "sport": "valorant",
    "competition": "Radiant Intl. Invitational",
@@ -20202,6 +20496,25 @@
    "details": {
     "niveau": "autres",
     "tour": "Day 2 - Bo1"
+   }
+  },
+  {
+   "id": "res:valorant:gLjsj8KbVb_0002:2026-12-07",
+   "sport": "valorant",
+   "competition": "Radiant Intl. Invitational",
+   "titre": "JDG & GEN – AG & LEV",
+   "date_utc": "2026-12-07T08:00:00+00:00",
+   "score": "1 – 4",
+   "gagnant": "AG & LEV",
+   "lignes": [],
+   "equipes": [
+    "JDG & GEN",
+    "AG & LEV"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Overall Series"
    }
   },
   {
@@ -24056,25 +24369,6 @@
    }
   },
   {
-   "id": "res:valorant:yZYVIv5CGK_R01:2026-12-05",
-   "sport": "valorant",
-   "competition": "VCT Americas: Kickoff LAN",
-   "titre": "Contra – Chivas esports",
-   "date_utc": "2026-12-05T00:00:00+00:00",
-   "score": "2 – 0",
-   "gagnant": "Contra",
-   "lignes": [],
-   "equipes": [
-    "Contra",
-    "Chivas esports"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Playoffs - Bo3"
-   }
-  },
-  {
    "id": "res:cs2:DENDELE CS-Procyon Team-1796421600:2026-12-04",
    "sport": "cs2",
    "competition": "ECL Season 52: SA Cup #4",
@@ -24113,44 +24407,6 @@
    }
   },
   {
-   "id": "res:valorant:5zSFCykvUl_R04:2026-12-04",
-   "sport": "valorant",
-   "competition": "VCT Americas: Kickoff NA",
-   "titre": "YFP – ENVY",
-   "date_utc": "2026-12-04T22:00:00+00:00",
-   "score": "3 – 2",
-   "gagnant": "YFP",
-   "lignes": [],
-   "equipes": [
-    "YFP",
-    "ENVY"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Playoffs - Bo5"
-   }
-  },
-  {
-   "id": "res:valorant:yZYVIv5CGK_R02:2026-12-04",
-   "sport": "valorant",
-   "competition": "VCT Americas: Kickoff LAN",
-   "titre": "Leones – Fuego",
-   "date_utc": "2026-12-04T22:00:00+00:00",
-   "score": "2 – 0",
-   "gagnant": "Leones",
-   "lignes": [],
-   "equipes": [
-    "Leones",
-    "Fuego"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Playoffs - Bo3"
-   }
-  },
-  {
    "id": "res:liga:401882786:2026-12-04",
    "sport": "liga",
    "competition": "Liga",
@@ -24171,25 +24427,6 @@
      "pays": "Espagne",
      "iso": "ES"
     }
-   }
-  },
-  {
-   "id": "res:valorant:5zSFCykvZf_R04:2026-12-04",
-   "sport": "valorant",
-   "competition": "VCT Americas: Kickoff Brazil",
-   "titre": "Elevate – 2GAME Esports",
-   "date_utc": "2026-12-04T20:00:00+00:00",
-   "score": "1 – 2",
-   "gagnant": "2GAME Esports",
-   "lignes": [],
-   "equipes": [
-    "Elevate",
-    "2GAME Esports"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Playoffs - Bo3"
    }
   },
   {
@@ -24483,25 +24720,6 @@
    }
   },
   {
-   "id": "res:valorant:WzOV367hdP_R02:2026-12-04",
-   "sport": "valorant",
-   "competition": "VCT EMEA: Kickoff EU",
-   "titre": "F9 EICAR – Barça eSports",
-   "date_utc": "2026-12-04T16:00:00+00:00",
-   "score": "0 – 3",
-   "gagnant": "Barça eSports",
-   "lignes": [],
-   "equipes": [
-    "F9 EICAR",
-    "Barça eSports"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Group B - Bo5"
-   }
-  },
-  {
    "id": "res:cs2:ENVY-SAW-1796396400:2026-12-04",
    "sport": "cs2",
    "competition": "Journey Winter 2026",
@@ -24518,44 +24736,6 @@
    "details": {
     "niveau": "autres",
     "tour": "Playoffs - Bo3"
-   }
-  },
-  {
-   "id": "res:valorant:Z2NJn8DpbQ_R02:2026-12-04",
-   "sport": "valorant",
-   "competition": "VCT EMEA: Kickoff TR",
-   "titre": "Eternal Fire – PCIFIC Esports",
-   "date_utc": "2026-12-04T15:00:00+00:00",
-   "score": "3 – 1",
-   "gagnant": "Eternal Fire",
-   "lignes": [],
-   "equipes": [
-    "Eternal Fire",
-    "PCIFIC Esports"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Playoffs - Bo5"
-   }
-  },
-  {
-   "id": "res:valorant:KiO27RScq2_R03:2026-12-04",
-   "sport": "valorant",
-   "competition": "VCT Pacific: Kickoff - RoSEA CQ #2",
-   "titre": "Frankie's Friends – Team MIO",
-   "date_utc": "2026-12-04T14:30:00+00:00",
-   "score": "1 – 2",
-   "gagnant": "Team MIO",
-   "lignes": [],
-   "equipes": [
-    "Frankie's Friends",
-    "Team MIO"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Bo3"
    }
   },
   {
@@ -24593,25 +24773,6 @@
    "joueurs": [],
    "details": {
     "niveau": "autres",
-    "tour": "Bo3"
-   }
-  },
-  {
-   "id": "res:valorant:KiO27THcq2_R03:2026-12-04",
-   "sport": "valorant",
-   "competition": "VCT Pacific: Kickoff - TH CQ #2",
-   "titre": "GODX – Salamander",
-   "date_utc": "2026-12-04T13:30:00+00:00",
-   "score": "2 – 1",
-   "gagnant": "GODX",
-   "lignes": [],
-   "equipes": [
-    "GODX",
-    "Salamander"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
     "tour": "Bo3"
    }
   },
@@ -27449,33 +27610,6 @@
     "🥇 Kate Douglass (USA) 2:00.55",
     "🥈 Yiting Yu (CHN) 2:02.00",
     "🥉 Alex Walsh (USA) 2:03.36"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "engages": [],
-    "ou": {
-     "ville": "Pékin",
-     "pays": "Chine",
-     "iso": "CN"
-    }
-   }
-  },
-  {
-   "id": "res:natation:wa-5fce3f79-d63b-4e1b-9104-cf1c2e8741a9:2026-12-01",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 400 m nage libre femmes",
-   "date_utc": "2026-12-01T11:02:00+00:00",
-   "score": "",
-   "gagnant": "Lani Pallister",
-   "lignes": [
-    "🥇 Lani Pallister (AUS) 3:49.35",
-    "🥈 Jenna Forrester (AUS) 3:53.95",
-    "🥉 Bingjie Li (CHN) 3:55.08"
    ],
    "equipes": [],
    "joueurs": [],
