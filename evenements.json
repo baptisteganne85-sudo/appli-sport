@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-07T23:04:34.334035+00:00",
- "debut": "2026-12-07T23:01:08.714160+00:00",
- "fin": "2026-12-28T23:01:08.714160+00:00",
+ "genere_le": "2026-12-08T00:04:33.274722+00:00",
+ "debut": "2026-12-08T00:01:05.925787+00:00",
+ "fin": "2026-12-29T00:01:05.925787+00:00",
  "evenements": [
   {
    "id": "cs2:DENDELE CS-Alka Esports-1796680800:2026-12-07T22:00:00+00:00",
@@ -1181,7 +1181,6 @@
     "note": "6 matchs",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -2092,7 +2091,6 @@
     "note": "8 matchs · 🇫🇷 Felix Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -3304,7 +3302,6 @@
     "note": "6 matchs · 🇫🇷 Alexis Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -18633,6 +18630,52 @@
    }
   },
   {
+   "id": "saut:fis-63102-2026-12-29T00:00:00+01:00-hommes:2026-12-28T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "FIS Four Hills Tournament — Grand tremplin hommes",
+   "debut_utc": "2026-12-28T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "hommes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 110,
+    "ou": {
+     "ville": "FIS Four Hills Tournament"
+    }
+   }
+  },
+  {
+   "id": "saut:fis-63102-2026-12-29T00:00:00+01:00-femmes:2026-12-28T23:00:00+00:00",
+   "sport": "saut",
+   "competition": "Coupe du monde de saut à ski",
+   "type": "course",
+   "titre": "FIS Four Hills Tournament — Grand tremplin femmes",
+   "debut_utc": "2026-12-28T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "femmes",
+    "note": "horaire à venir · diffuseur à confirmer",
+    "duree": 110,
+    "ou": {
+     "ville": "FIS Four Hills Tournament"
+    }
+   }
+  },
+  {
    "id": "ski_alpin:Bormio — Super-G hommes:2026-12-28T23:00:00+00:00",
    "sport": "ski_alpin",
    "competition": "Coupe du monde de ski alpin",
@@ -18704,6 +18747,110 @@
      "ville": "Oberstdorf",
      "pays": "Allemagne",
      "iso": "DE"
+    }
+   }
+  },
+  {
+   "id": "nhl:401893013:2026-12-29T00:00:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "Buffalo Sabres – Detroit Red Wings",
+   "debut_utc": "2026-12-29T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Buffalo Sabres",
+    "Detroit Red Wings"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "KeyBank Center",
+     "ville": "Buffalo",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nhl:401893014:2026-12-29T00:00:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "Florida Panthers – Nashville Predators",
+   "debut_utc": "2026-12-29T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Florida Panthers",
+    "Nashville Predators"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Amerant Bank Arena",
+     "ville": "Sunrise",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nhl:401893015:2026-12-29T00:00:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "Washington Capitals – Edmonton Oilers",
+   "debut_utc": "2026-12-29T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Washington Capitals",
+    "Edmonton Oilers"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Capital One Arena",
+     "ville": "Washington",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nhl:401893016:2026-12-29T00:00:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "Carolina Hurricanes – Tampa Bay Lightning",
+   "debut_utc": "2026-12-29T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Carolina Hurricanes",
+    "Tampa Bay Lightning"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Lenovo Center",
+     "ville": "Raleigh",
+     "pays": "États-Unis",
+     "iso": "US"
     }
    }
   }
@@ -27189,52 +27336,6 @@
    }
   },
   {
-   "id": "res:nhl:401892830:2026-12-01",
-   "sport": "nhl",
-   "competition": "NHL",
-   "titre": "Utah Mammoth – Montreal Canadiens",
-   "date_utc": "2026-12-01T02:30:00+00:00",
-   "score": "1 – 0",
-   "gagnant": "Utah Mammoth",
-   "lignes": [],
-   "equipes": [
-    "Utah Mammoth",
-    "Montreal Canadiens"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Delta Center",
-     "ville": "Salt Lake City",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nfl:401873094:2026-12-01",
-   "sport": "nfl",
-   "competition": "NFL",
-   "titre": "Tampa Bay Buccaneers – Carolina Panthers",
-   "date_utc": "2026-12-01T01:15:00+00:00",
-   "score": "20 – 38",
-   "gagnant": "Carolina Panthers",
-   "lignes": [],
-   "equipes": [
-    "Tampa Bay Buccaneers",
-    "Carolina Panthers"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Raymond James Stadium",
-     "ville": "Tampa",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
    "id": "res:nba:401910065:2026-12-01",
    "sport": "nba",
    "competition": "NBA",
@@ -27321,144 +27422,6 @@
     "ou": {
      "site": "Toyota Center",
      "ville": "Houston",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nhl:401892828:2026-12-01",
-   "sport": "nhl",
-   "competition": "NHL",
-   "titre": "Toronto Maple Leafs – Philadelphia Flyers",
-   "date_utc": "2026-12-01T00:30:00+00:00",
-   "score": "3 – 2",
-   "gagnant": "Toronto Maple Leafs",
-   "lignes": [],
-   "equipes": [
-    "Toronto Maple Leafs",
-    "Philadelphia Flyers"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Scotiabank Arena",
-     "ville": "Toronto",
-     "pays": "Canada",
-     "iso": "CA"
-    }
-   }
-  },
-  {
-   "id": "res:nhl:401892829:2026-12-01",
-   "sport": "nhl",
-   "competition": "NHL",
-   "titre": "Winnipeg Jets – Chicago Blackhawks",
-   "date_utc": "2026-12-01T00:30:00+00:00",
-   "score": "2 – 3",
-   "gagnant": "Chicago Blackhawks",
-   "lignes": [],
-   "equipes": [
-    "Winnipeg Jets",
-    "Chicago Blackhawks"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Canada Life Centre",
-     "ville": "Winnipeg",
-     "pays": "Canada",
-     "iso": "CA"
-    }
-   }
-  },
-  {
-   "id": "res:nba:401910061:2026-12-01",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Charlotte Hornets – Washington Wizards",
-   "date_utc": "2026-12-01T00:00:00+00:00",
-   "score": "115 – 103",
-   "gagnant": "Charlotte Hornets",
-   "lignes": [],
-   "equipes": [
-    "Charlotte Hornets",
-    "Washington Wizards"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Spectrum Center",
-     "ville": "Charlotte",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nba:401910062:2026-12-01",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Detroit Pistons – Denver Nuggets",
-   "date_utc": "2026-12-01T00:00:00+00:00",
-   "score": "112 – 99",
-   "gagnant": "Detroit Pistons",
-   "lignes": [],
-   "equipes": [
-    "Detroit Pistons",
-    "Denver Nuggets"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Little Caesars Arena",
-     "ville": "Detroit",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nhl:401892826:2026-12-01",
-   "sport": "nhl",
-   "competition": "NHL",
-   "titre": "New York Rangers – Carolina Hurricanes",
-   "date_utc": "2026-12-01T00:00:00+00:00",
-   "score": "0 – 5",
-   "gagnant": "Carolina Hurricanes",
-   "lignes": [],
-   "equipes": [
-    "New York Rangers",
-    "Carolina Hurricanes"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Madison Square Garden",
-     "ville": "New York",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nhl:401892827:2026-12-01",
-   "sport": "nhl",
-   "competition": "NHL",
-   "titre": "Pittsburgh Penguins – Columbus Blue Jackets",
-   "date_utc": "2026-12-01T00:00:00+00:00",
-   "score": "3 – 5",
-   "gagnant": "Columbus Blue Jackets",
-   "lignes": [],
-   "equipes": [
-    "Pittsburgh Penguins",
-    "Columbus Blue Jackets"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "PPG Paints Arena",
-     "ville": "Pittsburgh",
      "pays": "États-Unis",
      "iso": "US"
     }
