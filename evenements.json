@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-08T09:04:27.320993+00:00",
- "debut": "2026-12-08T09:01:08.206028+00:00",
- "fin": "2026-12-29T09:01:08.206028+00:00",
+ "genere_le": "2026-12-08T10:03:27.885038+00:00",
+ "debut": "2026-12-08T10:01:07.457443+00:00",
+ "fin": "2026-12-29T10:01:07.457443+00:00",
  "evenements": [
   {
    "id": "valorant:KickO27SEA_R01:2026-12-08T06:00:00+00:00",
@@ -1018,7 +1018,6 @@
     "note": "6 matchs",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -1929,7 +1928,6 @@
     "note": "8 matchs · 🇫🇷 Felix Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -3141,7 +3139,6 @@
     "note": "6 matchs · 🇫🇷 Alexis Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
