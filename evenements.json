@@ -1,109 +1,8 @@
 {
- "genere_le": "2026-12-08T03:04:17.096912+00:00",
- "debut": "2026-12-08T03:01:08.960050+00:00",
- "fin": "2026-12-29T03:01:08.960050+00:00",
+ "genere_le": "2026-12-08T04:03:46.559080+00:00",
+ "debut": "2026-12-08T04:01:03.595922+00:00",
+ "fin": "2026-12-29T04:01:03.595922+00:00",
  "evenements": [
-  {
-   "id": "cs2:DENDELE CS-Alka Esports-1796680800:2026-12-07T22:00:00+00:00",
-   "sport": "cs2",
-   "competition": "ECL Season 52: SA Cup #4",
-   "type": "match",
-   "titre": "DENDELE CS – Alka Esports",
-   "debut_utc": "2026-12-07T22:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch / YouTube"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "DENDELE CS",
-    "Alka Esports"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "nba:401937104:2026-12-08T00:30:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "Toronto Raptors – Charlotte Hornets",
-   "debut_utc": "2026-12-08T00:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Toronto Raptors",
-    "Charlotte Hornets"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Scotiabank Arena",
-     "ville": "Toronto",
-     "pays": "Canada",
-     "iso": "CA"
-    }
-   }
-  },
-  {
-   "id": "nba:401937105:2026-12-08T01:00:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "Chicago Bulls – Brooklyn Nets",
-   "debut_utc": "2026-12-08T01:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Chicago Bulls",
-    "Brooklyn Nets"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "United Center",
-     "ville": "Chicago",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "nba:401937106:2026-12-08T01:00:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "New Orleans Pelicans – Golden State Warriors",
-   "debut_utc": "2026-12-08T01:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "New Orleans Pelicans",
-    "Golden State Warriors"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Smoothie King Center",
-     "ville": "New Orleans",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
   {
    "id": "nfl:401873108:2026-12-08T01:15:00+00:00",
    "sport": "nfl",
@@ -19001,6 +18900,32 @@
      "iso": "CA"
     }
    }
+  },
+  {
+   "id": "nba:401910210:2026-12-29T03:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Denver Nuggets – Minnesota Timberwolves",
+   "debut_utc": "2026-12-29T03:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Denver Nuggets",
+    "Minnesota Timberwolves"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Ball Arena",
+     "ville": "Denver",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   }
  ],
  "listes": {
@@ -19850,6 +19775,75 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:nba:401937105:2026-12-08",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Chicago Bulls – Brooklyn Nets",
+   "date_utc": "2026-12-08T01:00:00+00:00",
+   "score": "91 – 118",
+   "gagnant": "Brooklyn Nets",
+   "lignes": [],
+   "equipes": [
+    "Chicago Bulls",
+    "Brooklyn Nets"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "United Center",
+     "ville": "Chicago",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "res:nba:401937106:2026-12-08",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "New Orleans Pelicans – Golden State Warriors",
+   "date_utc": "2026-12-08T01:00:00+00:00",
+   "score": "119 – 120",
+   "gagnant": "Golden State Warriors",
+   "lignes": [],
+   "equipes": [
+    "New Orleans Pelicans",
+    "Golden State Warriors"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Smoothie King Center",
+     "ville": "New Orleans",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "res:nba:401937104:2026-12-08",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Toronto Raptors – Charlotte Hornets",
+   "date_utc": "2026-12-08T00:30:00+00:00",
+   "score": "117 – 111",
+   "gagnant": "Toronto Raptors",
+   "lignes": [],
+   "equipes": [
+    "Toronto Raptors",
+    "Charlotte Hornets"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Scotiabank Arena",
+     "ville": "Toronto",
+     "pays": "Canada",
+     "iso": "CA"
+    }
+   }
+  },
   {
    "id": "res:nba:401937103:2026-12-08",
    "sport": "nba",
