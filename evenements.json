@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-08T12:04:00.840262+00:00",
- "debut": "2026-12-08T12:01:04.610743+00:00",
- "fin": "2026-12-29T12:01:04.610743+00:00",
+ "genere_le": "2026-12-08T13:04:09.912441+00:00",
+ "debut": "2026-12-08T13:01:09.772053+00:00",
+ "fin": "2026-12-29T13:01:09.772053+00:00",
  "evenements": [
   {
    "id": "valorant:gLjsj8KbVb_0003:2026-12-08T08:00:00+00:00",
@@ -1064,6 +1064,7 @@
     "note": "6 matchs",
     "ou": {
      "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -2020,6 +2021,7 @@
     "note": "8 matchs · 🇫🇷 Felix Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -2074,12 +2076,12 @@
    }
   },
   {
-   "id": "freestyle:fis-62830-2026-12-10T12:30:00+01:00-femmes:2026-12-10T11:30:00+00:00",
+   "id": "freestyle:fis-62830-2026-12-10T12:54:00+01:00-femmes:2026-12-10T11:54:00+00:00",
    "sport": "freestyle",
    "competition": "Coupe du monde de ski freestyle",
    "type": "course",
    "titre": "Val Thorens — Ski cross femmes",
-   "debut_utc": "2026-12-10T11:30:00+00:00",
+   "debut_utc": "2026-12-10T11:54:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "Eurosport"
@@ -3231,6 +3233,7 @@
     "note": "6 matchs · 🇫🇷 Alexis Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -19033,6 +19036,32 @@
      "iso": "IT"
     }
    }
+  },
+  {
+   "id": "flechettes:Ally Pally — 3e tour (après-midi):2026-12-29T12:30:00+00:00",
+   "sport": "flechettes",
+   "competition": "Championnat du monde PDC",
+   "type": "course",
+   "titre": "Ally Pally — 3e tour (après-midi)",
+   "debut_utc": "2026-12-29T12:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "3 matchs · diffuseur à confirmer",
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
+   }
   }
  ],
  "listes": {
@@ -27471,98 +27500,6 @@
    "details": {
     "niveau": "autres",
     "tour": "Week 8"
-   }
-  },
-  {
-   "id": "res:natation:wa-8d534fec-82c6-4c32-a0ca-02851abf8e2a:2026-12-01",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — Relais 4×100 m nage libre hommes",
-   "date_utc": "2026-12-01T13:00:00+00:00",
-   "score": "",
-   "gagnant": "USA",
-   "lignes": [
-    "🥇 USA 3:01.33",
-    "🥈 RUS 3:01.55",
-    "🥉 AUS 3:02.67"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "engages": [],
-    "ou": {
-     "ville": "Pékin",
-     "pays": "Chine",
-     "iso": "CN"
-    }
-   }
-  },
-  {
-   "id": "res:natation:wa-aafc8dbb-fd6a-4bdd-a8b5-01b7d96e8492:2026-12-01",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — Relais 4×100 m nage libre femmes",
-   "date_utc": "2026-12-01T12:45:00+00:00",
-   "score": "",
-   "gagnant": "USA",
-   "lignes": [
-    "🥇 USA 3:21.14",
-    "🥈 NED 3:25.51",
-    "🥉 RUS 3:26.14"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "engages": [],
-    "ou": {
-     "ville": "Pékin",
-     "pays": "Chine",
-     "iso": "CN"
-    }
-   }
-  },
-  {
-   "id": "res:natation:wa-0d9360f0-c316-44f1-a1d3-6f57af2be643:2026-12-01",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 1500 m nage libre hommes",
-   "date_utc": "2026-12-01T12:23:00+00:00",
-   "score": "",
-   "gagnant": "Samuel Short",
-   "lignes": [
-    "🥇 Samuel Short (AUS) 14:09.38",
-    "🥈 Daniel Wiffen (IRL) 14:12.33",
-    "🥉 Sven Schwarz (GER) 14:14.37",
-    "🇫🇷 David Aubry : 6e en 14:24.56",
-    "🇫🇷 Damien Joly : 14e en 14:38.35"
-   ],
-   "equipes": [
-    "David Aubry",
-    "Damien Joly"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "David Aubry",
-     "Damien Joly"
-    ],
-    "engages": [
-     "David Aubry",
-     "Damien Joly"
-    ],
-    "ou": {
-     "ville": "Pékin",
-     "pays": "Chine",
-     "iso": "CN"
-    }
    }
   }
  ],
