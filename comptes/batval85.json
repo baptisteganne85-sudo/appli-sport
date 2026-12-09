@@ -4,7 +4,7 @@
  "verif": "d666230dc928dfbe57d517a162d18f4f151221783c5c8864e2597e9ee861366e",
  "canal": "principal",
  "cree_le": "2026-12-07T12:41:10+00:00",
- "horodatage": 1796831365615,
+ "horodatage": 1796838943478,
  "sports": {
   "sports": {
    "f1": true,
@@ -175,7 +175,8 @@
   "sports_favoris": [
    "f1",
    "biathlon",
-   "lol"
+   "lol",
+   "flechettes"
   ]
  },
  "notifs": {
@@ -347,8 +348,9 @@
   "sports_favoris": [
    "f1",
    "biathlon",
-   "lol"
+   "lol",
+   "flechettes"
   ]
  },
- "maj_le": "2026-12-09T16:01:08+00:00"
+ "maj_le": "2026-12-09T17:57:03+00:00"
 }
