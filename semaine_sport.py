@@ -24,6 +24,7 @@ import re
 import sys
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -1600,6 +1601,96 @@ def pingpong(p: Programme, debut, fin):
         couverts.update(("pingpong", j) for j in jours)
 
 
+# --------------------------------------------------------------------------- #
+# Resultats biathlon : podiums de la Coupe du monde, lus sur Wikipedia (API MediaWiki).
+# L'API officielle de l'IBU demande desormais une authentification (401).
+# --------------------------------------------------------------------------- #
+
+WIKI_UA = {"User-Agent": "AppliSport/1.0 (https://github.com/baptisteganne85-sudo/appli-sport)"}
+BIATHLON_DISC = {"IND": "Individuel", "SIND": "Individuel court", "SPR": "Sprint", "PUR": "Poursuite", "MSS": "Mass start"}
+PAYS_EN_FR = {"France": "France", "Norway": "Norvège", "Sweden": "Suède", "Germany": "Allemagne", "Italy": "Italie",
+              "Austria": "Autriche", "Switzerland": "Suisse", "Finland": "Finlande", "United States": "États-Unis",
+              "Czech Republic": "Tchéquie", "Czechia": "Tchéquie", "Ukraine": "Ukraine", "Belgium": "Belgique",
+              "Slovenia": "Slovénie", "Poland": "Pologne", "Canada": "Canada", "Estonia": "Estonie", "Bulgaria": "Bulgarie"}
+MOIS_EN = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August",
+                                       "September", "October", "November", "December"], 1)}
+
+
+def wiki_cellule(c: str) -> str:
+    c = c.strip()
+    if c.startswith("|"):
+        c = c[1:]
+    m = re.match(r"^([^\[\]{}|]*=[^\[\]{}|]*)\|(.*)$", c, re.S)    # attributs (style=…, rowspan=…) avant le contenu
+    return (m.group(2) if m else c).strip()
+
+
+def wiki_athlete(c: str) -> tuple[str, str]:
+    nat = re.search(r"\{\{flag(?:icon|athlete|team)?\|([A-Z]{3})", c)
+    lien = re.search(r"\[\[(?:[^\]|]*\|)?([^\]]+)\]\]", c)
+    nom = lien.group(1) if lien else re.sub(r"\{\{[^}]*\}\}|<[^>]+>", "", c).strip()
+    return nom.strip(), nat.group(1) if nat else ""
+
+
+def res_biathlon(r: Resultats, p: Programme, debut, fin):
+    a = debut.year if debut.month >= 7 else debut.year - 1
+    titre = f"{a}–{str(a + 1)[2:]}_Biathlon_World_Cup"
+    data = lire_json_url("https://en.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&formatversion=2&page="
+                         + urllib.parse.quote(titre), WIKI_UA) or {}
+    texte = (data.get("parse") or {}).get("wikitext") or ""
+    if not texte:
+        raise RuntimeError("page Wikipedia introuvable")
+    # heures de depart : calendrier de la saison (biathlon_calendrier.csv), qui couvre aussi les jours passes
+    prog = []
+    with open(DOSSIER / "biathlon_calendrier.csv", encoding="utf-8", newline="") as f:
+        for l in csv.DictReader(f, delimiter=";"):
+            dtc = datetime.fromisoformat(f"{l['date']}T{l['heure_paris']}").replace(tzinfo=ZoneInfo("Europe/Paris")).astimezone(timezone.utc)
+            prog.append({"debut_utc": dtc.isoformat(), "titre": f"{l['lieu']} — {l['course']}"})
+    sections = re.split(r"\n==\s*(Men|Women|Mixed relay)\s*==", texte)
+    for genre_en, contenu in zip(sections[1::2], sections[2::2]):
+        genre = {"Men": "hommes", "Women": "femmes"}.get(genre_en, "mixte")
+        contenu = re.split(r"\n===\s*Overall leaders|\n===\s*Standings", contenu)[0]   # calendrier + relais
+        tables = [t.split("\n|}", 1)[0] for t in contenu.split("{|")[1:]]
+        lieu = ""
+        for ligne in [l for t in tables for l in t.split("\n|-")[1:]]:
+            cellules = [wiki_cellule(c) for c in re.split(r"\n(?=\|)", "\n" + ligne.strip()) if c.strip().startswith("|")]
+            cellules = [c for c in cellules]
+            if len(cellules) < 6:
+                continue
+            if len(cellules) >= 8 or (len(cellules) == 7 and "[[" in cellules[2] and "flagicon" in cellules[2] and "km" not in cellules[2]):
+                lieu = re.sub(r"<small>.*?</small>", "", wiki_athlete(cellules[2])[0]).strip()
+                reste = cellules[3:]
+            else:
+                reste = cellules[2:]
+            m = re.search(r"(\d{1,2}) (\w+) (\d{4})", cellules[1])
+            if not m or m.group(2) not in MOIS_EN or len(reste) < 4:
+                continue
+            jour = datetime(int(m.group(3)), MOIS_EN[m.group(2)], int(m.group(1)), 12, tzinfo=ZoneInfo("Europe/Paris"))
+            podium = [wiki_athlete(c) for c in reste[1:4]]
+            if not (debut <= jour.astimezone(timezone.utc) < fin) or not all(n for n, _ in podium):
+                continue
+            disc = reste[0]
+            km = re.search(r"([\d.,]+(?:\s*x\s*[\d.,]+)?)\s*km", disc)
+            code = re.search(r"\b(SIND|IND|SPR|PUR|MSS)\b", disc)
+            nom_disc = BIATHLON_DISC.get(code.group(1), "") if code else ("Relais mixte simple" if "Single" in disc else "Relais mixte" if genre == "mixte" else "Relais")
+            epreuve = f"{nom_disc} {km.group(1).replace('.', ',').replace(' ', '')} km".strip() if km else nom_disc
+            # heure reelle si la course est dans le programme (meme jour, meme lieu)
+            dt = jour.astimezone(timezone.utc)
+            for e in prog:
+                t = normaliser(e["titre"])
+                if e["debut_utc"][:10] == dt.isoformat()[:10] and normaliser(lieu) in t \
+                        and ((genre == "mixte" and "mixte" in t) or (genre != "mixte" and genre[:5] in t)) \
+                        and normaliser(nom_disc).split()[0] in t:
+                    dt = parse_utc(e["debut_utc"]); break
+            podium = [(PAYS_EN_FR.get(n, n), nat) for n, nat in podium]
+            lignes = [f"{['🥇', '🥈', '🥉'][i]} {n}" + (f" ({nat})" if nat else "") for i, (n, nat) in enumerate(podium)]
+            r.ajouter("biathlon", "Coupe du monde de biathlon", f"{lieu} — {epreuve}" + ("" if genre == "mixte" else f" {genre}"), dt,
+                      gagnant=podium[0][0], lignes=lignes, cle=f"wiki-{lieu}-{epreuve}-{genre}",
+                      details={"genre": genre, "source": "Wikipedia"})
+
+
+SOURCES_RESULTATS.append(("Résultats biathlon", res_biathlon))
+
+
 def ufc(p: Programme, debut, fin):
     chaines, clair = p.diffuseur("ufc")
     for m in mois_entre(debut, fin):
@@ -1690,6 +1781,41 @@ PAYS_FR = {"Ireland": "Irlande", "England": "Angleterre", "Scotland": "Écosse",
 
 def norm_txt(t: str) -> str:
     return normaliser(t or "")
+
+
+# Effectifs : joueur -> club, pour que l'assistant reponde a « Quand joue Mbappé ? ».
+# Rafraichis une fois par jour seulement (environ 130 appels ESPN).
+EFFECTIFS = {"ligue1": "soccer/fra.1", "premier_league": "soccer/eng.1", "liga": "soccer/esp.1",
+             "serie_a": "soccer/ita.1", "bundesliga": "soccer/ger.1", "nba": "basketball/nba"}
+
+
+def maj_effectifs(fichier: Path):
+    if CACHE is None and fichier.exists():
+        try:
+            ancien = json.loads(fichier.read_text(encoding="utf-8"))
+            if datetime.now(timezone.utc) - datetime.fromisoformat(ancien["genere_le"]) < timedelta(hours=20):
+                return
+        except Exception:
+            pass
+    joueurs = {}
+    for sport, chemin in EFFECTIFS.items():
+        data = lire_json_url(f"{ESPN}/{chemin}/teams") or {}
+        equipes = [t.get("team") or {} for t in (((data.get("sports") or [{}])[0].get("leagues") or [{}])[0].get("teams") or [])]
+        for t in equipes:
+            if not t.get("id"):
+                continue
+            try:
+                r = lire_json_url(f"{ESPN}/{chemin}/teams/{t['id']}/roster") or {}
+            except Exception:
+                continue
+            for a in r.get("athletes") or []:
+                nom = (a.get("displayName") or "").strip()
+                if nom and t.get("displayName"):
+                    joueurs[nom] = [t["displayName"], sport, a.get("citizenship") or ""]
+    if len(joueurs) < 200:
+        raise RuntimeError(f"seulement {len(joueurs)} joueurs lus")
+    fichier.write_text(json.dumps({"genere_le": datetime.now(timezone.utc).isoformat(), "joueurs": joueurs},
+                                  ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 SOURCES = [
@@ -1800,12 +1926,20 @@ def main():
         d = x.setdefault("details", {})
         if not d.get("ou") and lieu_depuis_titre(x["titre"], x["sport"]):
             d["ou"] = lieu_depuis_titre(x["titre"], x["sport"])
+    try:
+        maj_effectifs(Path(args.sortie).with_name("effectifs.json"))
+    except Exception as e:
+        erreurs.append(f"Effectifs (joueurs → clubs) : source indisponible ({type(e).__name__}: {e})")
+    genere = datetime.now(timezone.utc).isoformat()
+    # programme et resultats dans deux fichiers : la page ne telecharge les resultats qu'a la demande
+    # (separateurs compacts : fichiers plus legers sur mobile)
     Path(args.sortie).write_text(json.dumps({
-        "genere_le": datetime.now(timezone.utc).isoformat(),
-        "debut": debut.isoformat(), "fin": fin.isoformat(),
-        "evenements": p.evenements, "listes": p.listes, "resultats": r.liste,
+        "genere_le": genere, "debut": debut.isoformat(), "fin": fin.isoformat(),
+        "evenements": p.evenements, "listes": p.listes, "nb_resultats": len(r.liste),
         "preferences": prefs, "erreurs": erreurs,
-    }, ensure_ascii=False, indent=1), encoding="utf-8")
+    }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    Path(args.sortie).with_name("resultats.json").write_text(json.dumps({
+        "genere_le": genere, "resultats": r.liste}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     par_sport = {}
     for e in p.evenements:

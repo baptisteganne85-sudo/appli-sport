@@ -331,37 +331,38 @@
     },
     "eredivisie": {
       "chaines": [
-        "Diffuseur à confirmer"
+        "DAZN (sélection de matchs)"
       ],
       "en_clair": false
     },
     "liga_portugal": {
       "chaines": [
-        "Diffuseur à confirmer"
+        "Pas de diffuseur connu en France"
       ],
       "en_clair": false
     },
     "saudi": {
       "chaines": [
-        "Diffuseur à confirmer"
+        "DAZN",
+        "Zack Nani (Twitch / YouTube, jusqu'à 3 matchs par semaine)"
       ],
       "en_clair": false
     },
     "libertadores": {
       "chaines": [
-        "Diffuseur à confirmer"
+        "Canal Goat (YouTube, en portugais)"
       ],
-      "en_clair": false
+      "en_clair": true
     },
     "dakar": {
       "chaines": [
-        "Diffuseur à confirmer"
+        "La Chaîne L'Équipe"
       ],
-      "en_clair": false
+      "en_clair": true
     },
     "wsbk": {
       "chaines": [
-        "Diffuseur à confirmer"
+        "Eurosport"
       ],
       "en_clair": false
     },
@@ -392,6 +393,13 @@
     "bobsleigh": {
       "chaines": [
         "Eurosport"
+      ],
+      "en_clair": false
+    },
+    "hand_ldc": {
+      "chaines": [
+        "beIN Sports (1 affiche française par journée)",
+        "HandballTV"
       ],
       "en_clair": false
     }

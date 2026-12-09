@@ -219,7 +219,7 @@ details.bloc summary .nom{flex:1}
     <label class="ligne" style="justify-content:flex-start;gap:10px"><input type="checkbox" id="aRester" checked style="width:20px;height:20px"> Rester connecté</label>
     <button class="bt" id="aValider" style="width:100%;background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:600">Se connecter</button>
     <p class="statut" id="aStatut" role="status"></p>
-    <p class="aide" id="aAideCreation" hidden>Code d'au moins 6 caractères : retiens-le bien, il n'est jamais envoyé par e-mail. N'utilise pas un vrai mot de passe.</p>
+    <p class="aide" id="aAideCreation" hidden>Code d'au moins 8 caractères : retiens-le bien, il n'est jamais envoyé par e-mail. N'utilise pas un vrai mot de passe.</p>
     <button class="lien" id="aBascule">Pas encore de compte ? Créer un compte</button><br>
     <button class="lien" id="aPlusTard" style="color:var(--mute);font-weight:500">Continuer sans compte</button>
   </div>
@@ -764,6 +764,13 @@ $("vProgramme").addEventListener("click", ev => {
 /* ---------- résultats (7 derniers jours) ---------- */
 const devoiles = new Set(), ouvertsRes = new Set();
 let familleRes = "tout";
+// résultats : fichier à part (resultats.json), chargé seulement quand on en a besoin
+let chargementRes = null;
+function chargerResultats(){
+  if(donnees.resultats) return Promise.resolve();
+  return chargementRes ??= fetch("resultats.json?v="+Date.now(), {cache:"no-store"}).then(r => r.ok ? r.json() : {resultats:[]})
+    .then(j => { donnees.resultats = j.resultats || []; }).catch(() => { donnees.resultats = []; }).finally(() => { chargementRes = null; });
+}
 function resultatsAffiches(){
   return (donnees.resultats||[]).map(r => ({...r, date:new Date(r.date_utc)})).filter(r => garder(r, prefs)).sort((a, b) => b.date - a.date);
 }
@@ -791,6 +798,7 @@ function carteRes(r){
 }
 function afficherResultats(){
   if(!donnees) return;
+  if(!donnees.resultats){ $("resListe").innerHTML = `<p class="vide-msg">Chargement des résultats…</p>`; chargerResultats().then(() => { if(vueActive === "vResultats") afficherResultats(); }); return; }
   const tous = resultatsAffiches();
   const fams = [...new Set(tous.map(r => famille(r.sport)))].filter(f => FAMILLES[f]);
   if(familleRes !== "tout" && !fams.includes(familleRes)) familleRes = "tout";
@@ -888,7 +896,7 @@ function contenu(s){
   return `<p class="aide">Toutes les séances.</p>`;
 }
 // moment des alertes par sport : avant chaque épreuve, seulement dans le résumé du matin, ou une par session (natation)
-const MODE_DEFAUT = {ski_alpin:"resume", ski_fond:"resume", saut:"resume", natation:"session", combine_nordique:"resume", snowboard:"resume", freestyle:"resume"};
+const MODE_DEFAUT = {ski_alpin:"resume", ski_fond:"resume", saut:"resume", natation:"session", combine_nordique:"resume", snowboard:"resume", freestyle:"resume", flechettes:"resume"};
 const LIB_MODE = {chaque:"avant chaque épreuve", resume:"résumé du matin seulement", session:"une alerte par session"};
 const modeAlerte = s => prefsNotif.alerte_mode?.[s] || MODE_DEFAUT[s] || "chaque";
 function choixAlerte(s){
@@ -1113,6 +1121,7 @@ async function soumettreCompte({mode, pseudo, code, code2, lier, rester, statut,
   try{
     const jeton = await jetonDe(id, code), c = await lireCompte(id);
     if(mode === "creation"){
+      if(code.length < 8) return statut("Pour un nouveau compte, le code doit faire au moins 8 caractères."), false;
       if(code !== code2) return statut("Les deux codes ne correspondent pas."), false;
       if(MAIL_URL && !emailOk((email || "").trim())) return statut("Indique une adresse e-mail valide : tu recevras la confirmation de création."), false;
       if(c) return statut("Ce pseudo est déjà pris. Choisis-en un autre, ou connecte-toi s'il est à toi."), false;
@@ -1259,10 +1268,31 @@ function indexNoms(){
   for(const [k, v] of Object.entries(donnees.listes||{})) if(Array.isArray(v)) v.forEach(x => typeof x === "string" && ajoute(x, k.startsWith("tennis") ? "joueur" : "equipe"));
   return noms;
 }
+// joueurs de foot et de NBA → leur club (effectifs.json, mis à jour chaque jour par le robot)
+let effectifs = null, chargementEff = null, idxJoueurs = null;
+function chargerEffectifs(){
+  if(effectifs) return Promise.resolve();
+  return chargementEff ??= fetch("effectifs.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {joueurs:{}})
+    .then(j => { effectifs = j.joueurs || {}; idxJoueurs = null; }).catch(() => { effectifs = {}; }).finally(() => { chargementEff = null; });
+}
+function indexJoueurs(){
+  if(idxJoueurs) return idxJoueurs;
+  const complet = new Map(), nomFamille = new Map();
+  for(const [nom, [club, sport]] of Object.entries(effectifs || {})){
+    const n = nq(nom); complet.set(n, {nom, club, sport});
+    const dernier = n.split(" ").pop(); if(dernier.length >= 5) nomFamille.set(dernier, nomFamille.has(dernier) ? null : {nom, club, sport});
+  }
+  return idxJoueurs = {complet, nomFamille};
+}
 function trouverNoms(q){
   const mots = q.split(" "), noms = indexNoms(), res = [];
   const contient = n => (" " + q + " ").includes(" " + n + " ");
   for(const [a, cible] of Object.entries(ALIAS)) if(contient(a)) res.push({n: nq(cible), score: 100 + a.length, alias: true});
+  if(effectifs){   // « Mbappé » ou « Kylian Mbappé » : on cherche les matchs de son club
+    const {complet, nomFamille} = indexJoueurs();
+    for(const [n, j] of complet) if(contient(n)) res.push({n: nq(j.club), score: 50 + n.length, joueur: j});
+    if(!res.some(x => x.joueur)) for(const w of mots){ const j = nomFamille.get(w); if(j) res.push({n: nq(j.club), score: w.length - 0.5, joueur: j}); }
+  }
   for(const [n, info] of noms){
     if(contient(n)) { res.push({n, score: 50 + n.length, info}); continue; }
     const t = n.split(" ").filter(x => x.length >= 4 && !VIDES.has(x));
@@ -1332,8 +1362,9 @@ function repondre(question){
   if(noms.length){
     const ns = noms.map(x => x.n);
     evts = evts.filter(e => (e.equipes||[]).some(x => ns.includes(nq(x))) || (e.joueurs||[]).some(j => ns.includes(nq(j.nom))) || ns.some(n => (" " + nq(e.titre) + " ").includes(" " + n + " ")));
+    if(sp){ const f = evts.filter(e => sp.sports.includes(e.sport)); if(f.length) evts = f; }   // « PSG foot », « PSG hand »
     const idx = indexNoms();
-    sujet = noms[0].info?.nom || idx.get(noms[0].n)?.nom || noms[0].n.replace(/\b\w/g, c => c.toUpperCase());
+    sujet = noms[0].joueur ? `${noms[0].joueur.nom} (${noms[0].joueur.club})` : noms[0].info?.nom || idx.get(noms[0].n)?.nom || noms[0].n.replace(/\b\w/g, c => c.toUpperCase());
   } else if(sp){
     evts = evts.filter(e => sp.sports.includes(e.sport) && (!sp.genre || (e.details?.genre || "") === sp.genre || e.sport === "foot_edf" && e.details?.genre === sp.genre));
     const SIGLES = new Set(["f1","nba","wnba","ldc","lol","cs2","vct","rlcs","iem","lec","lfl","lck","msi","wrc","wec"]);
@@ -1358,6 +1389,14 @@ function repondre(question){
     if(!pl) return `Rien de prévu pour ${esc(sujet)} dans le programme (${esc(horizon)}).`;
     return `Rien de prévu ${esc(pl[2])}${sujet ? " pour " + esc(sujet) : " parmi tes sports"}.`;
   }
+  if(!liste && !pl && noms.length && !sp){
+    // même nom dans plusieurs sports (PSG foot / hand…) : le prochain rendez-vous de chacun, favoris et sports suivis d'abord
+    const parFam = new Map(); for(const e of evts){ const f = famille(e.sport); if(!parFam.has(f)) parFam.set(f, e); }
+    if(parFam.size > 1){
+      const lst = [...parFam.values()].sort((a, b) => (estFavori(b, prefs) - estFavori(a, prefs)) || (sportOn(prefs, b.sport) - sportOn(prefs, a.sport)) || (a.date - b.date)).slice(0, 3);
+      return `${esc(sujet)} joue dans plusieurs sports. Prochains rendez-vous :` + lst.map(e => `<br><span style="font-size:13px;color:var(--mute)">${esc(NOM[e.sport] || "")}</span>${mini(e)}`).join("");
+    }
+  }
   if(!liste && !pl){
     const e = evts[0], encours = etat(e) === "direct";
     const intro = encours ? (noms.length ? `${esc(sujet)} joue en ce moment :` : "En ce moment :") : `Le prochain rendez-vous${sujet ? " pour " + esc(sujet) : ""} :`;
@@ -1372,7 +1411,9 @@ const IDEES = ["Prochain match de la Karmine Corp ?", "Qu'est-ce qu'il y a ce so
 function bulle(html, qui){ const d = document.createElement("div"); d.className = "bulle " + qui; d.innerHTML = html; $("filAssistant").appendChild(d); d.scrollIntoView({block:"end"}); }
 function poser(texte){
   if(!texte.trim() || !donnees) return;
-  bulle(esc(texte), "moi"); bulle(repondre(texte) || "…", "lui"); $("champAssistant").value = "";
+  bulle(esc(texte), "moi"); $("champAssistant").value = "";
+  // résultats (resultats.json) et joueurs → clubs (effectifs.json) : chargés à la demande
+  Promise.all([chargerResultats(), chargerEffectifs()]).then(() => bulle(repondre(texte) || "…", "lui"));
 }
 function ouvrirAssistant(){
   $("assistant").hidden = false; document.body.style.overflow = "hidden";

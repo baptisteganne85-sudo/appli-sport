@@ -1,0 +1,80 @@
+# Robot de l'appli sport : une fois par heure (cron-job.org + secours GitHub)
+#  1. recupere les reglages envoyes par la page (preferences.json) et les comptes (comptes/)
+#  2. met a jour evenements.json (si plus de 3 h depuis la derniere fois)
+#  3. programme chez ntfy les notifications de l'heure qui vient
+#  4. enregistre les changements dans le depot
+name: Robot sport
+
+on:
+  schedule:
+    # secours : un passage par heure (le reveil principal est cron-job.org)
+    - cron: "37 * * * *"
+  workflow_dispatch: {}   # bouton "Run workflow" pour lancer a la main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: robot
+  cancel-in-progress: false
+
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Module brotli (reponses compressees du site WTT)
+        run: pip install --quiet brotli || echo "brotli non installe (on continue)"
+
+      - name: Recuperer les reglages envoyes par la page
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python maj_preferences.py || echo "Reglages non recuperes (on continue)"
+
+      - name: Comptes (inscriptions et reglages des comptes)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python comptes.py || echo "Comptes non mis a jour (on continue)"
+
+      - name: Mettre a jour le programme (toutes les 3 h)
+        run: |
+          AGE=$(python -c "import json,datetime as d;g=json.load(open('evenements.json'))['genere_le'];print(int((d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(g)).total_seconds()//60))" 2>/dev/null || echo 9999)
+          echo "Age du programme : $AGE min"
+          if [ "$AGE" -ge 180 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python semaine_sport.py
+          else
+            echo "Programme recent, pas de mise a jour"
+          fi
+
+      - name: Envoyer les notifications
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python notifier.py
+
+      - name: Enregistrer les changements
+        run: |
+          git config user.name "robot-sport"
+          git config user.email "robot-sport@users.noreply.github.com"
+          for f in evenements.json resultats.json effectifs.json envoyes.json preferences.json reglages_appliques.txt comptes_etat.json comptes_envoyes.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          [ -d comptes ] && git add -A comptes
+          if git diff --cached --quiet; then
+            echo "Rien de neuf"
+          else
+            git commit -m "Robot : mise a jour"
+            # si le depot a bouge entre-temps : on rejoue notre commit par-dessus,
+            # nos fichiers generes l'emportent en cas de conflit ; 3 essais
+            for i in 1 2 3; do
+              git pull --rebase -X theirs && git push && exit 0
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 10))
+            done
+            echo "::warning::Changements non enregistres (depot occupe), ils le seront au prochain passage"
+          fi

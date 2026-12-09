@@ -323,8 +323,8 @@ voile;Transat Café L'Or;2027-10-31;;Le Havre — Départ de la Transat Café L'
 golf;Ryder Cup;2027-09-17;;Adare Manor — Ryder Cup, 1er jour;;;Canal+;0;diffuseur à confirmer;
 golf;Ryder Cup;2027-09-18;;Adare Manor — Ryder Cup, 2e jour;;;Canal+;0;diffuseur à confirmer;
 golf;Ryder Cup;2027-09-19;;Adare Manor — Ryder Cup, Dernier jour (simples);;;Canal+;0;diffuseur à confirmer;
-hand_ldc;Ligue des champions de handball;2026-12-10;20:45;Paris Saint-Germain – Veszprém;Paris Saint-Germain|Veszprém;;À confirmer;0;tour principal;
-hand_ldc;Ligue des champions de handball;2027-03-03;;Paris Saint-Germain – Füchse Berlin;Paris Saint-Germain|Füchse Berlin;;À confirmer;0;tour principal · Accor Arena;
+hand_ldc;Ligue des champions de handball;2026-12-10;20:45;Paris Saint-Germain – Veszprém;Paris Saint-Germain|Veszprém;;beIN Sports (1 affiche française par journée)|HandballTV;0;tour principal;
+hand_ldc;Ligue des champions de handball;2027-03-03;;Paris Saint-Germain – Füchse Berlin;Paris Saint-Germain|Füchse Berlin;;beIN Sports (1 affiche française par journée)|HandballTV;0;tour principal · Accor Arena;
 flechettes;Championnat du monde PDC;2026-12-11;20:00;Ally Pally — 1er tour (soirée);;;L'Équipe;1;Joe Cullen – Tommy Morris · Max Hopp – Greg Ritchie · Luke Littler – Christian Kist · Jeffrey de Graaf – David Fidler · diffuseur à confirmer;monde
 flechettes;Championnat du monde PDC;2026-12-12;13:30;Ally Pally — 1er tour (après-midi);;;L'Équipe;1;Scott Williams – Jeffrey de Zwaan · Cameron Menzies – Jack Drayton · Callan Rydz – Kaya Baysal · Wessel Nijman – Jamai van den Herik · diffuseur à confirmer;monde
 flechettes;Championnat du monde PDC;2026-12-12;20:00;Ally Pally — 1er tour (soirée);;;L'Équipe;1;Maik Kuivenhoven – Adam Sevada · Niels Zonneveld – Gary Mawson · James Wade – Beau Greaves · Gabriel Clemens – Mal Cuming · diffuseur à confirmer;monde
@@ -457,19 +457,19 @@ cyclocross;Coupe du monde de cyclo-cross;2027-01-23;;Hamme — Coupe du monde de
 cyclocross;Coupe du monde de cyclo-cross;2027-01-24;;Hoogerheide — Coupe du monde de cyclo-cross;;;Eurosport;0;courses élite dames et messieurs · horaires à venir;circuit
 cyclocross;Championnats du monde de cyclo-cross;2027-01-30;;Ostende — Championnats du monde de cyclo-cross;;;Eurosport;0;dates à confirmer;monde
 cyclocross;Championnats du monde de cyclo-cross;2027-01-31;;Ostende — Championnats du monde de cyclo-cross;;;Eurosport;0;dates à confirmer;monde
-dakar;Dakar 2027;2027-01-09;;Loulé — Dakar 2027 : prologue;;;Diffuseur à confirmer;0;Portugal puis Maroc · horaires à venir;
-dakar;Dakar 2027;2027-01-10;;Loulé — Dakar 2027 : étape 1;;;Diffuseur à confirmer;0;Portugal puis Maroc · horaires à venir;
-dakar;Dakar 2027;2027-01-12;;Dakar 2027 : étape 2;;;Diffuseur à confirmer;0;Portugal puis Maroc · horaires à venir;
-dakar;Dakar 2027;2027-01-13;;Dakar 2027 : étape 3;;;Diffuseur à confirmer;0;Portugal puis Maroc · horaires à venir;
-dakar;Dakar 2027;2027-01-14;;Dakar 2027 : étape 4;;;Diffuseur à confirmer;0;Portugal puis Maroc · horaires à venir;
-dakar;Dakar 2027;2027-01-15;;Dakar 2027 : étape 5;;;Diffuseur à confirmer;0;Portugal puis Maroc · horaires à venir;
-dakar;Dakar 2027;2027-01-16;;Dakar 2027 : étape 6;;;Diffuseur à confirmer;0;Portugal puis Maroc · horaires à venir;
-dakar;Dakar 2027;2027-01-18;;Dakar 2027 : étape 7;;;Diffuseur à confirmer;0;Portugal puis Maroc · horaires à venir;
-dakar;Dakar 2027;2027-01-19;;Dakar 2027 : étape 8;;;Diffuseur à confirmer;0;Portugal puis Maroc · horaires à venir;
-dakar;Dakar 2027;2027-01-20;;Dakar 2027 : étape 9;;;Diffuseur à confirmer;0;Portugal puis Maroc · horaires à venir;
-dakar;Dakar 2027;2027-01-21;;Dakar 2027 : étape 10;;;Diffuseur à confirmer;0;Portugal puis Maroc · horaires à venir;
-dakar;Dakar 2027;2027-01-22;;Dakar 2027 : étape 11;;;Diffuseur à confirmer;0;Portugal puis Maroc · horaires à venir;
-dakar;Dakar 2027;2027-01-23;;Dakar 2027 : étape 12 (arrivée à Marrakech);;;Diffuseur à confirmer;0;Portugal puis Maroc · horaires à venir;
+dakar;Dakar 2027;2027-01-09;;Loulé — Dakar 2027 : prologue;;;La Chaîne L'Équipe;1;Portugal puis Maroc · horaires à venir;
+dakar;Dakar 2027;2027-01-10;;Loulé — Dakar 2027 : étape 1;;;La Chaîne L'Équipe;1;Portugal puis Maroc · horaires à venir;
+dakar;Dakar 2027;2027-01-12;;Dakar 2027 : étape 2;;;La Chaîne L'Équipe;1;Portugal puis Maroc · horaires à venir;
+dakar;Dakar 2027;2027-01-13;;Dakar 2027 : étape 3;;;La Chaîne L'Équipe;1;Portugal puis Maroc · horaires à venir;
+dakar;Dakar 2027;2027-01-14;;Dakar 2027 : étape 4;;;La Chaîne L'Équipe;1;Portugal puis Maroc · horaires à venir;
+dakar;Dakar 2027;2027-01-15;;Dakar 2027 : étape 5;;;La Chaîne L'Équipe;1;Portugal puis Maroc · horaires à venir;
+dakar;Dakar 2027;2027-01-16;;Dakar 2027 : étape 6;;;La Chaîne L'Équipe;1;Portugal puis Maroc · horaires à venir;
+dakar;Dakar 2027;2027-01-18;;Dakar 2027 : étape 7;;;La Chaîne L'Équipe;1;Portugal puis Maroc · horaires à venir;
+dakar;Dakar 2027;2027-01-19;;Dakar 2027 : étape 8;;;La Chaîne L'Équipe;1;Portugal puis Maroc · horaires à venir;
+dakar;Dakar 2027;2027-01-20;;Dakar 2027 : étape 9;;;La Chaîne L'Équipe;1;Portugal puis Maroc · horaires à venir;
+dakar;Dakar 2027;2027-01-21;;Dakar 2027 : étape 10;;;La Chaîne L'Équipe;1;Portugal puis Maroc · horaires à venir;
+dakar;Dakar 2027;2027-01-22;;Dakar 2027 : étape 11;;;La Chaîne L'Équipe;1;Portugal puis Maroc · horaires à venir;
+dakar;Dakar 2027;2027-01-23;;Dakar 2027 : étape 12 (arrivée à Marrakech);;;La Chaîne L'Équipe;1;Portugal puis Maroc · horaires à venir;
 bobsleigh;Coupe du monde de bobsleigh et skeleton;2026-12-11;;Innsbruck — Skeleton (Coupe du monde);;;Eurosport;0;programme habituel · horaires à venir;circuit
 bobsleigh;Coupe du monde de bobsleigh et skeleton;2026-12-12;;Innsbruck — Bob à 2 hommes et monobob;;;Eurosport;0;programme habituel · horaires à venir;circuit
 bobsleigh;Coupe du monde de bobsleigh et skeleton;2026-12-13;;Innsbruck — Bob à 2 dames et bob à 4;;;Eurosport;0;programme habituel · horaires à venir;circuit
@@ -508,27 +508,27 @@ bobsleigh;Coupe du monde de luge;2027-03-06;;Königssee — Luge (Coupe du monde
 bobsleigh;Coupe du monde de luge;2027-03-07;;Königssee — Luge (Coupe du monde);;;Eurosport;0;horaires à venir;circuit
 bobsleigh;Championnats du monde de luge;2027-02-06;;Innsbruck — Mondiaux de luge;;;Eurosport;0;du 1er au 7 février · programme à venir;monde
 bobsleigh;Championnats du monde de luge;2027-02-07;;Innsbruck — Mondiaux de luge;;;Eurosport;0;du 1er au 7 février · programme à venir;monde
-wsbk;WorldSBK 2027;2027-02-20;;Phillip Island — WorldSBK : course 1;;;Diffuseur à confirmer;0;Phillip Island Grand Prix Circuit, Australie · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-02-21;;Phillip Island — WorldSBK : Superpole Race et course 2;;;Diffuseur à confirmer;0;Phillip Island Grand Prix Circuit, Australie · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-03-20;;Portimão — WorldSBK : course 1;;;Diffuseur à confirmer;0;Autódromo Internacional do Algarve, Portugal · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-03-21;;Portimão — WorldSBK : Superpole Race et course 2;;;Diffuseur à confirmer;0;Autódromo Internacional do Algarve, Portugal · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-04-03;;Valence — WorldSBK : course 1;;;Diffuseur à confirmer;0;Circuit Ricardo Tormo, Espagne · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-04-04;;Valence — WorldSBK : Superpole Race et course 2;;;Diffuseur à confirmer;0;Circuit Ricardo Tormo, Espagne · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-04-17;;Assen — WorldSBK : course 1;;;Diffuseur à confirmer;0;TT Circuit Assen, Pays-Bas · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-04-18;;Assen — WorldSBK : Superpole Race et course 2;;;Diffuseur à confirmer;0;TT Circuit Assen, Pays-Bas · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-05-22;;Alcañiz — WorldSBK : course 1;;;Diffuseur à confirmer;0;MotorLand Aragón, Espagne · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-05-23;;Alcañiz — WorldSBK : Superpole Race et course 2;;;Diffuseur à confirmer;0;MotorLand Aragón, Espagne · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-06-05;;Most — WorldSBK : course 1;;;Diffuseur à confirmer;0;Autodrom Most, Tchéquie · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-06-06;;Most — WorldSBK : Superpole Race et course 2;;;Diffuseur à confirmer;0;Autodrom Most, Tchéquie · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-06-19;;Misano — WorldSBK : course 1;;;Diffuseur à confirmer;0;Misano World Circuit, Italie · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-06-20;;Misano — WorldSBK : Superpole Race et course 2;;;Diffuseur à confirmer;0;Misano World Circuit, Italie · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-07-10;;Donington — WorldSBK : course 1;;;Diffuseur à confirmer;0;Donington Park, Royaume-Uni · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-07-11;;Donington — WorldSBK : Superpole Race et course 2;;;Diffuseur à confirmer;0;Donington Park, Royaume-Uni · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-09-04;;Magny-Cours — WorldSBK : course 1;;;Diffuseur à confirmer;0;Circuit de Nevers Magny-Cours, France · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-09-05;;Magny-Cours — WorldSBK : Superpole Race et course 2;;;Diffuseur à confirmer;0;Circuit de Nevers Magny-Cours, France · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-09-25;;Crémone — WorldSBK : course 1;;;Diffuseur à confirmer;0;Cremona Circuit, Italie · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-09-26;;Crémone — WorldSBK : Superpole Race et course 2;;;Diffuseur à confirmer;0;Cremona Circuit, Italie · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-10-16;;Estoril — WorldSBK : course 1;;;Diffuseur à confirmer;0;Circuito do Estoril, Portugal · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-10-17;;Estoril — WorldSBK : Superpole Race et course 2;;;Diffuseur à confirmer;0;Circuito do Estoril, Portugal · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-10-30;;Shanghai — WorldSBK : course 1;;;Diffuseur à confirmer;0;Shanghai International Circuit, Chine · calendrier provisoire, horaires à venir;
-wsbk;WorldSBK 2027;2027-10-31;;Shanghai — WorldSBK : Superpole Race et course 2;;;Diffuseur à confirmer;0;Shanghai International Circuit, Chine · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-02-20;;Phillip Island — WorldSBK : course 1;;;Eurosport;0;Phillip Island Grand Prix Circuit, Australie · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-02-21;;Phillip Island — WorldSBK : Superpole Race et course 2;;;Eurosport;0;Phillip Island Grand Prix Circuit, Australie · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-03-20;;Portimão — WorldSBK : course 1;;;Eurosport;0;Autódromo Internacional do Algarve, Portugal · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-03-21;;Portimão — WorldSBK : Superpole Race et course 2;;;Eurosport;0;Autódromo Internacional do Algarve, Portugal · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-04-03;;Valence — WorldSBK : course 1;;;Eurosport;0;Circuit Ricardo Tormo, Espagne · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-04-04;;Valence — WorldSBK : Superpole Race et course 2;;;Eurosport;0;Circuit Ricardo Tormo, Espagne · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-04-17;;Assen — WorldSBK : course 1;;;Eurosport;0;TT Circuit Assen, Pays-Bas · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-04-18;;Assen — WorldSBK : Superpole Race et course 2;;;Eurosport;0;TT Circuit Assen, Pays-Bas · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-05-22;;Alcañiz — WorldSBK : course 1;;;Eurosport;0;MotorLand Aragón, Espagne · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-05-23;;Alcañiz — WorldSBK : Superpole Race et course 2;;;Eurosport;0;MotorLand Aragón, Espagne · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-06-05;;Most — WorldSBK : course 1;;;Eurosport;0;Autodrom Most, Tchéquie · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-06-06;;Most — WorldSBK : Superpole Race et course 2;;;Eurosport;0;Autodrom Most, Tchéquie · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-06-19;;Misano — WorldSBK : course 1;;;Eurosport;0;Misano World Circuit, Italie · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-06-20;;Misano — WorldSBK : Superpole Race et course 2;;;Eurosport;0;Misano World Circuit, Italie · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-07-10;;Donington — WorldSBK : course 1;;;Eurosport;0;Donington Park, Royaume-Uni · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-07-11;;Donington — WorldSBK : Superpole Race et course 2;;;Eurosport;0;Donington Park, Royaume-Uni · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-09-04;;Magny-Cours — WorldSBK : course 1;;;Eurosport;0;Circuit de Nevers Magny-Cours, France · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-09-05;;Magny-Cours — WorldSBK : Superpole Race et course 2;;;Eurosport;0;Circuit de Nevers Magny-Cours, France · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-09-25;;Crémone — WorldSBK : course 1;;;Eurosport;0;Cremona Circuit, Italie · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-09-26;;Crémone — WorldSBK : Superpole Race et course 2;;;Eurosport;0;Cremona Circuit, Italie · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-10-16;;Estoril — WorldSBK : course 1;;;Eurosport;0;Circuito do Estoril, Portugal · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-10-17;;Estoril — WorldSBK : Superpole Race et course 2;;;Eurosport;0;Circuito do Estoril, Portugal · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-10-30;;Shanghai — WorldSBK : course 1;;;Eurosport;0;Shanghai International Circuit, Chine · calendrier provisoire, horaires à venir;
+wsbk;WorldSBK 2027;2027-10-31;;Shanghai — WorldSBK : Superpole Race et course 2;;;Eurosport;0;Shanghai International Circuit, Chine · calendrier provisoire, horaires à venir;

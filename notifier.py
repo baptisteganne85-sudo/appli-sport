@@ -40,7 +40,8 @@ HORIZON = timedelta(minutes=70)   # un peu plus d'une heure : marge si le robot 
 CALME_DEBUT, CALME_FIN = 23, 7      # heures calmes (heure de Paris)
 # moment des alertes par sport (preferences > alerte_mode) : chaque | resume | session (natation)
 MODE_DEFAUT = {"ski_alpin": "resume", "ski_fond": "resume", "saut": "resume", "natation": "session",
-               "combine_nordique": "resume", "snowboard": "resume", "freestyle": "resume"}
+               "combine_nordique": "resume", "snowboard": "resume", "freestyle": "resume",
+               "flechettes": "resume"}   # Mondiaux PDC : une session par apres-midi/soir, sinon trop d'alertes
 HEURE_RESUME = 8
 ICONES = {"f1": "🏎️", "biathlon": "🎯", "ldc": "⚽", "ligue1": "⚽", "ligue2": "⚽", "ligue3": "⚽",
           "top14": "🏉", "rugby": "🏉", "nba": "🏀", "wnba": "🏀", "mls": "⚽", "eredivisie": "⚽", "liga_portugal": "⚽", "saudi": "⚽", "libertadores": "⚽", "six_nations": "🏉", "six_nations_fem": "🏉", "golf_dp": "⛳", "cyclocross": "🚴", "dakar": "🏜️", "bobsleigh": "🛷", "wsbk": "🏍️", "tennis": "🎾", "cyclisme": "🚴", "handball": "🤾",
@@ -338,6 +339,9 @@ def main():
         print("Pas encore d'evenements.json")
         return
     donnees = json.loads(f.read_text(encoding="utf-8"))
+    fr = DOSSIER / "resultats.json"
+    if "resultats" not in donnees and fr.exists():
+        donnees["resultats"] = json.loads(fr.read_text(encoding="utf-8")).get("resultats", [])
     maintenant = datetime.now(timezone.utc)
     comptes = lire_comptes()
 
