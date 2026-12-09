@@ -1545,15 +1545,20 @@ def pingpong(p: Programme, debut, fin):
             if mot:
                 nom = nom.replace(mot, "")
         nom = " ".join(re.sub(r"\b20\d\d\b", "", nom).split()) or "WTT"
-        jours, par_jour = set(), {}
+        jours, par_jour, vus_codes = set(), {}, set()
         for u in unites:
             if u.get("HideStartDate") or not u.get("StartDate"):
                 continue
             local = datetime.fromisoformat(u["StartDate"]).replace(tzinfo=tz)
             dt = local.astimezone(timezone.utc)
             jours.add(dt.astimezone(ZoneInfo("Europe/Paris")).date().isoformat())
-            if not (debut - timedelta(hours=3) <= dt < fin) or (u.get("ScheduleStatus") or "") in ("Cancelled",):
+            # toute la journee reste dans la ligne du jour (matchs deja joues compris) : l'heure de
+            # la ligne ne bouge plus au fil de la journee, et rien ne disparait du detail
+            if not (debut - timedelta(hours=24) <= dt < fin) or (u.get("ScheduleStatus") or "") in ("Cancelled",):
                 continue
+            if u.get("Code") in vus_codes:
+                continue            # le fichier repete certains matchs pendant le tournoi
+            vus_codes.add(u.get("Code"))
             camps = [wtt_camp(s) for s in ((u.get("StartList") or {}).get("Start") or [])][:2]
             francais = any("FRA" in c[2] for c in camps)
             if u.get("Round") not in WTT_GRANDS_TOURS and not francais:
@@ -1582,7 +1587,8 @@ def pingpong(p: Programme, debut, fin):
                       datetime.fromisoformat(matchs[0]["debut_utc"]), chaines, clair, type_="course",
                       equipes=fr, cle=f"wtt{ev['EventId']}-{jour}",
                       details={"niveau": ev["niveau"], "matchs": matchs,
-                               "note": f"{len(matchs)} match{'s' if len(matchs) > 1 else ''}"
+                               "note": f"{len(matchs)} match{'s' if len(matchs) > 1 else ''} ("
+                                       + ", ".join(e.lower() for e in dict.fromkeys(m["epreuve"] for m in matchs)) + ")"
                                        + (f" · 🇫🇷 {', '.join(fr)}" if fr else ""),
                                "ou": lieu(matchs[0]["salle"], ev.get("City") or "", pays_ev)})
         couverts.update(("pingpong", j) for j in jours)
