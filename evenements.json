@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-09T11:41:30.364933+00:00",
- "debut": "2026-12-09T11:39:00.463536+00:00",
- "fin": "2026-12-30T11:39:00.463536+00:00",
+ "genere_le": "2026-12-09T11:48:14.192621+00:00",
+ "debut": "2026-12-09T11:45:22.780700+00:00",
+ "fin": "2026-12-30T11:45:22.780700+00:00",
  "evenements": [
   {
    "id": "snooker:Blackpool — Shoot Out (début):2026-12-08T23:00:00+00:00",
@@ -25,6 +25,110 @@
      "ville": "Blackpool",
      "pays": "Royaume-Uni",
      "iso": "GB"
+    }
+   }
+  },
+  {
+   "id": "pingpong:wtt3255-2026-12-09:2026-12-09T04:00:00+00:00",
+   "sport": "pingpong",
+   "competition": "WTT Finals",
+   "type": "course",
+   "titre": "Hong Kong — WTT Finals",
+   "debut_utc": "2026-12-09T04:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "La Chaîne L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "niveau": "circuit",
+    "matchs": [
+     {
+      "debut_utc": "2026-12-09T04:00:00+00:00",
+      "titre": "Lim/Shin – Calderano/Takahashi",
+      "epreuve": "Double mixte",
+      "tour": "Quart de finale",
+      "table": "Table 1",
+      "joueurs": [
+       "Lim Jonghoon / Shin Yubin (KOR, tête de série 1)",
+       "Hugo Calderano / Bruna Takahashi (BRA, tête de série 3)"
+      ],
+      "francais": false,
+      "salle": "Kai Tak Arena"
+     },
+     {
+      "debut_utc": "2026-12-09T04:40:00+00:00",
+      "titre": "Lin Shidong – Shunsuke Togami",
+      "epreuve": "Simple messieurs",
+      "tour": "8e de finale",
+      "table": "Table 1",
+      "joueurs": [
+       "Lin Shidong (CHN, tête de série 9)",
+       "Shunsuke Togami (JPN, tête de série 12)"
+      ],
+      "francais": false,
+      "salle": "Kai Tak Arena"
+     },
+     {
+      "debut_utc": "2026-12-09T05:30:00+00:00",
+      "titre": "Hitomi Sato – Shi Xunyao",
+      "epreuve": "Simple dames",
+      "tour": "8e de finale",
+      "table": "Table 1",
+      "joueurs": [
+       "Hitomi Sato (JPN, tête de série 9)",
+       "Shi Xunyao (CHN, tête de série 15)"
+      ],
+      "francais": false,
+      "salle": "Kai Tak Arena"
+     },
+     {
+      "debut_utc": "2026-12-09T10:00:00+00:00",
+      "titre": "Qiu/Winter – Wang/Sun",
+      "epreuve": "Double mixte",
+      "tour": "Quart de finale",
+      "table": "Table 1",
+      "joueurs": [
+       "Dang Qiu / Sabine Winter (GER, tête de série 8)",
+       "Wang Chuqin / Sun Yingsha (CHN, tête de série 6)"
+      ],
+      "francais": false,
+      "salle": "Kai Tak Arena"
+     },
+     {
+      "debut_utc": "2026-12-09T10:40:00+00:00",
+      "titre": "Miwa Harimoto – Satsuki Odo",
+      "epreuve": "Simple dames",
+      "tour": "8e de finale",
+      "table": "Table 1",
+      "joueurs": [
+       "Miwa Harimoto (JPN, tête de série 3)",
+       "Satsuki Odo (JPN, tête de série 10)"
+      ],
+      "francais": false,
+      "salle": "Kai Tak Arena"
+     },
+     {
+      "debut_utc": "2026-12-09T11:30:00+00:00",
+      "titre": "Lin Yun-Ju – Tomokazu Harimoto",
+      "epreuve": "Simple messieurs",
+      "tour": "8e de finale",
+      "table": "Table 1",
+      "joueurs": [
+       "Lin Yun-Ju (TPE, tête de série 5)",
+       "Tomokazu Harimoto (JPN, tête de série 2)"
+      ],
+      "francais": false,
+      "salle": "Kai Tak Arena"
+     }
+    ],
+    "note": "6 matchs (double mixte, simple messieurs, simple dames)",
+    "ou": {
+     "site": "Kai Tak Arena",
+     "pays": "Hong Kong",
+     "iso": "HK"
     }
    }
   },
@@ -72,123 +176,6 @@
     "niveau": "top",
     "tour": "Bo3",
     "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "pingpong:wtt3255-2026-12-09:2026-12-09T10:00:00+00:00",
-   "sport": "pingpong",
-   "competition": "WTT Finals",
-   "type": "course",
-   "titre": "Hong Kong — WTT Finals",
-   "debut_utc": "2026-12-09T10:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "La Chaîne L'Équipe"
-   ],
-   "en_clair": true,
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "circuit",
-    "matchs": [
-     {
-      "debut_utc": "2026-12-09T10:00:00+00:00",
-      "titre": "Qiu/Winter – Wang/Sun",
-      "epreuve": "Double mixte",
-      "tour": "Quart de finale",
-      "table": "Table 1",
-      "joueurs": [
-       "Dang Qiu / Sabine Winter (GER, tête de série 8)",
-       "Wang Chuqin / Sun Yingsha (CHN, tête de série 6)"
-      ],
-      "francais": false,
-      "salle": "Kai Tak Arena"
-     },
-     {
-      "debut_utc": "2026-12-09T10:00:00+00:00",
-      "titre": "Qiu/Winter – Wang/Sun",
-      "epreuve": "Double mixte",
-      "tour": "Quart de finale",
-      "table": "Table 1",
-      "joueurs": [
-       "Dang Qiu / Sabine Winter (GER, tête de série 8)",
-       "Wang Chuqin / Sun Yingsha (CHN, tête de série 6)"
-      ],
-      "francais": false,
-      "salle": "Kai Tak Arena"
-     },
-     {
-      "debut_utc": "2026-12-09T10:00:00+00:00",
-      "titre": "Qiu/Winter – Wang/Sun",
-      "epreuve": "Double mixte",
-      "tour": "Quart de finale",
-      "table": "Table 1",
-      "joueurs": [
-       "Dang Qiu / Sabine Winter (GER, tête de série 8)",
-       "Wang Chuqin / Sun Yingsha (CHN, tête de série 6)"
-      ],
-      "francais": false,
-      "salle": "Kai Tak Arena"
-     },
-     {
-      "debut_utc": "2026-12-09T10:40:00+00:00",
-      "titre": "Miwa Harimoto – Satsuki Odo",
-      "epreuve": "Simple dames",
-      "tour": "8e de finale",
-      "table": "Table 1",
-      "joueurs": [
-       "Miwa Harimoto (JPN, tête de série 3)",
-       "Satsuki Odo (JPN, tête de série 10)"
-      ],
-      "francais": false,
-      "salle": "Kai Tak Arena"
-     },
-     {
-      "debut_utc": "2026-12-09T10:40:00+00:00",
-      "titre": "Miwa Harimoto – Satsuki Odo",
-      "epreuve": "Simple dames",
-      "tour": "8e de finale",
-      "table": "Table 1",
-      "joueurs": [
-       "Miwa Harimoto (JPN, tête de série 3)",
-       "Satsuki Odo (JPN, tête de série 10)"
-      ],
-      "francais": false,
-      "salle": "Kai Tak Arena"
-     },
-     {
-      "debut_utc": "2026-12-09T11:30:00+00:00",
-      "titre": "Lin Yun-Ju – Tomokazu Harimoto",
-      "epreuve": "Simple messieurs",
-      "tour": "8e de finale",
-      "table": "Table 1",
-      "joueurs": [
-       "Lin Yun-Ju (TPE, tête de série 5)",
-       "Tomokazu Harimoto (JPN, tête de série 2)"
-      ],
-      "francais": false,
-      "salle": "Kai Tak Arena"
-     },
-     {
-      "debut_utc": "2026-12-09T11:30:00+00:00",
-      "titre": "Lin Yun-Ju – Tomokazu Harimoto",
-      "epreuve": "Simple messieurs",
-      "tour": "8e de finale",
-      "table": "Table 1",
-      "joueurs": [
-       "Lin Yun-Ju (TPE, tête de série 5)",
-       "Tomokazu Harimoto (JPN, tête de série 2)"
-      ],
-      "francais": false,
-      "salle": "Kai Tak Arena"
-     }
-    ],
-    "note": "7 matchs",
-    "ou": {
-     "site": "Kai Tak Arena",
-     "pays": "Hong Kong",
-     "iso": "HK"
-    }
    }
   },
   {
@@ -1254,7 +1241,7 @@
       "salle": "Kai Tak Arena"
      }
     ],
-    "note": "8 matchs · 🇫🇷 Felix Lebrun",
+    "note": "8 matchs (double mixte, simple messieurs, simple dames) · 🇫🇷 Felix Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
      "pays": "Hong Kong",
@@ -2534,7 +2521,7 @@
       "salle": "Kai Tak Arena"
      }
     ],
-    "note": "8 matchs · 🇫🇷 Alexis Lebrun",
+    "note": "8 matchs (double mixte, simple dames, simple messieurs) · 🇫🇷 Alexis Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
      "pays": "Hong Kong",
