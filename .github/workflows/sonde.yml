@@ -1,4 +1,4 @@
-name: Sonde Liquipedia
+name: Sonde (sources a tester)
 on:
   workflow_dispatch:
 permissions:
@@ -8,34 +8,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Echantillons
+      - name: Echantillons IBU (biathlon)
         run: |
           mkdir -p sonde
           python3 - <<'EOF'
-          import gzip, json, time, urllib.request
-          UA = "AppliSport/1.0 (https://github.com/baptisteganne85-sudo/appli-sport)"
-          for i, wiki in enumerate(["counterstrike", "valorant", "rocketleague"]):
-              if i:
-                  time.sleep(32)
-              url = (f"https://liquipedia.net/{wiki}/api.php?action=parse&page=Liquipedia:Matches"
-                     "&format=json&prop=text&formatversion=2")
-              req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
-              try:
-                  with urllib.request.urlopen(req, timeout=40) as r:
-                      data = r.read()
-                      if r.headers.get("Content-Encoding") == "gzip":
-                          data = gzip.decompress(data)
-                  html = json.loads(data)["parse"]["text"]
-                  open(f"sonde/{wiki}.html", "w").write(html)
-                  print(wiki, len(html))
-              except Exception as e:
-                  open(f"sonde/{wiki}.html", "w").write(f"ERREUR {e!r}")
-                  print(wiki, "ERREUR", e)
+          import json, urllib.request
+          UA = {"User-Agent": "AppliSport/1.0 (https://github.com/baptisteganne85-sudo/appli-sport)", "Accept": "application/json"}
+          B = "https://biathlonresults.com/modules/sportapi/api/"
+          def lire(chemin):
+              req = urllib.request.Request(B + chemin, headers=UA)
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return json.loads(r.read().decode("utf-8"))
+          out = {}
+          try:
+              ev = lire("Events?SeasonId=2627&Level=1")
+              out["events"] = ev
+              e0 = next((e for e in ev if e.get("EventId")), None)
+              if e0:
+                  comps = lire(f"Competitions?EventId={e0['EventId']}")
+                  out["competitions"] = comps
+                  c0 = next((c for c in comps if c.get("RaceId")), None)
+                  if c0:
+                      res = lire(f"Results?RaceId={c0['RaceId']}")
+                      if isinstance(res.get("Results"), list):
+                          res["Results"] = res["Results"][:8]
+                      out["results"] = res
+          except Exception as e:
+              out["erreur"] = repr(e)
+          open("sonde/ibu.json", "w").write(json.dumps(out, ensure_ascii=False, indent=1)[:200000])
+          print(list(out))
           EOF
       - name: Enregistrer
         run: |
           git config user.name "robot"
           git config user.email "robot@users.noreply.github.com"
           git add sonde
-          git commit -m "Sonde Liquipedia" || echo rien
+          git commit -m "Sonde IBU" || echo rien
           git pull --rebase && git push
