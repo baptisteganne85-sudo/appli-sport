@@ -175,6 +175,10 @@ details.bloc summary .nom{flex:1}
 .statut{font-size:14px;color:var(--acc-txt);min-height:20px;margin:10px 0}
 .carte{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px}
 .carte h2{margin:0 0 6px;font-size:16px}
+.etoile{border:0;background:none;padding:0 0 0 6px;margin:0;font-size:17px;line-height:1;color:var(--mute);cursor:pointer}
+.etoile[aria-pressed=true]{color:#F5B301}
+.favs-ev{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.favs-ev .bt{min-height:34px;font-size:14px;padding:0 10px}
 .tout-btns{display:flex;gap:8px;margin:10px 0 2px}
 .tout-btns .bt{flex:1;min-height:40px;font-size:14px;font-weight:600}
 </style>
@@ -466,6 +470,18 @@ function estFavori(e, pr){
   const tas = norm([e.titre, ...(e.equipes||[]), ...(e.joueurs||[]).map(j => j.nom), ...(d.matchs||[]).map(m => m.titre), ...(d.athletes||[]), ...(d.engages||[])].join(" | "));
   return favs.some(f => new RegExp("(^|[^a-z0-9])" + f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^a-z0-9])").test(tas));
 }
+// étoile ☆/★ à côté d'une équipe ou d'un joueur : l'ajoute ou le retire des favoris
+const estFav = nom => (prefs?.favoris||[]).some(f => norm(f) === norm(nom));
+const etoile = nom => { const f = estFav(nom); return `<button type="button" class="etoile" data-fav="${esc(nom)}" aria-pressed="${f}" aria-label="${f ? "Retirer" : "Mettre"} ${esc(nom)} ${f ? "des" : "en"} favoris" title="${f ? "Retirer des favoris" : "Mettre en favori"}">${f ? "★" : "☆"}</button>`; };
+function basculerFavori(nom){
+  const ajout = !estFav(nom);
+  for(const p of [prefs, prefsNotif]){ const l = (p.favoris||[]).filter(f => norm(f) !== norm(nom)); p.favoris = ajout ? [...l, nom] : l; }
+  sauver(); planifierEnvoi();
+  if(vueActive === "vSports"){ construireGlobaux(); construireBlocs("sports"); }
+  else if(vueActive === "vAlertes") construireBlocs("alertes");
+  else if(vueActive === "vProgramme") afficherProgramme();
+}
+document.addEventListener("click", ev => { const b = ev.target.closest("[data-fav]"); if(!b) return; ev.preventDefault(); ev.stopPropagation(); basculerFavori(b.dataset.fav); }, true);
 function aFrancais(e){
   const d = e.details || {};
   return d.francais === true || !!d.athletes?.length || (d.matchs||[]).some(m => m.francais) || (e.joueurs||[]).some(j => j.pays === "France") || /🇫🇷/.test(d.note||"");
@@ -639,6 +655,12 @@ function regrouper(liste){
     return true;
   }).sort((a, b) => a.date - b.date);
 }
+// étoiles du détail d'un match : les deux équipes, ou les joueurs (tennis)
+function favLigne(e){
+  const noms = (e.joueurs||[]).length ? e.joueurs.map(j => j.nom) : (e.equipes||[]).filter(x => x && !/^(TBD|\?)$/.test(x));
+  if(!noms.length || noms.length > 4) return "";
+  return `<p class="favs-ev"><span class="aide" style="margin:0">Favoris :</span>${noms.map(n => `<button type="button" class="bt" data-fav="${esc(n)}" aria-pressed="${estFav(n)}">${estFav(n) ? "★" : "☆"} ${esc(n)}</button>`).join("")}</p>`;
+}
 function carteGroupe(g){
   const coul = FAMILLES[famille(g.sport)]?.[1] || "var(--mute)";
   const enCours = Date.now() >= +g.debut;
@@ -704,7 +726,7 @@ function carte(e){
   const detail = ouvert ? `<div class="detail">
       <p><b>${esc(maj(fJour.format(e.date)))}</b>${e.heure_connue === false ? " · horaire pas encore connu" : " à " + esc(fHeure.format(e.date))}</p>
       <p>${libelle}</p>${lignesDetail(e)}<p>📺 ${chaines}</p>${note ? `<p>${esc(note)}</p>` : ""}
-      <div class="actions"><button class="bt" data-ics="${esc(e.id)}">Ajouter à mon agenda</button>
+      ${favLigne(e)}<div class="actions"><button class="bt" data-ics="${esc(e.id)}">Ajouter à mon agenda</button>
       <button class="bt" data-alerte="${esc(e.id)}">${actif ? "Couper l'alerte" : "Activer l'alerte"}</button></div></div>` : "";
   return `<div class="ev${st === "fini" ? " fini" : ""}" data-ev="${esc(e.id)}" aria-expanded="${ouvert}">${h}<span class="barre" style="background:${coul}"></span><div class="txt"><p class="ti">${esc(e.titre)}</p>
     <p class="me">${libelle}${paysCourt(e) ? " · " + esc(paysCourt(e)) : ""} · ${chaines}</p>${note && !ouvert ? `<p class="me">${esc(note)}</p>` : ""}</div>${cloche}${detail}</div>`;
@@ -806,8 +828,8 @@ function contenu(s){
     const choisis = (p.equipes?.[s]||[]).map(norm), clubs = [...new Set([...(L[s]||[]), ...(p.equipes?.[s]||[])])];
     const fr = ["europa","conference","euroligue"].includes(s);
     const ligues = LIGUES[s] ? `<p class="aide">Compétitions :</p>` + LIGUES[s].map(([k,l]) => `<div class="ligne"><span>${esc(l)}</span>${inter(`${pre}_niv_${s}_${k}`, p.niveaux?.[s]?.[k] !== false, l)}</div>`).join("") + `<p class="aide" style="margin-top:12px">Équipes :</p>` : "";
-    return ligues + `<p class="aide">${fr ? "Seuls les clubs français sont suivis. Coche ceux que tu veux ; aucun coché = tous leurs matchs." : "Coche tes équipes. Aucune cochée = tous les matchs."}</p>
-      <div class="choix" data-clubs="${s}">${clubs.map(c => `<label><input type="checkbox" value="${esc(c)}" ${choisis.includes(norm(c))?"checked":""}>${esc(c)}</label>`).join("") || `<span class="aide">Liste disponible après la prochaine mise à jour.</span>`}</div>`;
+    return ligues + `<p class="aide">${fr ? "Seuls les clubs français sont suivis. Coche ceux que tu veux ; aucun coché = tous leurs matchs." : "Coche tes équipes. Aucune cochée = tous les matchs."} L'étoile ☆ met une équipe en favori.</p>
+      <div class="choix" data-clubs="${s}">${clubs.map(c => `<label><input type="checkbox" value="${esc(c)}" ${choisis.includes(norm(c))?"checked":""}>${esc(c)}${etoile(c)}</label>`).join("") || `<span class="aide">Liste disponible après la prochaine mise à jour.</span>`}</div>`;
   }
   if(s === "tennis"){
     const t = p.tennis||{};
@@ -817,7 +839,9 @@ function contenu(s){
       <div class="ligne"><span>Annoncer les tournois (Grand Chelem, 1000)</span>${inter(pre+"_t_annonce", t.annonce_tournois !== false, "Annonce des tournois")}</div>
       <p class="aide" style="margin-top:10px">Autres joueurs :</p>
       <div class="choix" data-joueurs>${(t.joueurs||[]).map(j => `<label><input type="checkbox" value="${esc(j)}" checked>${esc(j)} ✕</label>`).join("")}</div>
-      <div class="ajout"><input class="champ" data-nouveau placeholder="Ex. Djokovic" aria-label="Ajouter un joueur"><button class="bt" data-ajout>Ajouter</button></div>`;
+      <div class="ajout"><input class="champ" data-nouveau placeholder="Ex. Djokovic" aria-label="Ajouter un joueur"><button class="bt" data-ajout>Ajouter</button></div>
+      <p class="aide" style="margin-top:12px">Favoris : touche l'étoile ☆ d'un joueur ou d'une joueuse.</p>
+      <div class="choix">${[...new Set([...(L.tennis_top_atp||[]), ...(L.tennis_francais_atp||[]), ...(L.tennis_top_wta||[]), ...(L.tennis_francais_wta||[]), ...(t.joueurs||[])])].map(j => `<span class="puce-fav" style="display:inline-flex;align-items:center;min-height:36px;padding:0 6px 0 12px;border-radius:999px;border:1px solid var(--line);font-size:14px">${esc(j)}${etoile(j)}</span>`).join("")}</div>`;
   }
   if(EDF.includes(s)){
     const e = p.equipes_de_france||{};
@@ -833,7 +857,7 @@ function contenu(s){
       + `<p class="aide" style="margin-top:12px">Courses détaillées (séries, demies, finales) :</p>
       <div class="seg" data-natdetail role="group" aria-label="Courses détaillées" style="margin-top:6px">
         ${[["tout","Toutes"],["francais","Avec un Français"],["suivis","Mes nageurs"]].map(([k,l]) => `<button type="button" data-mode="${k}" aria-pressed="${mode===k}">${l}</button>`).join("")}</div>
-      ${mode === "suivis" ? `<p class="aide" style="margin-top:10px">Coche tes nageurs :</p><div class="choix" data-nageurs>${noms.map(x => `<label><input type="checkbox" value="${esc(x)}" ${suivis.includes(norm(x))?"checked":""}>${esc(x)}</label>`).join("") || `<span class="aide">La liste se remplit pendant les compétitions.</span>`}</div>` : ""}`;
+      ${mode === "suivis" ? `<p class="aide" style="margin-top:10px">Coche tes nageurs :</p><div class="choix" data-nageurs>${noms.map(x => `<label><input type="checkbox" value="${esc(x)}" ${suivis.includes(norm(x))?"checked":""}>${esc(x)}${etoile(x)}</label>`).join("") || `<span class="aide">La liste se remplit pendant les compétitions.</span>`}</div>` : ""}`;
   }
   if(PAR_NIVEAU.includes(s)){
     const n = p.niveaux?.[s]||{};
@@ -920,21 +944,14 @@ function brancher(cont, m){
 }
 /* ---------- favoris et chaînes : communs au programme et aux alertes ---------- */
 const ouvertsGlob = new Set();
-function suggestionsFavoris(){
-  const L = donnees.listes || {}, noms = new Set();
-  for(const [k, v] of Object.entries(L)) if(Array.isArray(v) && (CLUBS.includes(k) || /^tennis_|natation_athletes/.test(k))) v.forEach(x => typeof x === "string" && noms.add(x));
-  return [...noms].sort((a, b) => a.localeCompare(b, "fr"));
-}
 function construireGlobaux(){
   const favs = prefs.favoris || [], c = prefs.chaines || {};
   const resFav = favs.length ? favs.join(", ") : "Aucun favori";
   const resCh = c.actif ? ((c.abonnements||[]).length ? CHAINES.filter(([k]) => c.abonnements.includes(k)).map(x => x[1]).join(", ") + " + chaînes gratuites" : "Chaînes gratuites seulement") : "Toutes les chaînes";
   $("blocsGlobaux").innerHTML = `
   <details class="bloc" data-glob="fav" ${ouvertsGlob.has("fav")?"open":""}><summary><span class="pastille" style="background:#F5B301"></span><span class="nom">⭐ Mes favoris<br><span class="resume">${esc(resFav)}</span></span></summary><div class="contenu">
-    <p class="aide">Équipes, joueurs, pilotes… Leurs matchs s'affichent et déclenchent une alerte même si leur sport est décoché. Un filtre « ⭐ Favoris » apparaît dans le programme.</p>
-    <div class="choix" data-favs>${favs.map(f => `<label><input type="checkbox" value="${esc(f)}" checked>${esc(f)} ✕</label>`).join("")}</div>
-    <div class="ajout"><input class="champ" id="nouveauFav" list="listeFavs" placeholder="Ex. PSG, Wembanyama, Hamilton" aria-label="Ajouter un favori"><button class="bt" id="bAjoutFav">Ajouter</button></div>
-    <datalist id="listeFavs">${suggestionsFavoris().map(x => `<option value="${esc(x)}">`).join("")}</datalist>
+    <p class="aide">Touche l'étoile ☆ à côté d'une équipe ou d'un joueur, dans chaque sport ci-dessous ou dans le détail d'un match. Ses matchs s'affichent et déclenchent une alerte même si le sport est décoché, et un filtre « ⭐ Favoris » apparaît dans le programme.</p>
+    <div class="choix" data-favs>${favs.map(f => `<label><input type="checkbox" value="${esc(f)}" checked>★ ${esc(f)} ✕</label>`).join("") || `<span class="aide">Aucun favori pour l'instant.</span>`}</div>
   </div></details>
   <details class="bloc" data-glob="ch" ${ouvertsGlob.has("ch")?"open":""}><summary><span class="pastille" style="background:#3B8BEB"></span><span class="nom">📺 Mes chaînes<br><span class="resume">${esc(resCh)}</span></span></summary><div class="contenu">
     <div class="ligne"><span>Seulement ce que je peux regarder<br><span class="aide">Masque les matchs diffusés uniquement sur des chaînes que tu n'as pas, dans le programme et les alertes. Le gratuit (France TV, TF1, M6, L'Équipe, YouTube…) et les diffuseurs inconnus restent affichés.</span></span>${inter("g_ch_actif", !!c.actif, "Filtrer selon mes chaînes")}</div>
@@ -943,10 +960,8 @@ function construireGlobaux(){
   </div></details>`;
 }
 function majGlobal(f){ for(const p of [prefs, prefsNotif]) f(p); sauver(); planifierEnvoi(); construireGlobaux(); construireBlocs("sports"); }
-function ajouterFavori(){ const v = $("nouveauFav").value.trim(); if(!v) return; majGlobal(p => { p.favoris = [...new Set([...(p.favoris||[]), v])]; }); }
 $("blocsGlobaux").addEventListener("toggle", ev => { const d = ev.target; if(d.matches?.("details[data-glob]")) d.open ? ouvertsGlob.add(d.dataset.glob) : ouvertsGlob.delete(d.dataset.glob); }, true);
-$("blocsGlobaux").addEventListener("click", ev => { if(ev.target.closest(".inter")){ ev.stopPropagation(); return; } if(ev.target.closest("#bAjoutFav")) ajouterFavori(); });
-$("blocsGlobaux").addEventListener("keydown", ev => { if(ev.key === "Enter" && ev.target.id === "nouveauFav"){ ev.preventDefault(); ajouterFavori(); } });
+$("blocsGlobaux").addEventListener("click", ev => { if(ev.target.closest(".inter")) ev.stopPropagation(); });
 $("blocsGlobaux").addEventListener("change", ev => {
   const el = ev.target;
   if(el.closest("[data-favs]")) majGlobal(p => { p.favoris = (p.favoris||[]).filter(f => f !== el.value); });
