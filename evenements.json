@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-09T11:04:25.789278+00:00",
- "debut": "2026-12-09T11:01:10.613009+00:00",
- "fin": "2026-12-30T11:01:10.613009+00:00",
+ "genere_le": "2026-12-09T11:41:30.364933+00:00",
+ "debut": "2026-12-09T11:39:00.463536+00:00",
+ "fin": "2026-12-30T11:39:00.463536+00:00",
  "evenements": [
   {
    "id": "snooker:Blackpool — Shoot Out (début):2026-12-08T23:00:00+00:00",
@@ -29,12 +29,58 @@
    }
   },
   {
-   "id": "pingpong:wtt3255-2026-12-09:2026-12-09T05:30:00+00:00",
+   "id": "valorant:KickO27SEA_R02:2026-12-09T06:00:00+00:00",
+   "sport": "valorant",
+   "competition": "VCT Pacific: Kickoff - SEA",
+   "type": "match",
+   "titre": "Fancy United Esports – Jade Lions",
+   "debut_utc": "2026-12-09T06:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch (VALORANT Pacific)"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Fancy United Esports",
+    "Jade Lions"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "valorant:KickO27SEA_R01:2026-12-09T08:00:00+00:00",
+   "sport": "valorant",
+   "competition": "VCT Pacific: Kickoff - SEA",
+   "type": "match",
+   "titre": "Team Secret x BOOM Esports – GODX",
+   "debut_utc": "2026-12-09T08:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch (VALORANT Pacific)"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Team Secret x BOOM Esports",
+    "GODX"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "pingpong:wtt3255-2026-12-09:2026-12-09T10:00:00+00:00",
    "sport": "pingpong",
    "competition": "WTT Finals",
    "type": "course",
    "titre": "Hong Kong — WTT Finals",
-   "debut_utc": "2026-12-09T05:30:00+00:00",
+   "debut_utc": "2026-12-09T10:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "La Chaîne L'Équipe"
@@ -45,45 +91,6 @@
    "details": {
     "niveau": "circuit",
     "matchs": [
-     {
-      "debut_utc": "2026-12-09T05:30:00+00:00",
-      "titre": "Hitomi Sato – Shi Xunyao",
-      "epreuve": "Simple dames",
-      "tour": "8e de finale",
-      "table": "Table 1",
-      "joueurs": [
-       "Hitomi Sato (JPN, tête de série 9)",
-       "Shi Xunyao (CHN, tête de série 15)"
-      ],
-      "francais": false,
-      "salle": "Kai Tak Arena"
-     },
-     {
-      "debut_utc": "2026-12-09T05:30:00+00:00",
-      "titre": "Hitomi Sato – Shi Xunyao",
-      "epreuve": "Simple dames",
-      "tour": "8e de finale",
-      "table": "Table 1",
-      "joueurs": [
-       "Hitomi Sato (JPN, tête de série 9)",
-       "Shi Xunyao (CHN, tête de série 15)"
-      ],
-      "francais": false,
-      "salle": "Kai Tak Arena"
-     },
-     {
-      "debut_utc": "2026-12-09T05:30:00+00:00",
-      "titre": "Hitomi Sato – Shi Xunyao",
-      "epreuve": "Simple dames",
-      "tour": "8e de finale",
-      "table": "Table 1",
-      "joueurs": [
-       "Hitomi Sato (JPN, tête de série 9)",
-       "Shi Xunyao (CHN, tête de série 15)"
-      ],
-      "francais": false,
-      "salle": "Kai Tak Arena"
-     },
      {
       "debut_utc": "2026-12-09T10:00:00+00:00",
       "titre": "Qiu/Winter – Wang/Sun",
@@ -176,58 +183,12 @@
       "salle": "Kai Tak Arena"
      }
     ],
-    "note": "10 matchs",
+    "note": "7 matchs",
     "ou": {
      "site": "Kai Tak Arena",
      "pays": "Hong Kong",
      "iso": "HK"
     }
-   }
-  },
-  {
-   "id": "valorant:KickO27SEA_R02:2026-12-09T06:00:00+00:00",
-   "sport": "valorant",
-   "competition": "VCT Pacific: Kickoff - SEA",
-   "type": "match",
-   "titre": "Fancy United Esports – Jade Lions",
-   "debut_utc": "2026-12-09T06:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch (VALORANT Pacific)"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Fancy United Esports",
-    "Jade Lions"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "valorant:KickO27SEA_R01:2026-12-09T08:00:00+00:00",
-   "sport": "valorant",
-   "competition": "VCT Pacific: Kickoff - SEA",
-   "type": "match",
-   "titre": "Team Secret x BOOM Esports – GODX",
-   "debut_utc": "2026-12-09T08:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch (VALORANT Pacific)"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Team Secret x BOOM Esports",
-    "GODX"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
    }
   },
   {
@@ -19276,6 +19237,22 @@
    "Utah Jazz",
    "Washington Wizards"
   ],
+  "wnba": [
+   "Atlanta Dream",
+   "Chicago Sky",
+   "Dallas Wings",
+   "Golden State Valkyries",
+   "Indiana Fever",
+   "Las Vegas Aces",
+   "Los Angeles Sparks",
+   "Minnesota Lynx",
+   "New York Liberty",
+   "Phoenix Mercury",
+   "Portland Fire",
+   "Seattle Storm",
+   "Toronto Tempo",
+   "Washington Mystics"
+  ],
   "tennis_top_atp": [
    "Alexander Zverev",
    "Jannik Sinner",
@@ -27617,40 +27594,6 @@
     ],
     "engages": [
      "Beryl Gastaldello"
-    ],
-    "ou": {
-     "ville": "Pékin",
-     "pays": "Chine",
-     "iso": "CN"
-    }
-   }
-  },
-  {
-   "id": "res:natation:wa-6e468701-dfdf-46ae-9925-88bd99d95b8c:2026-12-02",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 100 m dos hommes",
-   "date_utc": "2026-12-02T11:09:00+00:00",
-   "score": "",
-   "gagnant": "Pieter Coetze",
-   "lignes": [
-    "🥇 Pieter Coetze (RSA) 47.89",
-    "🥈 Hubert Kos (HUN) 48.36",
-    "🥉 Jiayu Xu (CHN) 48.66",
-    "🇫🇷 Yohann Ndoye-Brouard : 8e en 49.98"
-   ],
-   "equipes": [
-    "Yohann Ndoye-Brouard"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "Yohann Ndoye-Brouard"
-    ],
-    "engages": [
-     "Yohann Ndoye-Brouard"
     ],
     "ou": {
      "ville": "Pékin",
