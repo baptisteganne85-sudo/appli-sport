@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-09T12:04:35.855307+00:00",
- "debut": "2026-12-09T12:01:05.718502+00:00",
- "fin": "2026-12-30T12:01:05.718502+00:00",
+ "genere_le": "2026-12-09T13:04:17.796104+00:00",
+ "debut": "2026-12-09T13:01:08.278275+00:00",
+ "fin": "2026-12-30T13:01:08.278275+00:00",
  "evenements": [
   {
    "id": "snooker:Blackpool — Shoot Out (début):2026-12-08T23:00:00+00:00",
@@ -2647,12 +2647,12 @@
    }
   },
   {
-   "id": "freestyle:fis-62830-2026-12-11T11:30:00+01:00-femmes:2026-12-11T10:30:00+00:00",
+   "id": "freestyle:fis-62830-2026-12-11T11:54:00+01:00-femmes:2026-12-11T10:54:00+00:00",
    "sport": "freestyle",
    "competition": "Coupe du monde de ski freestyle",
    "type": "course",
    "titre": "Val Thorens — Ski cross femmes",
-   "debut_utc": "2026-12-11T10:30:00+00:00",
+   "debut_utc": "2026-12-11T10:54:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "Eurosport"
@@ -19071,6 +19071,32 @@
      "iso": "US"
     }
    }
+  },
+  {
+   "id": "flechettes:Ally Pally — 8es de finale (après-midi):2026-12-30T12:30:00+00:00",
+   "sport": "flechettes",
+   "competition": "Championnat du monde PDC",
+   "type": "course",
+   "titre": "Ally Pally — 8es de finale (après-midi)",
+   "debut_utc": "2026-12-30T12:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "L'Équipe"
+   ],
+   "en_clair": true,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "3 matchs · diffuseur à confirmer",
+    "niveau": "monde",
+    "ou": {
+     "site": "Alexandra Palace",
+     "ville": "Londres",
+     "pays": "Royaume-Uni",
+     "iso": "GB"
+    }
+   }
   }
  ],
  "listes": {
@@ -27459,128 +27485,6 @@
    "details": {
     "niveau": "autres",
     "tour": "Double Elimination Stage"
-   }
-  },
-  {
-   "id": "res:natation:wa-382b00ee-2a1e-402f-ace9-9f8408fde920:2026-12-02",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — Relais 4×50 m 4 nages mixte",
-   "date_utc": "2026-12-02T12:39:00+00:00",
-   "score": "",
-   "gagnant": "USA",
-   "lignes": [
-    "🥇 USA 1:33.20",
-    "🥈 RUS 1:35.13",
-    "🥉 ITA 1:35.63"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "engages": [],
-    "ou": {
-     "ville": "Pékin",
-     "pays": "Chine",
-     "iso": "CN"
-    }
-   }
-  },
-  {
-   "id": "res:natation:wa-7e95ec65-7327-4fb6-817f-853e146243cc:2026-12-02",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 800 m nage libre femmes",
-   "date_utc": "2026-12-02T12:24:00+00:00",
-   "score": "",
-   "gagnant": "Lani Pallister",
-   "lignes": [
-    "🥇 Lani Pallister (AUS) 7:51.70",
-    "🥈 Bingjie Li (CHN) 8:03.25",
-    "🥉 Simona Quadarella (ITA) 8:05.16"
-   ],
-   "equipes": [],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [],
-    "engages": [],
-    "ou": {
-     "ville": "Pékin",
-     "pays": "Chine",
-     "iso": "CN"
-    }
-   }
-  },
-  {
-   "id": "res:natation:wa-b670f681-bc15-4e88-a428-b1fcbbffe171:2026-12-02",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 50 m papillon hommes",
-   "date_utc": "2026-12-02T12:15:00+00:00",
-   "score": "",
-   "gagnant": "Egor Kornev",
-   "lignes": [
-    "🥇 Egor Kornev (RUS) 21.31",
-    "🥈 Ilya Kharun (USA) 21.36",
-    "🥉 Noe Ponti (SUI) 21.45",
-    "🇫🇷 Maxime Grousset : 5e en 21.73"
-   ],
-   "equipes": [
-    "Maxime Grousset"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "Maxime Grousset"
-    ],
-    "engages": [
-     "Maxime Grousset"
-    ],
-    "ou": {
-     "ville": "Pékin",
-     "pays": "Chine",
-     "iso": "CN"
-    }
-   }
-  },
-  {
-   "id": "res:natation:wa-2751d57f-24e5-472a-866b-ca692697d1a5:2026-12-02",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 50 m papillon femmes",
-   "date_utc": "2026-12-02T12:08:00+00:00",
-   "score": "",
-   "gagnant": "Gretchen Walsh",
-   "lignes": [
-    "🥇 Gretchen Walsh (USA) 24.01",
-    "🥈 Sara Junevik (SWE) 24.61",
-    "🥉 Alexandria Perkins (AUS) 24.72",
-    "🇫🇷 Beryl Gastaldello : 7e en 24.92"
-   ],
-   "equipes": [
-    "Beryl Gastaldello"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "Beryl Gastaldello"
-    ],
-    "engages": [
-     "Beryl Gastaldello"
-    ],
-    "ou": {
-     "ville": "Pékin",
-     "pays": "Chine",
-     "iso": "CN"
-    }
    }
   }
  ],
