@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-09T10:04:28.987840+00:00",
- "debut": "2026-12-09T10:01:05.121866+00:00",
- "fin": "2026-12-30T10:01:05.121866+00:00",
+ "genere_le": "2026-12-09T11:04:25.789278+00:00",
+ "debut": "2026-12-09T11:01:10.613009+00:00",
+ "fin": "2026-12-30T11:01:10.613009+00:00",
  "evenements": [
   {
    "id": "snooker:Blackpool — Shoot Out (début):2026-12-08T23:00:00+00:00",
@@ -29,12 +29,12 @@
    }
   },
   {
-   "id": "pingpong:wtt3255-2026-12-09:2026-12-09T04:40:00+00:00",
+   "id": "pingpong:wtt3255-2026-12-09:2026-12-09T05:30:00+00:00",
    "sport": "pingpong",
    "competition": "WTT Finals",
    "type": "course",
    "titre": "Hong Kong — WTT Finals",
-   "debut_utc": "2026-12-09T04:40:00+00:00",
+   "debut_utc": "2026-12-09T05:30:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "La Chaîne L'Équipe"
@@ -46,40 +46,14 @@
     "niveau": "circuit",
     "matchs": [
      {
-      "debut_utc": "2026-12-09T04:40:00+00:00",
-      "titre": "Lin Shidong – Shunsuke Togami",
-      "epreuve": "Simple messieurs",
+      "debut_utc": "2026-12-09T05:30:00+00:00",
+      "titre": "Hitomi Sato – Shi Xunyao",
+      "epreuve": "Simple dames",
       "tour": "8e de finale",
       "table": "Table 1",
       "joueurs": [
-       "Lin Shidong (CHN, tête de série 9)",
-       "Shunsuke Togami (JPN, tête de série 12)"
-      ],
-      "francais": false,
-      "salle": "Kai Tak Arena"
-     },
-     {
-      "debut_utc": "2026-12-09T04:40:00+00:00",
-      "titre": "Lin Shidong – Shunsuke Togami",
-      "epreuve": "Simple messieurs",
-      "tour": "8e de finale",
-      "table": "Table 1",
-      "joueurs": [
-       "Lin Shidong (CHN, tête de série 9)",
-       "Shunsuke Togami (JPN, tête de série 12)"
-      ],
-      "francais": false,
-      "salle": "Kai Tak Arena"
-     },
-     {
-      "debut_utc": "2026-12-09T04:40:00+00:00",
-      "titre": "Lin Shidong – Shunsuke Togami",
-      "epreuve": "Simple messieurs",
-      "tour": "8e de finale",
-      "table": "Table 1",
-      "joueurs": [
-       "Lin Shidong (CHN, tête de série 9)",
-       "Shunsuke Togami (JPN, tête de série 12)"
+       "Hitomi Sato (JPN, tête de série 9)",
+       "Shi Xunyao (CHN, tête de série 15)"
       ],
       "francais": false,
       "salle": "Kai Tak Arena"
@@ -106,6 +80,19 @@
       "joueurs": [
        "Hitomi Sato (JPN, tête de série 9)",
        "Shi Xunyao (CHN, tête de série 15)"
+      ],
+      "francais": false,
+      "salle": "Kai Tak Arena"
+     },
+     {
+      "debut_utc": "2026-12-09T10:00:00+00:00",
+      "titre": "Qiu/Winter – Wang/Sun",
+      "epreuve": "Double mixte",
+      "tour": "Quart de finale",
+      "table": "Table 1",
+      "joueurs": [
+       "Dang Qiu / Sabine Winter (GER, tête de série 8)",
+       "Wang Chuqin / Sun Yingsha (CHN, tête de série 6)"
       ],
       "francais": false,
       "salle": "Kai Tak Arena"
@@ -189,7 +176,7 @@
       "salle": "Kai Tak Arena"
      }
     ],
-    "note": "11 matchs",
+    "note": "10 matchs",
     "ou": {
      "site": "Kai Tak Arena",
      "pays": "Hong Kong",
@@ -2466,35 +2453,12 @@
    }
   },
   {
-   "id": "valorant:suuktUlJrX_R04:2026-12-11T04:00:00+00:00",
-   "sport": "valorant",
-   "competition": "VCT Pacific: Kickoff - Japan",
-   "type": "match",
-   "titre": "MURASH GAMING – QT DIG∞",
-   "debut_utc": "2026-12-11T04:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch (VALORANT Japan)"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "MURASH GAMING",
-    "QT DIG∞"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "pingpong:wtt3255-2026-12-11:2026-12-11T04:40:00+00:00",
+   "id": "pingpong:wtt3255-2026-12-11:2026-12-11T04:00:00+00:00",
    "sport": "pingpong",
    "competition": "WTT Finals",
    "type": "course",
    "titre": "Hong Kong — WTT Finals",
-   "debut_utc": "2026-12-11T04:40:00+00:00",
+   "debut_utc": "2026-12-11T04:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "La Chaîne L'Équipe"
@@ -2507,6 +2471,19 @@
    "details": {
     "niveau": "circuit",
     "matchs": [
+     {
+      "debut_utc": "2026-12-11T04:00:00+00:00",
+      "titre": "Calderano/Takahashi – Wang/Sun",
+      "epreuve": "Double mixte",
+      "tour": "Demi-finale",
+      "table": "Table 1",
+      "joueurs": [
+       "Hugo Calderano / Bruna Takahashi (BRA, tête de série 3)",
+       "Wang Chuqin / Sun Yingsha (CHN, tête de série 6)"
+      ],
+      "francais": false,
+      "salle": "Kai Tak Arena"
+     },
      {
       "debut_utc": "2026-12-11T04:40:00+00:00",
       "titre": "Wang Manyu – Hina Hayata",
@@ -2543,6 +2520,16 @@
        "Joo Cheonhui (KOR, tête de série 16)",
        "Wang Yidi (CHN, tête de série 5)"
       ],
+      "francais": false,
+      "salle": "Kai Tak Arena"
+     },
+     {
+      "debut_utc": "2026-12-11T10:00:00+00:00",
+      "titre": "Double mixte · Demi-finale (joueurs à venir)",
+      "epreuve": "Double mixte",
+      "tour": "Demi-finale",
+      "table": "Table 1",
+      "joueurs": [],
       "francais": false,
       "salle": "Kai Tak Arena"
      },
@@ -2586,12 +2573,35 @@
       "salle": "Kai Tak Arena"
      }
     ],
-    "note": "6 matchs · 🇫🇷 Alexis Lebrun",
+    "note": "8 matchs · 🇫🇷 Alexis Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
      "pays": "Hong Kong",
      "iso": "HK"
     }
+   }
+  },
+  {
+   "id": "valorant:suuktUlJrX_R04:2026-12-11T04:00:00+00:00",
+   "sport": "valorant",
+   "competition": "VCT Pacific: Kickoff - Japan",
+   "type": "match",
+   "titre": "MURASH GAMING – QT DIG∞",
+   "debut_utc": "2026-12-11T04:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch (VALORANT Japan)"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "MURASH GAMING",
+    "QT DIG∞"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
    }
   },
   {
@@ -27641,40 +27651,6 @@
     ],
     "engages": [
      "Yohann Ndoye-Brouard"
-    ],
-    "ou": {
-     "ville": "Pékin",
-     "pays": "Chine",
-     "iso": "CN"
-    }
-   }
-  },
-  {
-   "id": "res:natation:wa-da77dde5-9453-4a89-afe2-237725c718fa:2026-12-02",
-   "sport": "natation",
-   "competition": "Mondiaux petit bassin",
-   "titre": "Pékin — 100 m dos femmes",
-   "date_utc": "2026-12-02T11:02:00+00:00",
-   "score": "",
-   "gagnant": "Claire Curzan",
-   "lignes": [
-    "🥇 Claire Curzan (USA) 53.63",
-    "🥈 Sara Curtis (ITA) 54.61",
-    "🥉 Katharine Berkoff (USA) 54.90",
-    "🇫🇷 Mary-Ambre Moluh : 6e en 56.01"
-   ],
-   "equipes": [
-    "Mary-Ambre Moluh"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "monde",
-    "detail": true,
-    "athletes": [
-     "Mary-Ambre Moluh"
-    ],
-    "engages": [
-     "Mary-Ambre Moluh"
     ],
     "ou": {
      "ville": "Pékin",
