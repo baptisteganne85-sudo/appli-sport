@@ -42,13 +42,13 @@ CACHE: Path | None = None
 # Outils
 # --------------------------------------------------------------------------- #
 
-def lire_json_url(url: str):
+def lire_json_url(url: str, entetes: dict | None = None):
     if CACHE is not None:
         nom = re.sub(r"[^A-Za-z0-9]+", "_", url.split("://", 1)[-1])[:150] + ".json"
         chemin = CACHE / nom
         return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else None
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json",
-                                               "Accept-Encoding": "gzip"})
+                                               "Accept-Encoding": "gzip", **(entetes or {})})
     with urllib.request.urlopen(req, timeout=25) as rep:
         brut, codage = rep.read(), (rep.headers.get("Content-Encoding") or "").lower()
     if codage == "gzip" or brut[:2] == b"\x1f\x8b":
