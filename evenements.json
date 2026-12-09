@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-09T11:48:14.192621+00:00",
- "debut": "2026-12-09T11:45:22.780700+00:00",
- "fin": "2026-12-30T11:45:22.780700+00:00",
+ "genere_le": "2026-12-09T12:04:35.855307+00:00",
+ "debut": "2026-12-09T12:01:05.718502+00:00",
+ "fin": "2026-12-30T12:01:05.718502+00:00",
  "evenements": [
   {
    "id": "snooker:Blackpool — Shoot Out (début):2026-12-08T23:00:00+00:00",
@@ -133,58 +133,12 @@
    }
   },
   {
-   "id": "valorant:KickO27SEA_R02:2026-12-09T06:00:00+00:00",
-   "sport": "valorant",
-   "competition": "VCT Pacific: Kickoff - SEA",
-   "type": "match",
-   "titre": "Fancy United Esports – Jade Lions",
-   "debut_utc": "2026-12-09T06:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch (VALORANT Pacific)"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Fancy United Esports",
-    "Jade Lions"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "valorant:KickO27SEA_R01:2026-12-09T08:00:00+00:00",
-   "sport": "valorant",
-   "competition": "VCT Pacific: Kickoff - SEA",
-   "type": "match",
-   "titre": "Team Secret x BOOM Esports – GODX",
-   "debut_utc": "2026-12-09T08:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch (VALORANT Pacific)"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Team Secret x BOOM Esports",
-    "GODX"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "valorant:KickO27SEA_R01:2026-12-09T10:00:00+00:00",
+   "id": "valorant:KickO27SEA_R01:2026-12-09T11:25:00+00:00",
    "sport": "valorant",
    "competition": "VCT Pacific: Kickoff - SEA",
    "type": "match",
    "titre": "M&M – Sharper Esports",
-   "debut_utc": "2026-12-09T10:00:00+00:00",
+   "debut_utc": "2026-12-09T11:25:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "Twitch (VALORANT Pacific)"
@@ -1247,6 +1201,29 @@
      "pays": "Hong Kong",
      "iso": "HK"
     }
+   }
+  },
+  {
+   "id": "valorant:KickO27SEA_R02:2026-12-10T08:00:00+00:00",
+   "sport": "valorant",
+   "competition": "VCT Pacific: Kickoff - SEA",
+   "type": "match",
+   "titre": "Jade Lions – GODX",
+   "debut_utc": "2026-12-10T08:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch (VALORANT Pacific)"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Jade Lions",
+    "GODX"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
    }
   },
   {
@@ -2557,7 +2534,7 @@
    "sport": "valorant",
    "competition": "VCT Pacific: Kickoff - SEA",
    "type": "match",
-   "titre": "Xipto Esports – TBD",
+   "titre": "Xipto Esports – Fancy United Esports",
    "debut_utc": "2026-12-11T08:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -2566,7 +2543,7 @@
    "en_clair": true,
    "equipes": [
     "Xipto Esports",
-    "TBD"
+    "Fancy United Esports"
    ],
    "joueurs": [],
    "details": {
@@ -19831,7 +19808,6 @@
    "CGN Esports",
    "Contra",
    "DetonatioN FocusMe",
-   "Dragon Ranger Gaming",
    "EDward Gaming",
    "EL LEGADO",
    "Elevate",
@@ -19877,7 +19853,6 @@
    "Victory No Limits Gaming",
    "WLH",
    "Xipto Esports",
-   "XOXO-01",
    "YFP"
   ],
   "rocketleague": [
@@ -19953,6 +19928,44 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:valorant:KickO27SEA_R01:2026-12-09",
+   "sport": "valorant",
+   "competition": "VCT Pacific: Kickoff - SEA",
+   "titre": "Team Secret x BOOM Esports – GODX",
+   "date_utc": "2026-12-09T09:30:00+00:00",
+   "score": "0 – 2",
+   "gagnant": "GODX",
+   "lignes": [],
+   "equipes": [
+    "Team Secret x BOOM Esports",
+    "GODX"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Bo3"
+   }
+  },
+  {
+   "id": "res:valorant:KickO27SEA_R02:2026-12-09",
+   "sport": "valorant",
+   "competition": "VCT Pacific: Kickoff - SEA",
+   "titre": "Fancy United Esports – Jade Lions",
+   "date_utc": "2026-12-09T06:00:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "Fancy United Esports",
+   "lignes": [],
+   "equipes": [
+    "Fancy United Esports",
+    "Jade Lions"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Bo3"
+   }
+  },
   {
    "id": "res:nhl:401892890:2026-12-09",
    "sport": "nhl",
@@ -25011,25 +25024,6 @@
    "equipes": [
     "bONF1RE",
     "Seventh Letter Gaming"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Bo3"
-   }
-  },
-  {
-   "id": "res:valorant:KiO27THcq2_R04:2026-12-05",
-   "sport": "valorant",
-   "competition": "VCT Pacific: Kickoff - TH CQ #2",
-   "titre": "XOXO-01 – GODX",
-   "date_utc": "2026-12-05T08:00:00+00:00",
-   "score": "0 – 2",
-   "gagnant": "GODX",
-   "lignes": [],
-   "equipes": [
-    "XOXO-01",
-    "GODX"
    ],
    "joueurs": [],
    "details": {
