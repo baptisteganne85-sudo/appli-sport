@@ -1,31 +1,8 @@
 {
- "genere_le": "2026-12-09T00:04:22.297659+00:00",
- "debut": "2026-12-09T00:01:07.313631+00:00",
- "fin": "2026-12-30T00:01:07.313631+00:00",
+ "genere_le": "2026-12-09T01:04:08.569953+00:00",
+ "debut": "2026-12-09T01:01:04.505076+00:00",
+ "fin": "2026-12-30T01:01:04.505076+00:00",
  "evenements": [
-  {
-   "id": "rocketleague:SK Gaming-Austrian Force-1796754000:2026-12-08T18:20:00+00:00",
-   "sport": "rocketleague",
-   "competition": "Rival Rush S3: Hinrunde",
-   "type": "match",
-   "titre": "SK Gaming – Austrian Force",
-   "debut_utc": "2026-12-08T18:20:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch (RivalRushRL)"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "SK Gaming",
-    "Austrian Force"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Week 9",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
   {
    "id": "rocketleague:Entropy Gaming-Exceptional Gaming-1796757000:2026-12-08T19:10:00+00:00",
    "sport": "rocketleague",
@@ -92,29 +69,6 @@
    "details": {
     "niveau": "autres",
     "tour": "Week 9",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "cs2:ShindeN-paiN Gaming-1796767200:2026-12-08T22:00:00+00:00",
-   "sport": "cs2",
-   "competition": "ECL Season 52: SA Cup #4",
-   "type": "match",
-   "titre": "ShindeN – paiN Gaming",
-   "debut_utc": "2026-12-08T22:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch / YouTube"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "ShindeN",
-    "paiN Gaming"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Bo3",
     "source": "Liquipedia (CC-BY-SA)"
    }
   },
@@ -554,6 +508,7 @@
     "note": "6 matchs",
     "ou": {
      "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -625,6 +580,52 @@
    "details": {
     "niveau": "top",
     "tour": "Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "cs2:WhiteBIT Academy-Team Nemesis-1796824800:2026-12-09T14:00:00+00:00",
+   "sport": "cs2",
+   "competition": "ECL Season 52: EU Cup #14",
+   "type": "match",
+   "titre": "WhiteBIT Academy – Team Nemesis",
+   "debut_utc": "2026-12-09T14:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch / YouTube"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "WhiteBIT Academy",
+    "Team Nemesis"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Playoffs - Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "cs2:magic-33-1796824800:2026-12-09T14:00:00+00:00",
+   "sport": "cs2",
+   "competition": "ECL Season 52: EU Cup #14",
+   "type": "match",
+   "titre": "magic – 33",
+   "debut_utc": "2026-12-09T14:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch / YouTube"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "magic",
+    "33"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Playoffs - Bo3",
     "source": "Liquipedia (CC-BY-SA)"
    }
   },
@@ -1235,6 +1236,29 @@
    }
   },
   {
+   "id": "cs2:paiN Gaming-DENDELE CS-1796853600:2026-12-09T22:00:00+00:00",
+   "sport": "cs2",
+   "competition": "ECL Season 52: SA Cup #4",
+   "type": "match",
+   "titre": "paiN Gaming – DENDELE CS",
+   "debut_utc": "2026-12-09T22:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch / YouTube"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "paiN Gaming",
+    "DENDELE CS"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
    "id": "rocketleague:Ninjas in Pyjamas-TBD-1796853600:2026-12-09T22:00:00+00:00",
    "sport": "rocketleague",
    "competition": "RLCS 2027 - Kick-Off",
@@ -1510,6 +1534,7 @@
     "note": "8 matchs · 🇫🇷 Felix Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -1633,6 +1658,29 @@
      "pays": "France",
      "iso": "FR"
     }
+   }
+  },
+  {
+   "id": "cs2:TYLOO-TBD-1796911200:2026-12-10T14:00:00+00:00",
+   "sport": "cs2",
+   "competition": "ECL Season 52: AS Cup #4",
+   "type": "match",
+   "titre": "TYLOO – TBD",
+   "debut_utc": "2026-12-10T14:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Kick (ESL Counter-Strike)"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "TYLOO",
+    "TBD"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
    }
   },
   {
@@ -2721,6 +2769,7 @@
     "note": "6 matchs · 🇫🇷 Alexis Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
+     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -3637,6 +3686,29 @@
      "pays": "France",
      "iso": "FR"
     }
+   }
+  },
+  {
+   "id": "cs2:Team Spirit Academy Green-Natus Vincere Junior-1797066000:2026-12-12T09:00:00+00:00",
+   "sport": "cs2",
+   "competition": "EU Pro League Series 11",
+   "type": "match",
+   "titre": "Team Spirit Academy Green – Natus Vincere Junior",
+   "debut_utc": "2026-12-12T09:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Kick (European Pro League)"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Team Spirit Academy Green",
+    "Natus Vincere Junior"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Group D - Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
    }
   },
   {
@@ -18861,6 +18933,136 @@
      "iso": "US"
     }
    }
+  },
+  {
+   "id": "nba:401910214:2026-12-30T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Dallas Mavericks – Miami Heat",
+   "debut_utc": "2026-12-30T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Dallas Mavericks",
+    "Miami Heat"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "American Airlines Center",
+     "ville": "Dallas",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nba:401910215:2026-12-30T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Memphis Grizzlies – San Antonio Spurs",
+   "debut_utc": "2026-12-30T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Memphis Grizzlies",
+    "San Antonio Spurs"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "FedExForum",
+     "ville": "Memphis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nba:401910216:2026-12-30T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Oklahoma City Thunder – Milwaukee Bucks",
+   "debut_utc": "2026-12-30T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Oklahoma City Thunder",
+    "Milwaukee Bucks"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Paycom Center",
+     "ville": "Oklahoma City",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nhl:401893024:2026-12-30T01:00:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "Chicago Blackhawks – Vegas Golden Knights",
+   "debut_utc": "2026-12-30T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Chicago Blackhawks",
+    "Vegas Golden Knights"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "United Center",
+     "ville": "Chicago",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nhl:401893025:2026-12-30T01:00:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "Calgary Flames – San Jose Sharks",
+   "debut_utc": "2026-12-30T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Calgary Flames",
+    "San Jose Sharks"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Scotiabank Saddledome",
+     "ville": "Calgary",
+     "pays": "Canada",
+     "iso": "CA"
+    }
+   }
   }
  ],
  "listes": {
@@ -19518,26 +19720,25 @@
   ],
   "cs2": [
    "100 Thieves",
+   "33",
    "Alka Esports",
    "Alliance",
    "Astralis",
    "Aurora Gaming",
    "Avengers",
    "B8",
+   "BARCA esports",
    "BB Team",
    "Betclic Apogee Esports",
    "BIG",
-   "BTH E-Sports",
    "DENDELE CS",
    "DQZS",
    "ENVY",
-   "EYEBALLERS",
    "Fnatic",
    "FURIA",
    "FUT Esports",
    "G2 Esports",
    "Galorys",
-   "GamerLegion",
    "IC Academy",
    "INFINITE",
    "Johnny Speeds",
@@ -19558,14 +19759,13 @@
    "PRIVATE",
    "Procyon Team",
    "QUAZAR",
-   "RED Canids Academy",
    "Sangal Esports",
    "SAW",
-   "SAW Youngsters",
    "ShindeN",
    "Team Falcons",
    "Team Nemesis",
    "Team Spirit",
+   "Team Spirit Academy Green",
    "Team Vitality",
    "The One",
    "Turma do Pagode",
@@ -19704,6 +19904,44 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:cs2:DENDELE CS-BARCA esports-1796767200:2026-12-08",
+   "sport": "cs2",
+   "competition": "ECL Season 52: SA Cup #4",
+   "titre": "DENDELE CS – BARCA esports",
+   "date_utc": "2026-12-08T22:00:00+00:00",
+   "score": "2 – 0",
+   "gagnant": "DENDELE CS",
+   "lignes": [],
+   "equipes": [
+    "DENDELE CS",
+    "BARCA esports"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Bo3"
+   }
+  },
+  {
+   "id": "res:cs2:ShindeN-paiN Gaming-1796767200:2026-12-08",
+   "sport": "cs2",
+   "competition": "ECL Season 52: SA Cup #4",
+   "titre": "ShindeN – paiN Gaming",
+   "date_utc": "2026-12-08T22:00:00+00:00",
+   "score": "2 – 0",
+   "gagnant": "ShindeN",
+   "lignes": [],
+   "equipes": [
+    "ShindeN",
+    "paiN Gaming"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Bo3"
+   }
+  },
   {
    "id": "res:ldc:401915289:2026-12-08",
    "sport": "ldc",
@@ -19866,6 +20104,63 @@
    }
   },
   {
+   "id": "res:cs2:Virtus.pro-WhiteBIT Academy-1796752800:2026-12-08",
+   "sport": "cs2",
+   "competition": "ECL Season 52: EU Cup #14",
+   "titre": "Virtus.pro – WhiteBIT Academy",
+   "date_utc": "2026-12-08T18:00:00+00:00",
+   "score": "0 – 2",
+   "gagnant": "WhiteBIT Academy",
+   "lignes": [],
+   "equipes": [
+    "Virtus.pro",
+    "WhiteBIT Academy"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Playoffs - Bo3"
+   }
+  },
+  {
+   "id": "res:cs2:Team Nemesis-Betclic Apogee Esports-1796752800:2026-12-08",
+   "sport": "cs2",
+   "competition": "ECL Season 52: EU Cup #14",
+   "titre": "Team Nemesis – Betclic Apogee Esports",
+   "date_utc": "2026-12-08T18:00:00+00:00",
+   "score": "2 – 0",
+   "gagnant": "Team Nemesis",
+   "lignes": [],
+   "equipes": [
+    "Team Nemesis",
+    "Betclic Apogee Esports"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Playoffs - Bo3"
+   }
+  },
+  {
+   "id": "res:cs2:magic-INFINITE-1796752800:2026-12-08",
+   "sport": "cs2",
+   "competition": "ECL Season 52: EU Cup #14",
+   "titre": "magic – INFINITE",
+   "date_utc": "2026-12-08T18:00:00+00:00",
+   "score": "2 – 0",
+   "gagnant": "magic",
+   "lignes": [],
+   "equipes": [
+    "magic",
+    "INFINITE"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Playoffs - Bo3"
+   }
+  },
+  {
    "id": "res:ldc:401915290:2026-12-08",
    "sport": "ldc",
    "competition": "Ligue des champions",
@@ -19909,6 +20204,63 @@
      "pays": "Espagne",
      "iso": "ES"
     }
+   }
+  },
+  {
+   "id": "res:cs2:IC Academy-Team Nemesis-1796738400:2026-12-08",
+   "sport": "cs2",
+   "competition": "ECL Season 52: EU Cup #14",
+   "titre": "IC Academy – Team Nemesis",
+   "date_utc": "2026-12-08T14:00:00+00:00",
+   "score": "1 – 2",
+   "gagnant": "Team Nemesis",
+   "lignes": [],
+   "equipes": [
+    "IC Academy",
+    "Team Nemesis"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Group B - Bo3"
+   }
+  },
+  {
+   "id": "res:cs2:TYLOO-Avengers-1796738400:2026-12-08",
+   "sport": "cs2",
+   "competition": "ECL Season 52: AS Cup #4",
+   "titre": "TYLOO – Avengers",
+   "date_utc": "2026-12-08T14:00:00+00:00",
+   "score": "2 – 0",
+   "gagnant": "TYLOO",
+   "lignes": [],
+   "equipes": [
+    "TYLOO",
+    "Avengers"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Bo3"
+   }
+  },
+  {
+   "id": "res:cs2:Natus Vincere Junior-Prestige Esport-1796732100:2026-12-08",
+   "sport": "cs2",
+   "competition": "EU Pro League Series 11",
+   "titre": "Natus Vincere Junior – Prestige Esport",
+   "date_utc": "2026-12-08T12:15:00+00:00",
+   "score": "1 – 2",
+   "gagnant": "Prestige Esport",
+   "lignes": [],
+   "equipes": [
+    "Natus Vincere Junior",
+    "Prestige Esport"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Group D - Bo3"
    }
   },
   {
@@ -20150,6 +20502,25 @@
      "pays": "États-Unis",
      "iso": "US"
     }
+   }
+  },
+  {
+   "id": "res:cs2:DENDELE CS-Alka Esports-1796680800:2026-12-07",
+   "sport": "cs2",
+   "competition": "ECL Season 52: SA Cup #4",
+   "titre": "DENDELE CS – Alka Esports",
+   "date_utc": "2026-12-07T22:00:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "DENDELE CS",
+   "lignes": [],
+   "equipes": [
+    "DENDELE CS",
+    "Alka Esports"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Bo3"
    }
   },
   {
@@ -25672,44 +26043,6 @@
    }
   },
   {
-   "id": "res:cs2:DENDELE CS-BTH E-Sports-1796335200:2026-12-03",
-   "sport": "cs2",
-   "competition": "ECL Season 52: SA Cup #4",
-   "titre": "DENDELE CS – BTH E-Sports",
-   "date_utc": "2026-12-03T22:00:00+00:00",
-   "score": "2 – 0",
-   "gagnant": "DENDELE CS",
-   "lignes": [],
-   "equipes": [
-    "DENDELE CS",
-    "BTH E-Sports"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Bo3"
-   }
-  },
-  {
-   "id": "res:cs2:paiN Gaming-RED Canids Academy-1796335200:2026-12-03",
-   "sport": "cs2",
-   "competition": "ECL Season 52: SA Cup #4",
-   "titre": "paiN Gaming – RED Canids Academy",
-   "date_utc": "2026-12-03T22:00:00+00:00",
-   "score": "2 – 1",
-   "gagnant": "paiN Gaming",
-   "lignes": [],
-   "equipes": [
-    "paiN Gaming",
-    "RED Canids Academy"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Bo3"
-   }
-  },
-  {
    "id": "res:rocketleague:Chi Latte-Dr. Buhmann Akademie H-1796333400:2026-12-03",
    "sport": "rocketleague",
    "competition": "UR Winter 2026",
@@ -25787,25 +26120,6 @@
    }
   },
   {
-   "id": "res:cs2:magic-Johnny Speeds-1796320800:2026-12-03",
-   "sport": "cs2",
-   "competition": "ECL Season 52: EU Cup #13",
-   "titre": "magic – Johnny Speeds",
-   "date_utc": "2026-12-03T18:00:00+00:00",
-   "score": "2 – 1",
-   "gagnant": "magic",
-   "lignes": [],
-   "equipes": [
-    "magic",
-    "Johnny Speeds"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Group A - Bo3"
-   }
-  },
-  {
    "id": "res:rocketleague:Dr. Buhmann Akademie H-Southampton Saver Menu-1796320800:2026-12-03",
    "sport": "rocketleague",
    "competition": "UR Winter 2026",
@@ -25822,101 +26136,6 @@
    "details": {
     "niveau": "autres",
     "tour": "Finals"
-   }
-  },
-  {
-   "id": "res:cs2:GamerLegion-SAW-1796318400:2026-12-03",
-   "sport": "cs2",
-   "competition": "Journey Winter 2026",
-   "titre": "GamerLegion – SAW",
-   "date_utc": "2026-12-03T17:20:00+00:00",
-   "score": "0 – 2",
-   "gagnant": "SAW",
-   "lignes": [],
-   "equipes": [
-    "GamerLegion",
-    "SAW"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Group D - Bo3"
-   }
-  },
-  {
-   "id": "res:cs2:BIG-GamerLegion-1796306400:2026-12-03",
-   "sport": "cs2",
-   "competition": "Journey Winter 2026",
-   "titre": "BIG – GamerLegion",
-   "date_utc": "2026-12-03T14:00:00+00:00",
-   "score": "2 – 1",
-   "gagnant": "BIG",
-   "lignes": [],
-   "equipes": [
-    "BIG",
-    "GamerLegion"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Group D - Bo3"
-   }
-  },
-  {
-   "id": "res:cs2:EYEBALLERS-SAW-1796306400:2026-12-03",
-   "sport": "cs2",
-   "competition": "Journey Winter 2026",
-   "titre": "EYEBALLERS – SAW",
-   "date_utc": "2026-12-03T14:00:00+00:00",
-   "score": "1 – 2",
-   "gagnant": "SAW",
-   "lignes": [],
-   "equipes": [
-    "EYEBALLERS",
-    "SAW"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Group D - Bo3"
-   }
-  },
-  {
-   "id": "res:cs2:magic-SAW Youngsters-1796306400:2026-12-03",
-   "sport": "cs2",
-   "competition": "ECL Season 52: EU Cup #13",
-   "titre": "magic – SAW Youngsters",
-   "date_utc": "2026-12-03T14:00:00+00:00",
-   "score": "2 – 0",
-   "gagnant": "magic",
-   "lignes": [],
-   "equipes": [
-    "magic",
-    "SAW Youngsters"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Group A - Bo3"
-   }
-  },
-  {
-   "id": "res:cs2:Aurora Gaming-Ninjas in Pyjamas-1796304900:2026-12-03",
-   "sport": "cs2",
-   "competition": "PGL Major Singapore 2026",
-   "titre": "Aurora Gaming – Ninjas in Pyjamas",
-   "date_utc": "2026-12-03T13:35:00+00:00",
-   "score": "1 – 2",
-   "gagnant": "Ninjas in Pyjamas",
-   "lignes": [],
-   "equipes": [
-    "Aurora Gaming",
-    "Ninjas in Pyjamas"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Round 2 - Bo3"
    }
   },
   {
@@ -26092,25 +26311,6 @@
      "pays": "Chine",
      "iso": "CN"
     }
-   }
-  },
-  {
-   "id": "res:cs2:FURIA-Natus Vincere-1796297100:2026-12-03",
-   "sport": "cs2",
-   "competition": "PGL Major Singapore 2026",
-   "titre": "FURIA – Natus Vincere",
-   "date_utc": "2026-12-03T11:25:00+00:00",
-   "score": "2 – 1",
-   "gagnant": "FURIA",
-   "lignes": [],
-   "equipes": [
-    "FURIA",
-    "Natus Vincere"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Round 2 - Bo3"
    }
   },
   {
@@ -27155,121 +27355,6 @@
     "ou": {
      "site": "Toyota Center",
      "ville": "Houston",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nba:401910071:2026-12-02",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Chicago Bulls – New York Knicks",
-   "date_utc": "2026-12-02T01:00:00+00:00",
-   "score": "123 – 117",
-   "gagnant": "Chicago Bulls",
-   "lignes": [],
-   "equipes": [
-    "Chicago Bulls",
-    "New York Knicks"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "United Center",
-     "ville": "Chicago",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nhl:401892835:2026-12-02",
-   "sport": "nhl",
-   "competition": "NHL",
-   "titre": "Boston Bruins – Colorado Avalanche",
-   "date_utc": "2026-12-02T01:00:00+00:00",
-   "score": "3 – 6",
-   "gagnant": "Colorado Avalanche",
-   "lignes": [],
-   "equipes": [
-    "Boston Bruins",
-    "Colorado Avalanche"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "TD Garden",
-     "ville": "Boston",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nhl:401892836:2026-12-02",
-   "sport": "nhl",
-   "competition": "NHL",
-   "titre": "Edmonton Oilers – Buffalo Sabres",
-   "date_utc": "2026-12-02T01:00:00+00:00",
-   "score": "3 – 2",
-   "gagnant": "Edmonton Oilers",
-   "lignes": [],
-   "equipes": [
-    "Edmonton Oilers",
-    "Buffalo Sabres"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Rogers Place",
-     "ville": "Edmonton",
-     "pays": "Canada",
-     "iso": "CA"
-    }
-   }
-  },
-  {
-   "id": "res:nba:401910070:2026-12-02",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Miami Heat – Atlanta Hawks",
-   "date_utc": "2026-12-02T00:30:00+00:00",
-   "score": "105 – 100",
-   "gagnant": "Miami Heat",
-   "lignes": [],
-   "equipes": [
-    "Miami Heat",
-    "Atlanta Hawks"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Kaseya Center",
-     "ville": "Miami",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nhl:401892832:2026-12-02",
-   "sport": "nhl",
-   "competition": "NHL",
-   "titre": "New Jersey Devils – San Jose Sharks",
-   "date_utc": "2026-12-02T00:30:00+00:00",
-   "score": "5 – 2",
-   "gagnant": "New Jersey Devils",
-   "lignes": [],
-   "equipes": [
-    "New Jersey Devils",
-    "San Jose Sharks"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Prudential Center",
-     "ville": "Newark",
      "pays": "États-Unis",
      "iso": "US"
     }
