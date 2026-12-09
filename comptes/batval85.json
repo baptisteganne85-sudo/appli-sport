@@ -4,10 +4,10 @@
  "verif": "d666230dc928dfbe57d517a162d18f4f151221783c5c8864e2597e9ee861366e",
  "canal": "principal",
  "cree_le": "2026-12-07T12:41:10+00:00",
- "horodatage": 1796653907163,
+ "horodatage": 1796824629113,
  "sports": {
   "sports": {
-   "f1": false,
+   "f1": true,
    "biathlon": true,
    "ldc": true,
    "ligue1": true,
@@ -23,16 +23,16 @@
    "pingpong": true,
    "badminton": true,
    "nba": true,
-   "motogp": false,
-   "wrc": false,
-   "endurance": false,
+   "motogp": true,
+   "wrc": true,
+   "endurance": true,
    "formule_e": false,
    "indycar": false,
    "nascar": false,
    "ski_alpin": true,
    "ski_fond": true,
-   "saut": false,
-   "patinage": false,
+   "saut": true,
+   "patinage": true,
    "foot_edf": true,
    "europa": false,
    "conference": false,
@@ -56,14 +56,15 @@
    "nhl": false,
    "ufc": true,
    "judo": true,
-   "combine_nordique": false,
+   "combine_nordique": true,
    "snowboard": true,
    "freestyle": true,
    "snooker": false,
    "course_route": true,
    "cs2": false,
    "valorant": false,
-   "rocketleague": true
+   "rocketleague": true,
+   "dakar": true
   },
   "equipes": {
    "ldc": [
@@ -161,7 +162,19 @@
   "notifications": {
    "minutes_avant": 30,
    "jours_avant_tournoi": 7
-  }
+  },
+  "chaines": {
+   "actif": false,
+   "abonnements": [
+    "canal",
+    "bein",
+    "eurosport"
+   ]
+  },
+  "favoris": [
+   "Biathlon",
+   "Equipes de france"
+  ]
  },
  "notifs": {
   "sports": {
@@ -319,7 +332,19 @@
   "notifications": {
    "minutes_avant": 30,
    "jours_avant_tournoi": 7
-  }
+  },
+  "chaines": {
+   "actif": false,
+   "abonnements": [
+    "canal",
+    "bein",
+    "eurosport"
+   ]
+  },
+  "favoris": [
+   "Biathlon",
+   "Equipes de france"
+  ]
  },
- "maj_le": "2026-12-07T14:40:37+00:00"
+ "maj_le": "2026-12-09T14:01:09+00:00"
 }
