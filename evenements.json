@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-09T05:03:23.373121+00:00",
- "debut": "2026-12-09T05:01:04.810842+00:00",
- "fin": "2026-12-30T05:01:04.810842+00:00",
+ "genere_le": "2026-12-09T06:03:34.134930+00:00",
+ "debut": "2026-12-09T06:01:07.543629+00:00",
+ "fin": "2026-12-30T06:01:07.543629+00:00",
  "evenements": [
   {
    "id": "snooker:Blackpool — Shoot Out (début):2026-12-08T23:00:00+00:00",
@@ -25,58 +25,6 @@
      "ville": "Blackpool",
      "pays": "Royaume-Uni",
      "iso": "GB"
-    }
-   }
-  },
-  {
-   "id": "nba:401937080:2026-12-09T02:30:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "Memphis Grizzlies – San Antonio Spurs",
-   "debut_utc": "2026-12-09T02:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Memphis Grizzlies",
-    "San Antonio Spurs"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "FedExForum",
-     "ville": "Memphis",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "nhl:401892890:2026-12-09T03:00:00+00:00",
-   "sport": "nhl",
-   "competition": "NHL",
-   "type": "match",
-   "titre": "San Jose Sharks – Seattle Kraken",
-   "debut_utc": "2026-12-09T03:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports (2 matchs par semaine)"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "San Jose Sharks",
-    "Seattle Kraken"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "SAP Center at San Jose",
-     "ville": "San Jose",
-     "pays": "États-Unis",
-     "iso": "US"
     }
    }
   },
@@ -3525,6 +3473,32 @@
     "ou": {
      "site": "Lenovo Center",
      "ville": "Raleigh",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nba:401909456:2026-12-12T01:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Boston Celtics – San Antonio Spurs",
+   "debut_utc": "2026-12-12T01:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Boston Celtics",
+    "San Antonio Spurs"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Hinkle Fieldhouse",
+     "ville": "Indianapolis",
      "pays": "États-Unis",
      "iso": "US"
     }
@@ -19314,7 +19288,6 @@
    "Portland Trail Blazers",
    "Sacramento Kings",
    "San Antonio Spurs",
-   "TBD",
    "Toronto Raptors",
    "Utah Jazz",
    "Washington Wizards"
@@ -20032,6 +20005,52 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:nhl:401892890:2026-12-09",
+   "sport": "nhl",
+   "competition": "NHL",
+   "titre": "San Jose Sharks – Seattle Kraken",
+   "date_utc": "2026-12-09T03:00:00+00:00",
+   "score": "5 – 4",
+   "gagnant": "San Jose Sharks",
+   "lignes": [],
+   "equipes": [
+    "San Jose Sharks",
+    "Seattle Kraken"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "SAP Center at San Jose",
+     "ville": "San Jose",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "res:nba:401937080:2026-12-09",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Memphis Grizzlies – San Antonio Spurs",
+   "date_utc": "2026-12-09T02:30:00+00:00",
+   "score": "91 – 109",
+   "gagnant": "San Antonio Spurs",
+   "lignes": [],
+   "equipes": [
+    "Memphis Grizzlies",
+    "San Antonio Spurs"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "FedExForum",
+     "ville": "Memphis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
   {
    "id": "res:nhl:401892886:2026-12-09",
    "sport": "nhl",
