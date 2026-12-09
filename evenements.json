@@ -1,77 +1,8 @@
 {
- "genere_le": "2026-12-08T23:04:19.135570+00:00",
- "debut": "2026-12-08T23:01:12.937600+00:00",
- "fin": "2026-12-29T23:01:12.937600+00:00",
+ "genere_le": "2026-12-09T00:04:22.297659+00:00",
+ "debut": "2026-12-09T00:01:07.313631+00:00",
+ "fin": "2026-12-30T00:01:07.313631+00:00",
  "evenements": [
-  {
-   "id": "rocketleague:AKA HERO-FlyBack eSports-1796751000:2026-12-08T17:30:00+00:00",
-   "sport": "rocketleague",
-   "competition": "Rival Rush S3: Hinrunde",
-   "type": "match",
-   "titre": "AKA HERO – FlyBack eSports",
-   "debut_utc": "2026-12-08T17:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch (RivalRushRL)"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "AKA HERO",
-    "FlyBack eSports"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Week 9",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "cs2:Virtus.pro-TBD-1796752800:2026-12-08T18:00:00+00:00",
-   "sport": "cs2",
-   "competition": "ECL Season 52: EU Cup #14",
-   "type": "match",
-   "titre": "Virtus.pro – TBD",
-   "debut_utc": "2026-12-08T18:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch / YouTube"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Virtus.pro",
-    "TBD"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Playoffs - Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "cs2:magic-TBD-1796752800:2026-12-08T18:00:00+00:00",
-   "sport": "cs2",
-   "competition": "ECL Season 52: EU Cup #14",
-   "type": "match",
-   "titre": "magic – TBD",
-   "debut_utc": "2026-12-08T18:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch / YouTube"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "magic",
-    "TBD"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Playoffs - Bo3",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
   {
    "id": "rocketleague:SK Gaming-Austrian Force-1796754000:2026-12-08T18:20:00+00:00",
    "sport": "rocketleague",
@@ -18722,6 +18653,214 @@
      "iso": "GB-ENG"
     }
    }
+  },
+  {
+   "id": "nba:401910211:2026-12-30T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Atlanta Hawks – Chicago Bulls",
+   "debut_utc": "2026-12-30T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Atlanta Hawks",
+    "Chicago Bulls"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "State Farm Arena",
+     "ville": "Atlanta",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nba:401910212:2026-12-30T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Charlotte Hornets – Orlando Magic",
+   "debut_utc": "2026-12-30T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Charlotte Hornets",
+    "Orlando Magic"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Spectrum Center",
+     "ville": "Charlotte",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nba:401910213:2026-12-30T00:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Indiana Pacers – LA Clippers",
+   "debut_utc": "2026-12-30T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Indiana Pacers",
+    "LA Clippers"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Gainbridge Fieldhouse",
+     "ville": "Indianapolis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nhl:401893019:2026-12-30T00:00:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "Montreal Canadiens – Columbus Blue Jackets",
+   "debut_utc": "2026-12-30T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Montreal Canadiens",
+    "Columbus Blue Jackets"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Bell Centre",
+     "ville": "Montréal",
+     "pays": "Canada",
+     "iso": "CA"
+    }
+   }
+  },
+  {
+   "id": "nhl:401893020:2026-12-30T00:00:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "Ottawa Senators – Dallas Stars",
+   "debut_utc": "2026-12-30T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Ottawa Senators",
+    "Dallas Stars"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Canadian Tire Centre",
+     "ville": "Ottawa",
+     "pays": "Canada",
+     "iso": "CA"
+    }
+   }
+  },
+  {
+   "id": "nhl:401893021:2026-12-30T00:00:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "Tampa Bay Lightning – Nashville Predators",
+   "debut_utc": "2026-12-30T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Tampa Bay Lightning",
+    "Nashville Predators"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Benchmark International Arena",
+     "ville": "Tampa",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nhl:401893022:2026-12-30T00:00:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "New York Rangers – Detroit Red Wings",
+   "debut_utc": "2026-12-30T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "New York Rangers",
+    "Detroit Red Wings"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Madison Square Garden",
+     "ville": "New York",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nhl:401893023:2026-12-30T00:00:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "Pittsburgh Penguins – Carolina Hurricanes",
+   "debut_utc": "2026-12-30T00:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Pittsburgh Penguins",
+    "Carolina Hurricanes"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "PPG Paints Arena",
+     "ville": "Pittsburgh",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   }
  ],
  "listes": {
@@ -27131,121 +27270,6 @@
     "ou": {
      "site": "Prudential Center",
      "ville": "Newark",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nba:401910068:2026-12-02",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Cleveland Cavaliers – Indiana Pacers",
-   "date_utc": "2026-12-02T00:00:00+00:00",
-   "score": "107 – 124",
-   "gagnant": "Indiana Pacers",
-   "lignes": [],
-   "equipes": [
-    "Cleveland Cavaliers",
-    "Indiana Pacers"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Rocket Arena",
-     "ville": "Cleveland",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nba:401910069:2026-12-02",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Philadelphia 76ers – Memphis Grizzlies",
-   "date_utc": "2026-12-02T00:00:00+00:00",
-   "score": "103 – 97",
-   "gagnant": "Philadelphia 76ers",
-   "lignes": [],
-   "equipes": [
-    "Philadelphia 76ers",
-    "Memphis Grizzlies"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Xfinity Mobile Arena",
-     "ville": "Philadelphia",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nhl:401892831:2026-12-02",
-   "sport": "nhl",
-   "competition": "NHL",
-   "titre": "Detroit Red Wings – Calgary Flames",
-   "date_utc": "2026-12-02T00:00:00+00:00",
-   "score": "1 – 3",
-   "gagnant": "Calgary Flames",
-   "lignes": [],
-   "equipes": [
-    "Detroit Red Wings",
-    "Calgary Flames"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Little Caesars Arena",
-     "ville": "Detroit",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nhl:401892833:2026-12-02",
-   "sport": "nhl",
-   "competition": "NHL",
-   "titre": "New York Islanders – Florida Panthers",
-   "date_utc": "2026-12-02T00:00:00+00:00",
-   "score": "3 – 6",
-   "gagnant": "Florida Panthers",
-   "lignes": [],
-   "equipes": [
-    "New York Islanders",
-    "Florida Panthers"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "UBS Arena",
-     "ville": "Elmont",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nhl:401892834:2026-12-02",
-   "sport": "nhl",
-   "competition": "NHL",
-   "titre": "Washington Capitals – Vancouver Canucks",
-   "date_utc": "2026-12-02T00:00:00+00:00",
-   "score": "3 – 0",
-   "gagnant": "Washington Capitals",
-   "lignes": [],
-   "equipes": [
-    "Washington Capitals",
-    "Vancouver Canucks"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Capital One Arena",
-     "ville": "Washington",
      "pays": "États-Unis",
      "iso": "US"
     }
