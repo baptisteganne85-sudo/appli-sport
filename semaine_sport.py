@@ -228,7 +228,13 @@ LIGUES = {"ldc": ("soccer/uefa.champions", "Ligue des champions", "mois"),
           "ldc_fem": ("soccer/uefa.wchampions", "Ligue des champions féminine", "mois"),
           "champions_cup": ("rugby/271937", "Champions Cup", "mois"),
           "nhl": ("hockey/nhl", "NHL", "mois"),
-          "nfl": ("football/nfl", "NFL", "mois")}
+          "nfl": ("football/nfl", "NFL", "mois"),
+          # ajoutes le 9/12/2026 (masques et sans alerte par defaut)
+          "mls": ("soccer/usa.1", "MLS", "mois"),
+          "eredivisie": ("soccer/ned.1", "Eredivisie", "mois"),
+          "liga_portugal": ("soccer/por.1", "Liga Portugal", "mois"),
+          "saudi": ("soccer/ksa.1", "Saudi Pro League", "mois"),
+          "libertadores": ("soccer/conmebol.libertadores", "Copa Libertadores", "mois")}
 # coupes d'Europe : on ne garde que les matchs des clubs francais
 SEULEMENT_CLUBS_FRANCAIS = {"europa", "conference"}
 
@@ -1613,7 +1619,7 @@ def ufc(p: Programme, debut, fin):
             if fr:
                 note.append("🇫🇷 " + ", ".join(dict.fromkeys(fr)))
             p.ajouter("ufc", "UFC", ev.get("name") or "UFC", dt, chaines, clair, type_="course", cle=ev.get("id"),
-                      details={"note": " · ".join(note), "duree": 300,
+                      details={"note": " · ".join(note), "duree": 300, "francais": bool(fr),
                                "ou": lieu_espn(combats[0]) if combats else {}})
 
 
@@ -1634,6 +1640,56 @@ def courses_us(p: Programme, debut, fin):
                                   type_="course", cle=c.get("id"),
                                   details={"ou": lieu(ci.get("fullName") or "", (ci.get("address") or {}).get("city") or "",
                                                       (ci.get("address") or {}).get("country") or "United States")})
+
+
+def golf_dp(p: Programme, debut, fin):
+    """DP World Tour (circuit europeen) : une ligne par tour, sans horaire (les departs s'etalent sur la journee)."""
+    chaines, clair = p.diffuseur("golf_dp")
+    data = lire_json_url(f"{ESPN}/golf/eur/scoreboard") or {}
+    cal = ((data.get("leagues") or [{}])[0]).get("calendar") or []
+    tours = ["1er tour", "2e tour", "3e tour", "dernier tour"]
+    for t in cal:
+        d0, d1 = parse_utc(t.get("startDate")), parse_utc(t.get("endDate"))
+        if not d0 or not d1 or d1 < debut - timedelta(days=1) or d0 > fin:
+            continue
+        j0 = d0.astimezone(ZoneInfo("Europe/Paris")).date()
+        nb = max(1, min(4, (d1.astimezone(ZoneInfo("Europe/Paris")).date() - j0).days + 1))
+        for i in range(nb):
+            jour = j0 + timedelta(days=i)
+            dt = datetime(jour.year, jour.month, jour.day, tzinfo=ZoneInfo("Europe/Paris")).astimezone(timezone.utc)
+            if not (debut - timedelta(days=1) <= dt < fin):
+                continue
+            nom = (t.get("label") or "DP World Tour").strip()
+            p.ajouter("golf_dp", "DP World Tour", f"{nom} — {tours[i] if nb == 4 else f'jour {i + 1}'}", dt, chaines, clair,
+                      heure_connue=False, type_="course", cle=f"{t.get('id')}-{i}",
+                      details={"note": "départs étalés sur la journée"})
+
+
+def six_nations_espn(p: Programme, debut, fin):
+    """Tournoi des 6 Nations (ESPN), sans les matchs de la France (deja dans « XV de France »).
+    En renfort des lignes saisies a la main : un match deja present (meme jour, memes equipes) n'est pas double."""
+    chaines, clair = p.diffuseur("six_nations")
+    deja = {(e["debut_utc"][:10], tuple(sorted(norm_txt(x) for x in e.get("equipes", []))))
+            for e in p.evenements if e["sport"] == "six_nations"}
+    for m in mois_entre(debut, fin):
+        for ev in (lire_json_url(f"{ESPN}/rugby/180659/scoreboard?dates={m}") or {}).get("events", []):
+            dt = parse_utc(ev.get("date"))
+            comp = (ev.get("competitions") or [{}])[0]
+            noms = [((c.get("team") or {}).get("displayName") or "") for c in comp.get("competitors", [])]
+            if not dt or not (debut <= dt < fin) or len(noms) != 2 or "France" in noms:
+                continue
+            fr = [PAYS_FR.get(n, n) for n in noms]
+            if (dt.isoformat()[:10], tuple(sorted(norm_txt(x) for x in fr))) in deja:
+                continue
+            p.ajouter("six_nations", "Tournoi des Six Nations", f"{fr[0]} – {fr[1]}", dt, chaines, clair,
+                      equipes=fr, cle=ev.get("id"), details={"genre": "hommes"})
+
+
+PAYS_FR = {"Ireland": "Irlande", "England": "Angleterre", "Scotland": "Écosse", "Wales": "Pays de Galles", "Italy": "Italie"}
+
+
+def norm_txt(t: str) -> str:
+    return normaliser(t or "")
 
 
 SOURCES = [
@@ -1666,6 +1722,12 @@ SOURCES = [
     ("nhl", "NHL", lambda p, d, f: football(p, d, f, "nhl")),
     ("nfl", "NFL", lambda p, d, f: football(p, d, f, "nfl")),
     ("ufc", "UFC", ufc),
+    ("mls", "MLS", lambda p, d, f: football(p, d, f, "mls")),
+    ("eredivisie", "Eredivisie", lambda p, d, f: football(p, d, f, "eredivisie")),
+    ("liga_portugal", "Liga Portugal", lambda p, d, f: football(p, d, f, "liga_portugal")),
+    ("saudi", "Saudi Pro League", lambda p, d, f: football(p, d, f, "saudi")),
+    ("libertadores", "Copa Libertadores", lambda p, d, f: football(p, d, f, "libertadores")),
+    ("golf_dp", "Golf DP World Tour", golf_dp),
     ("pingpong", "Ping-pong (programme WTT)", pingpong),
     ("esport", "E-sport (CS2, Valorant, Rocket League)", esports),
     ("courses_us", "IndyCar / NASCAR", courses_us),
@@ -1673,8 +1735,8 @@ SOURCES = [
 SPORTS_MANUELS = {"ligue3", "rugby", "handball", "cyclisme", "basket", "volley", "pingpong", "badminton",
                   "natation", "athletisme", "hand_ldc", "ski_alpin", "ski_fond", "saut", "patinage",
                   "wrc", "endurance", "voile", "golf", "flechettes", "formule_e", "snooker", "judo",
-                  "course_route"}
-SPORTS_A_MATCHS = {"ligue3", "rugby", "handball", "basket", "volley", "pingpong", "badminton", "hand_ldc"}
+                  "course_route", "six_nations", "six_nations_fem", "cyclocross", "dakar", "bobsleigh", "wsbk"}
+SPORTS_A_MATCHS = {"six_nations", "six_nations_fem", "ligue3", "rugby", "handball", "basket", "volley", "pingpong", "badminton", "hand_ldc"}
 
 
 def main():
@@ -1706,6 +1768,10 @@ def main():
         calendrier_manuel(p, debut_sources, fin, SPORTS_MANUELS)
     except Exception as e:
         erreurs.append(f"Calendrier manuel : illisible ({e})")
+    try:
+        six_nations_espn(p, debut_sources, fin)
+    except Exception as e:
+        erreurs.append(f"Tournoi des Six Nations : source indisponible ({type(e).__name__}: {e})")
 
     p.evenements.sort(key=lambda e: e["debut_utc"])
     for e in p.evenements:                     # lieu deduit du titre (« Val d'Isère — … ») quand la source n'en donne pas

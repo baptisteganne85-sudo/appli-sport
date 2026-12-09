@@ -322,6 +322,78 @@
         "beIN Sports (certains matchs)"
       ],
       "en_clair": false
+    },
+    "mls": {
+      "chaines": [
+        "Apple TV (MLS Season Pass)"
+      ],
+      "en_clair": false
+    },
+    "eredivisie": {
+      "chaines": [
+        "Diffuseur à confirmer"
+      ],
+      "en_clair": false
+    },
+    "liga_portugal": {
+      "chaines": [
+        "Diffuseur à confirmer"
+      ],
+      "en_clair": false
+    },
+    "saudi": {
+      "chaines": [
+        "Diffuseur à confirmer"
+      ],
+      "en_clair": false
+    },
+    "libertadores": {
+      "chaines": [
+        "Diffuseur à confirmer"
+      ],
+      "en_clair": false
+    },
+    "dakar": {
+      "chaines": [
+        "Diffuseur à confirmer"
+      ],
+      "en_clair": false
+    },
+    "wsbk": {
+      "chaines": [
+        "Diffuseur à confirmer"
+      ],
+      "en_clair": false
+    },
+    "six_nations": {
+      "chaines": [
+        "France TV"
+      ],
+      "en_clair": true
+    },
+    "six_nations_fem": {
+      "chaines": [
+        "France TV"
+      ],
+      "en_clair": true
+    },
+    "golf_dp": {
+      "chaines": [
+        "Canal+ (à confirmer)"
+      ],
+      "en_clair": false
+    },
+    "cyclocross": {
+      "chaines": [
+        "Eurosport"
+      ],
+      "en_clair": false
+    },
+    "bobsleigh": {
+      "chaines": [
+        "Eurosport"
+      ],
+      "en_clair": false
     }
   },
   "tennis": {

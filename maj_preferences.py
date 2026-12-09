@@ -29,6 +29,8 @@ def liste_textes(v, maxi=200, long_max=80):
 
 
 NIV = ("monde", "europe", "circuit", "france")
+CHAINES = ("canal", "bein", "dazn", "eurosport", "rmc", "prime", "disney", "apple", "ligue1plus", "skweek")
+DELAIS = (5, 10, 15, 30, 45, 60, 120)
 
 
 def nettoyer(recu: dict, actuel: dict) -> dict:
@@ -64,6 +66,19 @@ def nettoyer(recu: dict, actuel: dict) -> dict:
                 for k in cles:
                     if isinstance(n[sp].get(k), bool):
                         p.setdefault("niveaux", {}).setdefault(sp, {})[k] = n[sp][k]
+    l = liste_textes(recu.get("favoris"), 60, 60)
+    if l is not None:
+        p["favoris"] = [x.strip() for x in l if x.strip()]
+    c = recu.get("chaines")
+    if isinstance(c, dict):
+        p["chaines"] = {"actif": c.get("actif") is True,
+                        "abonnements": [x for x in (liste_textes(c.get("abonnements"), 20, 20) or []) if x in CHAINES]}
+    fs = recu.get("francais_seul")
+    if isinstance(fs, dict):
+        p["francais_seul"] = {k: v for k, v in fs.items() if isinstance(v, bool) and isinstance(k, str) and len(k) < 30}
+    dl = recu.get("delais")
+    if isinstance(dl, dict):
+        p["delais"] = {k: v for k, v in dl.items() if isinstance(k, str) and len(k) < 30 and v in DELAIS}
     if isinstance(recu.get("sans_spoil"), bool):
         p["sans_spoil"] = recu["sans_spoil"]
     am = recu.get("alerte_mode")

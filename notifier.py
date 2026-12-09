@@ -32,7 +32,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from filtres import a_suivre_tournoi, garder, garder_notif, nageurs_visibles
+from filtres import a_suivre_tournoi, garder, garder_notif, nageurs_visibles, vue
 
 DOSSIER = Path(__file__).resolve().parent
 TZ = ZoneInfo("Europe/Paris")
@@ -43,7 +43,7 @@ MODE_DEFAUT = {"ski_alpin": "resume", "ski_fond": "resume", "saut": "resume", "n
                "combine_nordique": "resume", "snowboard": "resume", "freestyle": "resume"}
 HEURE_RESUME = 8
 ICONES = {"f1": "🏎️", "biathlon": "🎯", "ldc": "⚽", "ligue1": "⚽", "ligue2": "⚽", "ligue3": "⚽",
-          "top14": "🏉", "rugby": "🏉", "nba": "🏀", "wnba": "🏀", "tennis": "🎾", "cyclisme": "🚴", "handball": "🤾",
+          "top14": "🏉", "rugby": "🏉", "nba": "🏀", "wnba": "🏀", "mls": "⚽", "eredivisie": "⚽", "liga_portugal": "⚽", "saudi": "⚽", "libertadores": "⚽", "six_nations": "🏉", "six_nations_fem": "🏉", "golf_dp": "⛳", "cyclocross": "🚴", "dakar": "🏜️", "bobsleigh": "🛷", "wsbk": "🏍️", "tennis": "🎾", "cyclisme": "🚴", "handball": "🤾",
           "basket": "🏀", "volley": "🏐", "pingpong": "🏓", "badminton": "🏸", "natation": "🏊",
           "athletisme": "🏃", "europa": "⚽", "conference": "⚽", "coupe_france": "⚽", "foot_edf": "⚽",
           "euroligue": "🏀", "hand_ldc": "🤾", "motogp": "🏍️", "wrc": "🚗", "endurance": "🏁",
@@ -228,7 +228,10 @@ def traiter(nom: str, topic: str, prefs: dict, donnees: dict, envoyes: dict, mai
 
     nb_direct = nb_programme = 0
 
-    suivis = [e for e in donnees.get("evenements", []) if garder_notif(e, prefs, listes)]
+    suivis = [vue(e, prefs) for e in donnees.get("evenements", []) if garder_notif(e, prefs, listes)]
+    # delai d'alerte propre a un sport (Alertes > sport > « Prévenir »), sinon le reglage general
+    delais = prefs.get("delais") or {}
+    delai = lambda sport: int(delais.get(sport) or minutes_avant)
     modes = prefs.get("alerte_mode") or {}
     mode = lambda sport: modes.get(sport) or MODE_DEFAUT.get(sport, "chaque")
 
@@ -260,7 +263,7 @@ def traiter(nom: str, topic: str, prefs: dict, donnees: dict, envoyes: dict, mai
         courses.sort(key=lambda e: e["debut_utc"])
         cle = "session:" + "|".join(str(x) for x in (compet, lieu, jour, session))
         premiere = datetime.fromisoformat(courses[0]["debut_utc"])
-        envoi = premiere - timedelta(minutes=minutes_avant)
+        envoi = premiere - timedelta(minutes=delai("natation"))
         if cle in envoyes or maintenant >= premiere or envoi > maintenant + HORIZON:
             continue
         if calme and en_heures_calmes(envoi):
@@ -290,7 +293,7 @@ def traiter(nom: str, topic: str, prefs: dict, donnees: dict, envoyes: dict, mai
             continue                      # ce sport n'est annonce que dans le resume du matin
         if resume and not e.get("heure_connue", True) and e.get("type") != "tournoi":
             continue                      # deja dans le resume du matin
-        envoi, fin = plan(e, maintenant, minutes_avant, jours_tournoi)
+        envoi, fin = plan(e, maintenant, delai(e["sport"]), jours_tournoi)
         if calme and e.get("heure_connue", True) and e.get("type") != "tournoi" and en_heures_calmes(envoi):
             continue                      # heures calmes : annonce dans le resume de la veille
         if maintenant >= fin or envoi > maintenant + HORIZON:

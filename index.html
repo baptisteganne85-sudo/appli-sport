@@ -181,6 +181,7 @@ details.bloc summary .nom{flex:1}
 <section class="vue" id="vSports" hidden><div class="wrap">
   <div class="page-tete"><p>Ce qui apparaît dans le programme, sur cet appareil.</p></div>
   <div class="tout-btns"><button class="bt" data-tout-mode="sports" data-tout="1">Tout cocher</button><button class="bt" data-tout-mode="sports" data-tout="0">Tout décocher</button></div>
+  <div id="blocsGlobaux"></div>
   <button class="lien" id="bCopierDepuisNotif">Reprendre les choix des alertes</button>
   <div id="blocsSports"></div>
 </div></section>
@@ -339,13 +340,26 @@ const SPORTS = [
   ["formule_e","Formule E"],["indycar","IndyCar"],["nascar","NASCAR"],
   ["combine_nordique","Combiné nordique"],["snowboard","Snowboard"],["freestyle","Ski freestyle"],
   ["snooker","Snooker"],["course_route","Marathon et trail"],
-  ["cs2","Counter-Strike 2"],["valorant","Valorant"],["rocketleague","Rocket League"]];
+  ["cs2","Counter-Strike 2"],["valorant","Valorant"],["rocketleague","Rocket League"],
+  ["mls","MLS"],["eredivisie","Eredivisie"],["liga_portugal","Liga Portugal"],["saudi","Saudi Pro League"],["libertadores","Copa Libertadores"],
+  ["six_nations","Tournoi des 6 Nations (tous les matchs)"],["six_nations_fem","Tournoi des 6 Nations féminin"],["golf_dp","Golf — DP World Tour"],
+  ["cyclocross","Cyclo-cross"],["dakar","Dakar"],["bobsleigh","Bobsleigh, luge et skeleton"],["wsbk","Superbike (WSBK)"]];
 // sports ajoutés le 7/12/2026 : affichés par défaut, mais sans alerte tant qu'on ne les active pas
-const SANS_ALERTE = new Set(["wnba","premier_league","liga","serie_a","bundesliga","foot_fem","ldc_fem","champions_cup","nfl","nhl","ufc","judo","formule_e","indycar","nascar","combine_nordique","snowboard","freestyle","snooker","course_route","cs2","valorant","rocketleague"]);
-const sportOn = (pr, s) => pr?.sports?.[s] ?? !(pr === prefsNotif && SANS_ALERTE.has(s));
+const SANS_ALERTE = new Set(["mls","eredivisie","liga_portugal","saudi","libertadores","six_nations","six_nations_fem","golf_dp","cyclocross","dakar","bobsleigh","wsbk","wnba","premier_league","liga","serie_a","bundesliga","foot_fem","ldc_fem","champions_cup","nfl","nhl","ufc","judo","formule_e","indycar","nascar","combine_nordique","snowboard","freestyle","snooker","course_route","cs2","valorant","rocketleague"]);
+// sports ajoutés le 9/12/2026 : ni affichés ni annoncés tant qu'on ne les coche pas
+const MASQUES = new Set(["mls","eredivisie","liga_portugal","saudi","libertadores","six_nations","six_nations_fem","golf_dp","cyclocross","dakar","bobsleigh","wsbk"]);
+const sportOn = (pr, s) => pr?.sports?.[s] ?? !((pr === prefsNotif && SANS_ALERTE.has(s)) || (pr === prefs && MASQUES.has(s)));
+// sports où l'on sait qui est français : option « seulement les Français »
+const FRANCAIS_SEUL = ["pingpong","ufc"];
+// « Mes chaînes » : chaînes payantes reconnues ; en clair, gratuit et inconnu restent toujours visibles
+const CHAINES = [["canal","Canal+",/canal/],["bein","beIN Sports",/bein/],["dazn","DAZN",/dazn/],["eurosport","Eurosport / Max",/eurosport|\bmax\b|hbo/],
+  ["rmc","RMC Sport",/rmc/],["prime","Prime Video",/prime|amazon/],["disney","Disney+",/disney/],["apple","Apple TV",/apple/],
+  ["ligue1plus","Ligue 1+",/ligue ?1 ?\+|ligue1plus/],["skweek","Skweek",/skweek/]];
+const GRATUITES = /tf1|france ?(2|3|4|5|tv)|francetv|\bm6\b|w9|tmc|tfx|6ter|arte|l.?equipe|twitch|youtube|sport en france/;
+const DELAIS = [5,10,15,30,45,60,120];
 const NOM = Object.fromEntries(SPORTS);
 const CLUBS = ["ldc","ligue1","ligue2","ligue3","top14","nba","wnba","europa","conference","coupe_france","euroligue","hand_ldc","lol",
-  "premier_league","liga","serie_a","bundesliga","foot_fem","ldc_fem","champions_cup","nfl","nhl","cs2","valorant","rocketleague"],
+  "premier_league","liga","serie_a","bundesliga","foot_fem","ldc_fem","champions_cup","nfl","nhl","cs2","valorant","rocketleague","mls","eredivisie","liga_portugal","saudi","libertadores"],
   EDF = ["rugby","handball","basket","volley","badminton","foot_edf"];
 // natation et athlétisme : filtre par niveau de compétition
 const PAR_NIVEAU = ["natation","athletisme","pingpong","flechettes"];
@@ -363,7 +377,8 @@ const FAMILLES = {f1:["F1","#E5484D"], moteur:["Moteur","#B45309"], foot:["Foot"
   natation:["Natation","#06B6D4"], athletisme:["Athlé","#84CC16"], pingpong:["Ping-pong","#6366F1"], flechettes:["Fléchettes","#DC2626"], esport:["E-sport","#C026D3"],
   us:["Sports US","#1D4ED8"], combat:["Combat","#9A3412"]};
 const famille = s => ["ldc","ligue1","ligue2","ligue3","europa","conference","coupe_france","premier_league","liga","serie_a","bundesliga","foot_fem","ldc_fem"].includes(s) ? "foot" : ["top14","rugby","champions_cup"].includes(s) ? "rugby" : EDF.includes(s) ? "edf"
-  : ["motogp","wrc","endurance","formule_e","indycar","nascar"].includes(s) ? "moteur" : ["euroligue","wnba"].includes(s) ? "nba" : s === "hand_ldc" ? "hand"
+  : ["motogp","wrc","endurance","formule_e","indycar","nascar"].includes(s) ? "moteur" : ["euroligue","wnba"].includes(s) ? "nba" : ["mls","eredivisie","liga_portugal","saudi","libertadores"].includes(s) ? "foot" : ["six_nations","six_nations_fem"].includes(s) ? "rugby"
+  : ["dakar","wsbk"].includes(s) ? "moteur" : s === "bobsleigh" ? "glisse" : s === "golf_dp" ? "autres" : s === "cyclocross" ? "cyclisme" : s === "hand_ldc" ? "hand"
   : ["ski_alpin","ski_fond","saut","patinage","combine_nordique","snowboard","freestyle"].includes(s) ? "glisse" : ["voile","golf","snooker","course_route"].includes(s) ? "autres"
   : ["lol","cs2","valorant","rocketleague"].includes(s) ? "esport" : ["nfl","nhl"].includes(s) ? "us" : ["ufc","judo"].includes(s) ? "combat" : s;
 const $ = id => document.getElementById(id);
@@ -437,8 +452,36 @@ function aSuivreTournoi(pr){
   if(t.top10_wta) ajoute(L.tennis_top_wta||[]); if(t.francais) ajoute(L.tennis_francais_wta||[]);
   ajoute(t.joueurs||[]); return noms;
 }
+function visibleChaines(e, pr){
+  const c = pr?.chaines; if(!c?.actif || e.en_clair) return true;
+  let connue = false;
+  for(const d of e.diffuseurs || []){ const n = norm(d).replace(/[’]/g,"'");
+    if(GRATUITES.test(n)) return true;
+    for(const [k,,re] of CHAINES) if(re.test(n)){ connue = true; if((c.abonnements||[]).includes(k)) return true; } }
+  return !connue;
+}
+function estFavori(e, pr){
+  const favs = (pr?.favoris||[]).map(norm).filter(Boolean); if(!favs.length) return false;
+  const d = e.details || {};
+  const tas = norm([e.titre, ...(e.equipes||[]), ...(e.joueurs||[]).map(j => j.nom), ...(d.matchs||[]).map(m => m.titre), ...(d.athletes||[]), ...(d.engages||[])].join(" | "));
+  return favs.some(f => new RegExp("(^|[^a-z0-9])" + f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^a-z0-9])").test(tas));
+}
+function aFrancais(e){
+  const d = e.details || {};
+  return d.francais === true || !!d.athletes?.length || (d.matchs||[]).some(m => m.francais) || (e.joueurs||[]).some(j => j.pays === "France") || /🇫🇷/.test(d.note||"");
+}
+// version vue par cette personne : « seulement les Français » ne garde que leurs matchs dans une journée de ping-pong
+function vue(e, pr){
+  const d = e.details || {};
+  if(!(pr?.francais_seul?.[e.sport] && d.matchs?.length)) return e;
+  const fr = d.matchs.filter(m => m.francais); if(!fr.length || fr.length === d.matchs.length) return e;
+  return {...e, debut_utc: fr[0].debut_utc, date: new Date(fr[0].debut_utc), details: {...d, matchs: fr, note: `${fr.length} match${fr.length>1?"s":""} de Français`}};
+}
 function garder(e, pr){
+  if(!visibleChaines(e, pr)) return false;
+  if(estFavori(e, pr)) return true;
   if(!sportOn(pr, e.sport)) return false;
+  if(pr.francais_seul?.[e.sport] && !aFrancais(e)) return false;
   if(LIGUES[e.sport] && pr.niveaux?.[e.sport]?.[e.details?.niveau] === false) return false;
   if(CLUBS.includes(e.sport)){ const c = (pr.equipes?.[e.sport]||[]).map(norm); return !c.length || e.equipes.some(x => c.includes(norm(x))); }
   if(e.sport === "tennis") return e.type === "tournoi" ? pr.tennis?.annonce_tournois !== false : e.joueurs.some(j => joueurSuivi(j, pr));
@@ -462,7 +505,7 @@ function alerteActive(e){
   const a = prefsNotif.alertes || {};
   if((a.retirees||[]).includes(e.id)) return false;
   if((a.ajoutees||[]).includes(e.id)) return true;
-  return garder(e, prefsNotif);
+  return garder(vue(e, prefsNotif), prefsNotif);
 }
 function basculerAlerte(id){
   const e = donnees.evenements.find(x => x.id === id); if(!e) return;
@@ -490,13 +533,13 @@ function quand(d){
   return k === auj ? "Aujourd'hui" : k === dem ? "Demain" : maj(fJourCourt.format(d).replace(".","")) + " " + fNum.format(d);
 }
 // durée approximative (minutes) pour savoir si un événement est « en cours »
-const DUREE = {cs2:150, valorant:150, rocketleague:90, nfl:200, nhl:160, ufc:300, formule_e:90, indycar:180, nascar:210, snooker:600, judo:480, course_route:360, combine_nordique:120, snowboard:120, freestyle:120, champions_cup:120, flechettes:240, ski_alpin:90, ski_fond:75, saut:110, lol:150, f1:120, motogp:60, biathlon:70, tennis:180, nba:150, wnba:130, euroligue:120, endurance:360, golf:480, natation:150, athletisme:180, cyclisme:300};
+const DUREE = {mls:120, eredivisie:120, liga_portugal:120, saudi:120, libertadores:120, six_nations:120, six_nations_fem:120, golf_dp:600, cyclocross:150, dakar:600, bobsleigh:240, wsbk:180, cs2:150, valorant:150, rocketleague:90, nfl:200, nhl:160, ufc:300, formule_e:90, indycar:180, nascar:210, snooker:600, judo:480, course_route:360, combine_nordique:120, snowboard:120, freestyle:120, champions_cup:120, flechettes:240, ski_alpin:90, ski_fond:75, saut:110, lol:150, f1:120, motogp:60, biathlon:70, tennis:180, nba:150, wnba:130, euroligue:120, endurance:360, golf:480, natation:150, athletisme:180, cyclisme:300};
 const duree = e => e.details?.duree || (e.details?.detail ? 15 : (DUREE[e.sport] || 120));
 const etat = e => { if(e.heure_connue === false || e.type === "tournoi") return ""; const t = Date.now();
   return t < +e.date ? "" : t < +e.date + duree(e)*6e4 ? "direct" : "fini"; };
 function evenementsAffiches(){
   const debut = new Date(), fin = new Date(+debut + jours*864e5), auj = fCle.format(debut);
-  return donnees.evenements.map(e => ({...e, date:new Date(e.debut_utc)}))
+  return donnees.evenements.map(e => vue({...e, date:new Date(e.debut_utc)}, prefs))
     .filter(e => (e.heure_connue === false || e.type === "tournoi" ? fCle.format(e.date) >= auj : +e.date + duree(e)*6e4 + 30*6e4 > +debut) && e.date < fin)
     .filter(e => garder(e, prefs)).sort((a, b) => a.date - b.date);
 }
@@ -516,8 +559,10 @@ function afficherProgramme(){
   $("titre").textContent = jourChoisi === auj ? "Aujourd'hui" : jourChoisi === demain ? "Demain" : maj(fJourCourt.format(dChoisi).replace(".","")) + " " + fNum.format(dChoisi);
   // filtres sport (familles présentes sur la période)
   const fams = [...new Set(evts.map(e => famille(e.sport)))].filter(f => FAMILLES[f]);
-  if(familleChoisie !== "tout" && !fams.includes(familleChoisie)) familleChoisie = "tout";
+  const avecFav = evts.some(e => estFavori(e, prefs));
+  if(familleChoisie !== "tout" && !fams.includes(familleChoisie) && !(familleChoisie === "favoris" && avecFav)) familleChoisie = "tout";
   $("sports").innerHTML = [`<button class="puce" data-fam="tout" aria-pressed="${familleChoisie==="tout"}">Tout</button>`]
+    .concat(avecFav ? [`<button class="puce" data-fam="favoris" aria-pressed="${familleChoisie==="favoris"}">⭐ Favoris</button>`] : [])
     .concat(fams.map(f => `<button class="puce" data-fam="${f}" aria-pressed="${familleChoisie===f}"><i style="background:${FAMILLES[f][1]}"></i>${esc(FAMILLES[f][0])}</button>`)).join("");
   // prochain rendez-vous : le prochain match avec alerte, sinon le prochain match
   const futurs = evts.filter(e => e.type !== "tournoi" && e.heure_connue !== false && e.date > debut);
@@ -531,9 +576,9 @@ function afficherProgramme(){
       <button class="cloche" data-alerte="${esc(prochain.id)}" aria-pressed="${actif}" aria-label="${actif ? "Couper" : "Activer"} l'alerte">${CLOCHE}</button></div>`;
   } else $("hero").hidden = true;
   // liste du jour
-  const duJour = regrouper(evts.filter(e => fCle.format(e.date) === jourChoisi && (familleChoisie === "tout" || famille(e.sport) === familleChoisie)));
+  const duJour = regrouper(evts.filter(e => fCle.format(e.date) === jourChoisi && (familleChoisie === "tout" || (familleChoisie === "favoris" ? estFavori(e, prefs) : famille(e.sport) === familleChoisie))));
   $("liste").innerHTML = duJour.length ? duJour.map(x => x.groupe ? carteGroupe(x) : carte(x)).join("") :
-    `<p class="vide-msg">${familleChoisie === "tout" ? "Rien de prévu ce jour-là parmi tes sports." : "Rien pour ce sport ce jour-là."}</p>`;
+    `<p class="vide-msg">${familleChoisie === "tout" ? "Rien de prévu ce jour-là parmi tes sports." : familleChoisie === "favoris" ? "Aucun de tes favoris ce jour-là." : "Rien pour ce sport ce jour-là."}</p>`;
   const mj = new Date(donnees.genere_le), m = Math.round((Date.now() - mj)/60000);
   const err = (donnees.erreurs||[]).length ? ` Sources indisponibles : ${donnees.erreurs.map(x => x.split(" :")[0]).join(", ")}.` : "";
   $("pied").textContent = `Programme mis à jour ${m < 60 ? `il y a ${m} min` : `le ${fJour.format(mj)} à ${fHeure.format(mj)}`}.${err}`;
@@ -734,7 +779,7 @@ function montrer(vue){
   for(const b of document.querySelectorAll("nav.bas [data-vue]")) b.toggleAttribute("aria-current", b.dataset.vue === vue), b.dataset.vue === vue && b.setAttribute("aria-current","page");
   if(vue === "vProgramme") afficherProgramme();
   else if(vue === "vResultats"){ $("surtitre").textContent = "Les 7 derniers jours"; $("titre").textContent = "Résultats"; afficherResultats(); }
-  else if(vue === "vSports"){ $("surtitre").textContent = "Ce que tu vois"; $("titre").textContent = "Mes sports"; construireBlocs("sports"); }
+  else if(vue === "vSports"){ $("surtitre").textContent = "Ce que tu vois"; $("titre").textContent = "Mes sports"; construireGlobaux(); construireBlocs("sports"); }
   else if(vue === "vAlertes"){ $("surtitre").textContent = "Ce qui te prévient"; $("titre").textContent = "Alertes"; construireBlocs("alertes"); majStatut(); }
   else { $("surtitre").textContent = "Appli et notifications"; $("titre").textContent = "Réglages"; majCode(); majCompte(); $("joursSel").value = String(jours); $("optSpoil").checked = !!prefs.sans_spoil; }
   scrollTo(0, 0);
@@ -804,16 +849,24 @@ const LIB_MODE = {chaque:"avant chaque épreuve", resume:"résumé du matin seul
 const modeAlerte = s => prefsNotif.alerte_mode?.[s] || MODE_DEFAUT[s] || "chaque";
 function choixAlerte(s){
   const opts = ["chaque", ...(s === "natation" ? ["session"] : []), "resume"];
+  const dl = prefsNotif.delais?.[s], gen = prefsNotif.notifications?.minutes_avant ?? 30;
+  const lib = m => m >= 60 ? `${m/60} h avant` : `${m} min avant`;
   return `<div class="ligne"><label for="amode_${s}">Alertes</label><select class="champ" id="amode_${s}" data-amode="${s}" style="flex:0 1 220px">
-    ${opts.map(o => `<option value="${o}" ${modeAlerte(s) === o ? "selected" : ""}>${({chaque:"Avant chaque épreuve", resume:"Résumé du matin", session:"Une par session"})[o]}</option>`).join("")}</select></div>`;
+    ${opts.map(o => `<option value="${o}" ${modeAlerte(s) === o ? "selected" : ""}>${({chaque:"Avant chaque épreuve", resume:"Résumé du matin", session:"Une par session"})[o]}</option>`).join("")}</select></div>
+    <div class="ligne"><label for="delai_${s}">Prévenir</label><select class="champ" id="delai_${s}" data-delai="${s}" style="flex:0 1 220px">
+    <option value="" ${dl ? "" : "selected"}>Comme les autres (${lib(gen)})</option>${DELAIS.map(m => `<option value="${m}" ${dl === m ? "selected" : ""}>${lib(m)}</option>`).join("")}</select></div>`;
+}
+function choixFrancais(s){
+  if(!FRANCAIS_SEUL.includes(s)) return "";
+  return `<div class="ligne"><span>Seulement les Français<br><span class="aide">${s === "pingpong" ? "Ne garde que les matchs avec un ou une Français(e)." : "Ne garde que les soirées avec un combattant français."}</span></span>${inter(`${mode}_fr_${s}`, !!P().francais_seul?.[s], "Seulement les Français")}</div>`;
 }
 const ouverts = {sports:new Set(), alertes:new Set()}, ouvertsGroupes = {sports:new Set(), alertes:new Set()};
 function construireBlocs(m){
   mode = m;
   const cont = $(m === "alertes" ? "blocsAlertes" : "blocsSports");
   const bloc = ([s,n]) => `<details class="bloc" data-sport="${s}" ${ouverts[m].has(s)?"open":""}>
-    <summary><span class="pastille" style="background:${FAMILLES[famille(s)]?.[1]||"var(--mute)"}"></span><span class="nom">${esc(n)}<br><span class="resume">${esc(resume(s))}${m === "alertes" && modeAlerte(s) !== "chaque" ? " · " + esc(LIB_MODE[modeAlerte(s)]) : ""}</span></span>${inter(`${m}_sp_${s}`, sportOn(P(), s), "Activer "+n)}</summary>
-    <div class="contenu">${m === "alertes" ? choixAlerte(s) : ""}${contenu(s)}</div></details>`;
+    <summary><span class="pastille" style="background:${FAMILLES[famille(s)]?.[1]||"var(--mute)"}"></span><span class="nom">${esc(n)}<br><span class="resume">${esc(resume(s))}${P().francais_seul?.[s] && sportOn(P(), s) ? " · Français seulement" : ""}${m === "alertes" && modeAlerte(s) !== "chaque" ? " · " + esc(LIB_MODE[modeAlerte(s)]) : ""}${m === "alertes" && prefsNotif.delais?.[s] ? ` · ${prefsNotif.delais[s] >= 60 ? prefsNotif.delais[s]/60 + " h" : prefsNotif.delais[s] + " min"} avant` : ""}</span></span>${inter(`${m}_sp_${s}`, sportOn(P(), s), "Activer "+n)}</summary>
+    <div class="contenu">${m === "alertes" ? choixAlerte(s) : ""}${choixFrancais(s)}${contenu(s)}</div></details>`;
   // regroupement par famille : une famille d'un seul sport reste à plat
   const groupes = [];
   for(const sp of SPORTS){ const f = famille(sp[0]); let g = groupes.find(x => x.f === f); if(!g) groupes.push(g = {f, sports:[]}); g.sports.push(sp); }
@@ -858,18 +911,55 @@ function brancher(cont, m){
     else if(id.startsWith("edfh_")) p.equipes_de_france.hommes = el.checked;
     else if(id.startsWith("edff_")) p.equipes_de_france.femmes = el.checked;
     else if(el.matches("[data-amode]")){ prefsNotif.alerte_mode ??= {}; prefsNotif.alerte_mode[el.dataset.amode] = el.value; }
+    else if(el.matches("[data-delai]")){ prefsNotif.delais ??= {}; if(el.value) prefsNotif.delais[el.dataset.delai] = +el.value; else delete prefsNotif.delais[el.dataset.delai]; }
+    else if(id.startsWith("fr_")){ p.francais_seul ??= {}; p.francais_seul[id.slice(3)] = el.checked; }
     else if(id.startsWith("niv_")){ const [, sp, k] = id.split("_"); p.niveaux ??= {}; p.niveaux[sp] ??= {}; p.niveaux[sp][k] = el.checked; }
     else return;
     apresChangement(m);
   });
 }
+/* ---------- favoris et chaînes : communs au programme et aux alertes ---------- */
+const ouvertsGlob = new Set();
+function suggestionsFavoris(){
+  const L = donnees.listes || {}, noms = new Set();
+  for(const [k, v] of Object.entries(L)) if(Array.isArray(v) && (CLUBS.includes(k) || /^tennis_|natation_athletes/.test(k))) v.forEach(x => typeof x === "string" && noms.add(x));
+  return [...noms].sort((a, b) => a.localeCompare(b, "fr"));
+}
+function construireGlobaux(){
+  const favs = prefs.favoris || [], c = prefs.chaines || {};
+  const resFav = favs.length ? favs.join(", ") : "Aucun favori";
+  const resCh = c.actif ? ((c.abonnements||[]).length ? CHAINES.filter(([k]) => c.abonnements.includes(k)).map(x => x[1]).join(", ") + " + chaînes gratuites" : "Chaînes gratuites seulement") : "Toutes les chaînes";
+  $("blocsGlobaux").innerHTML = `
+  <details class="bloc" data-glob="fav" ${ouvertsGlob.has("fav")?"open":""}><summary><span class="pastille" style="background:#F5B301"></span><span class="nom">⭐ Mes favoris<br><span class="resume">${esc(resFav)}</span></span></summary><div class="contenu">
+    <p class="aide">Équipes, joueurs, pilotes… Leurs matchs s'affichent et déclenchent une alerte même si leur sport est décoché. Un filtre « ⭐ Favoris » apparaît dans le programme.</p>
+    <div class="choix" data-favs>${favs.map(f => `<label><input type="checkbox" value="${esc(f)}" checked>${esc(f)} ✕</label>`).join("")}</div>
+    <div class="ajout"><input class="champ" id="nouveauFav" list="listeFavs" placeholder="Ex. PSG, Wembanyama, Hamilton" aria-label="Ajouter un favori"><button class="bt" id="bAjoutFav">Ajouter</button></div>
+    <datalist id="listeFavs">${suggestionsFavoris().map(x => `<option value="${esc(x)}">`).join("")}</datalist>
+  </div></details>
+  <details class="bloc" data-glob="ch" ${ouvertsGlob.has("ch")?"open":""}><summary><span class="pastille" style="background:#3B8BEB"></span><span class="nom">📺 Mes chaînes<br><span class="resume">${esc(resCh)}</span></span></summary><div class="contenu">
+    <div class="ligne"><span>Seulement ce que je peux regarder<br><span class="aide">Masque les matchs diffusés uniquement sur des chaînes que tu n'as pas, dans le programme et les alertes. Le gratuit (France TV, TF1, M6, L'Équipe, YouTube…) et les diffuseurs inconnus restent affichés.</span></span>${inter("g_ch_actif", !!c.actif, "Filtrer selon mes chaînes")}</div>
+    <p class="aide" style="margin-top:8px">Mes abonnements :</p>
+    <div class="choix" data-chaines>${CHAINES.map(([k, l]) => `<label><input type="checkbox" value="${k}" ${(c.abonnements||[]).includes(k)?"checked":""}>${esc(l)}</label>`).join("")}</div>
+  </div></details>`;
+}
+function majGlobal(f){ for(const p of [prefs, prefsNotif]) f(p); sauver(); planifierEnvoi(); construireGlobaux(); construireBlocs("sports"); }
+function ajouterFavori(){ const v = $("nouveauFav").value.trim(); if(!v) return; majGlobal(p => { p.favoris = [...new Set([...(p.favoris||[]), v])]; }); }
+$("blocsGlobaux").addEventListener("toggle", ev => { const d = ev.target; if(d.matches?.("details[data-glob]")) d.open ? ouvertsGlob.add(d.dataset.glob) : ouvertsGlob.delete(d.dataset.glob); }, true);
+$("blocsGlobaux").addEventListener("click", ev => { if(ev.target.closest(".inter")){ ev.stopPropagation(); return; } if(ev.target.closest("#bAjoutFav")) ajouterFavori(); });
+$("blocsGlobaux").addEventListener("keydown", ev => { if(ev.key === "Enter" && ev.target.id === "nouveauFav"){ ev.preventDefault(); ajouterFavori(); } });
+$("blocsGlobaux").addEventListener("change", ev => {
+  const el = ev.target;
+  if(el.closest("[data-favs]")) majGlobal(p => { p.favoris = (p.favoris||[]).filter(f => f !== el.value); });
+  else if(el.id === "g_ch_actif") majGlobal(p => { p.chaines = {...(p.chaines||{}), actif: el.checked}; });
+  else if(el.closest("[data-chaines]")){ const ab = [...el.closest("[data-chaines]").querySelectorAll("input:checked")].map(i => i.value); majGlobal(p => { p.chaines = {...(p.chaines||{}), abonnements: ab}; }); }
+});
 function apresChangement(m){ sauver(); construireBlocs(m); if(m === "alertes") planifierEnvoi(); }
 brancher($("blocsSports"), "sports"); brancher($("blocsAlertes"), "alertes");
 $("minutes").addEventListener("change", () => { prefsNotif.notifications ??= {}; prefsNotif.notifications.minutes_avant = +$("minutes").value; sauver(); planifierEnvoi(); });
 for(const [idOpt, cle] of [["optResume","resume_matin"],["optCalme","heures_calmes"],["optResultats","resultats"]])
   $(idOpt).addEventListener("change", () => { prefsNotif.notifications ??= {}; prefsNotif.notifications[cle] = $(idOpt).checked; sauver(); planifierEnvoi(); });
 $("joursTournoi").addEventListener("change", () => { prefsNotif.notifications ??= {}; prefsNotif.notifications.jours_avant_tournoi = +$("joursTournoi").value; sauver(); planifierEnvoi(); });
-const copierFiltres = (de, vers) => { for(const k of ["sports","equipes","tennis","equipes_de_france","niveaux","natation_detail","natation_athletes"]) { if(de[k] === undefined) delete vers[k]; else vers[k] = JSON.parse(JSON.stringify(de[k])); } };
+const copierFiltres = (de, vers) => { for(const k of ["sports","equipes","tennis","equipes_de_france","niveaux","natation_detail","natation_athletes","francais_seul"]) { if(de[k] === undefined) delete vers[k]; else vers[k] = JSON.parse(JSON.stringify(de[k])); } };
 for(const b of document.querySelectorAll("[data-tout]")) b.addEventListener("click", () => {
   const m = b.dataset.toutMode, p = m === "alertes" ? prefsNotif : prefs, val = b.dataset.tout === "1";
   p.sports ??= {}; for(const [s] of SPORTS) p.sports[s] = val;
@@ -1107,7 +1197,7 @@ const MOTS_SPORT = [
   ["bleues", ["foot_edf","handball","basket","volley","badminton","rugby"], "femmes"], ["equipe de france|bleus", ["foot_edf","handball","basket","volley","badminton","rugby"]],
   ["football|foot", ["ldc","europa","conference","coupe_france","ligue1","ligue2","ligue3","foot_edf"]],
   ["top 14", ["top14"]], ["xv de france|six nations|6 nations", ["rugby"]], ["rugby", ["top14","rugby"]],
-  ["wnba", ["wnba"]], ["nba", ["nba"]], ["euroligue|euroleague", ["euroligue"]], ["basket", ["nba","wnba","euroligue","basket"]],
+  ["wnba", ["wnba"]], ["mls", ["mls"]], ["eredivisie", ["eredivisie"]], ["liga portugal|portugal", ["liga_portugal"]], ["saudi|arabie", ["saudi"]], ["libertadores", ["libertadores"]], ["6 nations|six nations|tournoi", ["rugby","six_nations","six_nations_fem"]], ["cyclo cross|cyclocross", ["cyclocross"]], ["dakar", ["dakar"]], ["bobsleigh|bob|luge|skeleton", ["bobsleigh"]], ["superbike|wsbk", ["wsbk"]], ["dp world tour", ["golf_dp"]], ["nba", ["nba"]], ["euroligue|euroleague", ["euroligue"]], ["basket", ["nba","wnba","euroligue","basket"]],
   ["handball|hand", ["handball","hand_ldc"]], ["tennis de table|ping pong|pingpong|ping", ["pingpong"]], ["tennis", ["tennis"]],
   ["cyclisme|velo|tour de france", ["cyclisme"]], ["natation", ["natation"]], ["athletisme|athle|diamond league", ["athletisme"]],
   ["volley", ["volley"]], ["badminton", ["badminton"]], ["voile|transat", ["voile"]], ["golf|ryder cup", ["golf"]], ["flechettes|darts|ally pally", ["flechettes"]],
