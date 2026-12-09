@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-09T09:04:43.408110+00:00",
- "debut": "2026-12-09T09:01:07.544071+00:00",
- "fin": "2026-12-30T09:01:07.544071+00:00",
+ "genere_le": "2026-12-09T10:04:28.987840+00:00",
+ "debut": "2026-12-09T10:01:05.121866+00:00",
+ "fin": "2026-12-30T10:01:05.121866+00:00",
  "evenements": [
   {
    "id": "snooker:Blackpool — Shoot Out (début):2026-12-08T23:00:00+00:00",
@@ -29,12 +29,12 @@
    }
   },
   {
-   "id": "pingpong:wtt3255-2026-12-09:2026-12-09T04:00:00+00:00",
+   "id": "pingpong:wtt3255-2026-12-09:2026-12-09T04:40:00+00:00",
    "sport": "pingpong",
    "competition": "WTT Finals",
    "type": "course",
    "titre": "Hong Kong — WTT Finals",
-   "debut_utc": "2026-12-09T04:00:00+00:00",
+   "debut_utc": "2026-12-09T04:40:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
     "La Chaîne L'Équipe"
@@ -45,45 +45,6 @@
    "details": {
     "niveau": "circuit",
     "matchs": [
-     {
-      "debut_utc": "2026-12-09T04:00:00+00:00",
-      "titre": "Lim/Shin – Calderano/Takahashi",
-      "epreuve": "Double mixte",
-      "tour": "Quart de finale",
-      "table": "Table 1",
-      "joueurs": [
-       "Lim Jonghoon / Shin Yubin (KOR, tête de série 1)",
-       "Hugo Calderano / Bruna Takahashi (BRA, tête de série 3)"
-      ],
-      "francais": false,
-      "salle": "Kai Tak Arena"
-     },
-     {
-      "debut_utc": "2026-12-09T04:00:00+00:00",
-      "titre": "Lim/Shin – Calderano/Takahashi",
-      "epreuve": "Double mixte",
-      "tour": "Quart de finale",
-      "table": "Table 1",
-      "joueurs": [
-       "Lim Jonghoon / Shin Yubin (KOR, tête de série 1)",
-       "Hugo Calderano / Bruna Takahashi (BRA, tête de série 3)"
-      ],
-      "francais": false,
-      "salle": "Kai Tak Arena"
-     },
-     {
-      "debut_utc": "2026-12-09T04:00:00+00:00",
-      "titre": "Lim/Shin – Calderano/Takahashi",
-      "epreuve": "Double mixte",
-      "tour": "Quart de finale",
-      "table": "Table 1",
-      "joueurs": [
-       "Lim Jonghoon / Shin Yubin (KOR, tête de série 1)",
-       "Hugo Calderano / Bruna Takahashi (BRA, tête de série 3)"
-      ],
-      "francais": false,
-      "salle": "Kai Tak Arena"
-     },
      {
       "debut_utc": "2026-12-09T04:40:00+00:00",
       "titre": "Lin Shidong – Shunsuke Togami",
@@ -228,7 +189,7 @@
       "salle": "Kai Tak Arena"
      }
     ],
-    "note": "14 matchs",
+    "note": "11 matchs",
     "ou": {
      "site": "Kai Tak Arena",
      "pays": "Hong Kong",
