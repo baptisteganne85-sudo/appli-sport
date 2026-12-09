@@ -316,6 +316,12 @@
         "La Chaîne L'Équipe"
       ],
       "en_clair": true
+    },
+    "wnba": {
+      "chaines": [
+        "beIN Sports (certains matchs)"
+      ],
+      "en_clair": false
     }
   },
   "tennis": {

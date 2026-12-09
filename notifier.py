@@ -43,7 +43,7 @@ MODE_DEFAUT = {"ski_alpin": "resume", "ski_fond": "resume", "saut": "resume", "n
                "combine_nordique": "resume", "snowboard": "resume", "freestyle": "resume"}
 HEURE_RESUME = 8
 ICONES = {"f1": "🏎️", "biathlon": "🎯", "ldc": "⚽", "ligue1": "⚽", "ligue2": "⚽", "ligue3": "⚽",
-          "top14": "🏉", "rugby": "🏉", "nba": "🏀", "tennis": "🎾", "cyclisme": "🚴", "handball": "🤾",
+          "top14": "🏉", "rugby": "🏉", "nba": "🏀", "wnba": "🏀", "tennis": "🎾", "cyclisme": "🚴", "handball": "🤾",
           "basket": "🏀", "volley": "🏐", "pingpong": "🏓", "badminton": "🏸", "natation": "🏊",
           "athletisme": "🏃", "europa": "⚽", "conference": "⚽", "coupe_france": "⚽", "foot_edf": "⚽",
           "euroligue": "🏀", "hand_ldc": "🤾", "motogp": "🏍️", "wrc": "🚗", "endurance": "🏁",

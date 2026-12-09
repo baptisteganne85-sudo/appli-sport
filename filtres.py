@@ -7,12 +7,12 @@ from __future__ import annotations
 
 import unicodedata
 
-CLUBS = {"ldc", "ligue1", "ligue2", "ligue3", "top14", "nba",
+CLUBS = {"ldc", "ligue1", "ligue2", "ligue3", "top14", "nba", "wnba",
          "europa", "conference", "coupe_france", "euroligue", "hand_ldc", "lol",
          "premier_league", "liga", "serie_a", "bundesliga", "foot_fem", "ldc_fem", "champions_cup", "nfl", "nhl",
          "cs2", "valorant", "rocketleague"}
 # sports ajoutes le 7/12/2026 : affiches par defaut, mais pas d'alerte tant qu'ils ne sont pas actives
-SANS_ALERTE = {"premier_league", "liga", "serie_a", "bundesliga", "foot_fem", "ldc_fem", "champions_cup", "nfl", "nhl",
+SANS_ALERTE = {"wnba", "premier_league", "liga", "serie_a", "bundesliga", "foot_fem", "ldc_fem", "champions_cup", "nfl", "nhl",
                "ufc", "judo", "formule_e", "indycar", "nascar", "combine_nordique", "snowboard", "freestyle", "snooker",
                "course_route", "cs2", "valorant", "rocketleague"}
 EQUIPES_DE_FRANCE = {"rugby", "handball", "basket", "volley", "badminton", "foot_edf"}
