@@ -388,6 +388,10 @@ const famille = s => ["ldc","ligue1","ligue2","ligue3","europa","conference","co
   : ["ski_alpin","ski_fond","saut","patinage","combine_nordique","snowboard","freestyle"].includes(s) ? "glisse" : ["voile","golf","snooker","course_route"].includes(s) ? "autres"
   : ["lol","cs2","valorant","rocketleague"].includes(s) ? "esport" : ["nfl","nhl"].includes(s) ? "us" : ["ufc","judo"].includes(s) ? "combat" : s;
 const $ = id => document.getElementById(id);
+// « Ski freestyle : Beaver Creek — Big air » : le sport en tête des épreuves nommées par leur lieu
+const NOM_COURT = {pingpong:"Tennis de table", golf_dp:"Golf", bobsleigh:"Bobsleigh / luge", ufc:"UFC"};
+const titreAff = e => { const t = e.titre || "", sp = NOM_COURT[e.sport] || NOM[e.sport];
+  return sp && t.includes(" — ") && !norm(t).includes(norm(sp)) ? `${sp} : ${t}` : t; };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s||"").normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[-.]/g," ").replace(/\s+/g," ").trim();
 const fHeure = new Intl.DateTimeFormat("fr-FR",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
@@ -602,7 +606,7 @@ function afficherProgramme(){
     $("hero").hidden = false;
     $("hero").innerHTML = `<div class="haut"><span class="lab">Prochain · ${esc(NOM[prochain.sport]||"")}</span><span class="cpt cond" title="${esc(u)}">dans ${esc(n)}</span></div>
       <div class="corps"><button class="info" data-voir="${fCle.format(prochain.date)}" aria-label="Voir le programme du jour : ${esc(prochain.titre)}">
-        <span class="t">${esc(prochain.titre)}</span><span class="s">${esc(quand(prochain.date))} ${esc(fHeure.format(prochain.date))} · ${esc(prochain.diffuseurs.map(court).join(" / "))}</span></button>
+        <span class="t">${esc(titreAff(prochain))}</span><span class="s">${esc(quand(prochain.date))} ${esc(fHeure.format(prochain.date))} · ${esc(prochain.diffuseurs.map(court).join(" / "))}</span></button>
       <button class="cloche" data-alerte="${esc(prochain.id)}" aria-pressed="${actif}" aria-label="${actif ? "Couper" : "Activer"} l'alerte">${CLOCHE}</button></div>`;
   } else $("hero").hidden = true;
   // liste du jour
@@ -644,7 +648,7 @@ function icsEvenement(e){
     : `DTSTART:${z(e.date)}\r\nDTEND:${z(fin)}`;
   return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Ma semaine sport//FR","BEGIN:VEVENT",
     `UID:${e.id.replace(/[^A-Za-z0-9]/g,"")}@ma-semaine-sport`, `DTSTAMP:${z(new Date())}`, quandL,
-    `SUMMARY:${ech(e.titre)}`, ...(texteLieu(e.details?.ou) ? [`LOCATION:${ech(texteLieu(e.details.ou).replace(" · ", ", "))}`] : []), `DESCRIPTION:${ech((e.competition||"") + " · " + e.diffuseurs.join(" / "))}`,
+    `SUMMARY:${ech(titreAff(e))}`, ...(texteLieu(e.details?.ou) ? [`LOCATION:${ech(texteLieu(e.details.ou).replace(" · ", ", "))}`] : []), `DESCRIPTION:${ech((e.competition||"") + " · " + e.diffuseurs.join(" / "))}`,
     "BEGIN:VALARM","TRIGGER:-PT30M","ACTION:DISPLAY",`DESCRIPTION:${ech(e.titre)}`,"END:VALARM",
     "END:VEVENT","END:VCALENDAR"].join("\r\n");
 }
@@ -736,7 +740,7 @@ function carte(e){
   const cloche = `<button class="cloche" data-alerte="${esc(e.id)}" aria-pressed="${actif}" aria-label="${actif ? "Couper" : "Activer"} l'alerte : ${esc(e.titre)}">${CLOCHE}</button>`;
   if(e.type === "tournoi"){
     const suivre = aSuivreTournoi(prefs);
-    return `<div class="ev tournoi"><span class="barre" style="background:${coul}"></span><div class="txt"><p class="ti">${esc(e.titre)}</p>
+    return `<div class="ev tournoi"><span class="barre" style="background:${coul}"></span><div class="txt"><p class="ti">${esc(titreAff(e))}</p>
       <p class="me">${esc(e.details?.niveau||"")}${e.details?.ou ? " · " + esc([e.details.ou.ville, e.details.ou.pays].filter(Boolean).join(", ")) : ""} · ${chaines}</p>${suivre.length ? `<p class="me">À suivre : ${esc(suivre.slice(0,12).join(", "))}</p>` : ""}</div>${cloche}</div>`;
   }
   const st = etat(e);
@@ -748,7 +752,7 @@ function carte(e){
       <p>${libelle}</p>${lignesDetail(e)}<p>📺 ${chaines}</p>${note ? `<p>${esc(note)}</p>` : ""}
       ${favLigne(e)}<div class="actions"><button class="bt" data-ics="${esc(e.id)}">Ajouter à mon agenda</button>
       <button class="bt" data-alerte="${esc(e.id)}">${actif ? "Couper l'alerte" : "Activer l'alerte"}</button></div></div>` : "";
-  return `<div class="ev${st === "fini" ? " fini" : ""}" data-ev="${esc(e.id)}" aria-expanded="${ouvert}">${h}<span class="barre" style="background:${coul}"></span><div class="txt"><p class="ti">${esc(e.titre)}</p>
+  return `<div class="ev${st === "fini" ? " fini" : ""}" data-ev="${esc(e.id)}" aria-expanded="${ouvert}">${h}<span class="barre" style="background:${coul}"></span><div class="txt"><p class="ti">${esc(titreAff(e))}</p>
     <p class="me">${libelle}${paysCourt(e) ? " · " + esc(paysCourt(e)) : ""} · ${chaines}</p>${note && !ouvert ? `<p class="me">${esc(note)}</p>` : ""}</div>${cloche}${detail}</div>`;
 }
 $("jours").addEventListener("click", ev => { const b = ev.target.closest("[data-jour]"); if(b){ jourChoisi = b.dataset.jour; afficherProgramme(); } });
@@ -1335,7 +1339,7 @@ function phraseDate(e){
 }
 function mini(e){
   const actif = alerteActive(e);
-  return `<div class="mini"><b>${esc(e.titre)}</b><span>${esc(maj(phraseDate(e)))}</span><span>${esc(e.competition || NOM[e.sport] || "")} · 📺 ${esc(e.diffuseurs.map(court).join(" / "))}${e.en_clair ? " (en clair)" : ""}</span>
+  return `<div class="mini"><b>${esc(titreAff(e))}</b><span>${esc(maj(phraseDate(e)))}</span><span>${esc(e.competition || NOM[e.sport] || "")} · 📺 ${esc(e.diffuseurs.map(court).join(" / "))}${e.en_clair ? " (en clair)" : ""}</span>
     <div class="act"><button data-a-alerte="${esc(e.id)}" aria-pressed="${actif}">${actif ? "🔔 Alerte activée" : "🔔 Activer l'alerte"}</button><button data-a-voir="${fCle.format(e.date)}">Voir le jour</button></div></div>`;
 }
 function repondre(question){
