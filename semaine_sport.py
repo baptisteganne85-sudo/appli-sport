@@ -1775,6 +1775,9 @@ def main():
 
     p.evenements.sort(key=lambda e: e["debut_utc"])
     for e in p.evenements:                     # lieu deduit du titre (« Val d'Isère — … ») quand la source n'en donne pas
+        # adversaire pas encore connu : « TBD », « TBD Home » -> « À déterminer »
+        e["titre"] = re.sub(r"\bTBD(?: (?:Home|Away))?\b", "À déterminer", e["titre"])
+        e["equipes"] = [x for x in e.get("equipes") or [] if not re.fullmatch(r"TBD(?: (?:Home|Away))?", x)]
         d = e.setdefault("details", {})
         if not d.get("ou"):
             ou = lieu_depuis_titre(e["titre"], e["sport"])

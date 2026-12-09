@@ -41,6 +41,7 @@ header .wrap>div:first-child{flex:1;min-width:0}
 header .ico{width:40px;height:40px}
 header .wrap>div:last-child{gap:6px!important}
 .vue{padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
+[hidden]{display:none!important}
 .vue[hidden]{display:none}
 </style>
 <header><div class="wrap">
@@ -68,7 +69,7 @@ header .wrap>div:last-child{gap:6px!important}
 .bt.plein{flex:1;border:0;background:var(--acc);color:var(--on-acc);font-weight:600}
 .jours{display:flex;gap:8px;overflow-x:auto;padding:14px 0 2px;scrollbar-width:none;scroll-snap-type:x proximity}
 .jours::-webkit-scrollbar,.sports::-webkit-scrollbar{display:none}
-.jour{flex:0 0 calc((100% - 32px)/5);min-height:58px;border-radius:14px;border:1px solid var(--line);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;color:var(--mute);scroll-snap-align:start}
+.jour{flex:0 0 calc((100% - 40px)/5.4);min-height:58px;border-radius:14px;border:1px solid var(--line);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;color:var(--mute);scroll-snap-align:start}
 .jour b{font-size:17px;color:var(--ink)}
 .jour .pts{display:flex;gap:2px;height:4px}.jour .pts i{width:4px;height:4px;border-radius:2px;background:var(--mute)}
 .jour[aria-pressed=true]{background:var(--sel-bg);border-color:var(--sel-bg);color:var(--sel-fg)}
@@ -651,7 +652,7 @@ function telechargerIcs(id){
   const e = donnees.evenements.find(x => x.id === id); if(!e) return;
   const ev = {...e, date:new Date(e.debut_utc)};
   const url = URL.createObjectURL(new Blob([icsEvenement(ev)], {type:"text/calendar"}));
-  const a = document.createElement("a"); a.href = url; a.download = (ev.titre.replace(/[^\p{L}\p{N} -]/gu, "").trim().slice(0,60) || "evenement") + ".ics";
+  const a = document.createElement("a"); a.href = url; a.download = (ev.titre.replace(/[^\p{L}\p{N} -]/gu, " ").replace(/\s+/g, " ").trim().slice(0,60) || "evenement") + ".ics";
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 /* courses détaillées (natation) : une ligne par session, détail au toucher, courses terminées masquées */
