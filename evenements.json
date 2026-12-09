@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-09T02:04:05.921788+00:00",
- "debut": "2026-12-09T02:01:04.736733+00:00",
- "fin": "2026-12-30T02:01:04.736733+00:00",
+ "genere_le": "2026-12-09T03:04:13.918958+00:00",
+ "debut": "2026-12-09T03:01:05.117250+00:00",
+ "fin": "2026-12-30T03:01:05.117250+00:00",
  "evenements": [
   {
    "id": "snooker:Blackpool — Shoot Out (début):2026-12-08T23:00:00+00:00",
@@ -25,162 +25,6 @@
      "ville": "Blackpool",
      "pays": "Royaume-Uni",
      "iso": "GB"
-    }
-   }
-  },
-  {
-   "id": "nba:401937079:2026-12-09T00:00:00+00:00",
-   "sport": "nba",
-   "competition": "NBA",
-   "type": "match",
-   "titre": "Atlanta Hawks – Boston Celtics",
-   "debut_utc": "2026-12-09T00:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Atlanta Hawks",
-    "Boston Celtics"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "State Farm Arena",
-     "ville": "Atlanta",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "nhl:401892881:2026-12-09T00:00:00+00:00",
-   "sport": "nhl",
-   "competition": "NHL",
-   "type": "match",
-   "titre": "Montreal Canadiens – Vegas Golden Knights",
-   "debut_utc": "2026-12-09T00:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports (2 matchs par semaine)"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Montreal Canadiens",
-    "Vegas Golden Knights"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Bell Centre",
-     "ville": "Montréal",
-     "pays": "Canada",
-     "iso": "CA"
-    }
-   }
-  },
-  {
-   "id": "nhl:401892882:2026-12-09T00:00:00+00:00",
-   "sport": "nhl",
-   "competition": "NHL",
-   "type": "match",
-   "titre": "Ottawa Senators – Anaheim Ducks",
-   "debut_utc": "2026-12-09T00:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports (2 matchs par semaine)"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Ottawa Senators",
-    "Anaheim Ducks"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Canadian Tire Centre",
-     "ville": "Ottawa",
-     "pays": "Canada",
-     "iso": "CA"
-    }
-   }
-  },
-  {
-   "id": "nhl:401892883:2026-12-09T00:00:00+00:00",
-   "sport": "nhl",
-   "competition": "NHL",
-   "type": "match",
-   "titre": "Florida Panthers – Boston Bruins",
-   "debut_utc": "2026-12-09T00:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports (2 matchs par semaine)"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Florida Panthers",
-    "Boston Bruins"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Amerant Bank Arena",
-     "ville": "Sunrise",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "nhl:401892885:2026-12-09T00:00:00+00:00",
-   "sport": "nhl",
-   "competition": "NHL",
-   "type": "match",
-   "titre": "Carolina Hurricanes – New York Rangers",
-   "debut_utc": "2026-12-09T00:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports (2 matchs par semaine)"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Carolina Hurricanes",
-    "New York Rangers"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Lenovo Center",
-     "ville": "Raleigh",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "nhl:401892887:2026-12-09T00:00:00+00:00",
-   "sport": "nhl",
-   "competition": "NHL",
-   "type": "match",
-   "titre": "Winnipeg Jets – Philadelphia Flyers",
-   "debut_utc": "2026-12-09T00:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports (2 matchs par semaine)"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Winnipeg Jets",
-    "Philadelphia Flyers"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Canada Life Centre",
-     "ville": "Winnipeg",
-     "pays": "Canada",
-     "iso": "CA"
     }
    }
   },
@@ -19305,6 +19149,110 @@
      "iso": "US"
     }
    }
+  },
+  {
+   "id": "nhl:401893028:2026-12-30T02:40:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "Seattle Kraken – Philadelphia Flyers",
+   "debut_utc": "2026-12-30T02:40:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Seattle Kraken",
+    "Philadelphia Flyers"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Climate Pledge Arena",
+     "ville": "Seattle",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nba:401910217:2026-12-30T03:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Portland Trail Blazers – Brooklyn Nets",
+   "debut_utc": "2026-12-30T03:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Portland Trail Blazers",
+    "Brooklyn Nets"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Moda Center",
+     "ville": "Portland",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nba:401910218:2026-12-30T03:00:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Sacramento Kings – Philadelphia 76ers",
+   "debut_utc": "2026-12-30T03:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Sacramento Kings",
+    "Philadelphia 76ers"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Golden 1 Center",
+     "ville": "Sacramento",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nhl:401893029:2026-12-30T03:00:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "Anaheim Ducks – Toronto Maple Leafs",
+   "debut_utc": "2026-12-30T03:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Anaheim Ducks",
+    "Toronto Maple Leafs"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Honda Center",
+     "ville": "Anaheim",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   }
  ],
  "listes": {
@@ -20149,6 +20097,144 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:nba:401937079:2026-12-09",
+   "sport": "nba",
+   "competition": "NBA",
+   "titre": "Atlanta Hawks – Boston Celtics",
+   "date_utc": "2026-12-09T00:00:00+00:00",
+   "score": "97 – 111",
+   "gagnant": "Boston Celtics",
+   "lignes": [],
+   "equipes": [
+    "Atlanta Hawks",
+    "Boston Celtics"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "State Farm Arena",
+     "ville": "Atlanta",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "res:nhl:401892881:2026-12-09",
+   "sport": "nhl",
+   "competition": "NHL",
+   "titre": "Montreal Canadiens – Vegas Golden Knights",
+   "date_utc": "2026-12-09T00:00:00+00:00",
+   "score": "3 – 5",
+   "gagnant": "Vegas Golden Knights",
+   "lignes": [],
+   "equipes": [
+    "Montreal Canadiens",
+    "Vegas Golden Knights"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Bell Centre",
+     "ville": "Montréal",
+     "pays": "Canada",
+     "iso": "CA"
+    }
+   }
+  },
+  {
+   "id": "res:nhl:401892882:2026-12-09",
+   "sport": "nhl",
+   "competition": "NHL",
+   "titre": "Ottawa Senators – Anaheim Ducks",
+   "date_utc": "2026-12-09T00:00:00+00:00",
+   "score": "6 – 1",
+   "gagnant": "Ottawa Senators",
+   "lignes": [],
+   "equipes": [
+    "Ottawa Senators",
+    "Anaheim Ducks"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Canadian Tire Centre",
+     "ville": "Ottawa",
+     "pays": "Canada",
+     "iso": "CA"
+    }
+   }
+  },
+  {
+   "id": "res:nhl:401892883:2026-12-09",
+   "sport": "nhl",
+   "competition": "NHL",
+   "titre": "Florida Panthers – Boston Bruins",
+   "date_utc": "2026-12-09T00:00:00+00:00",
+   "score": "7 – 3",
+   "gagnant": "Florida Panthers",
+   "lignes": [],
+   "equipes": [
+    "Florida Panthers",
+    "Boston Bruins"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Amerant Bank Arena",
+     "ville": "Sunrise",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "res:nhl:401892885:2026-12-09",
+   "sport": "nhl",
+   "competition": "NHL",
+   "titre": "Carolina Hurricanes – New York Rangers",
+   "date_utc": "2026-12-09T00:00:00+00:00",
+   "score": "6 – 0",
+   "gagnant": "Carolina Hurricanes",
+   "lignes": [],
+   "equipes": [
+    "Carolina Hurricanes",
+    "New York Rangers"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Lenovo Center",
+     "ville": "Raleigh",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "res:nhl:401892887:2026-12-09",
+   "sport": "nhl",
+   "competition": "NHL",
+   "titre": "Winnipeg Jets – Philadelphia Flyers",
+   "date_utc": "2026-12-09T00:00:00+00:00",
+   "score": "4 – 3",
+   "gagnant": "Winnipeg Jets",
+   "lignes": [],
+   "equipes": [
+    "Winnipeg Jets",
+    "Philadelphia Flyers"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Canada Life Centre",
+     "ville": "Winnipeg",
+     "pays": "Canada",
+     "iso": "CA"
+    }
+   }
+  },
   {
    "id": "res:cs2:DENDELE CS-BARCA esports-1796767200:2026-12-08",
    "sport": "cs2",
@@ -27595,98 +27681,6 @@
     "ou": {
      "site": "Moda Center",
      "ville": "Portland",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nba:401910075:2026-12-02",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Golden State Warriors – Utah Jazz",
-   "date_utc": "2026-12-02T03:00:00+00:00",
-   "score": "110 – 114",
-   "gagnant": "Utah Jazz",
-   "lignes": [],
-   "equipes": [
-    "Golden State Warriors",
-    "Utah Jazz"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Chase Center",
-     "ville": "San Francisco",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nhl:401892838:2026-12-02",
-   "sport": "nhl",
-   "competition": "NHL",
-   "titre": "Anaheim Ducks – Minnesota Wild",
-   "date_utc": "2026-12-02T03:00:00+00:00",
-   "score": "4 – 5",
-   "gagnant": "Minnesota Wild",
-   "lignes": [],
-   "equipes": [
-    "Anaheim Ducks",
-    "Minnesota Wild"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Honda Center",
-     "ville": "Anaheim",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nhl:401892839:2026-12-02",
-   "sport": "nhl",
-   "competition": "NHL",
-   "titre": "Los Angeles Kings – Vegas Golden Knights",
-   "date_utc": "2026-12-02T03:00:00+00:00",
-   "score": "4 – 3",
-   "gagnant": "Los Angeles Kings",
-   "lignes": [],
-   "equipes": [
-    "Los Angeles Kings",
-    "Vegas Golden Knights"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "crypto.com Arena",
-     "ville": "Los Angeles",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nhl:401892837:2026-12-02",
-   "sport": "nhl",
-   "competition": "NHL",
-   "titre": "Seattle Kraken – Dallas Stars",
-   "date_utc": "2026-12-02T02:40:00+00:00",
-   "score": "2 – 4",
-   "gagnant": "Dallas Stars",
-   "lignes": [],
-   "equipes": [
-    "Seattle Kraken",
-    "Dallas Stars"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Climate Pledge Arena",
-     "ville": "Seattle",
      "pays": "États-Unis",
      "iso": "US"
     }
