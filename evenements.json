@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-09T06:03:34.134930+00:00",
- "debut": "2026-12-09T06:01:07.543629+00:00",
- "fin": "2026-12-30T06:01:07.543629+00:00",
+ "genere_le": "2026-12-09T07:03:28.455740+00:00",
+ "debut": "2026-12-09T07:01:04.916055+00:00",
+ "fin": "2026-12-30T07:01:04.916055+00:00",
  "evenements": [
   {
    "id": "snooker:Blackpool — Shoot Out (début):2026-12-08T23:00:00+00:00",
@@ -80,6 +80,19 @@
       "joueurs": [
        "Lim Jonghoon / Shin Yubin (KOR, tête de série 1)",
        "Hugo Calderano / Bruna Takahashi (BRA, tête de série 3)"
+      ],
+      "francais": false,
+      "salle": "Kai Tak Arena"
+     },
+     {
+      "debut_utc": "2026-12-09T04:40:00+00:00",
+      "titre": "Lin Shidong – Shunsuke Togami",
+      "epreuve": "Simple messieurs",
+      "tour": "8e de finale",
+      "table": "Table 1",
+      "joueurs": [
+       "Lin Shidong (CHN, tête de série 9)",
+       "Shunsuke Togami (JPN, tête de série 12)"
       ],
       "francais": false,
       "salle": "Kai Tak Arena"
@@ -215,7 +228,7 @@
       "salle": "Kai Tak Arena"
      }
     ],
-    "note": "13 matchs",
+    "note": "14 matchs",
     "ou": {
      "site": "Kai Tak Arena",
      "pays": "Hong Kong",
