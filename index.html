@@ -1280,7 +1280,7 @@ function indexJoueurs(){
   const complet = new Map(), nomFamille = new Map();
   for(const [nom, [club, sport]] of Object.entries(effectifs || {})){
     const n = nq(nom); complet.set(n, {nom, club, sport});
-    const dernier = n.split(" ").pop(); if(dernier.length >= 5) nomFamille.set(dernier, nomFamille.has(dernier) ? null : {nom, club, sport});
+    const dernier = n.split(" ").pop(); if(dernier.length >= 5) nomFamille.set(dernier, [...(nomFamille.get(dernier) || []), {nom, club, sport}]);
   }
   return idxJoueurs = {complet, nomFamille};
 }
@@ -1291,7 +1291,7 @@ function trouverNoms(q){
   if(effectifs){   // « Mbappé » ou « Kylian Mbappé » : on cherche les matchs de son club
     const {complet, nomFamille} = indexJoueurs();
     for(const [n, j] of complet) if(contient(n)) res.push({n: nq(j.club), score: 50 + n.length, joueur: j});
-    if(!res.some(x => x.joueur)) for(const w of mots){ const j = nomFamille.get(w); if(j) res.push({n: nq(j.club), score: w.length - 0.5, joueur: j}); }
+    if(!res.some(x => x.joueur)) for(const w of mots){ for(const j of nomFamille.get(w) || []) res.push({n: nq(j.club), score: w.length - 0.5, joueur: j}); }
   }
   for(const [n, info] of noms){
     if(contient(n)) { res.push({n, score: 50 + n.length, info}); continue; }
@@ -1348,6 +1348,9 @@ function repondre(question){
     .filter(e => e.heure_connue === false || e.type === "tournoi" ? fCle.format(e.date) >= fCle.format(new Date()) : +e.date + duree(e)*6e4 > maintenant)
     .sort((a, b) => a.date - b.date);
   const noms = trouverNoms(q), sp = trouverSports(q), pl = plage(q);
+  const homonymes = [...new Map(noms.filter(x => x.joueur).map(x => [x.joueur.nom, x.joueur])).values()];
+  if(homonymes.length > 1)   // « Mbappé » : Kylian (Real Madrid) ou Ethan (Lille) ?
+    return "Il y a plusieurs joueurs à ce nom : " + homonymes.slice(0, 4).map(j => `<b>${esc(j.nom)}</b> (${esc(j.club)})`).join(", ") + ". Précise le prénom, par exemple « Prochain match de " + esc(homonymes[0].nom) + " ».";
   if(/\b(resultats?|score|scores|gagne|gagnes|perdu|vainqueur|victoire|defaite|qui a gagne)\b/.test(q)){
     let rs = (donnees.resultats||[]).map(r => ({...r, date:new Date(r.date_utc)})).sort((x, y) => y.date - x.date);
     if(noms.length){ const ns = noms.map(x => x.n); rs = rs.filter(r => (r.equipes||[]).some(x => ns.includes(nq(x))) || (r.joueurs||[]).some(j => ns.includes(nq(j.nom))) || ns.some(n => (" " + nq(r.titre) + " " + (r.lignes||[]).map(nq).join(" ") + " ").includes(" " + n + " "))); }
@@ -1363,6 +1366,7 @@ function repondre(question){
     const ns = noms.map(x => x.n);
     evts = evts.filter(e => (e.equipes||[]).some(x => ns.includes(nq(x))) || (e.joueurs||[]).some(j => ns.includes(nq(j.nom))) || ns.some(n => (" " + nq(e.titre) + " ").includes(" " + n + " ")));
     if(sp){ const f = evts.filter(e => sp.sports.includes(e.sport)); if(f.length) evts = f; }   // « PSG foot », « PSG hand »
+    else if(noms[0].joueur){ const fj = famille(noms[0].joueur.sport), f = evts.filter(e => famille(e.sport) === fj); if(f.length) evts = f; }   // Mbappé → le Real en foot, pas en basket
     const idx = indexNoms();
     sujet = noms[0].joueur ? `${noms[0].joueur.nom} (${noms[0].joueur.club})` : noms[0].info?.nom || idx.get(noms[0].n)?.nom || noms[0].n.replace(/\b\w/g, c => c.toUpperCase());
   } else if(sp){
