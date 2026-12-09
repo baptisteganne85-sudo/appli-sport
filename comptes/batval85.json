@@ -4,7 +4,7 @@
  "verif": "d666230dc928dfbe57d517a162d18f4f151221783c5c8864e2597e9ee861366e",
  "canal": "principal",
  "cree_le": "2026-12-07T12:41:10+00:00",
- "horodatage": 1796824629113,
+ "horodatage": 1796826356389,
  "sports": {
   "sports": {
    "f1": true,
@@ -171,10 +171,7 @@
     "eurosport"
    ]
   },
-  "favoris": [
-   "Biathlon",
-   "Equipes de france"
-  ]
+  "favoris": []
  },
  "notifs": {
   "sports": {
@@ -341,10 +338,7 @@
     "eurosport"
    ]
   },
-  "favoris": [
-   "Biathlon",
-   "Equipes de france"
-  ]
+  "favoris": []
  },
- "maj_le": "2026-12-09T14:01:09+00:00"
+ "maj_le": "2026-12-09T15:01:08+00:00"
 }
