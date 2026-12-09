@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-09T13:04:17.796104+00:00",
- "debut": "2026-12-09T13:01:08.278275+00:00",
- "fin": "2026-12-30T13:01:08.278275+00:00",
+ "genere_le": "2026-12-09T13:18:43.202823+00:00",
+ "debut": "2026-12-09T13:16:12.921057+00:00",
+ "fin": "2026-12-30T13:16:12.921057+00:00",
  "evenements": [
   {
    "id": "snooker:Blackpool — Shoot Out (début):2026-12-08T23:00:00+00:00",
@@ -969,6 +969,24 @@
    }
   },
   {
+   "id": "golf_dp:401921634-0:2026-12-09T23:00:00+00:00",
+   "sport": "golf_dp",
+   "competition": "DP World Tour",
+   "type": "course",
+   "titre": "AfrAsia Bank Mauritius Open — 1er tour",
+   "debut_utc": "2026-12-09T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Canal+ (à confirmer)"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "note": "départs étalés sur la journée"
+   }
+  },
+  {
    "id": "patinage:Chongqing — Finale du Grand Prix (début):2026-12-09T23:00:00+00:00",
    "sport": "patinage",
    "competition": "Finale du Grand Prix",
@@ -1369,6 +1387,32 @@
    }
   },
   {
+   "id": "saudi:401900862:2026-12-10T12:30:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Abha – Al Riyadh",
+   "debut_utc": "2026-12-10T12:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Abha",
+    "Al Riyadh"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Prince Sultan bin Abdulaziz Sports City Stadium",
+     "ville": "Abha",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
    "id": "biathlon:Le Grand-Bornand — Sprint Femmes 7,5 km:2026-12-10T13:15:00+00:00",
    "sport": "biathlon",
    "competition": "Coupe du monde de biathlon",
@@ -1413,6 +1457,58 @@
     "niveau": "autres",
     "tour": "Bo3",
     "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "saudi:401900439:2026-12-10T14:45:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Faisaly – Al Khaleej",
+   "debut_utc": "2026-12-10T14:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Faisaly",
+    "Al Khaleej"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Al Majma'a Sport City Stadium",
+     "ville": "Al Majma'ah",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
+   "id": "saudi:401900856:2026-12-10T17:30:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Diriyah – Al Fayha",
+   "debut_utc": "2026-12-10T17:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Diriyah",
+    "Al Fayha"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Al-Awwal Park",
+     "ville": "King Fahd International Stadium",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
    }
   },
   {
@@ -1673,6 +1769,49 @@
      "ville": "Val di Fiemme",
      "pays": "Italie",
      "iso": "IT"
+    }
+   }
+  },
+  {
+   "id": "golf_dp:401921634-1:2026-12-10T23:00:00+00:00",
+   "sport": "golf_dp",
+   "competition": "DP World Tour",
+   "type": "course",
+   "titre": "AfrAsia Bank Mauritius Open — 2e tour",
+   "debut_utc": "2026-12-10T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Canal+ (à confirmer)"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "note": "départs étalés sur la journée"
+   }
+  },
+  {
+   "id": "bobsleigh:Innsbruck — Skeleton (Coupe du monde):2026-12-10T23:00:00+00:00",
+   "sport": "bobsleigh",
+   "competition": "Coupe du monde de bobsleigh et skeleton",
+   "type": "course",
+   "titre": "Innsbruck — Skeleton (Coupe du monde)",
+   "debut_utc": "2026-12-10T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "programme habituel · horaires à venir",
+    "niveau": "circuit",
+    "ou": {
+     "ville": "Innsbruck",
+     "pays": "Autriche",
+     "iso": "AT"
     }
    }
   },
@@ -2672,6 +2811,32 @@
    }
   },
   {
+   "id": "saudi:401900857:2026-12-11T11:40:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Qadsiah – Al Fateh",
+   "debut_utc": "2026-12-11T11:40:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Qadsiah",
+    "Al Fateh"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Prince Mohammed Bin Fahd Stadium",
+     "ville": "Dammam",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
    "id": "cs2:FURIA-Team Spirit-1796990400:2026-12-11T12:00:00+00:00",
    "sport": "cs2",
    "competition": "PGL Major Singapore 2026",
@@ -2715,6 +2880,32 @@
      "ville": "Le Grand-Bornand",
      "pays": "France",
      "iso": "FR"
+    }
+   }
+  },
+  {
+   "id": "saudi:401900859:2026-12-11T14:50:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Kholood – Al Hilal",
+   "debut_utc": "2026-12-11T14:50:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Kholood",
+    "Al Hilal"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Al-Hazm Club Stadium",
+     "ville": "Al-Rass",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
     }
    }
   },
@@ -2765,6 +2956,32 @@
      "ville": "Davos",
      "pays": "Suisse",
      "iso": "CH"
+    }
+   }
+  },
+  {
+   "id": "saudi:401900860:2026-12-11T17:30:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Ittihad – Al Ahli",
+   "debut_utc": "2026-12-11T17:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Ittihad",
+    "Al Ahli"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "King Abdullah Sports City",
+     "ville": "Djeddah",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
     }
    }
   },
@@ -3135,6 +3352,32 @@
    }
   },
   {
+   "id": "liga_portugal:401885375:2026-12-11T20:15:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Académico de Viseu – Arouca",
+   "debut_utc": "2026-12-11T20:15:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Académico de Viseu",
+    "Arouca"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio do Fontelo",
+     "ville": "Viseu",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
    "id": "saut:fis-63027-2026-12-12T00:00:00+01:00-hommes:2026-12-11T23:00:00+00:00",
    "sport": "saut",
    "competition": "Coupe du monde de saut à ski",
@@ -3235,6 +3478,24 @@
    }
   },
   {
+   "id": "golf_dp:401921634-2:2026-12-11T23:00:00+00:00",
+   "sport": "golf_dp",
+   "competition": "DP World Tour",
+   "type": "course",
+   "titre": "AfrAsia Bank Mauritius Open — 3e tour",
+   "debut_utc": "2026-12-11T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Canal+ (à confirmer)"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "note": "départs étalés sur la journée"
+   }
+  },
+  {
    "id": "saut:Titisee-Neustadt — Concours individuel:2026-12-11T23:00:00+00:00",
    "sport": "saut",
    "competition": "Coupe du monde de saut à ski",
@@ -3306,6 +3567,56 @@
      "ville": "Blackpool",
      "pays": "Royaume-Uni",
      "iso": "GB"
+    }
+   }
+  },
+  {
+   "id": "bobsleigh:Innsbruck — Bob à 2 hommes et monobob:2026-12-11T23:00:00+00:00",
+   "sport": "bobsleigh",
+   "competition": "Coupe du monde de bobsleigh et skeleton",
+   "type": "course",
+   "titre": "Innsbruck — Bob à 2 hommes et monobob",
+   "debut_utc": "2026-12-11T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "programme habituel · horaires à venir",
+    "niveau": "circuit",
+    "ou": {
+     "ville": "Innsbruck",
+     "pays": "Autriche",
+     "iso": "AT"
+    }
+   }
+  },
+  {
+   "id": "bobsleigh:PyeongChang — Luge (Coupe du monde):2026-12-11T23:00:00+00:00",
+   "sport": "bobsleigh",
+   "competition": "Coupe du monde de luge",
+   "type": "course",
+   "titre": "PyeongChang — Luge (Coupe du monde)",
+   "debut_utc": "2026-12-11T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "horaires à venir",
+    "niveau": "circuit",
+    "ou": {
+     "ville": "PyeongChang",
+     "pays": "Corée du Sud",
+     "iso": "KR"
     }
    }
   },
@@ -3663,6 +3974,32 @@
    }
   },
   {
+   "id": "saudi:401900855:2026-12-12T12:40:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Neom SC – Al Taawoun",
+   "debut_utc": "2026-12-12T12:40:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Neom SC",
+    "Al Taawoun"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "King Khalid Sport City Stadium",
+     "ville": "Tabuk",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
    "id": "ligue2:401876667:2026-12-12T13:00:00+00:00",
    "sport": "ligue2",
    "competition": "Ligue 2",
@@ -3843,6 +4180,32 @@
      "ville": "Cagliari",
      "pays": "Italie",
      "iso": "IT"
+    }
+   }
+  },
+  {
+   "id": "saudi:401900861:2026-12-12T14:25:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Ettifaq – Al Hazem",
+   "debut_utc": "2026-12-12T14:25:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Ettifaq",
+    "Al Hazem"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Prince Mohammed Bin Fahd Stadium",
+     "ville": "Dammam",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
     }
    }
   },
@@ -4106,6 +4469,58 @@
      "ville": "Montpellier",
      "pays": "France",
      "iso": "FR"
+    }
+   }
+  },
+  {
+   "id": "eredivisie:401875516:2026-12-12T15:30:00+00:00",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "type": "match",
+   "titre": "FC Utrecht – Fortuna Sittard",
+   "debut_utc": "2026-12-12T15:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "FC Utrecht",
+    "Fortuna Sittard"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Stadion Galgenwaard",
+     "ville": "Utrecht",
+     "pays": "Pays-Bas",
+     "iso": "NL"
+    }
+   }
+  },
+  {
+   "id": "liga_portugal:401885373:2026-12-12T15:30:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Estoril – Santa Clara",
+   "debut_utc": "2026-12-12T15:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Estoril",
+    "Santa Clara"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio António Coimbra da Mota",
+     "ville": "Estoril",
+     "pays": "Portugal",
+     "iso": "PT"
     }
    }
   },
@@ -4524,6 +4939,58 @@
    }
   },
   {
+   "id": "saudi:401900858:2026-12-12T17:30:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Nassr – Al Shabab",
+   "debut_utc": "2026-12-12T17:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Nassr",
+    "Al Shabab"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Al-Awwal Park",
+     "ville": "King Fahd International Stadium",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
+   "id": "eredivisie:401875513:2026-12-12T17:45:00+00:00",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "type": "match",
+   "titre": "Heerenveen – Go Ahead Eagles",
+   "debut_utc": "2026-12-12T17:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Heerenveen",
+    "Go Ahead Eagles"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Abe Lenstra Stadion",
+     "ville": "Heerenveen",
+     "pays": "Pays-Bas",
+     "iso": "NL"
+    }
+   }
+  },
+  {
    "id": "ski_alpin:fis-62811-2026-12-12T11:00:00-07:00-femmes:2026-12-12T18:00:00+00:00",
    "sport": "ski_alpin",
    "competition": "Coupe du monde de ski alpin",
@@ -4597,6 +5064,32 @@
      "ville": "Columbus",
      "pays": "États-Unis",
      "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "liga_portugal:401885371:2026-12-12T18:00:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Maritimo – Rio Ave",
+   "debut_utc": "2026-12-12T18:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Maritimo",
+    "Rio Ave"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio do Marítimo",
+     "ville": "Funchal",
+     "pays": "Portugal",
+     "iso": "PT"
     }
    }
   },
@@ -4940,6 +5433,32 @@
    }
   },
   {
+   "id": "eredivisie:401875515:2026-12-12T20:00:00+00:00",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "type": "match",
+   "titre": "PEC Zwolle – Excelsior",
+   "debut_utc": "2026-12-12T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "PEC Zwolle",
+    "Excelsior"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "MAC³PARK Stadion",
+     "ville": "Zwolle",
+     "pays": "Pays-Bas",
+     "iso": "NL"
+    }
+   }
+  },
+  {
    "id": "nhl:401892911:2026-12-12T20:30:00+00:00",
    "sport": "nhl",
    "competition": "NHL",
@@ -4992,6 +5511,32 @@
    }
   },
   {
+   "id": "liga_portugal:401885372:2026-12-12T20:30:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Gil Vicente – Sporting CP",
+   "debut_utc": "2026-12-12T20:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Gil Vicente",
+    "Sporting CP"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio Cidade de Barcelos",
+     "ville": "Barcelos",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
    "id": "nba:401910090:2026-12-12T22:00:00+00:00",
    "sport": "nba",
    "competition": "NBA",
@@ -5034,6 +5579,7 @@
    "details": {
     "note": "combat principal vers 03:00",
     "duree": 300,
+    "francais": false,
     "ou": {
      "site": "T-Mobile Arena",
      "ville": "Las Vegas",
@@ -5118,6 +5664,24 @@
    }
   },
   {
+   "id": "golf_dp:401921634-3:2026-12-12T23:00:00+00:00",
+   "sport": "golf_dp",
+   "competition": "DP World Tour",
+   "type": "course",
+   "titre": "AfrAsia Bank Mauritius Open — dernier tour",
+   "debut_utc": "2026-12-12T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Canal+ (à confirmer)"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "note": "départs étalés sur la journée"
+   }
+  },
+  {
    "id": "athletisme:Belgrade — Cross-country:2026-12-12T23:00:00+00:00",
    "sport": "athletisme",
    "competition": "Championnats d'Europe de cross",
@@ -5188,6 +5752,102 @@
      "ville": "Titisee-Neustadt",
      "pays": "Allemagne",
      "iso": "DE"
+    }
+   }
+  },
+  {
+   "id": "cyclocross:Lieu à confirmer — Coupe du monde de cyclo-cross:2026-12-12T23:00:00+00:00",
+   "sport": "cyclocross",
+   "competition": "Coupe du monde de cyclo-cross",
+   "type": "course",
+   "titre": "Lieu à confirmer — Coupe du monde de cyclo-cross",
+   "debut_utc": "2026-12-12T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "courses élite dames et messieurs · horaires à venir",
+    "niveau": "circuit"
+   }
+  },
+  {
+   "id": "bobsleigh:Innsbruck — Bob à 2 dames et bob à 4:2026-12-12T23:00:00+00:00",
+   "sport": "bobsleigh",
+   "competition": "Coupe du monde de bobsleigh et skeleton",
+   "type": "course",
+   "titre": "Innsbruck — Bob à 2 dames et bob à 4",
+   "debut_utc": "2026-12-12T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "programme habituel · horaires à venir",
+    "niveau": "circuit",
+    "ou": {
+     "ville": "Innsbruck",
+     "pays": "Autriche",
+     "iso": "AT"
+    }
+   }
+  },
+  {
+   "id": "bobsleigh:PyeongChang — Luge (Coupe du monde):2026-12-12T23:00:00+00:00",
+   "sport": "bobsleigh",
+   "competition": "Coupe du monde de luge",
+   "type": "course",
+   "titre": "PyeongChang — Luge (Coupe du monde)",
+   "debut_utc": "2026-12-12T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "horaires à venir",
+    "niveau": "circuit",
+    "ou": {
+     "ville": "PyeongChang",
+     "pays": "Corée du Sud",
+     "iso": "KR"
+    }
+   }
+  },
+  {
+   "id": "mls:401938766:2026-12-12T23:30:00+00:00",
+   "sport": "mls",
+   "competition": "MLS",
+   "type": "match",
+   "titre": "New England Revolution – Charlotte FC",
+   "debut_utc": "2026-12-12T23:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Apple TV (MLS Season Pass)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "New England Revolution",
+    "Charlotte FC"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Gillette Stadium",
+     "ville": "Foxborough, Massachusetts",
+     "pays": "États-Unis",
+     "iso": "US"
     }
    }
   },
@@ -5504,6 +6164,32 @@
    }
   },
   {
+   "id": "mls:401938810:2026-12-13T02:00:00+00:00",
+   "sport": "mls",
+   "competition": "MLS",
+   "type": "match",
+   "titre": "Vancouver Whitecaps – St. Louis CITY SC",
+   "debut_utc": "2026-12-13T02:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Apple TV (MLS Season Pass)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Vancouver Whitecaps",
+    "St. Louis CITY SC"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "BC Place",
+     "ville": "Vancouver",
+     "pays": "Canada",
+     "iso": "CA"
+    }
+   }
+  },
+  {
    "id": "nba:401910096:2026-12-13T02:30:00+00:00",
    "sport": "nba",
    "competition": "NBA",
@@ -5732,6 +6418,32 @@
    }
   },
   {
+   "id": "eredivisie:401875514:2026-12-13T11:15:00+00:00",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "type": "match",
+   "titre": "PSV Eindhoven – Telstar",
+   "debut_utc": "2026-12-13T11:15:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "PSV Eindhoven",
+    "Telstar"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Philips Stadion",
+     "ville": "Eindhoven",
+     "pays": "Pays-Bas",
+     "iso": "NL"
+    }
+   }
+  },
+  {
    "id": "serie_a:401875007:2026-12-13T11:30:00+00:00",
    "sport": "serie_a",
    "competition": "Serie A",
@@ -5859,6 +6571,58 @@
      "ville": "Exeter",
      "pays": "Angleterre",
      "iso": "GB-ENG"
+    }
+   }
+  },
+  {
+   "id": "eredivisie:401875518:2026-12-13T13:30:00+00:00",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "type": "match",
+   "titre": "FC Groningen – Feyenoord Rotterdam",
+   "debut_utc": "2026-12-13T13:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "FC Groningen",
+    "Feyenoord Rotterdam"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Euroborg",
+     "ville": "Groningen",
+     "pays": "Pays-Bas",
+     "iso": "NL"
+    }
+   }
+  },
+  {
+   "id": "eredivisie:401875512:2026-12-13T13:30:00+00:00",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "type": "match",
+   "titre": "Willem II – ADO Den Haag",
+   "debut_utc": "2026-12-13T13:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Willem II",
+    "ADO Den Haag"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Koning Willem II Stadion",
+     "ville": "Tilburg",
+     "pays": "Pays-Bas",
+     "iso": "NL"
     }
    }
   },
@@ -6093,6 +6857,84 @@
      "ville": "Bordeaux",
      "pays": "France",
      "iso": "FR"
+    }
+   }
+  },
+  {
+   "id": "liga_portugal:401885374:2026-12-13T15:30:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Casa Pia – C.D. Nacional",
+   "debut_utc": "2026-12-13T15:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Casa Pia",
+    "C.D. Nacional"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio Municipal de Rio Maior",
+     "ville": "Rio Maior",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
+   "id": "liga_portugal:401885370:2026-12-13T15:30:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Moreirense – FC Famalicao",
+   "debut_utc": "2026-12-13T15:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Moreirense",
+    "FC Famalicao"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio Comendador Joaquim de Almeida Freitas",
+     "ville": "Moreira de Conegos",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
+   "id": "eredivisie:401875519:2026-12-13T15:45:00+00:00",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "type": "match",
+   "titre": "AZ Alkmaar – NEC Nijmegen",
+   "debut_utc": "2026-12-13T15:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "AZ Alkmaar",
+    "NEC Nijmegen"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "AFAS Stadion",
+     "ville": "Alkmaar",
+     "pays": "Pays-Bas",
+     "iso": "NL"
     }
    }
   },
@@ -6549,6 +7391,32 @@
    }
   },
   {
+   "id": "liga_portugal:401885367:2026-12-13T18:00:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Vitória de Guimaraes – Alverca",
+   "debut_utc": "2026-12-13T18:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Vitória de Guimaraes",
+    "Alverca"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio D. Afonso Henriques",
+     "ville": "Guimarães",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
    "id": "bundesliga:401884702:2026-12-13T18:30:00+00:00",
    "sport": "bundesliga",
    "competition": "Bundesliga",
@@ -6647,6 +7515,32 @@
      "ville": "Londres",
      "pays": "Angleterre",
      "iso": "GB-ENG"
+    }
+   }
+  },
+  {
+   "id": "eredivisie:401875520:2026-12-13T19:00:00+00:00",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "type": "match",
+   "titre": "Ajax Amsterdam – SC Cambuur",
+   "debut_utc": "2026-12-13T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Ajax Amsterdam",
+    "SC Cambuur"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Johan Cruijff Arena",
+     "ville": "Amsterdam",
+     "pays": "Pays-Bas",
+     "iso": "NL"
     }
    }
   },
@@ -6804,6 +7698,32 @@
      "ville": "Oklahoma City",
      "pays": "États-Unis",
      "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "liga_portugal:401885369:2026-12-13T20:30:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "FC Porto – Estrela",
+   "debut_utc": "2026-12-13T20:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "FC Porto",
+    "Estrela"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio do Dragão",
+     "ville": "Porto",
+     "pays": "Portugal",
+     "iso": "PT"
     }
    }
   },
@@ -7332,6 +8252,32 @@
    }
   },
   {
+   "id": "liga_portugal:401885368:2026-12-14T20:15:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Benfica – Braga",
+   "debut_utc": "2026-12-14T20:15:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Benfica",
+    "Braga"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio da Luz",
+     "ville": "Lisbonne",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
    "id": "nba:401910104:2026-12-15T00:00:00+00:00",
    "sport": "nba",
    "competition": "NBA",
@@ -7771,6 +8717,58 @@
      "ville": "Londres",
      "pays": "Royaume-Uni",
      "iso": "GB"
+    }
+   }
+  },
+  {
+   "id": "saudi:401900851:2026-12-15T14:50:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Hazem – Al Qadsiah",
+   "debut_utc": "2026-12-15T14:50:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Hazem",
+    "Al Qadsiah"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Al-Hazm Club Stadium",
+     "ville": "Al-Rass",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
+   "id": "saudi:401900854:2026-12-15T17:30:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Ahli – Al Ettifaq",
+   "debut_utc": "2026-12-15T17:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Ahli",
+    "Al Ettifaq"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Prince Abdullah Al-Faisal Stadium",
+     "ville": "Djeddah",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
     }
    }
   },
@@ -8263,6 +9261,84 @@
      "ville": "Londres",
      "pays": "Royaume-Uni",
      "iso": "GB"
+    }
+   }
+  },
+  {
+   "id": "saudi:401900853:2026-12-16T14:30:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Fateh – Al Kholood",
+   "debut_utc": "2026-12-16T14:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Fateh",
+    "Al Kholood"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Al Fateh Club Stadium",
+     "ville": "Al-Hofuf",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
+   "id": "saudi:401900847:2026-12-16T14:45:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Shabab – Neom SC",
+   "debut_utc": "2026-12-16T14:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Shabab",
+    "Neom SC"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Al-Shabab Club Stadium",
+     "ville": "King Fahd International Stadium",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
+   "id": "saudi:401900852:2026-12-16T17:30:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Fayha – Al Nassr",
+   "debut_utc": "2026-12-16T17:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Fayha",
+    "Al Nassr"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Al Majma'a Sport City Stadium",
+     "ville": "Al Majma'ah",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
     }
    }
   },
@@ -9067,6 +10143,58 @@
    }
   },
   {
+   "id": "saudi:401900848:2026-12-17T14:45:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Riyadh – Al Ittihad",
+   "debut_utc": "2026-12-17T14:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Riyadh",
+    "Al Ittihad"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Prince Faisal bin Fahd Stadium",
+     "ville": "King Fahd International Stadium",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
+   "id": "saudi:401900850:2026-12-17T17:30:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Hilal – Abha",
+   "debut_utc": "2026-12-17T17:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Hilal",
+    "Abha"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Kingdom Arena",
+     "ville": "King Fahd International Stadium",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
    "id": "valorant:S98oeq5Ho2_0001:2026-12-17T18:00:00+00:00",
    "sport": "valorant",
    "competition": "VCT Americas: Kickoff LCQ",
@@ -9238,6 +10366,31 @@
      "ville": "Ramsau",
      "pays": "Autriche",
      "iso": "AT"
+    }
+   }
+  },
+  {
+   "id": "bobsleigh:Cortina d'Ampezzo — Skeleton (Coupe du monde):2026-12-17T23:00:00+00:00",
+   "sport": "bobsleigh",
+   "competition": "Coupe du monde de bobsleigh et skeleton",
+   "type": "course",
+   "titre": "Cortina d'Ampezzo — Skeleton (Coupe du monde)",
+   "debut_utc": "2026-12-17T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "programme habituel · horaires à venir",
+    "niveau": "circuit",
+    "ou": {
+     "ville": "Cortina d'Ampezzo",
+     "pays": "Italie",
+     "iso": "IT"
     }
    }
   },
@@ -9654,6 +10807,32 @@
    }
   },
   {
+   "id": "saudi:401900849:2026-12-18T13:00:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Khaleej – Al Diriyah",
+   "debut_utc": "2026-12-18T13:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Khaleej",
+    "Al Diriyah"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Prince Mohammed Bin Fahd Stadium",
+     "ville": "Dammam",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
    "id": "coupe_france:401937565:2026-12-18T17:00:00+00:00",
    "sport": "coupe_france",
    "competition": "Coupe de France",
@@ -9732,6 +10911,32 @@
    }
   },
   {
+   "id": "saudi:401900846:2026-12-18T17:30:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Taawoun – Al Faisaly",
+   "debut_utc": "2026-12-18T17:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Taawoun",
+    "Al Faisaly"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Al Taawon Club Stadium",
+     "ville": "Buraidah",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
    "id": "nhl:401891810:2026-12-18T18:00:00+00:00",
    "sport": "nhl",
    "competition": "NHL",
@@ -9754,6 +10959,32 @@
      "ville": "Düsseldorf",
      "pays": "Allemagne",
      "iso": "DE"
+    }
+   }
+  },
+  {
+   "id": "eredivisie:401875503:2026-12-18T19:00:00+00:00",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "type": "match",
+   "titre": "Telstar – Willem II",
+   "debut_utc": "2026-12-18T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Telstar",
+    "Willem II"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "711 Stadion",
+     "ville": "Velsen-Zuid",
+     "pays": "Pays-Bas",
+     "iso": "NL"
     }
    }
   },
@@ -10045,6 +11276,25 @@
    }
   },
   {
+   "id": "mls:401938809:2026-12-18T20:00:00+00:00",
+   "sport": "mls",
+   "competition": "MLS",
+   "type": "match",
+   "titre": "TBD Home – TBD Away",
+   "debut_utc": "2026-12-18T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Apple TV (MLS Season Pass)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "TBD Home",
+    "TBD Away"
+   ],
+   "joueurs": [],
+   "details": {}
+  },
+  {
    "id": "saut:fis-63028-2026-12-19T00:00:00+01:00-hommes:2026-12-18T23:00:00+00:00",
    "sport": "saut",
    "competition": "Coupe du monde de saut à ski",
@@ -10166,6 +11416,81 @@
      "ville": "Engelberg",
      "pays": "Suisse",
      "iso": "CH"
+    }
+   }
+  },
+  {
+   "id": "cyclocross:Anvers — Coupe du monde de cyclo-cross:2026-12-18T23:00:00+00:00",
+   "sport": "cyclocross",
+   "competition": "Coupe du monde de cyclo-cross",
+   "type": "course",
+   "titre": "Anvers — Coupe du monde de cyclo-cross",
+   "debut_utc": "2026-12-18T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "courses élite dames et messieurs · horaires à venir",
+    "niveau": "circuit",
+    "ou": {
+     "ville": "Anvers",
+     "pays": "Belgique",
+     "iso": "BE"
+    }
+   }
+  },
+  {
+   "id": "bobsleigh:Cortina d'Ampezzo — Bob à 2 hommes et monobob:2026-12-18T23:00:00+00:00",
+   "sport": "bobsleigh",
+   "competition": "Coupe du monde de bobsleigh et skeleton",
+   "type": "course",
+   "titre": "Cortina d'Ampezzo — Bob à 2 hommes et monobob",
+   "debut_utc": "2026-12-18T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "programme habituel · horaires à venir",
+    "niveau": "circuit",
+    "ou": {
+     "ville": "Cortina d'Ampezzo",
+     "pays": "Italie",
+     "iso": "IT"
+    }
+   }
+  },
+  {
+   "id": "bobsleigh:Yanqing — Luge (Coupe du monde):2026-12-18T23:00:00+00:00",
+   "sport": "bobsleigh",
+   "competition": "Coupe du monde de luge",
+   "type": "course",
+   "titre": "Yanqing — Luge (Coupe du monde)",
+   "debut_utc": "2026-12-18T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "horaires à venir",
+    "niveau": "circuit",
+    "ou": {
+     "ville": "Yanqing",
+     "pays": "Chine",
+     "iso": "CN"
     }
    }
   },
@@ -11332,6 +12657,32 @@
    }
   },
   {
+   "id": "eredivisie:401875511:2026-12-19T15:30:00+00:00",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "type": "match",
+   "titre": "Excelsior – AZ Alkmaar",
+   "debut_utc": "2026-12-19T15:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Excelsior",
+    "AZ Alkmaar"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Stadion Woudestein",
+     "ville": "Rotterdam",
+     "pays": "Pays-Bas",
+     "iso": "NL"
+    }
+   }
+  },
+  {
    "id": "top14:604438:2026-12-19T15:35:00+00:00",
    "sport": "top14",
    "competition": "Top 14",
@@ -11851,6 +13202,32 @@
    }
   },
   {
+   "id": "eredivisie:401875508:2026-12-19T17:45:00+00:00",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "type": "match",
+   "titre": "Fortuna Sittard – Sparta Rotterdam",
+   "debut_utc": "2026-12-19T17:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Fortuna Sittard",
+    "Sparta Rotterdam"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Fortuna Sittard Stadion",
+     "ville": "Sittard",
+     "pays": "Pays-Bas",
+     "iso": "NL"
+    }
+   }
+  },
+  {
    "id": "nhl:401892962:2026-12-19T18:00:00+00:00",
    "sport": "nhl",
    "competition": "NHL",
@@ -11873,6 +13250,32 @@
      "ville": "Sunrise",
      "pays": "États-Unis",
      "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "liga_portugal:401885366:2026-12-19T18:00:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Alverca – Gil Vicente",
+   "debut_utc": "2026-12-19T18:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Alverca",
+    "Gil Vicente"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Complexo Desportivo FC Alverca",
+     "ville": "Alverca do Ribatejo",
+     "pays": "Portugal",
+     "iso": "PT"
     }
    }
   },
@@ -12082,6 +13485,32 @@
    }
   },
   {
+   "id": "eredivisie:401875510:2026-12-19T20:00:00+00:00",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "type": "match",
+   "titre": "FC Utrecht – Heerenveen",
+   "debut_utc": "2026-12-19T20:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "FC Utrecht",
+    "Heerenveen"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Stadion Galgenwaard",
+     "ville": "Utrecht",
+     "pays": "Pays-Bas",
+     "iso": "NL"
+    }
+   }
+  },
+  {
    "id": "nhl:401892963:2026-12-19T20:30:00+00:00",
    "sport": "nhl",
    "competition": "NHL",
@@ -12104,6 +13533,32 @@
      "ville": "Edmonton",
      "pays": "Canada",
      "iso": "CA"
+    }
+   }
+  },
+  {
+   "id": "liga_portugal:401885364:2026-12-19T20:30:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Arouca – Casa Pia",
+   "debut_utc": "2026-12-19T20:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Arouca",
+    "Casa Pia"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio Municipal de Arouca",
+     "ville": "Arouca",
+     "pays": "Portugal",
+     "iso": "PT"
     }
    }
   },
@@ -12257,6 +13712,76 @@
      "ville": "Édimbourg",
      "pays": "Royaume-Uni",
      "iso": "GB"
+    }
+   }
+  },
+  {
+   "id": "cyclocross:Coxyde — Coupe du monde de cyclo-cross:2026-12-19T23:00:00+00:00",
+   "sport": "cyclocross",
+   "competition": "Coupe du monde de cyclo-cross",
+   "type": "course",
+   "titre": "Coxyde — Coupe du monde de cyclo-cross",
+   "debut_utc": "2026-12-19T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "courses élite dames et messieurs · horaires à venir",
+    "niveau": "circuit"
+   }
+  },
+  {
+   "id": "bobsleigh:Cortina d'Ampezzo — Bob à 2 dames et bob à 4:2026-12-19T23:00:00+00:00",
+   "sport": "bobsleigh",
+   "competition": "Coupe du monde de bobsleigh et skeleton",
+   "type": "course",
+   "titre": "Cortina d'Ampezzo — Bob à 2 dames et bob à 4",
+   "debut_utc": "2026-12-19T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "programme habituel · horaires à venir",
+    "niveau": "circuit",
+    "ou": {
+     "ville": "Cortina d'Ampezzo",
+     "pays": "Italie",
+     "iso": "IT"
+    }
+   }
+  },
+  {
+   "id": "bobsleigh:Yanqing — Luge (Coupe du monde):2026-12-19T23:00:00+00:00",
+   "sport": "bobsleigh",
+   "competition": "Coupe du monde de luge",
+   "type": "course",
+   "titre": "Yanqing — Luge (Coupe du monde)",
+   "debut_utc": "2026-12-19T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "horaires à venir",
+    "niveau": "circuit",
+    "ou": {
+     "ville": "Yanqing",
+     "pays": "Chine",
+     "iso": "CN"
     }
    }
   },
@@ -12622,6 +14147,32 @@
    }
   },
   {
+   "id": "eredivisie:401875506:2026-12-20T11:15:00+00:00",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "type": "match",
+   "titre": "NEC Nijmegen – ADO Den Haag",
+   "debut_utc": "2026-12-20T11:15:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "NEC Nijmegen",
+    "ADO Den Haag"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Goffertstadion",
+     "ville": "Nijmegen",
+     "pays": "Pays-Bas",
+     "iso": "NL"
+    }
+   }
+  },
+  {
    "id": "serie_a:401874836:2026-12-20T11:30:00+00:00",
    "sport": "serie_a",
    "competition": "Serie A",
@@ -12723,6 +14274,58 @@
      "ville": "Düsseldorf",
      "pays": "Allemagne",
      "iso": "DE"
+    }
+   }
+  },
+  {
+   "id": "eredivisie:401875509:2026-12-20T13:30:00+00:00",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "type": "match",
+   "titre": "Feyenoord Rotterdam – FC Twente",
+   "debut_utc": "2026-12-20T13:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Feyenoord Rotterdam",
+    "FC Twente"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "De Kuip",
+     "ville": "Rotterdam",
+     "pays": "Pays-Bas",
+     "iso": "NL"
+    }
+   }
+  },
+  {
+   "id": "eredivisie:401875504:2026-12-20T13:30:00+00:00",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "type": "match",
+   "titre": "SC Cambuur – FC Groningen",
+   "debut_utc": "2026-12-20T13:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "SC Cambuur",
+    "FC Groningen"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Kooi Stadium",
+     "ville": "Leeuwarden",
+     "pays": "Pays-Bas",
+     "iso": "NL"
     }
    }
   },
@@ -13036,6 +14639,58 @@
      "ville": "Vigo",
      "pays": "Espagne",
      "iso": "ES"
+    }
+   }
+  },
+  {
+   "id": "liga_portugal:401885361:2026-12-20T15:30:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "C.D. Nacional – Moreirense",
+   "debut_utc": "2026-12-20T15:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "C.D. Nacional",
+    "Moreirense"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio da Madeira",
+     "ville": "Funchal",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
+   "id": "eredivisie:401875507:2026-12-20T15:45:00+00:00",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "type": "match",
+   "titre": "Go Ahead Eagles – Ajax Amsterdam",
+   "debut_utc": "2026-12-20T15:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Go Ahead Eagles",
+    "Ajax Amsterdam"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "De Adelaarshorst",
+     "ville": "Deventer",
+     "pays": "Pays-Bas",
+     "iso": "NL"
     }
    }
   },
@@ -13537,6 +15192,32 @@
    }
   },
   {
+   "id": "liga_portugal:401885365:2026-12-20T18:00:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Estrela – Maritimo",
+   "debut_utc": "2026-12-20T18:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Estrela",
+    "Maritimo"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio José Gomes",
+     "ville": "Amadora",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
    "id": "bundesliga:401884693:2026-12-20T18:30:00+00:00",
    "sport": "bundesliga",
    "competition": "Bundesliga",
@@ -13609,6 +15290,32 @@
      "ville": "Copper",
      "pays": "États-Unis",
      "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "eredivisie:401875505:2026-12-20T19:00:00+00:00",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "type": "match",
+   "titre": "PSV Eindhoven – PEC Zwolle",
+   "debut_utc": "2026-12-20T19:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "PSV Eindhoven",
+    "PEC Zwolle"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Philips Stadion",
+     "ville": "Eindhoven",
+     "pays": "Pays-Bas",
+     "iso": "NL"
     }
    }
   },
@@ -13792,6 +15499,32 @@
      "ville": "Toronto",
      "pays": "Canada",
      "iso": "CA"
+    }
+   }
+  },
+  {
+   "id": "liga_portugal:401885359:2026-12-20T20:30:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Santa Clara – Vitória de Guimaraes",
+   "debut_utc": "2026-12-20T20:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Santa Clara",
+    "Vitória de Guimaraes"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio de São Miguel",
+     "ville": "Ponta Delgada",
+     "pays": "Portugal",
+     "iso": "PT"
     }
    }
   },
@@ -14320,6 +16053,32 @@
    }
   },
   {
+   "id": "saudi:401900900:2026-12-21T14:45:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Riyadh – Al Hilal",
+   "debut_utc": "2026-12-21T14:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Riyadh",
+    "Al Hilal"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Prince Faisal bin Fahd Stadium",
+     "ville": "King Fahd International Stadium",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
    "id": "ski_alpin:fis-62942-2026-12-21T17:45:00+01:00-hommes:2026-12-21T16:45:00+00:00",
    "sport": "ski_alpin",
    "competition": "Coupe du monde de ski alpin",
@@ -14341,6 +16100,58 @@
      "ville": "Alta Badia",
      "pays": "Italie",
      "iso": "IT"
+    }
+   }
+  },
+  {
+   "id": "saudi:401900903:2026-12-21T17:30:00+00:00",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "type": "match",
+   "titre": "Al Ittihad – Al Shabab",
+   "debut_utc": "2026-12-21T17:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Al Ittihad",
+    "Al Shabab"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Prince Abdullah Al-Faisal Stadium",
+     "ville": "Djeddah",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
+   "id": "liga_portugal:401885360:2026-12-21T18:45:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Rio Ave – Benfica",
+   "debut_utc": "2026-12-21T18:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Rio Ave",
+    "Benfica"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio do Rio Ave",
+     "ville": "Vila do Conde",
+     "pays": "Portugal",
+     "iso": "PT"
     }
    }
   },
@@ -14446,6 +16257,32 @@
      "ville": "Bilbao",
      "pays": "Espagne",
      "iso": "ES"
+    }
+   }
+  },
+  {
+   "id": "liga_portugal:401885362:2026-12-21T20:45:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "FC Famalicao – FC Porto",
+   "debut_utc": "2026-12-21T20:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "FC Famalicao",
+    "FC Porto"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio Municipal 22 de Junho",
+     "ville": "Vila Nova de Famalicão",
+     "pays": "Portugal",
+     "iso": "PT"
     }
    }
   },
@@ -14892,6 +16729,32 @@
    }
   },
   {
+   "id": "liga_portugal:401885363:2026-12-22T18:45:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Braga – Académico de Viseu",
+   "debut_utc": "2026-12-22T18:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Braga",
+    "Académico de Viseu"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio Municipal de Braga",
+     "ville": "Braga",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
    "id": "euroligue:E2026_183:2026-12-22T19:00:00+00:00",
    "sport": "euroligue",
    "competition": "Euroligue",
@@ -14939,6 +16802,32 @@
      "ville": "Londres",
      "pays": "Royaume-Uni",
      "iso": "GB"
+    }
+   }
+  },
+  {
+   "id": "liga_portugal:401885358:2026-12-22T20:45:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Sporting CP – Estoril",
+   "debut_utc": "2026-12-22T20:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Sporting CP",
+    "Estoril"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio José Alvalade",
+     "ville": "Lisbonne",
+     "pays": "Portugal",
+     "iso": "PT"
     }
    }
   },
@@ -15981,6 +17870,26 @@
    }
   },
   {
+   "id": "cyclocross:Gavere — Coupe du monde de cyclo-cross:2026-12-25T23:00:00+00:00",
+   "sport": "cyclocross",
+   "competition": "Coupe du monde de cyclo-cross",
+   "type": "course",
+   "titre": "Gavere — Coupe du monde de cyclo-cross",
+   "debut_utc": "2026-12-25T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "courses élite dames et messieurs · horaires à venir",
+    "niveau": "circuit"
+   }
+  },
+  {
    "id": "nba:401909100:2026-12-26T01:00:00+00:00",
    "sport": "nba",
    "competition": "NBA",
@@ -16369,6 +18278,26 @@
      "pays": "États-Unis",
      "iso": "US"
     }
+   }
+  },
+  {
+   "id": "cyclocross:Namur — Coupe du monde de cyclo-cross:2026-12-26T23:00:00+00:00",
+   "sport": "cyclocross",
+   "competition": "Coupe du monde de cyclo-cross",
+   "type": "course",
+   "titre": "Namur — Coupe du monde de cyclo-cross",
+   "debut_utc": "2026-12-26T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "courses élite dames et messieurs · horaires à venir",
+    "niveau": "circuit"
    }
   },
   {
@@ -17022,6 +18951,32 @@
      "ville": "Montpellier",
      "pays": "France",
      "iso": "FR"
+    }
+   }
+  },
+  {
+   "id": "liga_portugal:401885351:2026-12-27T15:30:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Santa Clara – Estrela",
+   "debut_utc": "2026-12-27T15:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Santa Clara",
+    "Estrela"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio de São Miguel",
+     "ville": "Ponta Delgada",
+     "pays": "Portugal",
+     "iso": "PT"
     }
    }
   },
@@ -17939,6 +19894,58 @@
    }
   },
   {
+   "id": "liga_portugal:401885354:2026-12-28T18:00:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Maritimo – Braga",
+   "debut_utc": "2026-12-28T18:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Maritimo",
+    "Braga"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio do Marítimo",
+     "ville": "Funchal",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
+   "id": "liga_portugal:401885355:2026-12-28T18:45:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Gil Vicente – Arouca",
+   "debut_utc": "2026-12-28T18:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Gil Vicente",
+    "Arouca"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio Cidade de Barcelos",
+     "ville": "Barcelos",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
    "id": "nhl:401893012:2026-12-28T19:00:00+00:00",
    "sport": "nhl",
    "competition": "NHL",
@@ -17987,6 +19994,32 @@
      "ville": "Londres",
      "pays": "Royaume-Uni",
      "iso": "GB"
+    }
+   }
+  },
+  {
+   "id": "liga_portugal:401885352:2026-12-28T20:45:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "FC Porto – C.D. Nacional",
+   "debut_utc": "2026-12-28T20:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "FC Porto",
+    "C.D. Nacional"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio do Dragão",
+     "ville": "Porto",
+     "pays": "Portugal",
+     "iso": "PT"
     }
    }
   },
@@ -18084,6 +20117,26 @@
      "pays": "Allemagne",
      "iso": "DE"
     }
+   }
+  },
+  {
+   "id": "cyclocross:Besançon — Coupe du monde de cyclo-cross:2026-12-28T23:00:00+00:00",
+   "sport": "cyclocross",
+   "competition": "Coupe du monde de cyclo-cross",
+   "type": "course",
+   "titre": "Besançon — Coupe du monde de cyclo-cross",
+   "debut_utc": "2026-12-28T23:00:00+00:00",
+   "heure_connue": false,
+   "diffuseurs": [
+    "Eurosport"
+   ],
+   "en_clair": false,
+   "equipes": [],
+   "joueurs": [],
+   "details": {
+    "genre": "",
+    "note": "courses élite dames et messieurs · horaires à venir",
+    "niveau": "circuit"
    }
   },
   {
@@ -18449,6 +20502,32 @@
    }
   },
   {
+   "id": "liga_portugal:401885357:2026-12-29T18:45:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Casa Pia – FC Famalicao",
+   "debut_utc": "2026-12-29T18:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Casa Pia",
+    "FC Famalicao"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio Municipal de Rio Maior",
+     "ville": "Rio Maior",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
    "id": "flechettes:Ally Pally — 3e tour et 8es (soirée):2026-12-29T19:00:00+00:00",
    "sport": "flechettes",
    "competition": "Championnat du monde PDC",
@@ -18549,6 +20628,32 @@
      "ville": "Liverpool",
      "pays": "Angleterre",
      "iso": "GB-ENG"
+    }
+   }
+  },
+  {
+   "id": "liga_portugal:401885350:2026-12-29T20:45:00+00:00",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "type": "match",
+   "titre": "Benfica – Sporting CP",
+   "debut_utc": "2026-12-29T20:45:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Diffuseur à confirmer"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Benfica",
+    "Sporting CP"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio da Luz",
+     "ville": "Lisbonne",
+     "pays": "Portugal",
+     "iso": "PT"
     }
    }
   },
@@ -19766,6 +21871,146 @@
    "Tampa Bay Buccaneers",
    "Tennessee Titans",
    "Washington Commanders"
+  ],
+  "mls": [
+   "Atlanta United FC",
+   "Austin FC",
+   "CF Montréal",
+   "Charlotte FC",
+   "Chicago Fire FC",
+   "Colorado Rapids",
+   "Columbus Crew",
+   "D.C. United",
+   "FC Cincinnati",
+   "FC Dallas",
+   "Houston Dynamo FC",
+   "Inter Miami CF",
+   "LA Galaxy",
+   "LAFC",
+   "Minnesota United FC",
+   "Nashville SC",
+   "New England Revolution",
+   "New York City FC",
+   "Orlando City SC",
+   "Philadelphia Union",
+   "Portland Timbers",
+   "Real Salt Lake",
+   "Red Bull New York",
+   "San Diego FC",
+   "San Jose Earthquakes",
+   "Seattle Sounders FC",
+   "Sporting Kansas City",
+   "St. Louis CITY SC",
+   "TBD Away",
+   "TBD Home",
+   "Toronto FC",
+   "Vancouver Whitecaps"
+  ],
+  "eredivisie": [
+   "ADO Den Haag",
+   "Ajax Amsterdam",
+   "AZ Alkmaar",
+   "Excelsior",
+   "FC Groningen",
+   "FC Twente",
+   "FC Utrecht",
+   "Feyenoord Rotterdam",
+   "Fortuna Sittard",
+   "Go Ahead Eagles",
+   "Heerenveen",
+   "NEC Nijmegen",
+   "PEC Zwolle",
+   "PSV Eindhoven",
+   "SC Cambuur",
+   "Sparta Rotterdam",
+   "Telstar",
+   "Willem II"
+  ],
+  "liga_portugal": [
+   "Académico de Viseu",
+   "Alverca",
+   "Arouca",
+   "Benfica",
+   "Braga",
+   "Casa Pia",
+   "C.D. Nacional",
+   "Estoril",
+   "Estrela",
+   "FC Famalicao",
+   "FC Porto",
+   "Gil Vicente",
+   "Maritimo",
+   "Moreirense",
+   "Rio Ave",
+   "Santa Clara",
+   "Sporting CP",
+   "Vitória de Guimaraes"
+  ],
+  "saudi": [
+   "Abha",
+   "Al Ahli",
+   "Al Diriyah",
+   "Al Ettifaq",
+   "Al Faisaly",
+   "Al Fateh",
+   "Al Fayha",
+   "Al Hazem",
+   "Al Hilal",
+   "Al Ittihad",
+   "Al Khaleej",
+   "Al Kholood",
+   "Al Nassr",
+   "Al Qadsiah",
+   "Al Riyadh",
+   "Al Shabab",
+   "Al Taawoun",
+   "Neom SC"
+  ],
+  "libertadores": [
+   "2 de Mayo",
+   "Always Ready",
+   "Argentinos Juniors",
+   "Atlético Junior",
+   "Bahia",
+   "Barcelona SC",
+   "Boca Juniors",
+   "Bolívar",
+   "Botafogo",
+   "Carabobo",
+   "Cerro Porteño",
+   "Coquimbo Unido",
+   "Corinthians",
+   "Cruzeiro",
+   "Cusco FC",
+   "Deportes Tolima",
+   "Deportivo La Guaira",
+   "Deportivo Táchira",
+   "Estudiantes de La Plata",
+   "Flamengo",
+   "Fluminense",
+   "Guaraní",
+   "Huachipato",
+   "Independiente del Valle",
+   "Independiente Medellín",
+   "Independiente Rivadavia",
+   "Independiente Santa Fe",
+   "Juventud",
+   "Lanús",
+   "Libertad",
+   "Liga de Quito",
+   "Liverpool",
+   "Mirassol",
+   "Nacional",
+   "Nacional Potosí",
+   "O'Higgins",
+   "Palmeiras",
+   "Peñarol",
+   "Platense",
+   "Rosario Central",
+   "Sporting Cristal",
+   "UCV FC",
+   "Universidad Católica",
+   "Universitario"
   ],
   "cs2": [
    "100 Thieves",
@@ -21078,6 +23323,29 @@
    }
   },
   {
+   "id": "res:liga_portugal:401885384:2026-12-07",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "titre": "Alverca – Moreirense",
+   "date_utc": "2026-12-07T20:15:00+00:00",
+   "score": "4 – 2",
+   "gagnant": "Alverca",
+   "lignes": [],
+   "equipes": [
+    "Alverca",
+    "Moreirense"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Complexo Desportivo FC Alverca",
+     "ville": "Alverca do Ribatejo",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
    "id": "res:liga:401882778:2026-12-07",
    "sport": "liga",
    "competition": "Liga",
@@ -21342,6 +23610,29 @@
    "details": {
     "niveau": "autres",
     "tour": "Group C - Bo3"
+   }
+  },
+  {
+   "id": "res:saudi:401900898:2026-12-07",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "titre": "Abha – Al Kholood",
+   "date_utc": "2026-12-07T13:40:00+00:00",
+   "score": "1 – 1",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "Abha",
+    "Al Kholood"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Prince Sultan bin Abdulaziz Sports City Stadium",
+     "ville": "Abha",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
    }
   },
   {
@@ -21681,6 +23972,29 @@
    }
   },
   {
+   "id": "res:mls:401937447:2026-12-06",
+   "sport": "mls",
+   "competition": "MLS",
+   "titre": "Vancouver Whitecaps – San Jose Earthquakes",
+   "date_utc": "2026-12-06T23:30:00+00:00",
+   "score": "4 – 2",
+   "gagnant": "Vancouver Whitecaps",
+   "lignes": [],
+   "equipes": [
+    "Vancouver Whitecaps",
+    "San Jose Earthquakes"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "BC Place",
+     "ville": "Vancouver",
+     "pays": "Canada",
+     "iso": "CA"
+    }
+   }
+  },
+  {
    "id": "res:nba:401937098:2026-12-06",
    "sport": "nba",
    "competition": "NBA",
@@ -21941,6 +24255,51 @@
      "ville": "Houston",
      "pays": "États-Unis",
      "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "res:mls:401937600:2026-12-06",
+   "sport": "mls",
+   "competition": "MLS",
+   "titre": "FC Dallas – St. Louis CITY SC",
+   "date_utc": "2026-12-06T20:30:00+00:00",
+   "score": "0 – 2",
+   "gagnant": "St. Louis CITY SC",
+   "lignes": [],
+   "equipes": [
+    "FC Dallas",
+    "St. Louis CITY SC"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "ville": "Toyota Stadium",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "res:liga_portugal:401885380:2026-12-06",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "titre": "FC Famalicao – Académico de Viseu",
+   "date_utc": "2026-12-06T20:30:00+00:00",
+   "score": "3 – 1",
+   "gagnant": "FC Famalicao",
+   "lignes": [],
+   "equipes": [
+    "FC Famalicao",
+    "Académico de Viseu"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio Municipal 22 de Junho",
+     "ville": "Vila Nova de Famalicão",
+     "pays": "Portugal",
+     "iso": "PT"
     }
    }
   },
@@ -22259,6 +24618,29 @@
    }
   },
   {
+   "id": "res:liga_portugal:401885381:2026-12-06",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "titre": "Estoril – Vitória de Guimaraes",
+   "date_utc": "2026-12-06T18:00:00+00:00",
+   "score": "0 – 0",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "Estoril",
+    "Vitória de Guimaraes"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio António Coimbra da Mota",
+     "ville": "Estoril",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
    "id": "res:liga:401882782:2026-12-06",
    "sport": "liga",
    "competition": "Liga",
@@ -22301,6 +24683,29 @@
      "ville": "Torino",
      "pays": "Italie",
      "iso": "IT"
+    }
+   }
+  },
+  {
+   "id": "res:mls:401937455:2026-12-06",
+   "sport": "mls",
+   "competition": "MLS",
+   "titre": "Charlotte FC – FC Cincinnati",
+   "date_utc": "2026-12-06T17:00:00+00:00",
+   "score": "3 – 1",
+   "gagnant": "Charlotte FC",
+   "lignes": [],
+   "equipes": [
+    "Charlotte FC",
+    "FC Cincinnati"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Bank of America Stadium",
+     "ville": "Charlotte, North Carolina",
+     "pays": "États-Unis",
+     "iso": "US"
     }
    }
   },
@@ -22417,6 +24822,52 @@
    "details": {
     "niveau": "top",
     "tour": "Bo5"
+   }
+  },
+  {
+   "id": "res:liga_portugal:401885383:2026-12-06",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "titre": "Estrela – Gil Vicente",
+   "date_utc": "2026-12-06T15:30:00+00:00",
+   "score": "1 – 0",
+   "gagnant": "Estrela",
+   "lignes": [],
+   "equipes": [
+    "Estrela",
+    "Gil Vicente"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio José Gomes",
+     "ville": "Amadora",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
+   "id": "res:liga_portugal:401885378:2026-12-06",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "titre": "Rio Ave – Casa Pia",
+   "date_utc": "2026-12-06T15:30:00+00:00",
+   "score": "2 – 2",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "Rio Ave",
+    "Casa Pia"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio do Rio Ave",
+     "ville": "Vila do Conde",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
    }
   },
   {
@@ -22593,6 +25044,52 @@
    "details": {
     "niveau": "autres",
     "tour": "Bo3"
+   }
+  },
+  {
+   "id": "res:eredivisie:401875528:2026-12-06",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "titre": "Ajax Amsterdam – FC Utrecht",
+   "date_utc": "2026-12-06T13:30:00+00:00",
+   "score": "4 – 0",
+   "gagnant": "Ajax Amsterdam",
+   "lignes": [],
+   "equipes": [
+    "Ajax Amsterdam",
+    "FC Utrecht"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Johan Cruijff Arena",
+     "ville": "Amsterdam",
+     "pays": "Pays-Bas",
+     "iso": "NL"
+    }
+   }
+  },
+  {
+   "id": "res:eredivisie:401875525:2026-12-06",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "titre": "Go Ahead Eagles – FC Twente",
+   "date_utc": "2026-12-06T13:30:00+00:00",
+   "score": "3 – 2",
+   "gagnant": "Go Ahead Eagles",
+   "lignes": [],
+   "equipes": [
+    "Go Ahead Eagles",
+    "FC Twente"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "De Adelaarshorst",
+     "ville": "Deventer",
+     "pays": "Pays-Bas",
+     "iso": "NL"
+    }
    }
   },
   {
@@ -22842,6 +25339,29 @@
      "ville": "Pékin",
      "pays": "Chine",
      "iso": "CN"
+    }
+   }
+  },
+  {
+   "id": "res:eredivisie:401875524:2026-12-06",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "titre": "Heerenveen – SC Cambuur",
+   "date_utc": "2026-12-06T11:15:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "Heerenveen",
+   "lignes": [],
+   "equipes": [
+    "Heerenveen",
+    "SC Cambuur"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Abe Lenstra Stadion",
+     "ville": "Heerenveen",
+     "pays": "Pays-Bas",
+     "iso": "NL"
     }
    }
   },
@@ -23398,6 +25918,29 @@
    }
   },
   {
+   "id": "res:mls:401937601:2026-12-06",
+   "sport": "mls",
+   "competition": "MLS",
+   "titre": "New England Revolution – Columbus Crew",
+   "date_utc": "2026-12-06T00:30:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "New England Revolution",
+   "lignes": [],
+   "equipes": [
+    "New England Revolution",
+    "Columbus Crew"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Gillette Stadium",
+     "ville": "Foxborough, Massachusetts",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
    "id": "res:nhl:401892864:2026-12-06",
    "sport": "nhl",
    "competition": "NHL",
@@ -23551,17 +26094,40 @@
    }
   },
   {
+   "id": "res:liga_portugal:401885382:2026-12-05",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "titre": "Braga – Arouca",
+   "date_utc": "2026-12-05T20:30:00+00:00",
+   "score": "3 – 2",
+   "gagnant": "Braga",
+   "lignes": [],
+   "equipes": [
+    "Braga",
+    "Arouca"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio Municipal de Braga",
+     "ville": "Braga",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
    "id": "res:foot_edf:401930475:2026-12-05",
    "sport": "foot_edf",
    "competition": "Match amical",
-   "titre": "France – Maroc",
+   "titre": "France – Morocco",
    "date_utc": "2026-12-05T20:10:00+00:00",
    "score": "4 – 0",
    "gagnant": "France",
    "lignes": [],
    "equipes": [
     "France",
-    "Maroc"
+    "Morocco"
    ],
    "joueurs": [],
    "details": {
@@ -23663,6 +26229,29 @@
      "ville": "Pittsburgh",
      "pays": "États-Unis",
      "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "res:eredivisie:401875526:2026-12-05",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "titre": "Fortuna Sittard – PEC Zwolle",
+   "date_utc": "2026-12-05T20:00:00+00:00",
+   "score": "0 – 0",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "Fortuna Sittard",
+    "PEC Zwolle"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Fortuna Sittard Stadion",
+     "ville": "Sittard",
+     "pays": "Pays-Bas",
+     "iso": "NL"
     }
    }
   },
@@ -23847,6 +26436,29 @@
    }
   },
   {
+   "id": "res:eredivisie:401875527:2026-12-05",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "titre": "AZ Alkmaar – PSV Eindhoven",
+   "date_utc": "2026-12-05T19:00:00+00:00",
+   "score": "1 – 2",
+   "gagnant": "PSV Eindhoven",
+   "lignes": [],
+   "equipes": [
+    "AZ Alkmaar",
+    "PSV Eindhoven"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "AFAS Stadion",
+     "ville": "Alkmaar",
+     "pays": "Pays-Bas",
+     "iso": "NL"
+    }
+   }
+  },
+  {
    "id": "res:valorant:yZYVIv5CZP_R02:2026-12-05",
    "sport": "valorant",
    "competition": "VCT Americas: Kickoff LAS",
@@ -23912,6 +26524,29 @@
    }
   },
   {
+   "id": "res:liga_portugal:401885377:2026-12-05",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "titre": "Santa Clara – FC Porto",
+   "date_utc": "2026-12-05T18:00:00+00:00",
+   "score": "2 – 2",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "Santa Clara",
+    "FC Porto"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio de São Miguel",
+     "ville": "Ponta Delgada",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
    "id": "res:cs2:BIG-SAW-1796493600:2026-12-05",
    "sport": "cs2",
    "competition": "Journey Winter 2026",
@@ -23947,6 +26582,29 @@
    "details": {
     "niveau": "autres",
     "tour": "Playoffs - Bo3"
+   }
+  },
+  {
+   "id": "res:eredivisie:401875523:2026-12-05",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "titre": "Sparta Rotterdam – NEC Nijmegen",
+   "date_utc": "2026-12-05T17:45:00+00:00",
+   "score": "0 – 3",
+   "gagnant": "NEC Nijmegen",
+   "lignes": [],
+   "equipes": [
+    "Sparta Rotterdam",
+    "NEC Nijmegen"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Sparta-Stadion Het Kasteel",
+     "ville": "Rotterdam",
+     "pays": "Pays-Bas",
+     "iso": "NL"
+    }
    }
   },
   {
@@ -24228,6 +26886,52 @@
    }
   },
   {
+   "id": "res:eredivisie:401875521:2026-12-05",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "titre": "Willem II – Feyenoord Rotterdam",
+   "date_utc": "2026-12-05T15:30:00+00:00",
+   "score": "1 – 0",
+   "gagnant": "Willem II",
+   "lignes": [],
+   "equipes": [
+    "Willem II",
+    "Feyenoord Rotterdam"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Koning Willem II Stadion",
+     "ville": "Tilburg",
+     "pays": "Pays-Bas",
+     "iso": "NL"
+    }
+   }
+  },
+  {
+   "id": "res:liga_portugal:401885379:2026-12-05",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "titre": "C.D. Nacional – Benfica",
+   "date_utc": "2026-12-05T15:30:00+00:00",
+   "score": "0 – 4",
+   "gagnant": "Benfica",
+   "lignes": [],
+   "equipes": [
+    "C.D. Nacional",
+    "Benfica"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio da Madeira",
+     "ville": "Funchal",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
    "id": "res:liga:401882779:2026-12-05",
    "sport": "liga",
    "competition": "Liga",
@@ -24316,6 +27020,29 @@
      "ville": "Leeds",
      "pays": "Angleterre",
      "iso": "GB-ENG"
+    }
+   }
+  },
+  {
+   "id": "res:saudi:401900865:2026-12-05",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "titre": "Al Riyadh – Al Hazem",
+   "date_utc": "2026-12-05T14:40:00+00:00",
+   "score": "2 – 6",
+   "gagnant": "Al Hazem",
+   "lignes": [],
+   "equipes": [
+    "Al Riyadh",
+    "Al Hazem"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Prince Faisal bin Fahd Stadium",
+     "ville": "King Fahd International Stadium",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
     }
    }
   },
@@ -24711,6 +27438,29 @@
      "ville": "Pékin",
      "pays": "Chine",
      "iso": "CN"
+    }
+   }
+  },
+  {
+   "id": "res:saudi:401900868:2026-12-05",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "titre": "Al Fayha – Al Fateh",
+   "date_utc": "2026-12-05T12:15:00+00:00",
+   "score": "3 – 1",
+   "gagnant": "Al Fayha",
+   "lignes": [],
+   "equipes": [
+    "Al Fayha",
+    "Al Fateh"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "King Abdullah Sport City Stadium",
+     "ville": "Buraidah",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
     }
    }
   },
@@ -25291,6 +28041,29 @@
    }
   },
   {
+   "id": "res:liga_portugal:401885376:2026-12-04",
+   "sport": "liga_portugal",
+   "competition": "Liga Portugal",
+   "titre": "Sporting CP – Maritimo",
+   "date_utc": "2026-12-04T20:15:00+00:00",
+   "score": "3 – 2",
+   "gagnant": "Sporting CP",
+   "lignes": [],
+   "equipes": [
+    "Sporting CP",
+    "Maritimo"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Estádio José Alvalade",
+     "ville": "Lisbonne",
+     "pays": "Portugal",
+     "iso": "PT"
+    }
+   }
+  },
+  {
    "id": "res:liga:401882786:2026-12-04",
    "sport": "liga",
    "competition": "Liga",
@@ -25537,6 +28310,29 @@
    }
   },
   {
+   "id": "res:eredivisie:401875522:2026-12-04",
+   "sport": "eredivisie",
+   "competition": "Eredivisie",
+   "titre": "Telstar – FC Groningen",
+   "date_utc": "2026-12-04T19:00:00+00:00",
+   "score": "1 – 1",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "Telstar",
+    "FC Groningen"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "711 Stadion",
+     "ville": "Velsen-Zuid",
+     "pays": "Pays-Bas",
+     "iso": "NL"
+    }
+   }
+  },
+  {
    "id": "res:ski_alpin:fis-131703:2026-12-04",
    "sport": "ski_alpin",
    "competition": "Coupe du monde de ski alpin",
@@ -25601,6 +28397,52 @@
    "details": {
     "niveau": "autres",
     "tour": "Playoffs - Bo3"
+   }
+  },
+  {
+   "id": "res:saudi:401900441:2026-12-04",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "titre": "Al Nassr – Al Qadsiah",
+   "date_utc": "2026-12-04T17:30:00+00:00",
+   "score": "1 – 0",
+   "gagnant": "Al Nassr",
+   "lignes": [],
+   "equipes": [
+    "Al Nassr",
+    "Al Qadsiah"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Al-Awwal Park",
+     "ville": "King Fahd International Stadium",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
+   "id": "res:saudi:401900869:2026-12-04",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "titre": "Al Ahli – Al Faisaly",
+   "date_utc": "2026-12-04T15:15:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "Al Ahli",
+   "lignes": [],
+   "equipes": [
+    "Al Ahli",
+    "Al Faisaly"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Prince Abdullah Al-Faisal Stadium",
+     "ville": "Djeddah",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
    }
   },
   {
@@ -25713,6 +28555,29 @@
    }
   },
   {
+   "id": "res:saudi:401900866:2026-12-04",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "titre": "Al Khaleej – Al Ittihad",
+   "date_utc": "2026-12-04T12:55:00+00:00",
+   "score": "2 – 2",
+   "gagnant": "Match nul",
+   "lignes": [],
+   "equipes": [
+    "Al Khaleej",
+    "Al Ittihad"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Prince Mohammed Bin Fahd Stadium",
+     "ville": "Dammam",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
    "id": "res:natation:wa-61d402d4-ffd8-40a7-a85d-15de2e538eb7:2026-12-04",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
@@ -25736,6 +28601,29 @@
      "ville": "Pékin",
      "pays": "Chine",
      "iso": "CN"
+    }
+   }
+  },
+  {
+   "id": "res:saudi:401900863:2026-12-04",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "titre": "Neom SC – Al Kholood",
+   "date_utc": "2026-12-04T12:40:00+00:00",
+   "score": "1 – 3",
+   "gagnant": "Al Kholood",
+   "lignes": [],
+   "equipes": [
+    "Neom SC",
+    "Al Kholood"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "King Khalid Sport City Stadium",
+     "ville": "Tabuk",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
     }
    }
   },
@@ -26617,6 +29505,75 @@
    }
   },
   {
+   "id": "res:saudi:401900867:2026-12-03",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "titre": "Al Hilal – Al Diriyah",
+   "date_utc": "2026-12-03T17:30:00+00:00",
+   "score": "3 – 0",
+   "gagnant": "Al Hilal",
+   "lignes": [],
+   "equipes": [
+    "Al Hilal",
+    "Al Diriyah"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Kingdom Arena",
+     "ville": "King Fahd International Stadium",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
+   "id": "res:saudi:401900864:2026-12-03",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "titre": "Al Taawoun – Abha",
+   "date_utc": "2026-12-03T14:45:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "Al Taawoun",
+   "lignes": [],
+   "equipes": [
+    "Al Taawoun",
+    "Abha"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "King Abdullah Sport City Stadium",
+     "ville": "Buraidah",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
+   "id": "res:saudi:401900440:2026-12-03",
+   "sport": "saudi",
+   "competition": "Saudi Pro League",
+   "titre": "Al Shabab – Al Ettifaq",
+   "date_utc": "2026-12-03T14:40:00+00:00",
+   "score": "1 – 0",
+   "gagnant": "Al Shabab",
+   "lignes": [],
+   "equipes": [
+    "Al Shabab",
+    "Al Ettifaq"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Al-Shabab Club Stadium",
+     "ville": "King Fahd International Stadium",
+     "pays": "Arabie saoudite",
+     "iso": "SA"
+    }
+   }
+  },
+  {
    "id": "res:natation:wa-f6ac5bde-9cf1-4e72-a3ae-ca8313c36176:2026-12-03",
    "sport": "natation",
    "competition": "Mondiaux petit bassin",
@@ -26883,6 +29840,29 @@
    }
   },
   {
+   "id": "res:mls:401933715:2026-12-03",
+   "sport": "mls",
+   "competition": "MLS",
+   "titre": "San Jose Earthquakes – Houston Dynamo FC",
+   "date_utc": "2026-12-03T03:00:00+00:00",
+   "score": "3 – 1",
+   "gagnant": "San Jose Earthquakes",
+   "lignes": [],
+   "equipes": [
+    "San Jose Earthquakes",
+    "Houston Dynamo FC"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "PayPal Park",
+     "ville": "San Jose, California",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
    "id": "res:nhl:401892842:2026-12-03",
    "sport": "nhl",
    "competition": "NHL",
@@ -26923,6 +29903,29 @@
     "ou": {
      "site": "Mortgage Matchup Center",
      "ville": "Phoenix",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "res:mls:401933735:2026-12-03",
+   "sport": "mls",
+   "competition": "MLS",
+   "titre": "St. Louis CITY SC – LAFC",
+   "date_utc": "2026-12-03T01:30:00+00:00",
+   "score": "1 – 0",
+   "gagnant": "St. Louis CITY SC",
+   "lignes": [],
+   "equipes": [
+    "St. Louis CITY SC",
+    "LAFC"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Energizer Park",
+     "ville": "St. Louis, Missouri",
      "pays": "États-Unis",
      "iso": "US"
     }
@@ -27176,6 +30179,29 @@
     "ou": {
      "site": "Xfinity Mobile Arena",
      "ville": "Philadelphia",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "res:mls:401933719:2026-12-03",
+   "sport": "mls",
+   "competition": "MLS",
+   "titre": "New England Revolution – Philadelphia Union",
+   "date_utc": "2026-12-03T00:00:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "New England Revolution",
+   "lignes": [],
+   "equipes": [
+    "New England Revolution",
+    "Philadelphia Union"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Gillette Stadium",
+     "ville": "Foxborough, Massachusetts",
      "pays": "États-Unis",
      "iso": "US"
     }
