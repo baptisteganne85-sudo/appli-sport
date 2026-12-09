@@ -93,6 +93,8 @@ def visible_chaines(e: dict, prefs: dict) -> bool:
 
 def est_favori(e: dict, prefs: dict) -> bool:
     """Favoris (equipes, joueurs, pilotes…) : cherches dans le titre, les equipes, les joueurs et le detail."""
+    if e.get("sport") in (prefs.get("sports_favoris") or []):
+        return True               # sport entier en favori (etoile sur le sport)
     favs = [norm(f) for f in prefs.get("favoris") or [] if norm(f)]
     if not favs:
         return False

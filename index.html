@@ -175,6 +175,7 @@ details.bloc summary .nom{flex:1}
 .statut{font-size:14px;color:var(--acc-txt);min-height:20px;margin:10px 0}
 .carte{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px}
 .carte h2{margin:0 0 6px;font-size:16px}
+.sec-fav{margin:14px 0 4px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
 .etoile{border:0;background:none;padding:0 0 0 6px;margin:0;font-size:17px;line-height:1;color:var(--mute);cursor:pointer}
 .etoile[aria-pressed=true]{color:#F5B301}
 .favs-ev{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -465,6 +466,7 @@ function visibleChaines(e, pr){
   return !connue;
 }
 function estFavori(e, pr){
+  if((pr?.sports_favoris||[]).includes(e.sport)) return true;
   const favs = (pr?.favoris||[]).map(norm).filter(Boolean); if(!favs.length) return false;
   const d = e.details || {};
   const tas = norm([e.titre, ...(e.equipes||[]), ...(e.joueurs||[]).map(j => j.nom), ...(d.matchs||[]).map(m => m.titre), ...(d.athletes||[]), ...(d.engages||[])].join(" | "));
@@ -481,7 +483,18 @@ function basculerFavori(nom){
   else if(vueActive === "vAlertes") construireBlocs("alertes");
   else if(vueActive === "vProgramme") afficherProgramme();
 }
-document.addEventListener("click", ev => { const b = ev.target.closest("[data-fav]"); if(!b) return; ev.preventDefault(); ev.stopPropagation(); basculerFavori(b.dataset.fav); }, true);
+const estSportFav = s => (prefs?.sports_favoris||[]).includes(s);
+const etoileSport = (s, n) => { const f = estSportFav(s); return `<button type="button" class="etoile" data-fav-sport="${s}" aria-pressed="${f}" aria-label="${f ? "Retirer" : "Mettre"} ${esc(n)} ${f ? "des" : "en"} favoris" title="${f ? "Retirer des favoris" : "Sport favori"}">${f ? "★" : "☆"}</button>`; };
+function basculerSportFavori(s){
+  const ajout = !estSportFav(s);
+  for(const p of [prefs, prefsNotif]){ const l = (p.sports_favoris||[]).filter(x => x !== s); p.sports_favoris = ajout ? [...l, s] : l; }
+  sauver(); planifierEnvoi();
+  if(vueActive === "vSports"){ construireGlobaux(); construireBlocs("sports"); } else if(vueActive === "vAlertes") construireBlocs("alertes");
+}
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-fav]"), bs = ev.target.closest("[data-fav-sport]"); if(!b && !bs) return;
+  ev.preventDefault(); ev.stopPropagation(); b ? basculerFavori(b.dataset.fav) : basculerSportFavori(bs.dataset.favSport);
+}, true);
 function aFrancais(e){
   const d = e.details || {};
   return d.francais === true || !!d.athletes?.length || (d.matchs||[]).some(m => m.francais) || (e.joueurs||[]).some(j => j.pays === "France") || /🇫🇷/.test(d.note||"");
@@ -582,7 +595,7 @@ function afficherProgramme(){
     .concat(fams.map(f => `<button class="puce" data-fam="${f}" aria-pressed="${familleChoisie===f}"><i style="background:${FAMILLES[f][1]}"></i>${esc(FAMILLES[f][0])}</button>`)).join("");
   // prochain rendez-vous : le prochain match avec alerte, sinon le prochain match
   const futurs = evts.filter(e => e.type !== "tournoi" && e.heure_connue !== false && e.date > debut);
-  const prochain = futurs.find(alerteActive) || futurs[0];
+  const prochain = futurs.find(e => estFavori(e, prefs)) || futurs.find(alerteActive) || futurs[0];
   if(prochain){
     const [n, u] = compteRebours(prochain.date), actif = alerteActive(prochain);
     $("hero").hidden = false;
@@ -593,7 +606,13 @@ function afficherProgramme(){
   } else $("hero").hidden = true;
   // liste du jour
   const duJour = regrouper(evts.filter(e => fCle.format(e.date) === jourChoisi && (familleChoisie === "tout" || (familleChoisie === "favoris" ? estFavori(e, prefs) : famille(e.sport) === familleChoisie))));
-  $("liste").innerHTML = duJour.length ? duJour.map(x => x.groupe ? carteGroupe(x) : carte(x)).join("") :
+  // favoris en tête de la journée, puis le reste du programme
+  const favX = x => x.groupe ? (x.restantes||[]).some(c => estFavori(c, prefs)) : estFavori(x, prefs);
+  const enTete = familleChoisie === "favoris" ? [] : duJour.filter(favX), reste = familleChoisie === "favoris" ? duJour : duJour.filter(x => !favX(x));
+  const rendu = x => x.groupe ? carteGroupe(x) : carte(x);
+  $("liste").innerHTML = duJour.length ? (enTete.length && reste.length
+      ? `<p class="sec-fav">⭐ Tes favoris</p>${enTete.map(rendu).join("")}<p class="sec-fav">Le reste du programme</p>${reste.map(rendu).join("")}`
+      : duJour.map(rendu).join("")) :
     `<p class="vide-msg">${familleChoisie === "tout" ? "Rien de prévu ce jour-là parmi tes sports." : familleChoisie === "favoris" ? "Aucun de tes favoris ce jour-là." : "Rien pour ce sport ce jour-là."}</p>`;
   const mj = new Date(donnees.genere_le), m = Math.round((Date.now() - mj)/60000);
   const err = (donnees.erreurs||[]).length ? ` Sources indisponibles : ${donnees.erreurs.map(x => x.split(" :")[0]).join(", ")}.` : "";
@@ -889,7 +908,7 @@ function construireBlocs(m){
   mode = m;
   const cont = $(m === "alertes" ? "blocsAlertes" : "blocsSports");
   const bloc = ([s,n]) => `<details class="bloc" data-sport="${s}" ${ouverts[m].has(s)?"open":""}>
-    <summary><span class="pastille" style="background:${FAMILLES[famille(s)]?.[1]||"var(--mute)"}"></span><span class="nom">${esc(n)}<br><span class="resume">${esc(resume(s))}${P().francais_seul?.[s] && sportOn(P(), s) ? " · Français seulement" : ""}${m === "alertes" && modeAlerte(s) !== "chaque" ? " · " + esc(LIB_MODE[modeAlerte(s)]) : ""}${m === "alertes" && prefsNotif.delais?.[s] ? ` · ${prefsNotif.delais[s] >= 60 ? prefsNotif.delais[s]/60 + " h" : prefsNotif.delais[s] + " min"} avant` : ""}</span></span>${inter(`${m}_sp_${s}`, sportOn(P(), s), "Activer "+n)}</summary>
+    <summary><span class="pastille" style="background:${FAMILLES[famille(s)]?.[1]||"var(--mute)"}"></span><span class="nom">${esc(n)}<br><span class="resume">${esc(resume(s))}${P().francais_seul?.[s] && sportOn(P(), s) ? " · Français seulement" : ""}${m === "alertes" && modeAlerte(s) !== "chaque" ? " · " + esc(LIB_MODE[modeAlerte(s)]) : ""}${m === "alertes" && prefsNotif.delais?.[s] ? ` · ${prefsNotif.delais[s] >= 60 ? prefsNotif.delais[s]/60 + " h" : prefsNotif.delais[s] + " min"} avant` : ""}</span></span>${etoileSport(s, n)}${inter(`${m}_sp_${s}`, sportOn(P(), s), "Activer "+n)}</summary>
     <div class="contenu">${m === "alertes" ? choixAlerte(s) : ""}${choixFrancais(s)}${contenu(s)}</div></details>`;
   // regroupement par famille : une famille d'un seul sport reste à plat
   const groupes = [];
@@ -945,13 +964,13 @@ function brancher(cont, m){
 /* ---------- favoris et chaînes : communs au programme et aux alertes ---------- */
 const ouvertsGlob = new Set();
 function construireGlobaux(){
-  const favs = prefs.favoris || [], c = prefs.chaines || {};
-  const resFav = favs.length ? favs.join(", ") : "Aucun favori";
+  const favs = prefs.favoris || [], c = prefs.chaines || {}, sf = (prefs.sports_favoris||[]).filter(s => NOM[s]);
+  const resFav = [...sf.map(s => NOM[s]), ...favs].join(", ") || "Aucun favori";
   const resCh = c.actif ? ((c.abonnements||[]).length ? CHAINES.filter(([k]) => c.abonnements.includes(k)).map(x => x[1]).join(", ") + " + chaînes gratuites" : "Chaînes gratuites seulement") : "Toutes les chaînes";
   $("blocsGlobaux").innerHTML = `
   <details class="bloc" data-glob="fav" ${ouvertsGlob.has("fav")?"open":""}><summary><span class="pastille" style="background:#F5B301"></span><span class="nom">⭐ Mes favoris<br><span class="resume">${esc(resFav)}</span></span></summary><div class="contenu">
-    <p class="aide">Touche l'étoile ☆ à côté d'une équipe ou d'un joueur, dans chaque sport ci-dessous ou dans le détail d'un match. Ses matchs s'affichent et déclenchent une alerte même si le sport est décoché, et un filtre « ⭐ Favoris » apparaît dans le programme.</p>
-    <div class="choix" data-favs>${favs.map(f => `<label><input type="checkbox" value="${esc(f)}" checked>★ ${esc(f)} ✕</label>`).join("") || `<span class="aide">Aucun favori pour l'instant.</span>`}</div>
+    <p class="aide">Touche l'étoile ☆ à côté d'un sport, d'une équipe ou d'un joueur, ci-dessous ou dans le détail d'un match. Tes favoris passent en tête du programme. Ses matchs s'affichent et déclenchent une alerte même si le sport est décoché, et un filtre « ⭐ Favoris » apparaît dans le programme.</p>
+    <div class="choix" data-favs>${sf.map(s => `<label><input type="checkbox" value="${esc(s)}" data-sportfav checked>★ ${esc(NOM[s])} ✕</label>`).join("")}${favs.map(f => `<label><input type="checkbox" value="${esc(f)}" checked>★ ${esc(f)} ✕</label>`).join("") || (sf.length ? "" : `<span class="aide">Aucun favori pour l'instant.</span>`)}</div>
   </div></details>
   <details class="bloc" data-glob="ch" ${ouvertsGlob.has("ch")?"open":""}><summary><span class="pastille" style="background:#3B8BEB"></span><span class="nom">📺 Mes chaînes<br><span class="resume">${esc(resCh)}</span></span></summary><div class="contenu">
     <div class="ligne"><span>Seulement ce que je peux regarder<br><span class="aide">Masque les matchs diffusés uniquement sur des chaînes que tu n'as pas, dans le programme et les alertes. Le gratuit (France TV, TF1, M6, L'Équipe, YouTube…) et les diffuseurs inconnus restent affichés.</span></span>${inter("g_ch_actif", !!c.actif, "Filtrer selon mes chaînes")}</div>
@@ -964,7 +983,8 @@ $("blocsGlobaux").addEventListener("toggle", ev => { const d = ev.target; if(d.m
 $("blocsGlobaux").addEventListener("click", ev => { if(ev.target.closest(".inter")) ev.stopPropagation(); });
 $("blocsGlobaux").addEventListener("change", ev => {
   const el = ev.target;
-  if(el.closest("[data-favs]")) majGlobal(p => { p.favoris = (p.favoris||[]).filter(f => f !== el.value); });
+  if(el.matches("[data-sportfav]")) majGlobal(p => { p.sports_favoris = (p.sports_favoris||[]).filter(s => s !== el.value); });
+  else if(el.closest("[data-favs]")) majGlobal(p => { p.favoris = (p.favoris||[]).filter(f => f !== el.value); });
   else if(el.id === "g_ch_actif") majGlobal(p => { p.chaines = {...(p.chaines||{}), actif: el.checked}; });
   else if(el.closest("[data-chaines]")){ const ab = [...el.closest("[data-chaines]").querySelectorAll("input:checked")].map(i => i.value); majGlobal(p => { p.chaines = {...(p.chaines||{}), abonnements: ab}; }); }
 });

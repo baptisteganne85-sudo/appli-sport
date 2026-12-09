@@ -69,6 +69,9 @@ def nettoyer(recu: dict, actuel: dict) -> dict:
     l = liste_textes(recu.get("favoris"), 60, 60)
     if l is not None:
         p["favoris"] = [x.strip() for x in l if x.strip()]
+    l = liste_textes(recu.get("sports_favoris"), 100, 30)
+    if l is not None:
+        p["sports_favoris"] = l
     c = recu.get("chaines")
     if isinstance(c, dict):
         p["chaines"] = {"actif": c.get("actif") is True,
