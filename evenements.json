@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-09T04:04:00.388953+00:00",
- "debut": "2026-12-09T04:01:01.333880+00:00",
- "fin": "2026-12-30T04:01:01.333880+00:00",
+ "genere_le": "2026-12-09T05:03:23.373121+00:00",
+ "debut": "2026-12-09T05:01:04.810842+00:00",
+ "fin": "2026-12-30T05:01:04.810842+00:00",
  "evenements": [
   {
    "id": "snooker:Blackpool — Shoot Out (début):2026-12-08T23:00:00+00:00",
@@ -97,6 +97,19 @@
    "details": {
     "niveau": "circuit",
     "matchs": [
+     {
+      "debut_utc": "2026-12-09T04:00:00+00:00",
+      "titre": "Lim/Shin – Calderano/Takahashi",
+      "epreuve": "Double mixte",
+      "tour": "Quart de finale",
+      "table": "Table 1",
+      "joueurs": [
+       "Lim Jonghoon / Shin Yubin (KOR, tête de série 1)",
+       "Hugo Calderano / Bruna Takahashi (BRA, tête de série 3)"
+      ],
+      "francais": false,
+      "salle": "Kai Tak Arena"
+     },
      {
       "debut_utc": "2026-12-09T04:00:00+00:00",
       "titre": "Lim/Shin – Calderano/Takahashi",
@@ -254,7 +267,7 @@
       "salle": "Kai Tak Arena"
      }
     ],
-    "note": "12 matchs",
+    "note": "13 matchs",
     "ou": {
      "site": "Kai Tak Arena",
      "pays": "Hong Kong",
