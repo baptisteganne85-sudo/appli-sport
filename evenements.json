@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-09T03:04:13.918958+00:00",
- "debut": "2026-12-09T03:01:05.117250+00:00",
- "fin": "2026-12-30T03:01:05.117250+00:00",
+ "genere_le": "2026-12-09T04:04:00.388953+00:00",
+ "debut": "2026-12-09T04:01:01.333880+00:00",
+ "fin": "2026-12-30T04:01:01.333880+00:00",
  "evenements": [
   {
    "id": "snooker:Blackpool — Shoot Out (début):2026-12-08T23:00:00+00:00",
@@ -25,110 +25,6 @@
      "ville": "Blackpool",
      "pays": "Royaume-Uni",
      "iso": "GB"
-    }
-   }
-  },
-  {
-   "id": "nhl:401892884:2026-12-09T00:30:00+00:00",
-   "sport": "nhl",
-   "competition": "NHL",
-   "type": "match",
-   "titre": "Pittsburgh Penguins – Chicago Blackhawks",
-   "debut_utc": "2026-12-09T00:30:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports (2 matchs par semaine)"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Pittsburgh Penguins",
-    "Chicago Blackhawks"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "PPG Paints Arena",
-     "ville": "Pittsburgh",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "nhl:401892886:2026-12-09T01:00:00+00:00",
-   "sport": "nhl",
-   "competition": "NHL",
-   "type": "match",
-   "titre": "St. Louis Blues – Colorado Avalanche",
-   "debut_utc": "2026-12-09T01:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports (2 matchs par semaine)"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "St. Louis Blues",
-    "Colorado Avalanche"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Enterprise Center",
-     "ville": "St. Louis",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "nhl:401892888:2026-12-09T01:00:00+00:00",
-   "sport": "nhl",
-   "competition": "NHL",
-   "type": "match",
-   "titre": "Calgary Flames – Nashville Predators",
-   "debut_utc": "2026-12-09T01:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports (2 matchs par semaine)"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Calgary Flames",
-    "Nashville Predators"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Scotiabank Saddledome",
-     "ville": "Calgary",
-     "pays": "Canada",
-     "iso": "CA"
-    }
-   }
-  },
-  {
-   "id": "nhl:401892889:2026-12-09T01:00:00+00:00",
-   "sport": "nhl",
-   "competition": "NHL",
-   "type": "match",
-   "titre": "Minnesota Wild – Edmonton Oilers",
-   "debut_utc": "2026-12-09T01:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "beIN Sports (2 matchs par semaine)"
-   ],
-   "en_clair": false,
-   "equipes": [
-    "Minnesota Wild",
-    "Edmonton Oilers"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Grand Casino Arena",
-     "ville": "Saint Paul",
-     "pays": "États-Unis",
-     "iso": "US"
     }
    }
   },
@@ -19253,6 +19149,32 @@
      "iso": "US"
     }
    }
+  },
+  {
+   "id": "nba:401910219:2026-12-30T03:30:00+00:00",
+   "sport": "nba",
+   "competition": "NBA",
+   "type": "match",
+   "titre": "Los Angeles Lakers – Houston Rockets",
+   "debut_utc": "2026-12-30T03:30:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Los Angeles Lakers",
+    "Houston Rockets"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "crypto.com Arena",
+     "ville": "Los Angeles",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   }
  ],
  "listes": {
@@ -20097,6 +20019,98 @@
   ]
  },
  "resultats": [
+  {
+   "id": "res:nhl:401892886:2026-12-09",
+   "sport": "nhl",
+   "competition": "NHL",
+   "titre": "St. Louis Blues – Colorado Avalanche",
+   "date_utc": "2026-12-09T01:00:00+00:00",
+   "score": "5 – 2",
+   "gagnant": "St. Louis Blues",
+   "lignes": [],
+   "equipes": [
+    "St. Louis Blues",
+    "Colorado Avalanche"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Enterprise Center",
+     "ville": "St. Louis",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "res:nhl:401892888:2026-12-09",
+   "sport": "nhl",
+   "competition": "NHL",
+   "titre": "Calgary Flames – Nashville Predators",
+   "date_utc": "2026-12-09T01:00:00+00:00",
+   "score": "6 – 5",
+   "gagnant": "Calgary Flames",
+   "lignes": [],
+   "equipes": [
+    "Calgary Flames",
+    "Nashville Predators"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Scotiabank Saddledome",
+     "ville": "Calgary",
+     "pays": "Canada",
+     "iso": "CA"
+    }
+   }
+  },
+  {
+   "id": "res:nhl:401892889:2026-12-09",
+   "sport": "nhl",
+   "competition": "NHL",
+   "titre": "Minnesota Wild – Edmonton Oilers",
+   "date_utc": "2026-12-09T01:00:00+00:00",
+   "score": "1 – 5",
+   "gagnant": "Edmonton Oilers",
+   "lignes": [],
+   "equipes": [
+    "Minnesota Wild",
+    "Edmonton Oilers"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Grand Casino Arena",
+     "ville": "Saint Paul",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "res:nhl:401892884:2026-12-09",
+   "sport": "nhl",
+   "competition": "NHL",
+   "titre": "Pittsburgh Penguins – Chicago Blackhawks",
+   "date_utc": "2026-12-09T00:30:00+00:00",
+   "score": "5 – 3",
+   "gagnant": "Pittsburgh Penguins",
+   "lignes": [],
+   "equipes": [
+    "Pittsburgh Penguins",
+    "Chicago Blackhawks"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "PPG Paints Arena",
+     "ville": "Pittsburgh",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
   {
    "id": "res:nba:401937079:2026-12-09",
    "sport": "nba",
@@ -27660,29 +27674,6 @@
      "ville": "Pékin",
      "pays": "Chine",
      "iso": "CN"
-    }
-   }
-  },
-  {
-   "id": "res:nba:401910074:2026-12-02",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Portland Trail Blazers – Minnesota Timberwolves",
-   "date_utc": "2026-12-02T04:00:00+00:00",
-   "score": "104 – 113",
-   "gagnant": "Minnesota Timberwolves",
-   "lignes": [],
-   "equipes": [
-    "Portland Trail Blazers",
-    "Minnesota Timberwolves"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Moda Center",
-     "ville": "Portland",
-     "pays": "États-Unis",
-     "iso": "US"
     }
    }
   }
