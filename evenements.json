@@ -1,77 +1,8 @@
 {
- "genere_le": "2026-12-09T01:04:08.569953+00:00",
- "debut": "2026-12-09T01:01:04.505076+00:00",
- "fin": "2026-12-30T01:01:04.505076+00:00",
+ "genere_le": "2026-12-09T02:04:05.921788+00:00",
+ "debut": "2026-12-09T02:01:04.736733+00:00",
+ "fin": "2026-12-30T02:01:04.736733+00:00",
  "evenements": [
-  {
-   "id": "rocketleague:Entropy Gaming-Exceptional Gaming-1796757000:2026-12-08T19:10:00+00:00",
-   "sport": "rocketleague",
-   "competition": "Rival Rush S3: Hinrunde",
-   "type": "match",
-   "titre": "Entropy Gaming – Exceptional Gaming",
-   "debut_utc": "2026-12-08T19:10:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch (RivalRushRL)"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "Entropy Gaming",
-    "Exceptional Gaming"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Week 9",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "rocketleague:regnum4games-Esport BERG-1796760000:2026-12-08T20:00:00+00:00",
-   "sport": "rocketleague",
-   "competition": "Rival Rush S3: Hinrunde",
-   "type": "match",
-   "titre": "regnum4games – Esport BERG",
-   "debut_utc": "2026-12-08T20:00:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch (RivalRushRL)"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "regnum4games",
-    "Esport BERG"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Week 9",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
-  {
-   "id": "rocketleague:RIZON-ReckenRockets H-1796763000:2026-12-08T20:50:00+00:00",
-   "sport": "rocketleague",
-   "competition": "Rival Rush S3: Hinrunde",
-   "type": "match",
-   "titre": "RIZON – ReckenRockets H",
-   "debut_utc": "2026-12-08T20:50:00+00:00",
-   "heure_connue": true,
-   "diffuseurs": [
-    "Twitch (RivalRushRL)"
-   ],
-   "en_clair": true,
-   "equipes": [
-    "RIZON",
-    "ReckenRockets H"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "autres",
-    "tour": "Week 9",
-    "source": "Liquipedia (CC-BY-SA)"
-   }
-  },
   {
    "id": "snooker:Blackpool — Shoot Out (début):2026-12-08T23:00:00+00:00",
    "sport": "snooker",
@@ -440,6 +371,19 @@
       "salle": "Kai Tak Arena"
      },
      {
+      "debut_utc": "2026-12-09T04:00:00+00:00",
+      "titre": "Lim/Shin – Calderano/Takahashi",
+      "epreuve": "Double mixte",
+      "tour": "Quart de finale",
+      "table": "Table 1",
+      "joueurs": [
+       "Lim Jonghoon / Shin Yubin (KOR, tête de série 1)",
+       "Hugo Calderano / Bruna Takahashi (BRA, tête de série 3)"
+      ],
+      "francais": false,
+      "salle": "Kai Tak Arena"
+     },
+     {
       "debut_utc": "2026-12-09T04:40:00+00:00",
       "titre": "Lin Shidong – Shunsuke Togami",
       "epreuve": "Simple messieurs",
@@ -448,6 +392,32 @@
       "joueurs": [
        "Lin Shidong (CHN, tête de série 9)",
        "Shunsuke Togami (JPN, tête de série 12)"
+      ],
+      "francais": false,
+      "salle": "Kai Tak Arena"
+     },
+     {
+      "debut_utc": "2026-12-09T04:40:00+00:00",
+      "titre": "Lin Shidong – Shunsuke Togami",
+      "epreuve": "Simple messieurs",
+      "tour": "8e de finale",
+      "table": "Table 1",
+      "joueurs": [
+       "Lin Shidong (CHN, tête de série 9)",
+       "Shunsuke Togami (JPN, tête de série 12)"
+      ],
+      "francais": false,
+      "salle": "Kai Tak Arena"
+     },
+     {
+      "debut_utc": "2026-12-09T05:30:00+00:00",
+      "titre": "Hitomi Sato – Shi Xunyao",
+      "epreuve": "Simple dames",
+      "tour": "8e de finale",
+      "table": "Table 1",
+      "joueurs": [
+       "Hitomi Sato (JPN, tête de série 9)",
+       "Shi Xunyao (CHN, tête de série 15)"
       ],
       "francais": false,
       "salle": "Kai Tak Arena"
@@ -479,6 +449,32 @@
       "salle": "Kai Tak Arena"
      },
      {
+      "debut_utc": "2026-12-09T10:00:00+00:00",
+      "titre": "Qiu/Winter – Wang/Sun",
+      "epreuve": "Double mixte",
+      "tour": "Quart de finale",
+      "table": "Table 1",
+      "joueurs": [
+       "Dang Qiu / Sabine Winter (GER, tête de série 8)",
+       "Wang Chuqin / Sun Yingsha (CHN, tête de série 6)"
+      ],
+      "francais": false,
+      "salle": "Kai Tak Arena"
+     },
+     {
+      "debut_utc": "2026-12-09T10:40:00+00:00",
+      "titre": "Miwa Harimoto – Satsuki Odo",
+      "epreuve": "Simple dames",
+      "tour": "8e de finale",
+      "table": "Table 1",
+      "joueurs": [
+       "Miwa Harimoto (JPN, tête de série 3)",
+       "Satsuki Odo (JPN, tête de série 10)"
+      ],
+      "francais": false,
+      "salle": "Kai Tak Arena"
+     },
+     {
       "debut_utc": "2026-12-09T10:40:00+00:00",
       "titre": "Miwa Harimoto – Satsuki Odo",
       "epreuve": "Simple dames",
@@ -503,12 +499,24 @@
       ],
       "francais": false,
       "salle": "Kai Tak Arena"
+     },
+     {
+      "debut_utc": "2026-12-09T11:30:00+00:00",
+      "titre": "Lin Yun-Ju – Tomokazu Harimoto",
+      "epreuve": "Simple messieurs",
+      "tour": "8e de finale",
+      "table": "Table 1",
+      "joueurs": [
+       "Lin Yun-Ju (TPE, tête de série 5)",
+       "Tomokazu Harimoto (JPN, tête de série 2)"
+      ],
+      "francais": false,
+      "salle": "Kai Tak Arena"
      }
     ],
-    "note": "6 matchs",
+    "note": "12 matchs",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -519,7 +527,7 @@
    "sport": "valorant",
    "competition": "VCT Pacific: Kickoff - SEA",
    "type": "match",
-   "titre": "Fancy United Esports – TBD",
+   "titre": "Fancy United Esports – Jade Lions",
    "debut_utc": "2026-12-09T06:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
@@ -528,7 +536,7 @@
    "en_clair": true,
    "equipes": [
     "Fancy United Esports",
-    "TBD"
+    "Jade Lions"
    ],
    "joueurs": [],
    "details": {
@@ -565,16 +573,16 @@
    "sport": "valorant",
    "competition": "VCT Pacific: Kickoff - SEA",
    "type": "match",
-   "titre": "M&M – TBD",
+   "titre": "M&M – Sharper Esports",
    "debut_utc": "2026-12-09T10:00:00+00:00",
    "heure_connue": true,
    "diffuseurs": [
-    "Twitch / YouTube"
+    "Twitch (VALORANT Pacific)"
    ],
    "en_clair": true,
    "equipes": [
     "M&M",
-    "TBD"
+    "Sharper Esports"
    ],
    "joueurs": [],
    "details": {
@@ -817,6 +825,98 @@
      "pays": "Slovaquie",
      "iso": "SK"
     }
+   }
+  },
+  {
+   "id": "rocketleague:oAbdullah7 TEAM-aarkos Team-1796839200:2026-12-09T18:00:00+00:00",
+   "sport": "rocketleague",
+   "competition": "Prime eLeague - The Grand Championship #3",
+   "type": "match",
+   "titre": "oAbdullah7 TEAM – aarkos Team",
+   "debut_utc": "2026-12-09T18:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch / YouTube"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "oAbdullah7 TEAM",
+    "aarkos Team"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "rocketleague:mahamed 2017 TEAM-xksa28 Team-1796839200:2026-12-09T18:00:00+00:00",
+   "sport": "rocketleague",
+   "competition": "Prime eLeague - The Grand Championship #3",
+   "type": "match",
+   "titre": "mahamed 2017 TEAM – xksa28 Team",
+   "debut_utc": "2026-12-09T18:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch / YouTube"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "mahamed 2017 TEAM",
+    "xksa28 Team"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "rocketleague:prtga TEAM-HzM Team-1796839200:2026-12-09T18:00:00+00:00",
+   "sport": "rocketleague",
+   "competition": "Prime eLeague - The Grand Championship #3",
+   "type": "match",
+   "titre": "prtga TEAM – HzM Team",
+   "debut_utc": "2026-12-09T18:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch / YouTube"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "prtga TEAM",
+    "HzM Team"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "rocketleague:Mintly Team-SoNr Team-1796839200:2026-12-09T18:00:00+00:00",
+   "sport": "rocketleague",
+   "competition": "Prime eLeague - The Grand Championship #3",
+   "type": "match",
+   "titre": "Mintly Team – SoNr Team",
+   "debut_utc": "2026-12-09T18:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch / YouTube"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Mintly Team",
+    "SoNr Team"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "",
+    "source": "Liquipedia (CC-BY-SA)"
    }
   },
   {
@@ -1534,7 +1634,6 @@
     "note": "8 matchs · 🇫🇷 Felix Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
@@ -1555,6 +1654,52 @@
    "equipes": [
     "G2 Esports",
     "Ninjas in Pyjamas"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "valorant:as33EBEsTi_R01:2026-12-10T09:00:00+00:00",
+   "sport": "valorant",
+   "competition": "Radiant Intl. Invitational",
+   "type": "match",
+   "titre": "Leviatán – Trace Esports",
+   "debut_utc": "2026-12-10T09:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch (valorantesports cn)"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Leviatán",
+    "Trace Esports"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Playoffs - Bo5",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "valorant:KickO27SEA_R02:2026-12-10T10:00:00+00:00",
+   "sport": "valorant",
+   "competition": "VCT Pacific: Kickoff - SEA",
+   "type": "match",
+   "titre": "Oasis Gaming – TBD",
+   "debut_utc": "2026-12-10T10:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch (VALORANT Pacific)"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Oasis Gaming",
+    "TBD"
    ],
    "joueurs": [],
    "details": {
@@ -2769,10 +2914,32 @@
     "note": "6 matchs · 🇫🇷 Alexis Lebrun",
     "ou": {
      "site": "Kai Tak Arena",
-     "ville": "Hong Kong",
      "pays": "Hong Kong",
      "iso": "HK"
     }
+   }
+  },
+  {
+   "id": "valorant:KickO27SEA_R04:2026-12-11T08:00:00+00:00",
+   "sport": "valorant",
+   "competition": "VCT Pacific: Kickoff - SEA",
+   "type": "match",
+   "titre": "Xipto Esports – TBD",
+   "debut_utc": "2026-12-11T08:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch (VALORANT Pacific)"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "Xipto Esports",
+    "TBD"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
    }
   },
   {
@@ -2818,6 +2985,29 @@
    "details": {
     "niveau": "top",
     "tour": "Bo3",
+    "source": "Liquipedia (CC-BY-SA)"
+   }
+  },
+  {
+   "id": "valorant:as33EBEsTi_R01:2026-12-11T09:00:00+00:00",
+   "sport": "valorant",
+   "competition": "Radiant Intl. Invitational",
+   "type": "match",
+   "titre": "All Gamers – Team Vitality",
+   "debut_utc": "2026-12-11T09:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "Twitch (valorantesports cn)"
+   ],
+   "en_clair": true,
+   "equipes": [
+    "All Gamers",
+    "Team Vitality"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Playoffs - Bo5",
     "source": "Liquipedia (CC-BY-SA)"
    }
   },
@@ -19063,6 +19253,58 @@
      "iso": "CA"
     }
    }
+  },
+  {
+   "id": "nhl:401893026:2026-12-30T02:00:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "Colorado Avalanche – St. Louis Blues",
+   "debut_utc": "2026-12-30T02:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Colorado Avalanche",
+    "St. Louis Blues"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Ball Arena",
+     "ville": "Denver",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
+  },
+  {
+   "id": "nhl:401893027:2026-12-30T02:00:00+00:00",
+   "sport": "nhl",
+   "competition": "NHL",
+   "type": "match",
+   "titre": "Utah Mammoth – New Jersey Devils",
+   "debut_utc": "2026-12-30T02:00:00+00:00",
+   "heure_connue": true,
+   "diffuseurs": [
+    "beIN Sports (2 matchs par semaine)"
+   ],
+   "en_clair": false,
+   "equipes": [
+    "Utah Mammoth",
+    "New Jersey Devils"
+   ],
+   "joueurs": [],
+   "details": {
+    "ou": {
+     "site": "Delta Center",
+     "ville": "Salt Lake City",
+     "pays": "États-Unis",
+     "iso": "US"
+    }
+   }
   }
  ],
  "listes": {
@@ -19785,7 +20027,6 @@
    "CGN Esports",
    "Contra",
    "DetonatioN FocusMe",
-   "DMY",
    "Dragon Ranger Gaming",
    "EDward Gaming",
    "EL LEGADO",
@@ -19796,7 +20037,6 @@
    "FENNEL",
    "Fnatic",
    "Fuego",
-   "FunPlus Phoenix",
    "Galatasaray Esports",
    "Gen.G Esports",
    "GODX",
@@ -19814,7 +20054,6 @@
    "No Org No Problem",
    "Nongshim RedForce",
    "Not Outdone Anywhere",
-   "Oafs",
    "Oasis Gaming",
    "OverPowered Youths",
    "QT DIG∞",
@@ -19826,20 +20065,19 @@
    "TE & VIT",
    "Team MIO",
    "Team Secret x BOOM Esports",
-   "Team Solid",
    "Team Vitality",
    "Trace Esports",
    "University War",
    "Unsettled Resentment",
    "VARREL",
    "Victory No Limits Gaming",
-   "VOODOO ESPORTS",
    "WLH",
    "Xipto Esports",
    "XOXO-01",
    "YFP"
   ],
   "rocketleague": [
+   "aarkos Team",
    "Agga City Block Defenders",
    "AKA HERO",
    "All Gamers Global",
@@ -19861,22 +20099,28 @@
    "Gen.G Mobil1 Racing",
    "Gentle Mates",
    "Gothenburgs Gamblers",
+   "HzM Team",
    "I'm Steel Standing",
    "Karmine Corp",
    "M80",
+   "mahamed 2017 TEAM",
    "Man City Esports",
+   "Mintly Team",
    "Ninjas in Pyjamas",
    "Northampton Kinetix",
    "NRG",
+   "oAbdullah7 TEAM",
    "Paderborn E-Sports Crimson",
    "PCS Stride",
    "Pioneers",
+   "prtga TEAM",
    "PWR",
    "ReckenRockets H",
    "regnum4games",
    "RIZON",
    "Shopify Rebellion",
    "SK Gaming",
+   "SoNr Team",
    "Southampton Saver Menu",
    "Spacestation Gaming",
    "SSC Serpents",
@@ -19889,7 +20133,8 @@
    "UPM Esports",
    "Warwick Sour Patch Watermelon",
    "Wildcard",
-   "Wolves Esports"
+   "Wolves Esports",
+   "xksa28 Team"
   ],
   "ligue3": [
    "Amiens",
@@ -19940,6 +20185,25 @@
    "details": {
     "niveau": "autres",
     "tour": "Bo3"
+   }
+  },
+  {
+   "id": "res:rocketleague:RIZON-ReckenRockets H-1796760900:2026-12-08",
+   "sport": "rocketleague",
+   "competition": "Rival Rush S3: Hinrunde",
+   "titre": "RIZON – ReckenRockets H",
+   "date_utc": "2026-12-08T20:15:00+00:00",
+   "score": "2 – 3",
+   "gagnant": "ReckenRockets H",
+   "lignes": [],
+   "equipes": [
+    "RIZON",
+    "ReckenRockets H"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Week 9"
    }
   },
   {
@@ -20104,6 +20368,63 @@
    }
   },
   {
+   "id": "res:rocketleague:regnum4games-Esport BERG-1796760000:2026-12-08",
+   "sport": "rocketleague",
+   "competition": "Rival Rush S3: Hinrunde",
+   "titre": "regnum4games – Esport BERG",
+   "date_utc": "2026-12-08T20:00:00+00:00",
+   "score": "W – FF",
+   "gagnant": "regnum4games",
+   "lignes": [],
+   "equipes": [
+    "regnum4games",
+    "Esport BERG"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Week 9"
+   }
+  },
+  {
+   "id": "res:rocketleague:Entropy Gaming-Exceptional Gaming-1796757900:2026-12-08",
+   "sport": "rocketleague",
+   "competition": "Rival Rush S3: Hinrunde",
+   "titre": "Entropy Gaming – Exceptional Gaming",
+   "date_utc": "2026-12-08T19:25:00+00:00",
+   "score": "3 – 0",
+   "gagnant": "Entropy Gaming",
+   "lignes": [],
+   "equipes": [
+    "Entropy Gaming",
+    "Exceptional Gaming"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Week 9"
+   }
+  },
+  {
+   "id": "res:rocketleague:SK Gaming-Austrian Force-1796754000:2026-12-08",
+   "sport": "rocketleague",
+   "competition": "Rival Rush S3: Hinrunde",
+   "titre": "SK Gaming – Austrian Force",
+   "date_utc": "2026-12-08T18:20:00+00:00",
+   "score": "2 – 3",
+   "gagnant": "Austrian Force",
+   "lignes": [],
+   "equipes": [
+    "SK Gaming",
+    "Austrian Force"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Week 9"
+   }
+  },
+  {
    "id": "res:cs2:Virtus.pro-WhiteBIT Academy-1796752800:2026-12-08",
    "sport": "cs2",
    "competition": "ECL Season 52: EU Cup #14",
@@ -20207,6 +20528,25 @@
    }
   },
   {
+   "id": "res:rocketleague:AKA HERO-FlyBack eSports-1796751000:2026-12-08",
+   "sport": "rocketleague",
+   "competition": "Rival Rush S3: Hinrunde",
+   "titre": "AKA HERO – FlyBack eSports",
+   "date_utc": "2026-12-08T17:30:00+00:00",
+   "score": "1 – 3",
+   "gagnant": "FlyBack eSports",
+   "lignes": [],
+   "equipes": [
+    "AKA HERO",
+    "FlyBack eSports"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Week 9"
+   }
+  },
+  {
    "id": "res:cs2:IC Academy-Team Nemesis-1796738400:2026-12-08",
    "sport": "cs2",
    "competition": "ECL Season 52: EU Cup #14",
@@ -20264,6 +20604,82 @@
    }
   },
   {
+   "id": "res:valorant:8nBqAp5F2x_0005:2026-12-08",
+   "sport": "valorant",
+   "competition": "Radiant Intl. Invitational",
+   "titre": "Team Vitality – JD Gaming",
+   "date_utc": "2026-12-08T12:00:00+00:00",
+   "score": "13 – 5",
+   "gagnant": "Team Vitality",
+   "lignes": [],
+   "equipes": [
+    "Team Vitality",
+    "JD Gaming"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Day 3 - Bo1"
+   }
+  },
+  {
+   "id": "res:valorant:KickO27SEA_R02:2026-12-08",
+   "sport": "valorant",
+   "competition": "VCT Pacific: Kickoff - SEA",
+   "titre": "Xipto Esports – Oasis Gaming",
+   "date_utc": "2026-12-08T12:00:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "Xipto Esports",
+   "lignes": [],
+   "equipes": [
+    "Xipto Esports",
+    "Oasis Gaming"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Bo3"
+   }
+  },
+  {
+   "id": "res:valorant:8nBqAp5F2x_0004:2026-12-08",
+   "sport": "valorant",
+   "competition": "Radiant Intl. Invitational",
+   "titre": "Team Vitality – JD Gaming",
+   "date_utc": "2026-12-08T11:00:00+00:00",
+   "score": "13 – 9",
+   "gagnant": "Team Vitality",
+   "lignes": [],
+   "equipes": [
+    "Team Vitality",
+    "JD Gaming"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Day 3 - Bo1"
+   }
+  },
+  {
+   "id": "res:valorant:8nBqAp5F2x_0003:2026-12-08",
+   "sport": "valorant",
+   "competition": "Radiant Intl. Invitational",
+   "titre": "Trace Esports – JD Gaming",
+   "date_utc": "2026-12-08T10:00:00+00:00",
+   "score": "9 – 13",
+   "gagnant": "JD Gaming",
+   "lignes": [],
+   "equipes": [
+    "Trace Esports",
+    "JD Gaming"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "autres",
+    "tour": "Day 3 - Bo1"
+   }
+  },
+  {
    "id": "res:valorant:8nBqAp5F2x_0002:2026-12-08",
    "sport": "valorant",
    "competition": "Radiant Intl. Invitational",
@@ -20280,6 +20696,25 @@
    "details": {
     "niveau": "autres",
     "tour": "Day 3 - Bo1"
+   }
+  },
+  {
+   "id": "res:valorant:KickO27SEA_R01:2026-12-08",
+   "sport": "valorant",
+   "competition": "VCT Pacific: Kickoff - SEA",
+   "titre": "Jade Lions – Sharper Esports",
+   "date_utc": "2026-12-08T09:00:00+00:00",
+   "score": "2 – 1",
+   "gagnant": "Jade Lions",
+   "lignes": [],
+   "equipes": [
+    "Jade Lions",
+    "Sharper Esports"
+   ],
+   "joueurs": [],
+   "details": {
+    "niveau": "top",
+    "tour": "Bo3"
    }
   },
   {
@@ -20302,22 +20737,22 @@
    }
   },
   {
-   "id": "res:valorant:KickO27SEA_R01:2026-12-08",
+   "id": "res:valorant:gLjsj8KbVb_0003:2026-12-08",
    "sport": "valorant",
-   "competition": "VCT Pacific: Kickoff - SEA",
-   "titre": "Fancy United Esports – M&M",
-   "date_utc": "2026-12-08T06:00:00+00:00",
-   "score": "2 – 1",
-   "gagnant": "Fancy United Esports",
+   "competition": "Radiant Intl. Invitational",
+   "titre": "TE & VIT – JDG & GEN",
+   "date_utc": "2026-12-08T08:00:00+00:00",
+   "score": "3 – 2",
+   "gagnant": "TE & VIT",
    "lignes": [],
    "equipes": [
-    "Fancy United Esports",
-    "M&M"
+    "TE & VIT",
+    "JDG & GEN"
    ],
    "joueurs": [],
    "details": {
-    "niveau": "top",
-    "tour": "Bo3"
+    "niveau": "autres",
+    "tour": "Overall Series"
    }
   },
   {
@@ -24542,25 +24977,6 @@
    }
   },
   {
-   "id": "res:valorant:KiO27RScq2_R04:2026-12-05",
-   "sport": "valorant",
-   "competition": "VCT Pacific: Kickoff - RoSEA CQ #2",
-   "titre": "VOODOO ESPORTS – Team MIO",
-   "date_utc": "2026-12-05T07:00:00+00:00",
-   "score": "0 – 2",
-   "gagnant": "Team MIO",
-   "lignes": [],
-   "equipes": [
-    "VOODOO ESPORTS",
-    "Team MIO"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Bo3"
-   }
-  },
-  {
    "id": "res:cs2:Nemiga Gaming-Legacy-1796450400:2026-12-05",
    "sport": "cs2",
    "competition": "PGL Major Singapore 2026",
@@ -24619,25 +25035,6 @@
      "pays": "États-Unis",
      "iso": "US"
     }
-   }
-  },
-  {
-   "id": "res:valorant:5zSFCykvUl_R03:2026-12-05",
-   "sport": "valorant",
-   "competition": "VCT Americas: Kickoff NA",
-   "titre": "Oafs – Shopify Rebellion Black",
-   "date_utc": "2026-12-05T02:50:00+00:00",
-   "score": "0 – 2",
-   "gagnant": "Shopify Rebellion Black",
-   "lignes": [],
-   "equipes": [
-    "Oafs",
-    "Shopify Rebellion Black"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Playoffs - Bo3"
    }
   },
   {
@@ -24707,25 +25104,6 @@
      "pays": "États-Unis",
      "iso": "US"
     }
-   }
-  },
-  {
-   "id": "res:valorant:5zSFCykvZf_R03:2026-12-05",
-   "sport": "valorant",
-   "competition": "VCT Americas: Kickoff Brazil",
-   "titre": "Team Solid – Mafiosos",
-   "date_utc": "2026-12-05T00:10:00+00:00",
-   "score": "0 – 2",
-   "gagnant": "Mafiosos",
-   "lignes": [],
-   "equipes": [
-    "Team Solid",
-    "Mafiosos"
-   ],
-   "joueurs": [],
-   "details": {
-    "niveau": "top",
-    "tour": "Playoffs - Bo3"
    }
   },
   {
@@ -27309,52 +27687,6 @@
     "ou": {
      "site": "Climate Pledge Arena",
      "ville": "Seattle",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nba:401910073:2026-12-02",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Phoenix Suns – LA Clippers",
-   "date_utc": "2026-12-02T02:00:00+00:00",
-   "score": "94 – 104",
-   "gagnant": "LA Clippers",
-   "lignes": [],
-   "equipes": [
-    "Phoenix Suns",
-    "LA Clippers"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Mortgage Matchup Center",
-     "ville": "Phoenix",
-     "pays": "États-Unis",
-     "iso": "US"
-    }
-   }
-  },
-  {
-   "id": "res:nba:401910072:2026-12-02",
-   "sport": "nba",
-   "competition": "NBA",
-   "titre": "Houston Rockets – Toronto Raptors",
-   "date_utc": "2026-12-02T01:30:00+00:00",
-   "score": "119 – 114",
-   "gagnant": "Houston Rockets",
-   "lignes": [],
-   "equipes": [
-    "Houston Rockets",
-    "Toronto Raptors"
-   ],
-   "joueurs": [],
-   "details": {
-    "ou": {
-     "site": "Toyota Center",
-     "ville": "Houston",
      "pays": "États-Unis",
      "iso": "US"
     }
