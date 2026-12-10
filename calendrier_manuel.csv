@@ -1,4 +1,4 @@
-sport;competition;date;heure_paris;titre;equipes;genre;chaines;en_clair;note;niveau
+sport;competition;date;heure_paris;titre;equipes;genre;chaines;en_clair;note;niveau;duree
 ligue3;Ligue 3;2026-12-05;14:45;Rouen – La Roche-sur-Yon;Rouen|La Roche-sur-Yon;hommes;Ligue 1+;0;horaire à confirmer
 ligue3;Ligue 3;2026-12-12;14:45;La Roche-sur-Yon – Fleury 91;La Roche-sur-Yon|Fleury 91;hommes;Ligue 1+;0;horaire à confirmer
 ligue3;Ligue 3;2027-01-16;14:45;La Roche-sur-Yon – Bastia;La Roche-sur-Yon|Bastia;hommes;Ligue 1+;0;horaire à confirmer
@@ -532,8 +532,8 @@ wsbk;WorldSBK 2027;2027-10-16;;Estoril — WorldSBK : course 1;;;Eurosport;0;Cir
 wsbk;WorldSBK 2027;2027-10-17;;Estoril — WorldSBK : Superpole Race et course 2;;;Eurosport;0;Circuito do Estoril, Portugal · calendrier provisoire, horaires à venir;
 wsbk;WorldSBK 2027;2027-10-30;;Shanghai — WorldSBK : course 1;;;Eurosport;0;Shanghai International Circuit, Chine · calendrier provisoire, horaires à venir;
 wsbk;WorldSBK 2027;2027-10-31;;Shanghai — WorldSBK : Superpole Race et course 2;;;Eurosport;0;Shanghai International Circuit, Chine · calendrier provisoire, horaires à venir;
-badminton;BWF World Tour Finals;2026-12-09;02:30;Hangzhou — World Tour Finals (poules, 1re journée);;;BWF TV (YouTube) | L'Équipe live (à confirmer);1;8 meilleurs mondiaux par tableau · 🇫🇷 Christo Popov (tenant du titre), Alex Lanier, Gicquel / Delrue · 2 sessions par jour (vers 2h30 et 10h, heure de Paris);
-badminton;BWF World Tour Finals;2026-12-10;02:30;Hangzhou — World Tour Finals (poules, 2e journée);;;BWF TV (YouTube) | L'Équipe live (à confirmer);1;8 meilleurs mondiaux par tableau · 🇫🇷 Christo Popov (tenant du titre), Alex Lanier, Gicquel / Delrue · 2 sessions par jour (vers 2h30 et 10h, heure de Paris);
-badminton;BWF World Tour Finals;2026-12-11;02:30;Hangzhou — World Tour Finals (poules, 3e journée);;;BWF TV (YouTube) | L'Équipe live (à confirmer);1;8 meilleurs mondiaux par tableau · 🇫🇷 Christo Popov (tenant du titre), Alex Lanier, Gicquel / Delrue · 2 sessions par jour (vers 2h30 et 10h, heure de Paris);
+badminton;BWF World Tour Finals;2026-12-09;02:30;Hangzhou — World Tour Finals (poules, 1re journée);;;BWF TV (YouTube) | L'Équipe live (à confirmer);1;8 meilleurs mondiaux par tableau · 🇫🇷 Christo Popov (tenant du titre), Alex Lanier, Gicquel / Delrue · 2 sessions par jour (vers 2h30 et 10h, heure de Paris);;720
+badminton;BWF World Tour Finals;2026-12-10;02:30;Hangzhou — World Tour Finals (poules, 2e journée);;;BWF TV (YouTube) | L'Équipe live (à confirmer);1;8 meilleurs mondiaux par tableau · 🇫🇷 Christo Popov (tenant du titre), Alex Lanier, Gicquel / Delrue · 2 sessions par jour (vers 2h30 et 10h, heure de Paris);;720
+badminton;BWF World Tour Finals;2026-12-11;02:30;Hangzhou — World Tour Finals (poules, 3e journée);;;BWF TV (YouTube) | L'Équipe live (à confirmer);1;8 meilleurs mondiaux par tableau · 🇫🇷 Christo Popov (tenant du titre), Alex Lanier, Gicquel / Delrue · 2 sessions par jour (vers 2h30 et 10h, heure de Paris);;720
 badminton;BWF World Tour Finals;2026-12-12;;Hangzhou — World Tour Finals (demi-finales);;;BWF TV (YouTube) | L'Équipe live (à confirmer);1;🇫🇷 selon les qualifiés des poules · horaire à confirmer (matinée, heure de Paris);
 badminton;BWF World Tour Finals;2026-12-13;;Hangzhou — World Tour Finals (finales);;;BWF TV (YouTube) | L'Équipe live (à confirmer);1;🇫🇷 selon les qualifiés des poules · horaire à confirmer (matinée, heure de Paris);

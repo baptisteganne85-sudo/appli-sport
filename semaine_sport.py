@@ -936,13 +936,14 @@ def calendrier_manuel(p: Programme, debut, fin, sports_actifs):
             dt = local.astimezone(timezone.utc)
             if not (debut - timedelta(hours=24) <= dt < fin):
                 continue
-            if heure and dt < debut:
+            duree = int((l.get("duree") or "0").strip() or 0)     # minutes ; vide = un seul match
+            if heure and dt + timedelta(minutes=duree) < debut:
                 continue
             p.ajouter(sport, l["competition"], l["titre"], dt,
                       [c.strip() for c in l["chaines"].split("|") if c.strip()], l["en_clair"].strip() == "1",
                       heure_connue=bool(heure), type_="match" if sport in SPORTS_A_MATCHS else "course",
                       equipes=equipes, details={"genre": l.get("genre", ""), "note": l.get("note", ""),
-                               "niveau": (l.get("niveau") or "").strip()})
+                               "niveau": (l.get("niveau") or "").strip(), **({"duree": duree} if duree else {})})
     p.listes["ligue3"] = sorted(equipes_l3, key=normaliser)
     p.listes["hand_ldc"] = sorted(equipes_hand, key=normaliser)
 
