@@ -922,7 +922,7 @@ def calendrier_manuel(p: Programme, debut, fin, sports_actifs):
     with open(DOSSIER / "calendrier_manuel.csv", encoding="utf-8", newline="") as f:
         for l in csv.DictReader(f, delimiter=";"):
             sport = l["sport"].strip()
-            equipes = [e for e in l["equipes"].split("|") if e]
+            equipes = [e.strip() for e in l["equipes"].split("|") if e.strip()]
             if sport == "ligue3":
                 equipes_l3.update(equipes)
             if sport == "hand_ldc":
@@ -939,7 +939,7 @@ def calendrier_manuel(p: Programme, debut, fin, sports_actifs):
             if heure and dt < debut:
                 continue
             p.ajouter(sport, l["competition"], l["titre"], dt,
-                      [c for c in l["chaines"].split("|") if c], l["en_clair"].strip() == "1",
+                      [c.strip() for c in l["chaines"].split("|") if c.strip()], l["en_clair"].strip() == "1",
                       heure_connue=bool(heure), type_="match" if sport in SPORTS_A_MATCHS else "course",
                       equipes=equipes, details={"genre": l.get("genre", ""), "note": l.get("note", ""),
                                "niveau": (l.get("niveau") or "").strip()})

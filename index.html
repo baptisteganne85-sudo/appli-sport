@@ -571,7 +571,10 @@ function quand(d){
 }
 // durée approximative (minutes) pour savoir si un événement est « en cours »
 const DUREE = {mls:120, eredivisie:120, liga_portugal:120, saudi:120, libertadores:120, six_nations:120, six_nations_fem:120, golf_dp:600, cyclocross:150, dakar:600, bobsleigh:240, wsbk:180, cs2:150, valorant:150, rocketleague:90, nfl:200, nhl:160, ufc:300, formule_e:90, indycar:180, nascar:210, snooker:600, judo:480, course_route:360, combine_nordique:120, snowboard:120, freestyle:120, champions_cup:120, flechettes:240, ski_alpin:90, ski_fond:75, saut:110, lol:150, f1:120, motogp:60, biathlon:70, tennis:180, nba:150, wnba:130, euroligue:120, endurance:360, golf:480, natation:150, athletisme:180, cyclisme:300};
-const duree = e => e.details?.duree || (e.details?.detail ? 15 : (DUREE[e.sport] || 120));
+const duree = e => { if(e.details?.duree) return e.details.duree;
+  const ms = e.details?.matchs;   // journée de ping-pong : jusqu'à la fin du dernier match du jour
+  if(ms?.length) return Math.max(60, (Math.max(...ms.map(m => +new Date(m.debut_utc))) - +new Date(e.debut_utc)) / 6e4 + 60);
+  return e.details?.detail ? 15 : (DUREE[e.sport] || 120); };
 const etat = e => { if(e.heure_connue === false || e.type === "tournoi") return ""; const t = Date.now();
   return t < +e.date ? "" : t < +e.date + duree(e)*6e4 ? "direct" : "fini"; };
 function evenementsAffiches(){
