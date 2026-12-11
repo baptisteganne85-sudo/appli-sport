@@ -4,7 +4,7 @@
  "verif": "d666230dc928dfbe57d517a162d18f4f151221783c5c8864e2597e9ee861366e",
  "canal": "principal",
  "cree_le": "2026-12-07T12:41:10+00:00",
- "horodatage": 1796838943478,
+ "horodatage": 1797003229791,
  "sports": {
   "sports": {
    "f1": true,
@@ -37,7 +37,7 @@
    "europa": false,
    "conference": false,
    "coupe_france": false,
-   "euroligue": false,
+   "euroligue": true,
    "hand_ldc": true,
    "natation": true,
    "athletisme": true,
@@ -64,7 +64,10 @@
    "cs2": false,
    "valorant": false,
    "rocketleague": true,
-   "dakar": true
+   "dakar": true,
+   "six_nations": true,
+   "six_nations_fem": true,
+   "cyclocross": true
   },
   "equipes": {
    "ldc": [
@@ -146,6 +149,9 @@
     "Gentle Mates",
     "Karmine Corp",
     "Team Vitality"
+   ],
+   "nhl": [
+    "Montreal Canadiens"
    ]
   },
   "tennis": {
@@ -171,12 +177,24 @@
     "eurosport"
    ]
   },
-  "favoris": [],
+  "favoris": [
+   "Bordeaux Begles",
+   "La Rochelle",
+   "Montpellier Herault",
+   "Pau",
+   "Stade Toulousain",
+   "San Antonio Spurs",
+   "Toronto Raptors",
+   "Montreal Canadiens"
+  ],
   "sports_favoris": [
    "f1",
    "biathlon",
    "lol",
-   "flechettes"
+   "flechettes",
+   "rugby",
+   "six_nations",
+   "six_nations_fem"
   ]
  },
  "notifs": {
@@ -344,13 +362,25 @@
     "eurosport"
    ]
   },
-  "favoris": [],
+  "favoris": [
+   "Bordeaux Begles",
+   "La Rochelle",
+   "Montpellier Herault",
+   "Pau",
+   "Stade Toulousain",
+   "San Antonio Spurs",
+   "Toronto Raptors",
+   "Montreal Canadiens"
+  ],
   "sports_favoris": [
    "f1",
    "biathlon",
    "lol",
-   "flechettes"
+   "flechettes",
+   "rugby",
+   "six_nations",
+   "six_nations_fem"
   ]
  },
- "maj_le": "2026-12-09T17:57:03+00:00"
+ "maj_le": "2026-12-11T16:01:07+00:00"
 }
