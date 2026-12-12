@@ -4,7 +4,7 @@
  "verif": "d666230dc928dfbe57d517a162d18f4f151221783c5c8864e2597e9ee861366e",
  "canal": "principal",
  "cree_le": "2026-12-07T12:41:10+00:00",
- "horodatage": 1797003229791,
+ "horodatage": 1797073631704,
  "sports": {
   "sports": {
    "f1": true,
@@ -181,7 +181,6 @@
    "Bordeaux Begles",
    "La Rochelle",
    "Montpellier Herault",
-   "Pau",
    "Stade Toulousain",
    "San Antonio Spurs",
    "Toronto Raptors",
@@ -366,7 +365,6 @@
    "Bordeaux Begles",
    "La Rochelle",
    "Montpellier Herault",
-   "Pau",
    "Stade Toulousain",
    "San Antonio Spurs",
    "Toronto Raptors",
@@ -382,5 +380,5 @@
    "six_nations_fem"
   ]
  },
- "maj_le": "2026-12-11T16:01:07+00:00"
+ "maj_le": "2026-12-12T12:01:01+00:00"
 }
