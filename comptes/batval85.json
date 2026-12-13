@@ -4,7 +4,7 @@
  "verif": "d666230dc928dfbe57d517a162d18f4f151221783c5c8864e2597e9ee861366e",
  "canal": "principal",
  "cree_le": "2026-12-07T12:41:10+00:00",
- "horodatage": 1797100676831,
+ "horodatage": 1797168166467,
  "sports": {
   "sports": {
    "f1": true,
@@ -194,7 +194,9 @@
    "flechettes",
    "rugby",
    "six_nations",
-   "six_nations_fem"
+   "six_nations_fem",
+   "cyclocross",
+   "cyclisme"
   ]
  },
  "notifs": {
@@ -379,8 +381,10 @@
    "flechettes",
    "rugby",
    "six_nations",
-   "six_nations_fem"
+   "six_nations_fem",
+   "cyclocross",
+   "cyclisme"
   ]
  },
- "maj_le": "2026-12-12T19:01:01+00:00"
+ "maj_le": "2026-12-13T14:01:07+00:00"
 }
