@@ -75,6 +75,27 @@ header .wrap>div:last-child{gap:6px!important}
 .jour[aria-pressed=true]{background:var(--sel-bg);border-color:var(--sel-bg);color:var(--sel-fg)}
 .jour[aria-pressed=true] b{color:var(--sel-fg)}.jour[aria-pressed=true] .pts i{background:var(--sel-fg)}
 .jour.vide{opacity:.45}
+.jour.cren{flex-basis:auto;padding:0 12px;font-weight:600}
+.jour.cren span:first-child{font-size:18px;line-height:1}
+.ev .me a.regarder,.hero a.regarder{color:var(--acc-txt);font-weight:700;text-decoration:none;white-space:nowrap}
+a.bt{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.ev .detail a.bt.plein{flex:none;color:var(--on-acc)}
+.fiche-l{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fiche-l .bt{min-height:36px;font-size:13px;padding:0 12px;border-radius:999px}
+#fiche{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+#fiche[hidden]{display:none}
+#fiche .tete{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 16px 10px;border-bottom:1px solid var(--line)}
+#fiche .tete h2{flex:1;margin:0;font-size:22px;line-height:1.15}
+#fiche .tete small{display:block;font:500 13px Inter,sans-serif;color:var(--mute)}
+#fiche .corps{flex:1;overflow-y:auto;padding:4px 16px calc(env(safe-area-inset-bottom) + 20px);max-width:620px;width:100%;margin:0 auto;box-sizing:border-box}
+#fiche .ligne{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--row);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;color:inherit;font:inherit}
+#fiche .ligne .q{width:74px;flex:none;font-size:13px;color:var(--mute);line-height:1.25}
+#fiche .ligne .q b{display:block;font-size:16px;color:var(--ink)}
+#fiche .ligne .x{flex:1;min-width:0}
+#fiche .ligne .x p{margin:0;line-height:1.3}
+#fiche .ligne .x small{color:var(--mute);font-size:13px}
+#fiche .score{flex:none;font-weight:700;font-size:16px;white-space:nowrap}
+#fiche .score button{min-height:34px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:12px;padding:0 10px;color:inherit}
 .sports{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
 .puce{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .puce i{width:8px;height:8px;border-radius:4px}
@@ -312,6 +333,11 @@ nav.bas button[aria-current=page]{color:var(--acc-txt);font-weight:600}
 #assistant form input{flex:1;min-height:46px;border-radius:23px;border:1px solid var(--line);background:var(--surface);padding:0 16px;font-size:16px}
 #assistant form button{width:46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:var(--on-acc);display:grid;place-items:center}
 </style>
+<section id="fiche" role="dialog" aria-modal="true" aria-labelledby="titreFiche" hidden>
+  <div class="tete"><h2 class="cond" id="titreFiche">Fiche</h2><span id="favFiche"></span>
+    <button class="ico" id="bFermerFiche" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="corps" id="corpsFiche"></div>
+</section>
 <section id="assistant" role="dialog" aria-modal="true" aria-labelledby="titreAssistant" hidden>
   <div class="tete"><h2 class="cond" id="titreAssistant">Demander</h2>
     <button class="ico" id="bFermerAssistant" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -407,7 +433,7 @@ const maj = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const CLOCHE = `<svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>`;
 
 let donnees = null, prefsServeur = null, prefs = null, prefsNotif = null, mode = "sports";
-let jours = 7, jourChoisi = null, familleChoisie = "tout", vueActive = "vProgramme";
+let jours = 7, jourChoisi = null, familleChoisie = "tout", vueActive = "vProgramme", creneau = "";   // creneau : "" | direct | soir | weekend
 
 /* ---------- stockage local ---------- */
 const lire = (k, def) => { try{ const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); }catch(e){ return def; } };
@@ -502,6 +528,7 @@ function basculerSportFavori(s){
 document.addEventListener("click", ev => {
   const b = ev.target.closest("[data-fav]"), bs = ev.target.closest("[data-fav-sport]"); if(!b && !bs) return;
   ev.preventDefault(); ev.stopPropagation(); b ? basculerFavori(b.dataset.fav) : basculerSportFavori(bs.dataset.favSport);
+  if(ficheOuverte) dessinerFiche();
 }, true);
 function aFrancais(e){
   const d = e.details || {};
@@ -583,6 +610,57 @@ function evenementsAffiches(){
     .filter(e => (e.heure_connue === false || e.type === "tournoi" ? fCle.format(e.date) >= auj : +e.date + duree(e)*6e4 + 30*6e4 > +debut) && e.date < fin)
     .filter(e => garder(e, prefs)).sort((a, b) => a.date - b.date);
 }
+/* « En ce moment », « Ce soir », « Ce week-end » : à la place d'un jour */
+const CRENEAUX = {direct:["🔴","En ce moment","Matchs en cours et dans la demi-heure"], soir:["🌙","Ce soir","À partir de 18 h"], weekend:["📅","Week-end","Samedi et dimanche"]};
+function bornesCreneau(c){
+  const n = new Date(), auj = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  if(c === "direct") return [n, new Date(+n + 30*6e4)];
+  if(c === "soir") return [new Date(+auj + 18*36e5), new Date(+auj + 27*36e5)];
+  const j = n.getDay(), sam = new Date(+auj + ((6 - j + 7) % 7 - (j === 0 ? 7 : 0)) * 864e5);   // dimanche : le week-end en cours
+  return [sam, new Date(+sam + 2*864e5)];
+}
+function dansCreneau(e, c){
+  const [a, b] = bornesCreneau(c);
+  if(c === "direct") return e.groupe ? (Date.now() >= +e.debut || e.date < b) : etat(e) === "direct" || (e.heure_connue !== false && e.type !== "tournoi" && e.date >= a && e.date < b);
+  if(e.heure_connue === false || e.type === "tournoi") return c === "weekend" && fCle.format(e.date) >= fCle.format(a) && e.date < b;
+  // ce soir / ce week-end : ce qui commence dans le créneau, plus ce qui y est déjà en cours
+  return (e.date >= a && e.date < b && +e.date + duree(e)*6e4 > Date.now()) || (Date.now() >= +a && Date.now() < +b && etat(e) === "direct");
+}
+/* « ▶ Regarder » : la page du direct du diffuseur (gratuit d'abord) */
+const LIENS_TV = [
+  [/france ?[2345]|france ?tv|france\.tv/i, "france.tv", "https://www.france.tv/direct/"],
+  [/l'équipe|l’équipe/i, "L'Équipe", "https://www.lequipe.fr/tv/"],
+  [/tf1/i, "TF1+", "https://www.tf1.fr/"],
+  [/\bm6\b/i, "M6+", "https://www.m6.fr/"],
+  [/bwf/i, "YouTube (BWF TV)", "https://www.youtube.com/@bwftv"],
+  [/zack nani/i, "Twitch", "https://www.twitch.tv/zacknani"],
+  [/twitch/i, "Twitch", null],
+  [/kick/i, "Kick", "https://kick.com/"],
+  [/eurovision sport/i, "Eurovision Sport", "https://eurovisionsport.com/"],
+  [/handballtv/i, "HandballTV", "https://www.handballtv.fr/"],
+  [/canal\+/i, "Canal+", "https://www.canalplus.com/"],
+  [/bein/i, "beIN Sports", "https://www.beinsports.com/fr-fr"],
+  [/dazn/i, "DAZN", "https://www.dazn.com/fr-FR"],
+  [/eurosport/i, "Eurosport", "https://www.eurosport.fr/"],
+  [/ligue ?1 ?\+/i, "Ligue 1+", "https://www.ligue1plus.fr/"],
+  [/prime/i, "Prime Video", "https://www.primevideo.com/"],
+  [/disney/i, "Disney+", "https://www.disneyplus.com/fr-fr"],
+  [/rmc/i, "RMC Sport", "https://rmcsport.bfmtv.com/"],
+  [/apple tv/i, "Apple TV", "https://tv.apple.com/fr"],
+  [/skweek/i, "Skweek", "https://www.skweek.tv/"]];
+function liensRegarder(e){
+  const out = [];
+  for(const d of e.diffuseurs || []){
+    if(/pas de diffuseur|^à confirmer/i.test(d)) continue;
+    const r = LIENS_TV.find(([re]) => re.test(d)); if(!r) continue;
+    let url = r[2];
+    if(!url){ const ch = (d.match(/\(([^)]+)\)/) || [])[1]; url = "https://www.twitch.tv/search?term=" + encodeURIComponent(ch || e.competition || e.titre); }
+    if(!out.some(x => x.url === url)) out.push({nom:r[1], url});
+  }
+  return out.slice(0, 3);
+}
+const bientot = e => e.heure_connue !== false && e.type !== "tournoi" && (etat(e) === "direct" || (e.date - Date.now() < 15*6e4 && e.date > Date.now()));
+function lienCarte(e){ const l = bientot(e) && liensRegarder(e)[0]; return l ? ` · <a class="regarder" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Regarder sur ${esc(l.nom)}">▶ Regarder</a>` : ""; }
 function afficherProgramme(){
   const evts = evenementsAffiches();
   const debut = new Date(), auj = fCle.format(debut), demain = fCle.format(new Date(+debut + 864e5));
@@ -590,13 +668,14 @@ function afficherProgramme(){
   const liste = Array.from({length:jours}, (_, i) => new Date(+debut + i*864e5));
   if(!jourChoisi || !liste.some(d => fCle.format(d) === jourChoisi)) jourChoisi = auj;
   const parJour = {}; evts.forEach(e => { const k = fCle.format(e.date); parJour[k] = (parJour[k]||0) + 1; });
-  $("jours").innerHTML = liste.map(d => { const k = fCle.format(d), n = parJour[k]||0;
-    return `<button class="jour${n?"":" vide"}" data-jour="${k}" aria-pressed="${k===jourChoisi}" aria-label="${esc(fJour.format(d))}, ${n} événement${n>1?"s":""}">
+  $("jours").innerHTML = Object.entries(CRENEAUX).map(([c, [ic, nom]]) => `<button class="jour cren" data-creneau="${c}" aria-pressed="${creneau===c}"><span aria-hidden="true">${ic}</span><span>${esc(nom)}</span></button>`).join("") + liste.map(d => { const k = fCle.format(d), n = parJour[k]||0;
+    return `<button class="jour${n?"":" vide"}" data-jour="${k}" aria-pressed="${!creneau && k===jourChoisi}" aria-label="${esc(fJour.format(d))}, ${n} événement${n>1?"s":""}">
       <span>${esc(maj(fJourCourt.format(d).replace(".","")))}</span><b>${esc(fNum.format(d))}</b><span class="pts">${"<i></i>".repeat(Math.min(n,3))}</span></button>`; }).join("");
   // titre
   const dChoisi = liste.find(d => fCle.format(d) === jourChoisi);
   $("surtitre").textContent = maj(fJour.format(dChoisi));
   $("titre").textContent = jourChoisi === auj ? "Aujourd'hui" : jourChoisi === demain ? "Demain" : maj(fJourCourt.format(dChoisi).replace(".","")) + " " + fNum.format(dChoisi);
+  if(creneau){ $("surtitre").textContent = CRENEAUX[creneau][2]; $("titre").textContent = creneau === "weekend" ? "Ce week-end" : CRENEAUX[creneau][1]; }
   // filtres sport (familles présentes sur la période)
   const fams = [...new Set(evts.map(e => famille(e.sport)))].filter(f => FAMILLES[f]);
   const avecFav = evts.some(e => estFavori(e, prefs));
@@ -616,15 +695,17 @@ function afficherProgramme(){
       <button class="cloche" data-alerte="${esc(prochain.id)}" aria-pressed="${actif}" aria-label="${actif ? "Couper" : "Activer"} l'alerte">${CLOCHE}</button></div>`;
   } else $("hero").hidden = true;
   // liste du jour
-  const duJour = regrouper(evts.filter(e => fCle.format(e.date) === jourChoisi && (familleChoisie === "tout" || (familleChoisie === "favoris" ? estFavori(e, prefs) : famille(e.sport) === familleChoisie))));
+  const duJour = regrouper(evts.filter(e => (creneau ? true : fCle.format(e.date) === jourChoisi) && (familleChoisie === "tout" || (familleChoisie === "favoris" ? estFavori(e, prefs) : famille(e.sport) === familleChoisie))));
   // favoris en tête de la journée, puis le reste du programme
+  if(creneau){ const gard = duJour.filter(x => dansCreneau(x, creneau)); duJour.length = 0; duJour.push(...gard); }
   const favX = x => x.groupe ? (x.restantes||[]).some(c => estFavori(c, prefs)) : estFavori(x, prefs);
   const enTete = familleChoisie === "favoris" ? [] : duJour.filter(favX), reste = familleChoisie === "favoris" ? duJour : duJour.filter(x => !favX(x));
   const rendu = x => x.groupe ? carteGroupe(x) : carte(x);
-  $("liste").innerHTML = duJour.length ? (enTete.length && reste.length
+  const parJourCren = () => { let k0 = "", h = ""; for(const x of duJour){ const k = fCle.format(x.date); if(k !== k0){ k0 = k; h += `<p class="sec-fav">${esc(maj(fJour.format(x.date)))}</p>`; } h += rendu(x); } return h; };
+  $("liste").innerHTML = duJour.length ? (creneau === "weekend" ? parJourCren() : enTete.length && reste.length
       ? `<p class="sec-fav">⭐ Tes favoris</p>${enTete.map(rendu).join("")}<p class="sec-fav">Le reste du programme</p>${reste.map(rendu).join("")}`
       : duJour.map(rendu).join("")) :
-    `<p class="vide-msg">${familleChoisie === "tout" ? "Rien de prévu ce jour-là parmi tes sports." : familleChoisie === "favoris" ? "Aucun de tes favoris ce jour-là." : "Rien pour ce sport ce jour-là."}</p>`;
+    `<p class="vide-msg">${creneau === "direct" ? "Rien en cours pour le moment parmi tes sports." : creneau ? "Rien de prévu sur ce créneau parmi tes sports." : familleChoisie === "tout" ? "Rien de prévu ce jour-là parmi tes sports." : familleChoisie === "favoris" ? "Aucun de tes favoris ce jour-là." : "Rien pour ce sport ce jour-là."}</p>`;
   const mj = new Date(donnees.genere_le), m = Math.round((Date.now() - mj)/60000);
   const err = (donnees.erreurs||[]).length ? ` Sources indisponibles : ${donnees.erreurs.map(x => x.split(" :")[0]).join(", ")}.` : "";
   $("pied").textContent = `Programme mis à jour ${m < 60 ? `il y a ${m} min` : `le ${fJour.format(mj)} à ${fHeure.format(mj)}`}.${err}`;
@@ -756,19 +837,71 @@ function carte(e){
   const detail = ouvert ? `<div class="detail">
       <p><b>${esc(maj(fJour.format(e.date)))}</b>${e.heure_connue === false ? " · horaire pas encore connu" : " à " + esc(fHeure.format(e.date))}</p>
       <p>${libelle}</p>${lignesDetail(e)}<p>📺 ${chaines}</p>${note ? `<p>${esc(note)}</p>` : ""}
-      ${favLigne(e)}<div class="actions"><button class="bt" data-ics="${esc(e.id)}">Ajouter à mon agenda</button>
+      ${favLigne(e)}${ficheLigne(e)}<div class="actions">${liensRegarder(e).map((l, i) => `<a class="bt${i === 0 && bientot(e) ? " plein" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">▶ ${bientot(e) ? "Regarder" : "Où regarder"} : ${esc(l.nom)}</a>`).join("")}<button class="bt" data-ics="${esc(e.id)}">Ajouter à mon agenda</button>
       <button class="bt" data-alerte="${esc(e.id)}">${actif ? "Couper l'alerte" : "Activer l'alerte"}</button></div></div>` : "";
   return `<div class="ev${st === "fini" ? " fini" : ""}" data-ev="${esc(e.id)}" aria-expanded="${ouvert}">${h}<span class="barre" style="background:${coul}"></span><div class="txt"><p class="ti">${esc(titreAff(e))}</p>
-    <p class="me">${libelle}${paysCourt(e) ? " · " + esc(paysCourt(e)) : ""} · ${chaines}</p>${note && !ouvert ? `<p class="me">${esc(note)}</p>` : ""}</div>${cloche}${detail}</div>`;
+    <p class="me">${libelle}${paysCourt(e) ? " · " + esc(paysCourt(e)) : ""} · ${chaines}${lienCarte(e)}</p>${note && !ouvert ? `<p class="me">${esc(note)}</p>` : ""}</div>${cloche}${detail}</div>`;
 }
-$("jours").addEventListener("click", ev => { const b = ev.target.closest("[data-jour]"); if(b){ jourChoisi = b.dataset.jour; afficherProgramme(); } });
+$("jours").addEventListener("click", ev => {
+  const c = ev.target.closest("[data-creneau]"); if(c){ creneau = creneau === c.dataset.creneau ? "" : c.dataset.creneau; afficherProgramme(); return; }
+  const b = ev.target.closest("[data-jour]"); if(b){ creneau = ""; jourChoisi = b.dataset.jour; afficherProgramme(); } });
 $("sports").addEventListener("click", ev => { const b = ev.target.closest("[data-fam]"); if(b){ familleChoisie = b.dataset.fam; afficherProgramme(); } });
 $("vProgramme").addEventListener("click", ev => {
   const a = ev.target.closest("[data-alerte]"); if(a){ basculerAlerte(a.dataset.alerte); return; }
   const ic = ev.target.closest("[data-ics]"); if(ic){ telechargerIcs(ic.dataset.ics); return; }
+  const fi = ev.target.closest("[data-fiche]"); if(fi){ ouvrirFiche(fi.dataset.fiche, fi.dataset.type); return; }
   if(ev.target.closest(".detail")) return;
   const c = ev.target.closest("[data-ev]"); if(c){ const id = c.dataset.ev; ouvertsEv.has(id) ? ouvertsEv.delete(id) : ouvertsEv.add(id); afficherProgramme(); return; }
-  const v = ev.target.closest("[data-voir]"); if(v){ jourChoisi = v.dataset.voir; familleChoisie = "tout"; afficherProgramme(); }
+  const v = ev.target.closest("[data-voir]"); if(v){ creneau = ""; jourChoisi = v.dataset.voir; familleChoisie = "tout"; afficherProgramme(); }
+});
+
+/* ---------- fiche équipe / joueur / compétition ---------- */
+function ficheLigne(e){
+  const noms = (e.joueurs||[]).length ? e.joueurs.map(j => j.nom) : (e.equipes||[]).filter(x => x && !/^(TBD|\?|À déterminer)$/i.test(x));
+  const b = (n, t) => `<button type="button" class="bt" data-fiche="${esc(n)}" data-type="${t}">${esc(n)} ›</button>`;
+  const liste = (noms.length <= 4 ? noms.map(n => b(n, "nom")) : []).concat(e.competition ? [b(e.competition, "comp")] : []);
+  return liste.length ? `<p class="fiche-l"><span class="aide" style="margin:0">Voir la fiche :</span>${liste.join("")}</p>` : "";
+}
+const motEntier = (txt, n) => { const t = " " + norm(txt).replace(/[^a-z0-9]+/g, " ") + " ", m = " " + norm(n).replace(/[^a-z0-9]+/g, " ").trim() + " "; return m.trim() && t.includes(m); };
+const concerne = (x, nom, type) => type === "comp" ? x.competition === nom
+  : (x.equipes||[]).some(q => norm(q) === norm(nom)) || (x.joueurs||[]).some(j => norm(j.nom || j) === norm(nom)) || motEntier(x.titre || "", nom);
+let ficheOuverte = null;
+async function ouvrirFiche(nom, type){
+  ficheOuverte = {nom, type};
+  $("fiche").hidden = false; document.body.style.overflow = "hidden";
+  dessinerFiche(); await chargerResultats(); if(ficheOuverte?.nom === nom) dessinerFiche();
+  $("bFermerFiche").focus();
+}
+function fermerFiche(){ ficheOuverte = null; $("fiche").hidden = true; document.body.style.overflow = ""; }
+function dessinerFiche(){
+  const {nom, type} = ficheOuverte, maintenant = Date.now();
+  const evts = donnees.evenements.map(e => ({...e, date:new Date(e.debut_utc)})).filter(e => concerne(e, nom, type) && +e.date + duree(e)*6e4 > maintenant).sort((a, b) => a.date - b.date);
+  const res = (donnees.resultats||[]).map(r => ({...r, date:new Date(r.date_utc)})).filter(r => concerne(r, nom, type)).sort((a, b) => b.date - a.date);
+  const ex = evts[0] || res[0];
+  $("titreFiche").innerHTML = `${esc(nom)}<small>${esc(type === "comp" ? NOM[ex?.sport] || "Compétition" : [...new Set([...evts, ...res].map(x => x.competition).filter(Boolean))].slice(0, 3).join(" · ") || "Équipe ou joueur")}</small>`;
+  $("favFiche").innerHTML = type === "nom" ? `<button class="ico" data-fav="${esc(nom)}" aria-pressed="${estFav(nom)}" aria-label="${estFav(nom) ? "Retirer des" : "Ajouter aux"} favoris">${estFav(nom) ? "★" : "☆"}</button>` : "";
+  const q = d => `<span class="q"><b class="cond">${esc(fHeure.format(d))}</b>${esc(quand(d))}</span>`;
+  const enCours = evts.filter(e => etat(e) === "direct"), aVenir = evts.filter(e => etat(e) !== "direct").slice(0, 10);
+  const ligneEv = e => { const l = liensRegarder(e)[0], st = etat(e);
+    return `<button class="ligne" data-aller="${esc(e.id)}">${e.heure_connue === false ? `<span class="q"><b class="cond">Jour</b>${esc(quand(e.date))}</span>` : q(e.date)}<span class="x"><p>${esc(titreAff(e))}${st === "direct" ? ' <span class="direct">En cours</span>' : ""}</p>
+      <small>${esc([type === "comp" ? trTour(e.details?.tour) : e.competition, e.diffuseurs.map(court).join(" / ")].filter(Boolean).join(" · "))}</small></span></button>${st === "direct" && l ? `<p style="margin:6px 0 10px"><a class="bt plein" style="display:inline-flex" href="${esc(l.url)}" target="_blank" rel="noopener">▶ Regarder sur ${esc(l.nom)}</a></p>` : ""}`; };
+  const ligneRes = r => { const cache = !!prefs.sans_spoil && !devoiles.has(r.id);
+    const score = r.score ? (cache ? `<button data-devoiler="${esc(r.id)}">Voir le score</button>` : esc(r.score)) : (r.lignes||[]).length ? (cache ? `<button data-devoiler="${esc(r.id)}">Voir le podium</button>` : "") : "";
+    const podium = !cache && (r.lignes||[]).length ? `<br><small>${esc(r.lignes.slice(0, 3).join(" · "))}</small>` : "";
+    return `<div class="ligne"><span class="q"><b class="cond">${esc(fNum.format(r.date))}</b>${esc(maj(fJourCourt.format(r.date).replace(".","")))}</span><span class="x"><p>${cache ? esc(r.titre) : titreRes(r, true)}</p><small>${esc(r.competition || "")}</small>${podium}</span><span class="score">${score}</span></div>`; };
+  const bloc = (t, h) => h ? `<p class="sec-fav">${t}</p>${h}` : "";
+  const corps = bloc("En cours", enCours.map(ligneEv).join("")) + bloc("À venir", aVenir.map(ligneEv).join(""))
+    + bloc("Derniers résultats", res.slice(0, 8).map(ligneRes).join(""))
+    || `<p class="vide-msg">Rien de prévu dans les ${jours} prochains jours, ni de résultat cette semaine.</p>`;
+  $("corpsFiche").innerHTML = corps + (donnees.resultats ? "" : `<p class="aide">Chargement des résultats…</p>`);
+}
+$("bFermerFiche").addEventListener("click", fermerFiche);
+$("fiche").addEventListener("keydown", ev => { if(ev.key === "Escape") fermerFiche(); });
+$("fiche").addEventListener("click", ev => {
+  const d = ev.target.closest("[data-devoiler]"); if(d){ devoiles.add(d.dataset.devoiler); dessinerFiche(); return; }
+  const a = ev.target.closest("[data-aller]"); if(a){ const e = donnees.evenements.find(x => x.id === a.dataset.aller); if(!e) return;
+    fermerFiche(); creneau = ""; familleChoisie = "tout"; jourChoisi = fCle.format(new Date(e.debut_utc)); ouvertsEv.add(e.id); afficherProgramme();
+    document.querySelector(`[data-ev="${CSS.escape(e.id)}"]`)?.scrollIntoView({block:"center"}); }
 });
 
 /* ---------- résultats (7 derniers jours) ---------- */
