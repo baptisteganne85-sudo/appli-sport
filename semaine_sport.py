@@ -768,7 +768,7 @@ FIS_TRAD = [("Individual Compact", "Compact individuel"), ("Individual Gundersen
             ("Parallel Giant Slalom", "Géant parallèle"), ("Parallel Slalom", "Slalom parallèle"),
             ("Giant Slalom", "Géant"), ("Super G", "Super-G"), ("Downhill", "Descente"), ("Team Combined", "Combiné par équipes"),
             ("Alpine Combined", "Combiné"), ("Parallel", "Parallèle"),
-            ("Interval Start", "départ individuel"), ("Mass Start", "mass start"), ("Sprint Final", "sprint"),
+            ("Individual Mass Start", "Mass start individuel"), ("Interval Start", "départ individuel"), ("Mass Start", "mass start"), ("Sprint Final", "sprint"),
             ("Team Sprint", "team sprint"), ("Skiathlon", "skiathlon"), ("Pursuit", "poursuite"), ("Relay", "relais"),
             ("Classic/Free", "classique/libre"), ("Classic", "classique"), ("Free", "libre"),
             ("Individual Large Hill", "Grand tremplin"), ("Individual Normal Hill", "Petit tremplin"),
@@ -841,6 +841,7 @@ def fis_epreuve(nom: str) -> str:
 def fis(p: Programme, debut, fin):
     saison = debut.year + 1 if debut.month >= 7 else debut.year
     couverts = p.__dict__.setdefault("couverts", set())
+    combi = {}                       # combiné nordique : (titre, jour) -> événement du saut
     for code, (sport, nom_sport) in FIS_SECTEURS.items():
         chaines, clair = p.diffuseur(sport)
         vus = set()
@@ -889,17 +890,29 @@ def fis(p: Programme, debut, fin):
                     manches = [parse_utc(x) for x in dict.fromkeys(isos[1:])]
                     note = " · ".join(f"{i}{'re' if i == 1 else 'e'} manche {x.astimezone(ZoneInfo('Europe/Paris')):%H:%M}"
                                       for i, x in enumerate([x for x in manches if x], 1)) if sport == "ski_alpin" and len(manches) > 1 else ""
-                    if sport == "combine_nordique" and len(isos) > 1:
+                    if sport == "combine_nordique" and len(isos) > 1 and isos[0] != isos[1]:
                         note = f"saut {parse_utc(isos[0]).astimezone(ZoneInfo('Europe/Paris')):%H:%M} · ski de fond {parse_utc(isos[1]).astimezone(ZoneInfo('Europe/Paris')):%H:%M}"
                     note = (note + " · " if note else "") + "diffuseur à confirmer"
                     # duree estimee (minutes) pour l'affichage « En cours » : derniere manche + 1 h en alpin
                     derniere = max([x for x in manches if x] or [dt])
                     duree = int((derniere - dt).total_seconds() // 60) + 60 if sport == "ski_alpin" else FIS_DUREE.get(sport, 110)
                     titre = f"{ville_fis} — {epreuve} {genre}".strip(" —")
+                    if sport == "combine_nordique" and not jour_seul:
+                        cle_c = (titre, dt.astimezone(ZoneInfo("Europe/Paris")).date())
+                        prem = combi.get(cle_c)
+                        if prem:                 # 2e ligne du même jour = le ski de fond : on complète la 1re
+                            d0 = parse_utc(prem["debut_utc"])
+                            if dt > d0:
+                                hp = lambda x: f"{x.astimezone(ZoneInfo('Europe/Paris')):%H:%M}"
+                                prem["details"]["note"] = f"saut {hp(d0)} · ski de fond {hp(dt)} · diffuseur à confirmer"
+                                prem["details"]["duree"] = int((dt - d0).total_seconds() // 60) + 45
+                            continue
                     p.ajouter(sport, nom_compet, titre, dt, chaines, clair,
                               type_="course", cle=f"fis-{m.group(1)}-{isos[0]}-{genre}", heure_connue=not jour_seul,
                               details={"genre": genre, "note": note if not jour_seul else "horaire à venir · diffuseur à confirmer",
                                        "duree": duree, "ou": ou})
+                    if sport == "combine_nordique" and not jour_seul and p.evenements and p.evenements[-1]["titre"] == titre:
+                        combi[(titre, dt.astimezone(ZoneInfo("Europe/Paris")).date())] = p.evenements[-1]
                     if jour_seul:
                         continue                 # sans horaire officiel : on garde les lignes saisies a la main
                     couverts.add((sport, dt.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()))
@@ -1110,7 +1123,9 @@ FORMES = {"ligue1", "ligue2", "premier_league", "liga", "serie_a", "bundesliga",
 # classements ESPN (le Top 14 n'y est pas a jour : on ne le prend pas)
 CLASSEMENTS = {"ligue1": "soccer/fra.1", "ligue2": "soccer/fra.2", "premier_league": "soccer/eng.1",
                "liga": "soccer/esp.1", "serie_a": "soccer/ita.1", "bundesliga": "soccer/ger.1",
-               "foot_fem": "soccer/fra.w.1", "nba": "basketball/nba", "nhl": "hockey/nhl"}
+               "foot_fem": "soccer/fra.w.1", "nba": "basketball/nba", "nhl": "hockey/nhl",
+               "ldc": "soccer/uefa.champions", "europa": "soccer/uefa.europa", "conference": "soccer/uefa.europa.conf",
+               "ldc_fem": "soccer/uefa.wchampions"}
 
 
 def res_classements(r: Resultats, p: Programme, debut, fin):
@@ -1415,7 +1430,56 @@ def res_fis(r: Resultats, p: Programme, debut, fin):
                               details={"genre": genre})
 
 
-SOURCES_RESULTATS = [("Résultats foot / rugby / NBA", res_ligues), ("Classements", res_classements), ("Résultats des Bleus", res_bleus),
+def res_top14_classement(r: Resultats, p: Programme, debut, fin):
+    """Classement du Top 14 calculé depuis les scores de la saison (celui d'ESPN est périmé).
+    4 pts la victoire, 2 le nul ; bonus offensif : 3 essais de plus que l'adversaire ; bonus défensif : défaite de 5 pts ou moins."""
+    code = LIGUES["top14"][0]
+    an = fin.year if fin.month >= 7 else fin.year - 1
+    tab = {}
+    for periode in mois_entre(datetime(an, 8, 1, tzinfo=timezone.utc), fin):
+        try:
+            donnees = lire_json_url(f"{ESPN}/{code}/scoreboard?dates={periode}") or {}
+        except urllib.error.URLError:
+            continue
+        for ev in donnees.get("events", []):
+            comp = (ev.get("competitions") or [{}])[0]
+            cs = comp.get("competitors") or []
+            if not espn_termine(comp) or len(cs) != 2 or re.search(r"barrage|demi|finale|play", str(comp.get("notes") or ""), re.I):
+                continue
+            essais = {x.get("team", {}).get("id"): 0 for x in cs}
+            for d in comp.get("details") or []:
+                if "try" in ((d.get("type") or {}).get("text") or "").lower():
+                    tid = (d.get("team") or {}).get("id")
+                    if tid in essais:
+                        essais[tid] += 1
+            sc = []
+            for x in cs:
+                v = x.get("score"); v = v.get("displayValue") if isinstance(v, dict) else v
+                sc.append(int(float(v or 0)))
+            for i, x in enumerate(cs):
+                n = x.get("team", {}).get("displayName", "?")
+                t = tab.setdefault(n, {"equipe": n, "j": 0, "v": 0, "nul": 0, "d": 0, "pour": 0, "contre": 0, "bonus": 0, "pts": 0})
+                moi, lui = sc[i], sc[1 - i]
+                e_moi, e_lui = essais[x.get("team", {}).get("id")], essais[cs[1 - i].get("team", {}).get("id")]
+                t["j"] += 1; t["pour"] += moi; t["contre"] += lui
+                if moi > lui:
+                    t["v"] += 1; t["pts"] += 4
+                    if e_moi - e_lui >= 3: t["bonus"] += 1; t["pts"] += 1
+                elif moi == lui:
+                    t["nul"] += 1; t["pts"] += 2
+                else:
+                    t["d"] += 1
+                    if lui - moi <= 5: t["bonus"] += 1; t["pts"] += 1
+    if len(tab) < 10:
+        return
+    lignes = sorted(tab.values(), key=lambda t: (-t["pts"], -(t["pour"] - t["contre"]), -t["pour"]))
+    r.classements["top14"] = {"nom": "Top 14", "calcule": True, "groupes": [{"nom": "", "equipes": [
+        {"equipe": t["equipe"], "rang": i, "j": str(t["j"]), "pts": str(t["pts"]), "diff": f"{t['pour'] - t['contre']:+d}",
+         "bilan": f"{t['v']}-{t['nul']}-{t['d']}", "pct": "", "serie": ""} for i, t in enumerate(lignes, 1)]}]}
+
+
+SOURCES_RESULTATS = [("Résultats foot / rugby / NBA", res_ligues), ("Classements", res_classements),
+                     ("Classement Top 14", res_top14_classement), ("Résultats des Bleus", res_bleus),
                      ("Résultats tennis", res_tennis), ("Résultats F1", res_f1),
                      ("Résultats Euroligue", res_euroligue), ("Résultats LoL", res_lol),
                      ("Résultats natation", res_natation), ("Résultats ski", res_fis)]
@@ -1555,7 +1619,8 @@ def res_esports(r: Resultats, p: Programme, debut, fin):
                 continue
             t1, t2 = m["equipes"]
             r.ajouter(sport, m["tournoi"] or nom, f"{t1} – {t2}", m["dt"],
-                      f"{m['scores'][0] or 0} – {m['scores'][1] or 0}", m["gagnant"], equipes=[t1, t2],
+                      (f"{m['scores'][0] or 0} – {m['scores'][1] or 0}" if all(re.fullmatch(r"\d*", str(x or "")) for x in m["scores"])
+                       else "Forfait"), m["gagnant"], equipes=[t1, t2],
                       cle=m["cle"], details={"niveau": esport_niveau(sport, m["tournoi"]), "tour": m["tour"]})
 
 

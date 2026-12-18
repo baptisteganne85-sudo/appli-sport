@@ -75,14 +75,14 @@ header .wrap>div:last-child{gap:6px!important}
 .jour[aria-pressed=true]{background:var(--sel-bg);border-color:var(--sel-bg);color:var(--sel-fg)}
 .jour[aria-pressed=true] b{color:var(--sel-fg)}.jour[aria-pressed=true] .pts i{background:var(--sel-fg)}
 .jour.vide{opacity:.45}
-.jour.cren{flex-basis:auto;padding:0 12px;font-weight:600}
-.jour.cren span:first-child{font-size:18px;line-height:1}
-.ev .me a.regarder,.hero a.regarder{color:var(--acc-txt);font-weight:700;text-decoration:none;white-space:nowrap}
+.jour.cren{flex:0 0 auto;min-width:56px;padding:0 6px;font-weight:600;font-size:11px}
+.jour.cren span:first-child{font-size:17px;line-height:1}
+.ev .me a.regarder,.hero a.regarder{color:var(--acc-txt);font-weight:700;text-decoration:none;white-space:nowrap;display:inline-block;padding:9px 6px;margin:-9px -6px}
 a.bt{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .ev .detail a.bt.plein{flex:none;color:var(--on-acc)}
 .fiche-l{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .fiche-l .bt{min-height:36px;font-size:13px;padding:0 12px;border-radius:999px}
-#fiche{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+#fiche{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column}
 #fiche[hidden]{display:none}
 #fiche .tete{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 16px 10px;border-bottom:1px solid var(--line)}
 #fiche .tete h2{flex:1;margin:0;font-size:22px;line-height:1.15}
@@ -210,7 +210,7 @@ details.bloc summary .nom{flex:1}
 .carte{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px}
 .carte h2{margin:0 0 6px;font-size:16px}
 .sec-fav{margin:14px 0 4px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
-.etoile{border:0;background:none;padding:0 0 0 6px;margin:0;font-size:17px;line-height:1;color:var(--mute);cursor:pointer}
+.etoile{border:0;background:none;padding:0;margin:0 0 0 2px;font-size:17px;line-height:1;color:var(--mute);cursor:pointer;min-width:36px;min-height:36px;display:inline-grid;place-items:center}
 .etoile[aria-pressed=true]{color:#F5B301}
 .favs-ev{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .favs-ev .bt{min-height:34px;font-size:14px;padding:0 10px}
@@ -623,11 +623,12 @@ function evenementsAffiches(){
     .filter(e => garder(e, prefs)).sort((a, b) => a.date - b.date);
 }
 /* « En ce moment », « Ce soir », « Ce week-end » : à la place d'un jour */
-const CRENEAUX = {direct:["🔴","En ce moment","Matchs en cours et dans la demi-heure"], soir:["🌙","Ce soir","À partir de 18 h"], weekend:["📅","Week-end","Samedi et dimanche"]};
+const CRENEAUX = {direct:["🔴","Direct","Matchs en cours et dans la demi-heure"], soir:["🌙","Ce soir","À partir de 18 h"], weekend:["📅","Week-end","Samedi et dimanche"]};
 function bornesCreneau(c){
   const n = new Date(), auj = new Date(n.getFullYear(), n.getMonth(), n.getDate());
   if(c === "direct") return [n, new Date(+n + 30*6e4)];
-  if(c === "soir") return [new Date(+auj + 18*36e5), new Date(+auj + 27*36e5)];
+  if(c === "soir"){ const base = n.getHours() < 5 ? new Date(+auj - 864e5) : auj;   // à 0h30, « ce soir » = la nuit en cours
+    return [new Date(+base + 18*36e5), new Date(+base + 29*36e5)]; }
   const j = n.getDay(), sam = new Date(+auj + ((6 - j + 7) % 7 - (j === 0 ? 7 : 0)) * 864e5);   // dimanche : le week-end en cours
   return [sam, new Date(+sam + 2*864e5)];
 }
@@ -687,7 +688,7 @@ function afficherProgramme(){
   const dChoisi = liste.find(d => fCle.format(d) === jourChoisi);
   $("surtitre").textContent = maj(fJour.format(dChoisi));
   $("titre").textContent = jourChoisi === auj ? "Aujourd'hui" : jourChoisi === demain ? "Demain" : maj(fJourCourt.format(dChoisi).replace(".","")) + " " + fNum.format(dChoisi);
-  if(creneau){ $("surtitre").textContent = CRENEAUX[creneau][2]; $("titre").textContent = creneau === "weekend" ? "Ce week-end" : CRENEAUX[creneau][1]; }
+  if(creneau){ $("surtitre").textContent = CRENEAUX[creneau][2]; $("titre").textContent = {direct:"En ce moment", soir:"Ce soir", weekend:"Ce week-end"}[creneau]; }
   // filtres sport (familles présentes sur la période)
   const fams = [...new Set(evts.map(e => famille(e.sport)))].filter(f => FAMILLES[f]);
   const avecFav = evts.some(e => estFavori(e, prefs));
@@ -696,7 +697,7 @@ function afficherProgramme(){
     .concat(avecFav ? [`<button class="puce" data-fam="favoris" aria-pressed="${familleChoisie==="favoris"}">⭐ Favoris</button>`] : [])
     .concat(fams.map(f => `<button class="puce" data-fam="${f}" aria-pressed="${familleChoisie===f}"><i style="background:${FAMILLES[f][1]}"></i>${esc(FAMILLES[f][0])}</button>`)).join("");
   // prochain rendez-vous : le prochain match avec alerte, sinon le prochain match
-  const futurs = evts.filter(e => e.type !== "tournoi" && e.heure_connue !== false && e.date > debut);
+  const futurs = evts.filter(e => e.type !== "tournoi" && e.heure_connue !== false && e.date > debut && (!creneau || dansCreneau(e, creneau)));
   const prochain = futurs.find(e => estFavori(e, prefs)) || futurs.find(alerteActive) || futurs[0];
   if(prochain){
     const [n, u] = compteRebours(prochain.date), actif = alerteActive(prochain);
@@ -861,36 +862,40 @@ $("sports").addEventListener("click", ev => { const b = ev.target.closest("[data
 $("vProgramme").addEventListener("click", ev => {
   const a = ev.target.closest("[data-alerte]"); if(a){ basculerAlerte(a.dataset.alerte); return; }
   const ic = ev.target.closest("[data-ics]"); if(ic){ telechargerIcs(ic.dataset.ics); return; }
-  const fi = ev.target.closest("[data-fiche]"); if(fi){ ouvrirFiche(fi.dataset.fiche, fi.dataset.type); return; }
+  const fi = ev.target.closest("[data-fiche]"); if(fi){ ouvrirFiche(fi.dataset.fiche, fi.dataset.type, fi.dataset.ctx); return; }
   if(ev.target.closest(".detail")) return;
   const c = ev.target.closest("[data-ev]"); if(c){ const id = c.dataset.ev; ouvertsEv.has(id) ? ouvertsEv.delete(id) : ouvertsEv.add(id); afficherProgramme(); return; }
   const v = ev.target.closest("[data-voir]"); if(v){ creneau = ""; jourChoisi = v.dataset.voir; familleChoisie = "tout"; afficherProgramme(); }
 });
 
 /* ---------- fiche équipe / joueur / compétition ---------- */
+// « Paris Saint-Germain » existe en foot masculin, féminin et en hand ; « Gentle Mates » dans plusieurs jeux
+const FEM_SPORTS = new Set(["foot_fem", "ldc_fem", "six_nations_fem"]);
+const ctxDe = x => famille(x.sport) === "esport" ? x.sport : famille(x.sport) + (FEM_SPORTS.has(x.sport) || x.details?.genre === "femmes" ? ":F" : "");
+const nomCtx = c => !c ? "" : c.includes(":F") ? "féminines" : "";
 function ficheLigne(e){
   const noms = (e.joueurs||[]).length ? e.joueurs.map(j => j.nom) : (e.equipes||[]).filter(x => x && !/^(TBD|\?|À déterminer)$/i.test(x));
-  const b = (n, t) => `<button type="button" class="bt" data-fiche="${esc(n)}" data-type="${t}">${esc(n)} ›</button>`;
+  const b = (n, t) => `<button type="button" class="bt" data-fiche="${esc(n)}" data-type="${t}" data-ctx="${esc(ctxDe(e))}">${esc(n)} ›</button>`;
   const liste = (noms.length <= 4 ? noms.map(n => b(n, "nom")) : []).concat(e.competition ? [b(e.competition, "comp")] : []);
   return liste.length ? `<p class="fiche-l"><span class="aide" style="margin:0">Voir la fiche :</span>${liste.join("")}</p>` : "";
 }
 const motEntier = (txt, n) => { const t = " " + norm(txt).replace(/[^a-z0-9]+/g, " ") + " ", m = " " + norm(n).replace(/[^a-z0-9]+/g, " ").trim() + " "; return m.trim() && t.includes(m); };
-const concerne = (x, nom, type) => type === "comp" ? x.competition === nom
-  : (x.equipes||[]).some(q => norm(q) === norm(nom)) || (x.joueurs||[]).some(j => norm(j.nom || j) === norm(nom)) || motEntier(x.titre || "", nom);
+const concerne = (x, nom, type, ctx) => type === "comp" ? x.competition === nom
+  : (!ctx || ctxDe(x) === ctx) && ((x.equipes||[]).some(q => norm(q) === norm(nom)) || (x.joueurs||[]).some(j => norm(j.nom || j) === norm(nom)) || motEntier(x.titre || "", nom));
 let ficheOuverte = null;
-async function ouvrirFiche(nom, type){
-  ficheOuverte = {nom, type};
+async function ouvrirFiche(nom, type, ctx){
+  ficheOuverte = {nom, type, ctx: type === "nom" ? ctx || "" : ""};
   $("fiche").hidden = false; document.body.style.overflow = "hidden";
   dessinerFiche(); await chargerResultats(); if(ficheOuverte?.nom === nom) dessinerFiche();
   $("bFermerFiche").focus();
 }
-function fermerFiche(){ ficheOuverte = null; $("fiche").hidden = true; document.body.style.overflow = ""; }
+function fermerFiche(){ ficheOuverte = null; $("fiche").hidden = true; document.body.style.overflow = $("assistant").hidden ? "" : "hidden"; }
 function dessinerFiche(){
-  const {nom, type} = ficheOuverte, maintenant = Date.now();
-  const evts = donnees.evenements.map(e => ({...e, date:new Date(e.debut_utc)})).filter(e => concerne(e, nom, type) && +e.date + duree(e)*6e4 > maintenant).sort((a, b) => a.date - b.date);
-  const res = (donnees.resultats||[]).map(r => ({...r, date:new Date(r.date_utc)})).filter(r => concerne(r, nom, type)).sort((a, b) => b.date - a.date);
+  const {nom, type, ctx} = ficheOuverte, maintenant = Date.now();
+  const evts = donnees.evenements.map(e => ({...e, date:new Date(e.debut_utc)})).filter(e => concerne(e, nom, type, ctx) && +e.date + duree(e)*6e4 > maintenant).sort((a, b) => a.date - b.date);
+  const res = (donnees.resultats||[]).map(r => ({...r, date:new Date(r.date_utc)})).filter(r => concerne(r, nom, type, ctx)).sort((a, b) => b.date - a.date);
   const ex = evts[0] || res[0];
-  $("titreFiche").innerHTML = `${esc(nom)}<small>${esc(type === "comp" ? (NOM[ex?.sport] && norm(NOM[ex.sport]) !== norm(nom) ? NOM[ex.sport] : "Compétition") : [...new Set([...evts, ...res].map(x => x.competition).filter(Boolean))].slice(0, 3).join(" · ") || "Équipe ou joueur")}</small>`;
+  $("titreFiche").innerHTML = `${esc(nom)}${nomCtx(ctx) ? ` <span style="font-size:15px;color:var(--mute)">(${nomCtx(ctx)})</span>` : ""}<small>${esc(type === "comp" ? (NOM[ex?.sport] && norm(NOM[ex.sport]) !== norm(nom) ? NOM[ex.sport] : "Compétition") : [...new Set([...evts, ...res].map(x => x.competition).filter(Boolean))].slice(0, 3).join(" · ") || "Équipe ou joueur")}</small>`;
   $("favFiche").innerHTML = type === "nom" ? `<button class="ico" data-fav="${esc(nom)}" aria-pressed="${estFav(nom)}" aria-label="${estFav(nom) ? "Retirer des" : "Ajouter aux"} favoris">${estFav(nom) ? "★" : "☆"}</button>` : "";
   const q = d => `<span class="q"><b class="cond">${esc(fHeure.format(d))}</b>${esc(quand(d))}</span>`;
   const enCours = evts.filter(e => etat(e) === "direct"), aVenir = evts.filter(e => etat(e) !== "direct").slice(0, 10);
@@ -907,27 +912,27 @@ function dessinerFiche(){
   let tete = "";
   if(type === "nom"){
     const sp = [...new Set(res.map(x => x.sport).concat(evts.map(x => x.sport)))];
-    const infos = sp.map(s => { const pl = placeClassement(s, nom), f = donnees.formes?.[s]?.[nom]; return pl || f ? `<p style="margin:10px 0 0">📊 ${esc(NOM[s] || s)}${pl ? " : " + esc(texteClassement(s, pl)) : ""}${f ? " · forme " + htmlForme(f) : ""}</p>` : ""; }).join("");
+    const infos = [...new Map(sp.map(s => [placeClassement(s, nom)?.sport || s, s])).values()].map(s => { const pl = placeClassement(s, nom), f = donnees.formes?.[pl?.sport || s]?.[nom]; return pl || f ? `<p style="margin:10px 0 0">📊 ${esc(pl?.comp || NOM[s] || s)}${pl ? " : " + esc(texteClassement(pl.sport, pl)) : ""}${f ? " · forme " + htmlForme(f) : ""}</p>` : ""; }).join("");
     if(infos) tete = montre ? infos : `<button class="voir-f" data-devoiler="${esc(cleF)}">Voir la forme et le classement</button>`;
   } else {
     const sp = Object.keys(donnees.classements || {}).find(k => donnees.classements[k].nom === nom || (ex && k === ex.sport));
     const c = sp && donnees.classements[sp];
     if(c){
       const fav = new Set((prefs.favoris||[]).map(norm));
-      const tab = c.groupes.map(g => `${g.nom ? `<p class="aide" style="margin:10px 0 0">${esc(g.nom)}</p>` : ""}<table class="tab-cl"><thead><tr><th>#</th><th>Équipe</th>${g.equipes[0].pts ? "<th>J</th><th>Pts</th><th>Diff</th>" : "<th>Bilan</th><th>%</th><th>Série</th>"}${donnees.formes?.[sp] ? "<th>Forme</th>" : ""}</tr></thead><tbody>${g.equipes.map(x => `<tr class="${fav.has(norm(x.equipe)) ? "moi" : ""}"><td>${x.rang}</td><td><button class="lien-f" data-fiche="${esc(x.equipe)}" data-type="nom" style="all:unset;cursor:pointer">${esc(x.equipe)}</button></td>${x.pts ? `<td>${esc(x.j)}</td><td>${esc(x.pts)}</td><td>${esc(x.diff)}</td>` : `<td>${esc(x.bilan)}</td><td>${esc(x.pct)}</td><td>${esc(x.serie.replace("W", "V").replace("L", "D"))}</td>`}${donnees.formes?.[sp] ? `<td>${htmlForme(donnees.formes[sp][x.equipe] || "")}</td>` : ""}</tr>`).join("")}</tbody></table>`).join("");
-      tete = bloc("Classement", montre ? tab : `<button class="voir-f" data-devoiler="${esc(cleF)}">Voir le classement</button>`);
+      const tab = c.groupes.map(g => `${g.nom ? `<p class="aide" style="margin:10px 0 0">${esc(g.nom)}</p>` : ""}<table class="tab-cl"><thead><tr><th>#</th><th>Équipe</th>${g.equipes[0].pts ? "<th>J</th><th>Pts</th><th>Diff</th>" : "<th>Bilan</th><th>%</th><th>Série</th>"}${donnees.formes?.[sp] ? "<th>Forme</th>" : ""}</tr></thead><tbody>${g.equipes.map(x => `<tr class="${fav.has(norm(x.equipe)) ? "moi" : ""}"><td>${x.rang}</td><td><button class="lien-f" data-fiche="${esc(x.equipe)}" data-type="nom" data-ctx="${esc(ctxDe({sport:sp}))}" style="all:unset;cursor:pointer">${esc(x.equipe)}</button></td>${x.pts ? `<td>${esc(x.j)}</td><td>${esc(x.pts)}</td><td>${esc(x.diff)}</td>` : `<td>${esc(x.bilan)}</td><td>${esc(x.pct)}</td><td>${esc(x.serie.replace("W", "V").replace("L", "D"))}</td>`}${donnees.formes?.[sp] ? `<td>${htmlForme(donnees.formes[sp][x.equipe] || "")}</td>` : ""}</tr>`).join("")}</tbody></table>`).join("");
+      tete = bloc("Classement" + (c.calcule ? " (calculé par l'appli)" : ""), montre ? tab : `<button class="voir-f" data-devoiler="${esc(cleF)}">Voir le classement</button>`);
     }
   }
   const corps = tete + bloc("En cours", enCours.map(ligneEv).join("")) + bloc("À venir", aVenir.map(ligneEv).join(""))
     + bloc("Derniers résultats", res.slice(0, 8).map(ligneRes).join(""))
-    || `<p class="vide-msg">Rien de prévu dans les ${jours} prochains jours, ni de résultat cette semaine.</p>`;
+    || `<p class="vide-msg">Rien de prévu dans les 3 prochaines semaines, ni de résultat ces 7 derniers jours.</p>`;
   $("corpsFiche").innerHTML = corps + (donnees.resultats ? "" : `<p class="aide">Chargement des résultats…</p>`);
 }
 $("bFermerFiche").addEventListener("click", fermerFiche);
 $("fiche").addEventListener("keydown", ev => { if(ev.key === "Escape") fermerFiche(); });
 $("fiche").addEventListener("click", ev => {
   const d = ev.target.closest("[data-devoiler]"); if(d){ devoiles.add(d.dataset.devoiler); dessinerFiche(); return; }
-  const f = ev.target.closest("[data-fiche]"); if(f){ ouvrirFiche(f.dataset.fiche, f.dataset.type); $("corpsFiche").scrollTop = 0; return; }
+  const f = ev.target.closest("[data-fiche]"); if(f){ ouvrirFiche(f.dataset.fiche, f.dataset.type, f.dataset.ctx); $("corpsFiche").scrollTop = 0; return; }
   const a = ev.target.closest("[data-aller]"); if(a){ const e = donnees.evenements.find(x => x.id === a.dataset.aller); if(!e) return;
     fermerFiche(); creneau = ""; familleChoisie = "tout"; jourChoisi = fCle.format(new Date(e.debut_utc)); ouvertsEv.add(e.id); afficherProgramme();
     document.querySelector(`[data-ev="${CSS.escape(e.id)}"]`)?.scrollIntoView({block:"center"}); }
@@ -955,15 +960,23 @@ function titreRes(r, visible){
 /* ---- infos en plus sur un résultat : buteurs, classement, forme, prochain match ---- */
 const rangFr = n => n === 1 ? "1er" : n + "e";
 const htmlForme = f => f ? `<span class="forme" aria-label="Forme : ${esc([...f].map(x => ({V:"victoire",N:"nul",D:"défaite"})[x]).join(", "))}">${[...f].map(x => `<i class="${x}">${x}</i>`).join("")}</span>` : "";
-function placeClassement(sport, equipe){
+const CHAMPIONNATS = ["ligue1","ligue2","premier_league","liga","serie_a","bundesliga","foot_fem","top14","nba","nhl"];
+function placeDans(sport, equipe){
   const c = donnees.classements?.[sport]; if(!c) return null;
-  for(const g of c.groupes){ const l = g.equipes.find(x => norm(x.equipe) === norm(equipe)); if(l) return {...l, groupe:g.nom}; }
+  for(const g of c.groupes){ const l = g.equipes.find(x => norm(x.equipe) === norm(equipe)); if(l) return {...l, groupe:g.nom, sport, comp:c.nom}; }
   return null;
 }
-const texteClassement = (sport, l) => `${rangFr(l.rang)}${l.groupe ? " " + l.groupe.replace("Conférence ", "à l'") : ""} · ${l.pts ? l.pts + " pts" : l.bilan}`;
-function prochainDe(nom){
+// match de coupe : on montre la place du club dans son championnat (même sport, même genre)
+function placeClassement(sport, equipe){
+  const ici = placeDans(sport, equipe); if(ici) return ici;
+  const c = ctxDe({sport});
+  for(const k of CHAMPIONNATS) if(k !== sport && ctxDe({sport:k}) === c){ const l = placeDans(k, equipe); if(l) return l; }
+  return null;
+}
+const texteClassement = (sport, l) => `${l.sport !== sport ? l.comp + " : " : ""}${rangFr(l.rang)}${l.groupe ? " " + l.groupe.replace("Conférence ", "à l'") : ""} · ${l.pts ? l.pts + " pts" : l.bilan}`;
+function prochainDe(nom, ctx){
   const n = Date.now();
-  return donnees.evenements.map(e => ({...e, date:new Date(e.debut_utc)})).filter(e => e.date > n && concerne(e, nom, "nom")).sort((a, b) => a.date - b.date)[0];
+  return donnees.evenements.map(e => ({...e, date:new Date(e.debut_utc)})).filter(e => e.date > n && concerne(e, nom, "nom", ctx)).sort((a, b) => a.date - b.date)[0];
 }
 function detailRes(r){
   const d = r.details || {}, eq = r.equipes || [], l = [];
@@ -978,7 +991,7 @@ function detailRes(r){
     if(pl || f) l.push(`📊 <b>${esc(e)}</b>${pl ? " : " + esc(texteClassement(r.sport, pl)) : ""}${f ? " · forme " + htmlForme(f) : ""}`);
   }
   for(const e of eq.slice(0, 2)){
-    const pr = prochainDe(e);
+    const pr = prochainDe(e, ctxDe(r));
     if(pr) l.push(`⏭ <b>${esc(e)}</b> : ${esc(quand(pr.date))} ${pr.heure_connue === false ? "" : esc(fHeure.format(pr.date))} · ${esc(pr.titre)}${pr.diffuseurs?.length ? " · " + esc(pr.diffuseurs.map(court).join(" / ")) : ""}`);
   }
   return l;
@@ -993,7 +1006,7 @@ function carteRes(r){
   const info = [r.details?.tour, r.details?.tableau].filter(Boolean).join(" · ");
   let droite;
   if(cache) droite = `<button class="voir" data-voir-res="${esc(r.id)}" aria-label="Voir le résultat : ${esc(r.titre)}">Voir ${aLignes ? "le podium" : "le score"}</button>`;
-  else if(r.score) droite = `<span class="sc cond">${esc(r.score)}${r.gagnant === "Match nul" ? "<small>match nul</small>" : ""}</span>`;
+  else if(r.score) droite = `<span class="sc cond"${/forfait/i.test(r.score) ? ' style="font-size:14px"' : ""}>${esc(/^FF|– W$|^W –/.test(r.score) ? "Forfait" : r.score)}${r.gagnant === "Match nul" ? "<small>match nul</small>" : ""}</span>`;
   else droite = `<span class="sc cond" style="font-size:14px">🏆 ${esc(r.gagnant||"")}<small>${ouvert ? "▴ masquer" : "▾ détail"}</small></span>`;
   if(r.score && visible && ouvrable) droite = droite.replace("</span>", `<small>${ouvert ? "▴ masquer" : "▾ détail"}</small></span>`);
   const lignes = ouvert ? `<div class="lignes">${plus.map(x => `<p>${x}</p>`).join("")}${ficheLigne(r)}</div>` : "";
@@ -1024,7 +1037,7 @@ function afficherResultats(){
 $("resSports").addEventListener("click", ev => { const b = ev.target.closest("[data-famres]"); if(b){ familleRes = b.dataset.famres; afficherResultats(); } });
 $("resListe").addEventListener("click", ev => {
   const v = ev.target.closest("[data-voir-res]"); if(v){ devoiles.add(v.dataset.voirRes); ouvertsRes.add(v.dataset.voirRes); afficherResultats(); return; }
-  const fi = ev.target.closest("[data-fiche]"); if(fi){ ouvrirFiche(fi.dataset.fiche, fi.dataset.type); return; }
+  const fi = ev.target.closest("[data-fiche]"); if(fi){ ouvrirFiche(fi.dataset.fiche, fi.dataset.type, fi.dataset.ctx); return; }
   if(ev.target.closest(".lignes")) return;
   const c = ev.target.closest("[data-res]"); if(c){ const id = c.dataset.res; ouvertsRes.has(id) ? ouvertsRes.delete(id) : ouvertsRes.add(id); afficherResultats(); }
 });
@@ -1558,6 +1571,49 @@ function repondre(question){
   const homonymes = [...new Map(noms.filter(x => x.joueur).map(x => [x.joueur.nom, x.joueur])).values()];
   if(homonymes.length > 1)   // « Mbappé » : Kylian (Real Madrid) ou Ethan (Lille) ?
     return "Il y a plusieurs joueurs à ce nom : " + homonymes.slice(0, 4).map(j => `<b>${esc(j.nom)}</b> (${esc(j.club)})`).join(", ") + ". Précise le prénom, par exemple « Prochain match de " + esc(homonymes[0].nom) + " ».";
+  const nsQ = noms.map(x => x.n);
+  const deNom = x => (x.equipes||[]).some(y => nsQ.includes(nq(y))) || (x.joueurs||[]).some(j => nsQ.includes(nq(j.nom))) || nsQ.some(n => (" " + nq(x.titre) + " ").includes(" " + n + " "));
+  // équipe des classements qui correspond à la question (« Lens », « le PSG »)
+  const equipeCl = () => { for(const [k, c] of Object.entries(donnees.classements || {})) for(const g of c.groupes) for(const l of g.equipes) if(nsQ.includes(nq(l.equipe)) || nsQ.some(n => nq(l.equipe).split(" ").includes(n) && n.length > 3)) return {k, l, g}; return null; };
+  const spoil = "Le mode sans spoil est activé, je ne dévoile ni classement, ni forme, ni buteurs. Désactive-le dans Réglages, ou ouvre la fiche de l'équipe et touche « Voir ».";
+  // « Qu'est-ce qui passe en ce moment ? »
+  if(/\b(en ce moment|en direct|maintenant|en cours|actuellement)\b/.test(q) && !/\b(classement|forme)\b/.test(q)){
+    let l = tous.filter(e => etat(e) === "direct");
+    l = noms.length ? l.filter(deNom) : sp ? l.filter(e => sp.sports.includes(e.sport)) : l.filter(e => garder(e, prefs));
+    if(!l.length) return noms.length || sp ? "Rien en cours pour ça en ce moment." : "Rien en cours en ce moment parmi tes sports.";
+    return `${l.length} en cours${noms.length || sp ? "" : " parmi tes sports"} :` + l.slice(0, 6).map(mini).join("") + (l.length > 6 ? `<br><span style="font-size:13px;color:var(--mute)">… et ${l.length - 6} autres.</span>` : "");
+  }
+  // « Classement de la Ligue 1 ? », « Lens est à quelle place ? »
+  if(/\b(classement|classe|classee|place|position|rang)\b/.test(q)){
+    if(prefs.sans_spoil) return spoil;
+    const eq = noms.length ? equipeCl() : null;
+    if(eq){ const f = donnees.formes?.[eq.k]?.[eq.l.equipe];
+      return `<b>${esc(eq.l.equipe)}</b> est ${rangFr(eq.l.rang)}${eq.g.nom ? " " + esc(eq.g.nom.replace("Conférence ", "de la conférence ")) : ""} en ${esc(donnees.classements[eq.k].nom)} : ${eq.l.pts ? esc(eq.l.pts) + " pts en " + esc(eq.l.j) + " matchs" : esc(eq.l.bilan)}${eq.l.diff ? " (diff. " + esc(eq.l.diff) + ")" : ""}.${f ? "<br>Forme : " + htmlForme(f) : ""}
+        <br><button class="bt" data-fiche="${esc(donnees.classements[eq.k].nom)}" data-type="comp" style="margin-top:8px">Voir le classement complet</button>`; }
+    const k = sp?.sports.find(x => donnees.classements?.[x]);
+    if(!k) return sp ? `Je n'ai pas de classement pour ${esc(sp.mot)}. J'ai ceux des championnats de foot (France, Angleterre, Espagne, Italie, Allemagne, foot féminin), des coupes d'Europe, du Top 14, de la NBA et de la NHL.` : "De quel championnat ? Par exemple « Classement de la Ligue 1 ».";
+    const c = donnees.classements[k];
+    return `Classement ${esc(c.nom)}${c.calcule ? " (calculé par l'appli)" : ""} :` + c.groupes.map(g => `${g.nom ? `<br><b>${esc(g.nom)}</b>` : ""}` + g.equipes.slice(0, 5).map(l => `<br>${l.rang}. ${esc(l.equipe)} — ${l.pts ? esc(l.pts) + " pts" : esc(l.bilan)}`).join("")).join("")
+      + `<br><button class="bt" data-fiche="${esc(c.nom)}" data-type="comp" style="margin-top:8px">Voir le classement complet</button>`;
+  }
+  // « Forme de Lens ? »
+  if(/\bforme\b/.test(q) && noms.length){
+    if(prefs.sans_spoil) return spoil;
+    const eq = equipeCl(); const k = eq ? eq.k : Object.keys(donnees.formes || {}).find(x => Object.keys(donnees.formes[x]).some(n => nsQ.includes(nq(n))));
+    const nomEq = eq ? eq.l.equipe : k && Object.keys(donnees.formes[k]).find(n => nsQ.includes(nq(n)));
+    const f = k && donnees.formes?.[k]?.[nomEq];
+    return f ? `Forme de <b>${esc(nomEq)}</b> sur ses 5 derniers matchs de ${esc(NOM[k] || k)} (du plus ancien au plus récent) : ${htmlForme(f)}` : "Je n'ai pas la forme de cette équipe (je la calcule pour les championnats de foot et le Top 14).";
+  }
+  // « Qui a marqué pour le PSG ? »
+  if(/\b(marque|marques|marquee|buteur|buteurs|buts?|essais?)\b/.test(q) && noms.length){
+    if(prefs.sans_spoil) return spoil;
+    // équipe féminine seulement si la question le demande (« les féminines du PSG »)
+    const fem = /\b(feminine|feminines|femmes|filles)\b/.test(q);
+    const r = (donnees.resultats||[]).map(x => ({...x, date:new Date(x.date_utc)})).filter(x => deNom(x) && (x.details?.buteurs || x.details?.essais || x.details?.leaders))
+      .sort((a, b) => ((ctxDe(a).includes(":F") !== fem) - (ctxDe(b).includes(":F") !== fem)) || (b.date - a.date))[0];
+    if(!r) return "Je n'ai pas de buteurs pour cette équipe sur les 7 derniers jours.";
+    return `<b>${esc(r.titre)}</b> (${esc(r.competition)}, ${esc(fJour.format(r.date))}) : ${esc(r.score)}<br>` + detailRes(r).filter(x => /^(⚽|🟥|🏉|🏀)/.test(x)).join("<br>");
+  }
   if(/\b(resultats?|score|scores|gagne|gagnes|perdu|vainqueur|victoire|defaite|qui a gagne)\b/.test(q)){
     let rs = (donnees.resultats||[]).map(r => ({...r, date:new Date(r.date_utc)})).sort((x, y) => y.date - x.date);
     if(noms.length){ const ns = noms.map(x => x.n); rs = rs.filter(r => (r.equipes||[]).some(x => ns.includes(nq(x))) || (r.joueurs||[]).some(j => ns.includes(nq(j.nom))) || ns.some(n => (" " + nq(r.titre) + " " + (r.lignes||[]).map(nq).join(" ") + " ").includes(" " + n + " "))); }
@@ -1602,10 +1658,10 @@ function repondre(question){
   }
   if(!liste && !pl && noms.length && !sp){
     // même nom dans plusieurs sports (PSG foot / hand…) : le prochain rendez-vous de chacun, favoris et sports suivis d'abord
-    const parFam = new Map(); for(const e of evts){ const f = famille(e.sport); if(!parFam.has(f)) parFam.set(f, e); }
+    const parFam = new Map(); for(const e of evts){ const f = ctxDe(e); if(!parFam.has(f)) parFam.set(f, e); }
     if(parFam.size > 1){
-      const lst = [...parFam.values()].sort((a, b) => (estFavori(b, prefs) - estFavori(a, prefs)) || (sportOn(prefs, b.sport) - sportOn(prefs, a.sport)) || (a.date - b.date)).slice(0, 3);
-      return `${esc(sujet)} joue dans plusieurs sports. Prochains rendez-vous :` + lst.map(e => `<br><span style="font-size:13px;color:var(--mute)">${esc(NOM[e.sport] || "")}</span>${mini(e)}`).join("");
+      const lst = [...parFam.values()].sort((a, b) => (estFavori(b, prefs) - estFavori(a, prefs)) || (sportOn(prefs, b.sport) - sportOn(prefs, a.sport)) || (ctxDe(a).includes(":F") - ctxDe(b).includes(":F")) || (a.date - b.date)).slice(0, 4);
+      return `${esc(sujet)} a plusieurs équipes. Prochains rendez-vous :` + lst.map(e => `<br><span style="font-size:13px;color:var(--mute)">${esc(NOM[e.sport] || "")}${ctxDe(e).includes(":F") && !/fémin/i.test(NOM[e.sport] || "") ? " (féminines)" : ""}</span>${mini(e)}`).join("");
     }
   }
   if(!liste && !pl){
@@ -1618,7 +1674,7 @@ function repondre(question){
   const titre = `${evts.length} rendez-vous${pl ? " " + esc(pl[2]) : ""}${sujet ? " pour " + esc(sujet) : ""}${!noms.length && !sp && !parTitre ? " parmi tes sports" : ""} :`;
   return titre + extrait.map(mini).join("") + (evts.length > max ? `<br><span style="font-size:13px;color:var(--mute)">… et ${evts.length - max} autres dans le programme.</span>` : "");
 }
-const IDEES = ["Prochain match de la Karmine Corp ?", "Qu'est-ce qu'il y a ce soir ?", "Le biathlon ce week-end", "Quand joue le PSG ?", "Sur quelle chaîne est la F1 ?", "Les Bleus cette semaine"];
+const IDEES = ["Prochain match de la Karmine Corp ?", "Qu'est-ce qu'il y a ce soir ?", "Qu'est-ce qui passe en ce moment ?", "Classement de la Ligue 1 ?", "Qui a marqué pour le PSG ?", "Le biathlon ce week-end", "Quand joue le PSG ?", "Sur quelle chaîne est la F1 ?", "Les Bleus cette semaine"];
 function bulle(html, qui){ const d = document.createElement("div"); d.className = "bulle " + qui; d.innerHTML = html; $("filAssistant").appendChild(d); d.scrollIntoView({block:"end"}); }
 function poser(texte){
   if(!texte.trim() || !donnees) return;
@@ -1642,6 +1698,7 @@ $("filAssistant").addEventListener("click", ev => {
   const a = ev.target.closest("[data-a-alerte]");
   if(a){ basculerAlerte(a.dataset.aAlerte); const e = donnees.evenements.find(x => x.id === a.dataset.aAlerte);
     const on = alerteActive(e); a.setAttribute("aria-pressed", on); a.textContent = on ? "🔔 Alerte activée" : "🔔 Activer l'alerte"; return; }
+  const fi = ev.target.closest("[data-fiche]"); if(fi){ ouvrirFiche(fi.dataset.fiche, fi.dataset.type, fi.dataset.ctx); return; }
   const v = ev.target.closest("[data-a-voir]");
   if(v){ fermerAssistant(); montrer("vProgramme"); jourChoisi = v.dataset.aVoir; familleChoisie = "tout"; afficherProgramme(); scrollTo(0, 0); }
 });
