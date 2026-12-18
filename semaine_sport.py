@@ -962,6 +962,8 @@ class Resultats:
     def __init__(self):
         self.liste: list[dict] = []
         self.vus: set[str] = set()
+        self.classements: dict = {}    # {sport: {"nom", "saison", "groupes": [{"nom", "equipes": [...]}]}}
+        self.formes: dict = {}         # {sport: {equipe: "VNDVV"}} du plus ancien au plus recent
 
     def ajouter(self, sport, competition, titre, date_utc, score="", gagnant="", lignes=None,
                 equipes=None, joueurs=None, details=None, cle=None):
@@ -995,14 +997,100 @@ def espn_score(comp, traduire=None):
     return nd, ne, f"{sd} – {se}{tab}", gagnant
 
 
+def espn_extras(code: str, comp: dict, score: str) -> dict:
+    """Buteurs, cartons rouges, essais, meilleurs marqueurs et note de suspense d'un match ESPN termine."""
+    out = {}
+    cotes = {x.get("team", {}).get("id"): (0 if x.get("homeAway") == "home" else 1) for x in comp.get("competitors", [])}
+    nom = lambda d: ((d.get("athletesInvolved") or [{}])[0].get("shortName")
+                     or (d.get("athletesInvolved") or [{}])[0].get("displayName") or "")
+    mins = lambda d: (d.get("clock") or {}).get("displayValue", "")
+    if code.startswith("soccer/"):
+        buts, rouges = [], []
+        for d in comp.get("details") or []:
+            if d.get("shootout"):
+                continue
+            if d.get("scoringPlay"):
+                cote = cotes.get((d.get("team") or {}).get("id"), 0)
+                buts.append({"c": cote, "n": nom(d), "m": mins(d),
+                             "t": "csc" if d.get("ownGoal") else "pen" if d.get("penaltyKick") else ""})
+            elif d.get("redCard"):
+                rouges.append({"c": cotes.get((d.get("team") or {}).get("id"), 0), "n": nom(d), "m": mins(d)})
+        if buts: out["buteurs"] = buts
+        if rouges: out["rouges"] = rouges
+    elif code.startswith("rugby/"):
+        essais = [{"c": cotes.get((d.get("team") or {}).get("id"), 0), "n": nom(d), "m": mins(d)}
+                  for d in comp.get("details") or [] if ((d.get("type") or {}).get("text") or "").lower() == "try"]
+        if essais: out["essais"] = essais
+    elif code.startswith("basketball/"):
+        lead = []
+        for x in sorted(comp.get("competitors", []), key=lambda x: 0 if x.get("homeAway") == "home" else 1):
+            for cat in x.get("leaders") or []:
+                if cat.get("name") == "points" and cat.get("leaders"):
+                    l = cat["leaders"][0]
+                    lead.append({"c": 0 if x.get("homeAway") == "home" else 1,
+                                 "n": (l.get("athlete") or {}).get("shortName") or "", "v": f"{l.get('displayValue')} pts"})
+        if lead: out["leaders"] = lead
+    # note de suspense (affichable en mode sans spoil : elle ne dit pas qui a gagne)
+    m = re.match(r"\s*(\d+)\s*–\s*(\d+)", score or "")
+    detail = (((comp.get("status") or {}).get("type") or {}).get("detail") or "")
+    if m:
+        a, b = int(m.group(1)), int(m.group(2)); ecart, total = abs(a - b), a + b
+        notes = []
+        if code.startswith("soccer/"):
+            tard = any(re.match(r"(8[5-9]|9\d|1[01]\d)", x["m"]) for x in out.get("buteurs", []))
+            if "t.a.b" in score: notes.append("Tirs au but")
+            elif ecart <= 1 and tard: notes.append("Dénouement tardif")
+            elif ecart <= 1: notes.append("Match serré")
+            if total >= 5: notes.append("Festival de buts")
+            if out.get("rouges"): notes.append("Carton rouge")
+        elif code.startswith("basketball/"):
+            if len((comp.get("competitors") or [{}])[0].get("linescores") or []) > 4: notes.append("Prolongation")
+            elif ecart <= 5: notes.append("Match serré")
+            elif ecart >= 20: notes.append("Match à sens unique")
+        elif code.startswith("rugby/"):
+            notes.append("Match serré" if ecart <= 7 else "Match à sens unique" if ecart >= 25 else "")
+        elif code.startswith("hockey/") or code.startswith("football/"):
+            if "OT" in detail or "SO" in detail: notes.append("Prolongation")
+            elif ecart <= 1 if code.startswith("hockey/") else ecart <= 7: notes.append("Match serré")
+        notes = [n for n in notes if n]
+        if notes: out["suspense"] = notes
+    return out
+
+
+def formes_ligue(donnees_par_mois: list[dict]) -> dict:
+    """{equipe: "VNDVV"} sur les 5 derniers matchs termines, du plus ancien au plus recent."""
+    matchs = []
+    for donnees in donnees_par_mois:
+        for ev in donnees.get("events", []):
+            comp = (ev.get("competitions") or [{}])[0]
+            if espn_termine(comp):
+                matchs.append((ev.get("date") or "", comp))
+    hist = {}
+    for _, comp in sorted(matchs, key=lambda x: x[0]):
+        cs = comp.get("competitors") or []
+        if len(cs) != 2:
+            continue
+        nul = not any(x.get("winner") for x in cs)
+        for x in cs:
+            n = x.get("team", {}).get("displayName")
+            if n:
+                hist.setdefault(n, []).append("N" if nul else "V" if x.get("winner") else "D")
+    return {n: "".join(h[-5:]) for n, h in hist.items()}
+
+
 def res_ligues(r: Resultats, p: Programme, debut, fin):
     for sport, (code, nom, decoupage) in LIGUES.items():
         francais = clubs_francais() if sport in SEULEMENT_CLUBS_FRANCAIS else None
-        for periode in periodes(debut, fin, decoupage):
+        lus = []
+        pers = periodes(debut, fin, decoupage)
+        if decoupage == "mois" and sport in FORMES:      # mois precedent : 5 derniers matchs de chaque equipe
+            pers = mois_entre(debut - timedelta(days=35), debut - timedelta(days=35)) + [x for x in pers]
+        for periode in dict.fromkeys(pers):
             try:
                 donnees = lire_json_url(f"{ESPN}/{code}/scoreboard?dates={periode}") or {}
             except urllib.error.URLError:
                 continue
+            lus.append(donnees)
             for ev in donnees.get("events", []):
                 comp = (ev.get("competitions") or [{}])[0]
                 dt = parse_utc(ev.get("date"))
@@ -1012,7 +1100,46 @@ def res_ligues(r: Resultats, p: Programme, debut, fin):
                 if francais is not None and not ({dom, ext} & francais):
                     continue
                 r.ajouter(sport, nom, f"{dom} – {ext}", dt, score, gagnant, equipes=[dom, ext], cle=ev.get("id"),
-                          details={"ou": lieu_espn(comp)})
+                          details={"ou": lieu_espn(comp), **espn_extras(code, comp, score)})
+        if sport in FORMES and lus:
+            r.formes[sport] = formes_ligue(lus)
+
+
+# forme (5 derniers matchs) calculee depuis les scoreboards mensuels
+FORMES = {"ligue1", "ligue2", "premier_league", "liga", "serie_a", "bundesliga", "top14", "foot_fem", "champions_cup"}
+# classements ESPN (le Top 14 n'y est pas a jour : on ne le prend pas)
+CLASSEMENTS = {"ligue1": "soccer/fra.1", "ligue2": "soccer/fra.2", "premier_league": "soccer/eng.1",
+               "liga": "soccer/esp.1", "serie_a": "soccer/ita.1", "bundesliga": "soccer/ger.1",
+               "foot_fem": "soccer/fra.w.1", "nba": "basketball/nba", "nhl": "hockey/nhl"}
+
+
+def res_classements(r: Resultats, p: Programme, debut, fin):
+    annee = fin.year if fin.month >= 7 else fin.year - 1        # saison 2026-27 -> 2026 ou 2027 selon la ligue
+    for sport, code in CLASSEMENTS.items():
+        try:
+            data = lire_json_url(f"https://site.api.espn.com/apis/v2/sports/{code}/standings") or {}
+        except urllib.error.URLError:
+            continue
+        groupes = []
+        for g in data.get("children") or [data]:
+            st = g.get("standings") or {}
+            saison = str(st.get("seasonDisplayName") or (data.get("season") or {}).get("displayName") or "")
+            if str(annee) not in saison and str(annee + 1) not in saison:
+                continue                                    # classement d'une ancienne saison
+            lignes = []
+            for i, e in enumerate(st.get("entries") or []):
+                v = {x.get("name"): x.get("displayValue") for x in e.get("stats") or []}
+                lignes.append({"equipe": (e.get("team") or {}).get("displayName", "?"),
+                               "rang": int(v.get("rank") or v.get("playoffSeed") or i + 1),
+                               "j": v.get("gamesPlayed") or "", "pts": v.get("points") if code.startswith(("soccer", "hockey")) else "",
+                               "diff": v.get("pointDifferential") or v.get("differential") or "",
+                               "bilan": v.get("overall") or "", "pct": v.get("winPercent") or "", "serie": v.get("streak") or ""})
+            lignes.sort(key=lambda x: x["rang"])
+            if lignes:
+                nom_g = {"Eastern Conference": "Conférence Est", "Western Conference": "Conférence Ouest"}.get(g.get("name"), "")
+                groupes.append({"nom": nom_g if len(data.get("children") or []) > 1 else "", "equipes": lignes})
+        if groupes:
+            r.classements[sport] = {"nom": LIGUES.get(sport, ("", sport))[1], "groupes": groupes}
 
 
 def res_bleus(r: Resultats, p: Programme, debut, fin):
@@ -1031,7 +1158,7 @@ def res_bleus(r: Resultats, p: Programme, debut, fin):
                     continue
                 dom, ext, score, gagnant = espn_score(comp, lambda x: PAYS_FR.get(x, x))
                 r.ajouter(sport, nom, f"{dom} – {ext}", dt, score, gagnant, equipes=[dom, ext],
-                          details={"genre": genre, "ou": lieu_espn(comp)}, cle=ev.get("id"))
+                          details={"genre": genre, "ou": lieu_espn(comp), **espn_extras(code, comp, score)}, cle=ev.get("id"))
 
 
 def res_tennis(r: Resultats, p: Programme, debut, fin):
@@ -1233,13 +1360,14 @@ def fis_classement(html: str):
         rang = re.search(r'justify-right pr-1 bold">\s*(\d+)\s*<', bloc)
         nom = re.search(r'athlete-name">\s*([^<]+?)\s*<', bloc)
         nat = re.search(r'country__name-short">\s*([A-Z]{3})', bloc)
+        ecart = re.search(r'g-xs-5 justify-right bold">\s*(\+[\d:.,]+)', bloc)
         if not (rang and nom):
             continue
         mots = nom.group(1).replace("&#39;", "'").split()
         famille = [w for w in mots if w.isupper() and len(w) > 1] or mots[:1]
         prenom = " ".join(w for w in mots if w not in famille)
         sortie.append((int(rang.group(1)), f"{prenom} {' '.join(w.title() for w in famille)}".strip(),
-                       nat.group(1) if nat else ""))
+                       nat.group(1) if nat else "", ecart.group(1) if ecart else ""))
     return sortie
 
 
@@ -1279,14 +1407,15 @@ def res_fis(r: Resultats, p: Programme, debut, fin):
                         continue
                     genre = FIS_GENRE.get(cat.group(2), "")
                     epreuve = fis_epreuve(disc.group(1)) if disc else nom_sport
-                    lignes = [f"{['🥇', '🥈', '🥉'][i]} {n} ({nat})" for i, (_, n, nat) in enumerate(classement[:3])]
-                    lignes += [f"🇫🇷 {n} : {rang_fr(rg)}" for rg, n, nat in classement if nat == "FRA" and rg > 3][:5]
+                    ec = lambda e: f" à {e}" if e else ""
+                    lignes = [f"{['🥇', '🥈', '🥉'][i]} {n} ({nat}){ec(e) if i else ''}" for i, (_, n, nat, e) in enumerate(classement[:3])]
+                    lignes += [f"🇫🇷 {n} : {rang_fr(rg)}{ec(e)}" for rg, n, nat, e in classement if nat == "FRA" and rg > 3][:6]
                     r.ajouter(sport, nom_compet, f"{lieu} — {epreuve} {genre}".strip(" —"), dt,
                               gagnant=classement[0][1], lignes=lignes, cle=f"fis-{raceid.group(1)}",
                               details={"genre": genre})
 
 
-SOURCES_RESULTATS = [("Résultats foot / rugby / NBA", res_ligues), ("Résultats des Bleus", res_bleus),
+SOURCES_RESULTATS = [("Résultats foot / rugby / NBA", res_ligues), ("Classements", res_classements), ("Résultats des Bleus", res_bleus),
                      ("Résultats tennis", res_tennis), ("Résultats F1", res_f1),
                      ("Résultats Euroligue", res_euroligue), ("Résultats LoL", res_lol),
                      ("Résultats natation", res_natation), ("Résultats ski", res_fis)]
@@ -1940,7 +2069,7 @@ def main():
         "preferences": prefs, "erreurs": erreurs,
     }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     Path(args.sortie).with_name("resultats.json").write_text(json.dumps({
-        "genere_le": genere, "resultats": r.liste}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        "genere_le": genere, "resultats": r.liste, "classements": r.classements, "formes": r.formes}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     par_sport = {}
     for e in p.evenements:
