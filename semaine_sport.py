@@ -983,7 +983,7 @@ def tsdb_matchs(sport: str) -> list[dict]:
         if r not in lus:
             lus[r] = (tsdb(f"{TSDB}/eventsround.php?id={lid}&r={r}&s={saison}") or {}).get("events") or []
         return lus[r]
-    rond = journee_connue(sport)
+    rond, cherche = journee_connue(sport), False
     if rond:                           # la journée connue est-elle finie ? on avance (au plus 3 fois)
         for _ in range(3):
             evs = journee(rond)
@@ -993,6 +993,15 @@ def tsdb_matchs(sport: str) -> list[dict]:
             else:
                 break
     else:
+        # prochain match de la ligue (1 appel), sinon recherche jour par jour sur 10 jours
+        try:
+            nxt = (tsdb(f"{TSDB}/eventsnextleague.php?id={lid}") or {}).get("events") or []
+            rs = [int(e["intRound"]) for e in nxt if str(e.get("intRound") or "").isdigit()]
+            rond = min(rs) if rs else None
+            cherche = False
+        except urllib.error.URLError:
+            rond, cherche = None, True
+    if not rond and not journee_connue(sport) and cherche:
         for j in range(0, 11):
             d = now + timedelta(days=j)
             evs = (tsdb(f"{TSDB}/eventsday.php?d={d:%Y-%m-%d}&l={lid}") or {}).get("events") or []
