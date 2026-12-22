@@ -935,20 +935,38 @@ def lire_json_texte(url: str) -> str:
 # en cours avec eventsday (au plus 10 jours d'avance). Horaires en UTC.
 # --------------------------------------------------------------------------- #
 TSDB = "https://www.thesportsdb.com/api/v1/json/123"
-LIGUES_FR = {"betclic_elite": (4423, "Betclic Élite", 3, 4), "starligue": (4536, "Starligue", 3, 4),
-             "prod2": (5172, "Pro D2", 3, 4), "magnus": (4927, "Ligue Magnus", 6, 8)}   # (id, nom, journées passées, à venir)
+LIGUES_FR = {"betclic_elite": (4423, "Betclic Élite", 1, 3), "starligue": (4536, "Starligue", 1, 3),
+             "prod2": (5172, "Pro D2", 1, 3), "magnus": (4927, "Ligue Magnus", 2, 6)}   # (id, nom, journées passées, à venir)
 _TSDB: dict[str, list] = {}
 _TSDB_DERNIER = [0.0]
 
 
 def tsdb(url: str):
-    if CACHE is None:
-        import time
-        attente = 2.2 - (time.time() - _TSDB_DERNIER[0])      # limite de la clé gratuite : ~30 appels / minute
-        if attente > 0:
-            time.sleep(attente)
-        _TSDB_DERNIER[0] = time.time()
-    return lire_json_url(url) or {}
+    """Clé gratuite : on espace les appels de 6 s ; en cas de « 429 Too Many Requests », on attend 65 s et on réessaie une fois."""
+    import time
+    for essai in (1, 2):
+        if CACHE is None:
+            attente = 6 - (time.time() - _TSDB_DERNIER[0])
+            if attente > 0:
+                time.sleep(attente)
+            _TSDB_DERNIER[0] = time.time()
+        try:
+            return lire_json_url(url) or {}
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or essai == 2 or CACHE is not None:
+                raise
+            time.sleep(65)
+
+
+def journee_connue(sport: str) -> int | None:
+    """Journée en cours d'après le programme précédent (evenements.json), pour éviter de la rechercher jour par jour."""
+    try:
+        anciens = json.loads(Path(__file__).with_name("evenements.json").read_text(encoding="utf-8")).get("evenements", [])
+    except (OSError, ValueError):
+        return None
+    js = [int(m.group(1)) for e in anciens if e.get("sport") == sport
+          for m in [re.match(r"(\d+)e journée", (e.get("details") or {}).get("tour") or "")] if m]
+    return min(js) if js else None
 
 
 def tsdb_matchs(sport: str) -> list[dict]:
@@ -959,20 +977,34 @@ def tsdb_matchs(sport: str) -> list[dict]:
     now = datetime.now(timezone.utc)
     an = now.year if now.month >= 7 else now.year - 1
     saison = f"{an}-{an + 1}"
-    rond = None
-    for j in range(0, 11):
-        d = now + timedelta(days=j)
-        evs = (tsdb(f"{TSDB}/eventsday.php?d={d:%Y-%m-%d}&l={lid}") or {}).get("events") or []
-        rs = [int(e["intRound"]) for e in evs if str(e.get("intRound") or "").isdigit()]
-        if rs:
-            rond = min(rs)
-            break
+    _TSDB[sport] = []                  # en cas d'erreur, on ne réessaie pas pendant ce passage
+    lus = {}
+    def journee(r):
+        if r not in lus:
+            lus[r] = (tsdb(f"{TSDB}/eventsround.php?id={lid}&r={r}&s={saison}") or {}).get("events") or []
+        return lus[r]
+    rond = journee_connue(sport)
+    if rond:                           # la journée connue est-elle finie ? on avance (au plus 3 fois)
+        for _ in range(3):
+            evs = journee(rond)
+            fin_j = max((parse_utc((e.get("strTimestamp") or "") + "+00:00") or now for e in evs), default=now)
+            if evs and fin_j < now - timedelta(hours=6):
+                rond += 1
+            else:
+                break
+    else:
+        for j in range(0, 11):
+            d = now + timedelta(days=j)
+            evs = (tsdb(f"{TSDB}/eventsday.php?d={d:%Y-%m-%d}&l={lid}") or {}).get("events") or []
+            rs = [int(e["intRound"]) for e in evs if str(e.get("intRound") or "").isdigit()]
+            if rs:
+                rond = min(rs)
+                break
     if rond is None:
-        _TSDB[sport] = []
         return []
     matchs, vus = [], set()
     for r in range(max(1, rond - avant), rond + apres + 1):
-        for e in (tsdb(f"{TSDB}/eventsround.php?id={lid}&r={r}&s={saison}") or {}).get("events") or []:
+        for e in journee(r):
             if e.get("idEvent") in vus:
                 continue
             vus.add(e.get("idEvent"))
