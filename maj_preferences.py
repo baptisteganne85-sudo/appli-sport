@@ -61,7 +61,8 @@ def nettoyer(recu: dict, actuel: dict) -> dict:
     n = recu.get("niveaux")
     if isinstance(n, dict):
         for sp, cles in (("natation", NIV), ("athletisme", NIV), ("pingpong", NIV), ("flechettes", NIV), ("lol", ("lfl", "lec", "lck", "inter")),
-                        ("cs2", ("top", "autres")), ("valorant", ("top", "autres")), ("rocketleague", ("top", "autres"))):
+                        ("cs2", ("top", "autres")), ("valorant", ("top", "autres")), ("rocketleague", ("top", "autres")),
+                        ("dota2", ("top", "autres")), ("r6", ("top", "autres")), ("overwatch", ("top", "autres")), ("trackmania", ("top", "autres")), ("eafc", ("top", "autres")), ("fighting", ("top", "autres")), ("fortnite", ("top", "autres"))):
             if isinstance(n.get(sp), dict):
                 for k in cles:
                     if isinstance(n[sp].get(k), bool):

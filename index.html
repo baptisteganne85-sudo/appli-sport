@@ -131,6 +131,12 @@ a.bt{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .pied{font-size:12px;color:var(--mute);margin-top:22px}
 </style>
 <main class="vue" id="vProgramme"><div class="wrap">
+  <div class="carte" id="bandeauInstall" hidden style="display:flex;gap:10px;align-items:center;margin-top:10px">
+    <img src="icon-192.png" alt="" width="40" height="40" style="border-radius:10px;flex:none">
+    <p style="margin:0;flex:1;font-size:14px;line-height:1.35"><b>Installe l'appli</b><br><span class="aide" style="margin:0" id="txtBandeau">Plein écran, avec son icône, comme une vraie appli.</span></p>
+    <button class="bt plein" id="bBandeau" style="flex:none">Comment ?</button>
+    <button class="ico" id="bFermerBandeau" aria-label="Plus tard" style="flex:none"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
   <section class="hero" id="hero" aria-label="Prochain rendez-vous" hidden></section>
   <div class="jours" id="jours" role="toolbar" aria-label="Choisir un jour"></div>
   <div class="sports" id="sports" role="toolbar" aria-label="Filtrer par sport"></div>
@@ -268,6 +274,10 @@ details.bloc summary .nom{flex:1}
 #accueil input[type=checkbox],#carteCompte input[type=checkbox]{accent-color:var(--acc)}
 </style>
 <section class="vue" id="vReglages" hidden><div class="wrap">
+  <div class="carte" id="carteInstall" hidden><h2>📲 Installer l'appli</h2>
+    <p class="aide" id="txtInstall">Ajoute l'appli à ton écran d'accueil : elle s'ouvrira en plein écran, avec son icône, sans barre d'adresse.</p>
+    <button class="bt plein" id="bInstall" hidden>Installer « Ma semaine sport »</button>
+  </div>
   <div class="carte" id="carteCompte"><h2>Mon compte</h2>
     <div id="compteDeconnecte">
       <p class="aide">Avec un compte, tes filtres et tes alertes te suivent sur tous tes appareils, et tu reçois tes propres notifications.</p>
@@ -387,11 +397,15 @@ const SPORTS = [
   ["cs2","Counter-Strike 2"],["valorant","Valorant"],["rocketleague","Rocket League"],
   ["mls","MLS"],["eredivisie","Eredivisie"],["liga_portugal","Liga Portugal"],["saudi","Saudi Pro League"],["libertadores","Copa Libertadores"],
   ["six_nations","Tournoi des 6 Nations (tous les matchs)"],["six_nations_fem","Tournoi des 6 Nations féminin"],["golf_dp","Golf — DP World Tour"],
-  ["cyclocross","Cyclo-cross"],["dakar","Dakar"],["bobsleigh","Bobsleigh, luge et skeleton"],["wsbk","Superbike (WSBK)"]];
+  ["cyclocross","Cyclo-cross"],["dakar","Dakar"],["bobsleigh","Bobsleigh, luge et skeleton"],["wsbk","Superbike (WSBK)"],
+  // ajoutés le 18/12/2026 (masqués et sans alerte par défaut)
+  ["betclic_elite","Betclic Élite (basket)"],["starligue","Starligue (hand)"],["prod2","Pro D2 (rugby)"],["magnus","Ligue Magnus (hockey)"],["rugby7","Rugby à 7 (SVNS)"],
+  ["dota2","Dota 2"],["r6","Rainbow Six Siege"],["overwatch","Overwatch"],["trackmania","Trackmania"],["eafc","EA Sports FC"],["fighting","Jeux de combat (Street Fighter, Tekken…)"],["fortnite","Fortnite"],
+  ["petanque","Pétanque"],["surf","Surf"],["padel","Padel"],["boxe","Boxe"],["gym","Gymnastique"],["escrime","Escrime"],["shorttrack","Short-track"]];
 // sports ajoutés le 7/12/2026 : affichés par défaut, mais sans alerte tant qu'on ne les active pas
-const SANS_ALERTE = new Set(["mls","eredivisie","liga_portugal","saudi","libertadores","six_nations","six_nations_fem","golf_dp","cyclocross","dakar","bobsleigh","wsbk","wnba","premier_league","liga","serie_a","bundesliga","foot_fem","ldc_fem","champions_cup","nfl","nhl","ufc","judo","formule_e","indycar","nascar","combine_nordique","snowboard","freestyle","snooker","course_route","cs2","valorant","rocketleague"]);
+const SANS_ALERTE = new Set(["mls","eredivisie","liga_portugal","saudi","libertadores","six_nations","six_nations_fem","golf_dp","cyclocross","dakar","bobsleigh","wsbk","wnba","premier_league","liga","serie_a","bundesliga","foot_fem","ldc_fem","champions_cup","nfl","nhl","ufc","judo","formule_e","indycar","nascar","combine_nordique","snowboard","freestyle","snooker","course_route","cs2","valorant","rocketleague","betclic_elite","starligue","prod2","magnus","dota2","r6","overwatch","trackmania","eafc","fighting","fortnite","rugby7","petanque","surf","padel","boxe","gym","escrime","shorttrack"]);
 // sports ajoutés le 9/12/2026 : ni affichés ni annoncés tant qu'on ne les coche pas
-const MASQUES = new Set(["mls","eredivisie","liga_portugal","saudi","libertadores","six_nations","six_nations_fem","golf_dp","cyclocross","dakar","bobsleigh","wsbk"]);
+const MASQUES = new Set(["mls","eredivisie","liga_portugal","saudi","libertadores","six_nations","six_nations_fem","golf_dp","cyclocross","dakar","bobsleigh","wsbk","betclic_elite","starligue","prod2","magnus","dota2","r6","overwatch","trackmania","eafc","fighting","fortnite","rugby7","petanque","surf","padel","boxe","gym","escrime","shorttrack"]);
 const sportOn = (pr, s) => pr?.sports?.[s] ?? !((pr === prefsNotif && SANS_ALERTE.has(s)) || (pr === prefs && MASQUES.has(s)));
 // sports où l'on sait qui est français : option « seulement les Français »
 const FRANCAIS_SEUL = ["pingpong","ufc"];
@@ -403,7 +417,7 @@ const GRATUITES = /tf1|france ?(2|3|4|5|tv)|francetv|\bm6\b|w9|tmc|tfx|6ter|arte
 const DELAIS = [5,10,15,30,45,60,120];
 const NOM = Object.fromEntries(SPORTS);
 const CLUBS = ["ldc","ligue1","ligue2","ligue3","top14","nba","wnba","europa","conference","coupe_france","euroligue","hand_ldc","lol",
-  "premier_league","liga","serie_a","bundesliga","foot_fem","ldc_fem","champions_cup","nfl","nhl","cs2","valorant","rocketleague","mls","eredivisie","liga_portugal","saudi","libertadores"],
+  "premier_league","liga","serie_a","bundesliga","foot_fem","ldc_fem","champions_cup","nfl","nhl","cs2","valorant","rocketleague","mls","eredivisie","liga_portugal","saudi","libertadores","betclic_elite","starligue","prod2","magnus","dota2","r6","overwatch","trackmania","eafc","fighting","fortnite"],
   EDF = ["rugby","handball","basket","volley","badminton","foot_edf"];
 // natation et athlétisme : filtre par niveau de compétition
 const PAR_NIVEAU = ["natation","athletisme","pingpong","flechettes"];
@@ -413,14 +427,22 @@ const LIGUES_LOL = [["lfl","LFL (France)"],["lec","LEC (Europe)"],["lck","LCK (C
 const LIGUES = {lol: LIGUES_LOL,
   cs2: [["top","Grands tournois (Majors, IEM, BLAST, ESL Pro League, PGL)"],["autres","Autres compétitions"]],
   valorant: [["top","VCT (Kickoff, Masters, Champions)"],["autres","Autres compétitions"]],
-  rocketleague: [["top","RLCS"],["autres","Autres compétitions"]]};
+  rocketleague: [["top","RLCS"],["autres","Autres compétitions"]],
+  dota2: [["top","Grands tournois (The International, DreamLeague, ESL One…)"],["autres","Autres compétitions"]],
+  r6: [["top","Six Invitational, Majors, BLAST"],["autres","Autres compétitions"]],
+  overwatch: [["top","OWCS et finales mondiales"],["autres","Autres compétitions"]],
+  trackmania: [["top","World Cup et World Tour"],["autres","Autres compétitions"]],
+  eafc: [["top","FC Pro et championnats du monde"],["autres","Autres compétitions"]],
+  fighting: [["top","EVO, Capcom Cup, Tekken World Tour"],["autres","Autres compétitions"]],
+  fortnite: [["top","FNCS et Global Championship"],["autres","Autres compétitions"]]};
 const LIGUES_COURT = {lfl:"LFL",lec:"LEC",lck:"LCK",inter:"Internationaux",top:"Grands tournois",autres:"Autres"};
 // familles pour les filtres rapides, avec leur couleur (même teinte que la barre de chaque match)
 const FAMILLES = {f1:["F1","#E5484D"], moteur:["Moteur","#B45309"], foot:["Foot","#22A06B"], rugby:["Rugby","#14B8A6"], nba:["Basket","#8B5CF6"], hand:["Hand","#F43F5E"], biathlon:["Biathlon","#3B8BEB"], glisse:["Glisse","#7DD3FC"], autres:["Autres","#94A3B8"],
   tennis:["Tennis","#D4B106"], cyclisme:["Cyclisme","#EC4899"], edf:["Bleus","#F08C2E"],
   natation:["Natation","#06B6D4"], athletisme:["Athlé","#84CC16"], pingpong:["Ping-pong","#6366F1"], flechettes:["Fléchettes","#DC2626"], esport:["E-sport","#C026D3"],
-  us:["Sports US","#1D4ED8"], combat:["Combat","#9A3412"]};
-const famille = s => ["ldc","ligue1","ligue2","ligue3","europa","conference","coupe_france","premier_league","liga","serie_a","bundesliga","foot_fem","ldc_fem"].includes(s) ? "foot" : ["top14","rugby","champions_cup"].includes(s) ? "rugby" : EDF.includes(s) ? "edf"
+  us:["Sports US","#1D4ED8"], combat:["Combat","#9A3412"], hockey:["Hockey","#0EA5E9"]};
+const famille = s => s === "betclic_elite" ? "nba" : s === "starligue" ? "hand" : ["prod2","rugby7"].includes(s) ? "rugby" : s === "magnus" ? "hockey"
+  : ["dota2","r6","overwatch","trackmania","eafc","fighting","fortnite"].includes(s) ? "esport" : ["petanque","surf","padel","gym","escrime"].includes(s) ? "autres" : s === "boxe" ? "combat" : s === "shorttrack" ? "glisse" : ["ldc","ligue1","ligue2","ligue3","europa","conference","coupe_france","premier_league","liga","serie_a","bundesliga","foot_fem","ldc_fem"].includes(s) ? "foot" : ["top14","rugby","champions_cup"].includes(s) ? "rugby" : EDF.includes(s) ? "edf"
   : ["motogp","wrc","endurance","formule_e","indycar","nascar"].includes(s) ? "moteur" : ["euroligue","wnba"].includes(s) ? "nba" : ["mls","eredivisie","liga_portugal","saudi","libertadores"].includes(s) ? "foot" : ["six_nations","six_nations_fem"].includes(s) ? "rugby"
   : ["dakar","wsbk"].includes(s) ? "moteur" : s === "bobsleigh" ? "glisse" : s === "golf_dp" ? "autres" : s === "cyclocross" ? "cyclisme" : s === "hand_ldc" ? "hand"
   : ["ski_alpin","ski_fond","saut","patinage","combine_nordique","snowboard","freestyle"].includes(s) ? "glisse" : ["voile","golf","snooker","course_route"].includes(s) ? "autres"
@@ -430,7 +452,9 @@ const $ = id => document.getElementById(id);
 const NOM_COURT = {pingpong:"Tennis de table", golf_dp:"Golf", bobsleigh:"Bobsleigh / luge", ufc:"MMA (UFC)", f1:"F1",
   endurance:"Endurance", wrc:"Rallye", wsbk:"Superbike", nfl:"Football américain", nhl:"Hockey", course_route:"Course à pied",
   lol:"LoL", cs2:"CS2", foot_edf:"Foot", handball:"Handball", hand_ldc:"Handball", basket:"Basket", nba:"Basket", wnba:"Basket", euroligue:"Basket",
-  rugby:"Rugby", top14:"Rugby", champions_cup:"Rugby", six_nations:"Rugby", six_nations_fem:"Rugby"};
+  rugby:"Rugby", top14:"Rugby", champions_cup:"Rugby", six_nations:"Rugby", six_nations_fem:"Rugby",
+  betclic_elite:"Basket", starligue:"Handball", prod2:"Rugby", magnus:"Hockey", rugby7:"Rugby à 7", r6:"Rainbow Six", eafc:"EA FC", fighting:"Jeux de combat",
+  petanque:"Pétanque", surf:"Surf", padel:"Padel", boxe:"Boxe", gym:"Gymnastique", escrime:"Escrime", shorttrack:"Short-track"};
 const titreAff = e => { const t = e.titre || "", sp = NOM_COURT[e.sport] || (famille(e.sport) === "foot" ? "Foot" : NOM[e.sport]);
   return sp && !norm(t).startsWith(norm(sp)) ? `${sp} : ${t}` : t; };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -609,7 +633,7 @@ function quand(d){
   return k === auj ? "Aujourd'hui" : k === dem ? "Demain" : maj(fJourCourt.format(d).replace(".","")) + " " + fNum.format(d);
 }
 // durée approximative (minutes) pour savoir si un événement est « en cours »
-const DUREE = {mls:120, eredivisie:120, liga_portugal:120, saudi:120, libertadores:120, six_nations:120, six_nations_fem:120, golf_dp:600, cyclocross:150, dakar:600, bobsleigh:240, wsbk:180, cs2:150, valorant:150, rocketleague:90, nfl:200, nhl:160, ufc:300, formule_e:90, indycar:180, nascar:210, snooker:600, judo:480, course_route:360, combine_nordique:120, snowboard:120, freestyle:120, champions_cup:120, flechettes:240, ski_alpin:90, ski_fond:75, saut:110, lol:150, f1:120, motogp:60, biathlon:70, tennis:180, nba:150, wnba:130, euroligue:120, endurance:360, golf:480, natation:150, athletisme:180, cyclisme:300};
+const DUREE = {betclic_elite:120, starligue:90, prod2:120, magnus:150, dota2:150, r6:150, overwatch:150, trackmania:120, eafc:60, fighting:120, fortnite:180, boxe:300, mls:120, eredivisie:120, liga_portugal:120, saudi:120, libertadores:120, six_nations:120, six_nations_fem:120, golf_dp:600, cyclocross:150, dakar:600, bobsleigh:240, wsbk:180, cs2:150, valorant:150, rocketleague:90, nfl:200, nhl:160, ufc:300, formule_e:90, indycar:180, nascar:210, snooker:600, judo:480, course_route:360, combine_nordique:120, snowboard:120, freestyle:120, champions_cup:120, flechettes:240, ski_alpin:90, ski_fond:75, saut:110, lol:150, f1:120, motogp:60, biathlon:70, tennis:180, nba:150, wnba:130, euroligue:120, endurance:360, golf:480, natation:150, athletisme:180, cyclisme:300};
 const duree = e => { if(e.details?.duree) return e.details.duree;
   const ms = e.details?.matchs;   // journée de ping-pong : jusqu'à la fin du dernier match du jour
   if(ms?.length) return Math.max(60, (Math.max(...ms.map(m => +new Date(m.debut_utc))) - +new Date(e.debut_utc)) / 6e4 + 60);
@@ -650,6 +674,8 @@ const LIENS_TV = [
   [/twitch/i, "Twitch", null],
   [/kick/i, "Kick", "https://kick.com/"],
   [/eurovision sport/i, "Eurovision Sport", "https://eurovisionsport.com/"],
+  [/sport en france/i, "Sport en France", "https://www.sportenfrance.com/"],
+  [/wsl/i, "WSL", "https://www.worldsurfleague.com/"],
   [/handballtv/i, "HandballTV", "https://www.handballtv.fr/"],
   [/canal\+/i, "Canal+", "https://www.canalplus.com/"],
   [/bein/i, "beIN Sports", "https://www.beinsports.com/fr-fr"],
@@ -1453,6 +1479,12 @@ charger();
 /* ---------- assistant : répond aux questions à partir du programme chargé ---------- */
 const nq = t => norm(String(t||"").replace(/[’'`]/g, " ").replace(/[?!.,;:]/g, " "));
 const MOTS_SPORT = [
+  ["betclic elite|pro a|lnb|championnat de france de basket", ["betclic_elite"]], ["starligue|championnat de france de hand", ["starligue"]], ["pro d2|prod2", ["prod2"]],
+  ["ligue magnus|magnus|hockey francais", ["magnus"]], ["rugby a 7|rugby a sept|sevens|svns|france 7", ["rugby7"]],
+  ["dota|dota 2", ["dota2"]], ["rainbow six|r6|siege", ["r6"]], ["overwatch", ["overwatch"]], ["trackmania", ["trackmania"]], ["ea fc|eafc|fifa", ["eafc"]],
+  ["street fighter|tekken|evo|jeux de combat", ["fighting"]], ["fortnite|fncs", ["fortnite"]],
+  ["petanque|boules", ["petanque"]], ["surf|pipe masters|wsl", ["surf"]], ["padel", ["padel"]], ["boxe", ["boxe"]],
+  ["gymnastique|gym", ["gym"]], ["escrime", ["escrime"]], ["short track|shorttrack", ["shorttrack"]],
   ["formule 1|formule un|f1|grand prix", ["f1"]], ["motogp|moto gp|moto", ["motogp"]], ["rallye|wrc|monte carlo", ["wrc"]],
   ["24 heures du mans|24h du mans|le mans|endurance|wec", ["endurance"]], ["biathlon", ["biathlon"]],
   ["ski de fond|tour de ski", ["ski_fond"]], ["saut a ski|saut", ["saut"]], ["ski alpin|slalom|descente|super g", ["ski_alpin"]],
@@ -1705,6 +1737,25 @@ $("filAssistant").addEventListener("click", ev => {
 
 // appli installable : le service worker garde le dernier programme pour l'ouvrir sans réseau
 if("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+/* ---------- installation sur l'écran d'accueil (plein écran, sans barre d'adresse) ---------- */
+(() => {
+  const installee = matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true;
+  if(installee) return;
+  const ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const safariIos = ios && !/crios|fxios|edgios/i.test(ua);
+  let invite = null;
+  const AIDE_IOS = safariIos ? "Dans Safari : touche le bouton Partager (le carré avec une flèche vers le haut), puis « Sur l'écran d'accueil », puis « Ajouter »."
+    : ios ? "Sur iPhone, ouvre cette page dans Safari, puis Partager › « Sur l'écran d'accueil »."
+    : "Dans le menu du navigateur (⋮), choisis « Installer l'application » ou « Ajouter à l'écran d'accueil ».";
+  try { if(!localStorage.getItem("bandeau-install-ferme")) $("bandeauInstall").hidden = false; } catch(e){ $("bandeauInstall").hidden = false; }
+  $("carteInstall").hidden = false; $("txtInstall").textContent += " " + AIDE_IOS;
+  addEventListener("beforeinstallprompt", ev => { ev.preventDefault(); invite = ev; $("bInstall").hidden = false; $("bBandeau").textContent = "Installer"; });
+  const installer = async () => { if(invite){ invite.prompt(); const r = await invite.userChoice; invite = null; if(r.outcome === "accepted"){ $("bandeauInstall").hidden = true; $("carteInstall").hidden = true; } }
+    else { $("txtBandeau").textContent = AIDE_IOS; $("bBandeau").hidden = true; } };
+  $("bInstall").addEventListener("click", installer); $("bBandeau").addEventListener("click", installer);
+  $("bFermerBandeau").addEventListener("click", () => { $("bandeauInstall").hidden = true; try { localStorage.setItem("bandeau-install-ferme", "1"); } catch(e){} });
+  addEventListener("appinstalled", () => { $("bandeauInstall").hidden = true; $("carteInstall").hidden = true; });
+})();
 }
 </script>
 </body>

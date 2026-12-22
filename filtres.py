@@ -12,11 +12,13 @@ import unicodedata
 CLUBS = {"ldc", "ligue1", "ligue2", "ligue3", "top14", "nba", "wnba",
          "europa", "conference", "coupe_france", "euroligue", "hand_ldc", "lol",
          "premier_league", "liga", "serie_a", "bundesliga", "foot_fem", "ldc_fem", "champions_cup", "nfl", "nhl",
-         "cs2", "valorant", "rocketleague", "mls", "eredivisie", "liga_portugal", "saudi", "libertadores"}
+         "cs2", "valorant", "rocketleague", "mls", "eredivisie", "liga_portugal", "saudi", "libertadores",
+         "betclic_elite", "starligue", "prod2", "magnus", "dota2", "r6", "overwatch", "trackmania", "eafc", "fighting", "fortnite"}
 # sports ajoutes le 7/12/2026 : affiches par defaut, mais pas d'alerte tant qu'ils ne sont pas actives
 SANS_ALERTE = {"mls", "eredivisie", "liga_portugal", "saudi", "libertadores", "six_nations", "six_nations_fem", "golf_dp", "cyclocross", "dakar", "bobsleigh", "wsbk", "wnba", "premier_league", "liga", "serie_a", "bundesliga", "foot_fem", "ldc_fem", "champions_cup", "nfl", "nhl",
                "ufc", "judo", "formule_e", "indycar", "nascar", "combine_nordique", "snowboard", "freestyle", "snooker",
-               "course_route", "cs2", "valorant", "rocketleague"}
+               "course_route", "cs2", "valorant", "rocketleague",
+               "betclic_elite", "starligue", "prod2", "magnus", "dota2", "r6", "overwatch", "trackmania", "eafc", "fighting", "fortnite", "rugby7", "petanque", "surf", "padel", "boxe", "gym", "escrime", "shorttrack"}
 EQUIPES_DE_FRANCE = {"rugby", "handball", "basket", "volley", "badminton", "foot_edf"}
 # sports filtres par niveau : monde, europe, circuit (meetings, Coupe du monde), france
 PAR_NIVEAU = {"natation", "athletisme", "pingpong", "flechettes"}
@@ -142,7 +144,7 @@ def garder(e: dict, prefs: dict, listes: dict) -> bool:
         return False
     if (prefs.get("francais_seul") or {}).get(sport) and not a_francais(e):
         return False
-    if sport in ("lol", "cs2", "valorant", "rocketleague") and prefs.get("niveaux", {}).get(sport, {}).get((e.get("details") or {}).get("niveau", ""), True) is False:
+    if sport in ("lol", "cs2", "valorant", "rocketleague", "dota2", "r6", "overwatch", "trackmania", "eafc", "fighting", "fortnite") and prefs.get("niveaux", {}).get(sport, {}).get((e.get("details") or {}).get("niveau", ""), True) is False:
         return False              # ligue LoL desactivee (LFL, LEC, LCK, internationaux)
     if sport in CLUBS:
         choix = {norm(x) for x in prefs.get("equipes", {}).get(sport, [])}

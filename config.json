@@ -402,6 +402,123 @@
         "HandballTV"
       ],
       "en_clair": false
+    },
+    "betclic_elite": {
+      "chaines": [
+        "DAZN",
+        "L'Équipe (affiche du dimanche 19h)"
+      ],
+      "en_clair": false
+    },
+    "starligue": {
+      "chaines": [
+        "beIN Sports (3 affiches par journée)"
+      ],
+      "en_clair": false
+    },
+    "prod2": {
+      "chaines": [
+        "Canal+"
+      ],
+      "en_clair": false
+    },
+    "magnus": {
+      "chaines": [
+        "Magnus.TV",
+        "Sport en France (certains matchs)"
+      ],
+      "en_clair": false
+    },
+    "rugby7": {
+      "chaines": [
+        "À confirmer"
+      ],
+      "en_clair": false
+    },
+    "dota2": {
+      "chaines": [
+        "Twitch / YouTube"
+      ],
+      "en_clair": true
+    },
+    "r6": {
+      "chaines": [
+        "Twitch / YouTube"
+      ],
+      "en_clair": true
+    },
+    "overwatch": {
+      "chaines": [
+        "Twitch / YouTube"
+      ],
+      "en_clair": true
+    },
+    "trackmania": {
+      "chaines": [
+        "Twitch / YouTube"
+      ],
+      "en_clair": true
+    },
+    "eafc": {
+      "chaines": [
+        "Twitch / YouTube"
+      ],
+      "en_clair": true
+    },
+    "fighting": {
+      "chaines": [
+        "Twitch / YouTube"
+      ],
+      "en_clair": true
+    },
+    "fortnite": {
+      "chaines": [
+        "Twitch / YouTube"
+      ],
+      "en_clair": true
+    },
+    "petanque": {
+      "chaines": [
+        "L'Équipe"
+      ],
+      "en_clair": true
+    },
+    "surf": {
+      "chaines": [
+        "WSL (YouTube, gratuit)"
+      ],
+      "en_clair": true
+    },
+    "padel": {
+      "chaines": [
+        "À confirmer"
+      ],
+      "en_clair": false
+    },
+    "boxe": {
+      "chaines": [
+        "DAZN"
+      ],
+      "en_clair": false
+    },
+    "gym": {
+      "chaines": [
+        "À confirmer"
+      ],
+      "en_clair": false
+    },
+    "escrime": {
+      "chaines": [
+        "Fencing TV",
+        "Eurosport (à confirmer)"
+      ],
+      "en_clair": false
+    },
+    "shorttrack": {
+      "chaines": [
+        "À confirmer"
+      ],
+      "en_clair": false
     }
   },
   "tennis": {

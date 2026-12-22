@@ -51,7 +51,8 @@ ICONES = {"f1": "🏎️", "biathlon": "🎯", "ldc": "⚽", "ligue1": "⚽", "l
           "ski_alpin": "⛷️", "ski_fond": "⛷️", "saut": "🎿", "patinage": "⛸️", "voile": "⛵", "golf": "⛳", "lol": "🎮", "cs2": "🎮", "valorant": "🎮", "rocketleague": "🎮", "flechettes": "🎯",
           "premier_league": "⚽", "liga": "⚽", "serie_a": "⚽", "bundesliga": "⚽", "foot_fem": "⚽", "ldc_fem": "⚽",
           "champions_cup": "🏉", "nfl": "🏈", "nhl": "🏒", "ufc": "🥊", "judo": "🥋", "formule_e": "🏎️", "indycar": "🏎️",
-          "nascar": "🏁", "combine_nordique": "🎿", "snowboard": "🏂", "freestyle": "⛷️", "snooker": "🎱", "course_route": "🏃"}
+          "nascar": "🏁", "combine_nordique": "🎿", "snowboard": "🏂", "freestyle": "⛷️", "snooker": "🎱", "course_route": "🏃",
+          "betclic_elite": "🏀", "starligue": "🤾", "prod2": "🏉", "magnus": "🏒", "rugby7": "🏉", "petanque": "🎳", "surf": "🏄", "padel": "🎾", "boxe": "🥊", "gym": "🤸", "escrime": "🤺", "shorttrack": "⛸️", "dota2": "🎮", "r6": "🎮", "overwatch": "🎮", "trackmania": "🎮", "eafc": "🎮", "fighting": "🎮", "fortnite": "🎮"}
 
 
 class EnvoiImpossible(Exception):

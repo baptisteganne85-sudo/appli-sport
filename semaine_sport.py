@@ -929,6 +929,108 @@ def lire_json_texte(url: str) -> str:
         return rep.read().decode("utf-8", "replace")
 
 
+# --------------------------------------------------------------------------- #
+# Championnats de France (Betclic Élite, Starligue, Pro D2, Ligue Magnus) - TheSportsDB
+# Clé publique gratuite : une journée entière par appel (eventsround) ; on trouve la journée
+# en cours avec eventsday (au plus 10 jours d'avance). Horaires en UTC.
+# --------------------------------------------------------------------------- #
+TSDB = "https://www.thesportsdb.com/api/v1/json/123"
+LIGUES_FR = {"betclic_elite": (4423, "Betclic Élite", 3, 4), "starligue": (4536, "Starligue", 3, 4),
+             "prod2": (5172, "Pro D2", 3, 4), "magnus": (4927, "Ligue Magnus", 6, 8)}   # (id, nom, journées passées, à venir)
+_TSDB: dict[str, list] = {}
+_TSDB_DERNIER = [0.0]
+
+
+def tsdb(url: str):
+    if CACHE is None:
+        import time
+        attente = 2.2 - (time.time() - _TSDB_DERNIER[0])      # limite de la clé gratuite : ~30 appels / minute
+        if attente > 0:
+            time.sleep(attente)
+        _TSDB_DERNIER[0] = time.time()
+    return lire_json_url(url) or {}
+
+
+def tsdb_matchs(sport: str) -> list[dict]:
+    """Matchs des journées autour de la journée en cours (lus une fois par passage)."""
+    if sport in _TSDB:
+        return _TSDB[sport]
+    lid, _, avant, apres = LIGUES_FR[sport]
+    now = datetime.now(timezone.utc)
+    an = now.year if now.month >= 7 else now.year - 1
+    saison = f"{an}-{an + 1}"
+    rond = None
+    for j in range(0, 11):
+        d = now + timedelta(days=j)
+        evs = (tsdb(f"{TSDB}/eventsday.php?d={d:%Y-%m-%d}&l={lid}") or {}).get("events") or []
+        rs = [int(e["intRound"]) for e in evs if str(e.get("intRound") or "").isdigit()]
+        if rs:
+            rond = min(rs)
+            break
+    if rond is None:
+        _TSDB[sport] = []
+        return []
+    matchs, vus = [], set()
+    for r in range(max(1, rond - avant), rond + apres + 1):
+        for e in (tsdb(f"{TSDB}/eventsround.php?id={lid}&r={r}&s={saison}") or {}).get("events") or []:
+            if e.get("idEvent") in vus:
+                continue
+            vus.add(e.get("idEvent"))
+            ts = e.get("strTimestamp") or (f"{e.get('dateEvent')}T{e.get('strTime') or '00:00:00'}" if e.get("dateEvent") else "")
+            dt = parse_utc(ts + ("" if ts.endswith("Z") or "+" in ts[10:] else "+00:00")) if ts else None
+            if not dt:
+                continue
+            matchs.append({"id": e.get("idEvent"), "dt": dt, "dom": e.get("strHomeTeam") or "?", "ext": e.get("strAwayTeam") or "?",
+                           "sd": e.get("intHomeScore"), "se": e.get("intAwayScore"), "statut": (e.get("strStatus") or "").upper(),
+                           "journee": r, "salle": e.get("strVenue") or "", "heure": bool(e.get("strTime")) and e.get("strTime") != "00:00:00"})
+    _TSDB[sport] = matchs
+    return matchs
+
+
+def ligues_fr(p: Programme, debut, fin):
+    erreurs = []
+    for sport, (_, nom, _, _) in LIGUES_FR.items():
+        try:
+            matchs = tsdb_matchs(sport)
+        except Exception as e:
+            erreurs.append(f"{nom} : {e}")
+            continue
+        p.listes[sport] = sorted({x for m in matchs for x in (m["dom"], m["ext"]) if x != "?"}, key=normaliser)
+        for m in matchs:
+            if m["sd"] not in (None, "") or not (debut <= m["dt"] < fin):
+                continue                     # déjà joué
+            chaines, clair = p.diffuseur(sport)
+            p.ajouter(sport, nom, f"{m['dom']} – {m['ext']}", m["dt"], chaines, clair, heure_connue=m["heure"],
+                      equipes=[m["dom"], m["ext"]], cle=f"tsdb-{m['id']}",
+                      details={"tour": f"{m['journee']}e journée", **({"ou": {"site": m["salle"]}} if m["salle"] else {})})
+    if erreurs:
+        raise RuntimeError(" ; ".join(erreurs))
+
+
+def res_ligues_fr(r, p: Programme, debut, fin):
+    for sport, (_, nom, _, _) in LIGUES_FR.items():
+        try:
+            matchs = tsdb_matchs(sport)
+        except Exception:
+            continue                         # déjà signalé par ligues_fr
+        hist = {}
+        for m in sorted(matchs, key=lambda x: x["dt"]):
+            if m["sd"] in (None, "") or m["se"] in (None, ""):
+                continue
+            a, b = int(m["sd"]), int(m["se"])
+            for eq, moi, lui in ((m["dom"], a, b), (m["ext"], b, a)):
+                hist.setdefault(eq, []).append("V" if moi > lui else "N" if moi == lui else "D")
+            if debut <= m["dt"] < fin:
+                gagnant = m["dom"] if a > b else m["ext"] if b > a else "Match nul"
+                ecart = abs(a - b)
+                serre = {"betclic_elite": 5, "starligue": 2, "prod2": 7, "magnus": 1}[sport]
+                r.ajouter(sport, nom, f"{m['dom']} – {m['ext']}", m["dt"], f"{a} – {b}", gagnant,
+                          equipes=[m["dom"], m["ext"]], cle=f"tsdb-{m['id']}",
+                          details={"tour": f"{m['journee']}e journée", **({"suspense": ["Match serré"]} if ecart <= serre else {})})
+        if hist:
+            r.formes[sport] = {k: "".join(v[-5:]) for k, v in hist.items()}
+
+
 def calendrier_manuel(p: Programme, debut, fin, sports_actifs):
     tz = ZoneInfo(p.config.get("fuseau_horaire", "Europe/Paris"))
     equipes_l3, equipes_hand = set(), set()
@@ -1499,7 +1601,16 @@ ESPORTS = {
             ["major", "iem ", "intel extreme", "blast", "esl pro league", "esports world cup", "pgl"]),
     "valorant": ("valorant", "Valorant", ["vct", "champions", "masters", "esports world cup"]),
     "rocketleague": ("rocketleague", "Rocket League", ["rlcs", "esports world cup"]),
+    # ajoutés le 18/12/2026
+    "dota2": ("dota2", "Dota 2", ["the international", "riyadh", "dreamleague", "esl one", "pgl", "blast slam", "esports world cup"]),
+    "r6": ("rainbowsix", "Rainbow Six Siege", ["six invitational", "major", "blast r6", "esports world cup"]),
+    "overwatch": ("overwatch", "Overwatch", ["owcs", "world finals", "esports world cup"]),
+    "trackmania": ("trackmania", "Trackmania", ["world cup", "tmwt", "world tour", "esports world cup"]),
+    "eafc": ("easportsfc", "EA Sports FC", ["fc pro", "echampions", "world championship", "esports world cup"]),
+    "fighting": ("fighters", "Jeux de combat", ["evo", "capcom cup", "tekken world tour", "esports world cup"]),
+    "fortnite": ("fortnite", "Fortnite", ["fncs", "global championship", "esports world cup"]),
 }
+ESPORTS_FACULTATIFS = {"dota2", "r6", "overwatch", "trackmania", "eafc", "fighting", "fortnite"}
 _LIQUI: dict[str, str] = {}
 _LIQUI_DERNIER = [0.0]
 
@@ -1589,8 +1700,11 @@ def esports(p: Programme, debut, fin):
     for sport, (wiki, nom, _) in ESPORTS.items():
         try:
             a_venir, termines = liqui_matchs(wiki)
-        except Exception as e:      # un wiki en panne ne bloque pas les deux autres
-            erreurs.append(f"{nom} : {e}")
+        except Exception as e:      # un wiki en panne ne bloque pas les autres
+            if sport in ESPORTS_FACULTATIFS:
+                print(f"(e-sport {nom} : pas de programme lisible : {e})")
+            else:
+                erreurs.append(f"{nom} : {e}")
             continue
         equipes = set()
         for m in a_venir + termines:
@@ -1625,6 +1739,7 @@ def res_esports(r: Resultats, p: Programme, debut, fin):
 
 
 SOURCES_RESULTATS.append(("Résultats e-sport", res_esports))
+SOURCES_RESULTATS.append(("Résultats championnats de France", res_ligues_fr))
 
 
 # --------------------------------------------------------------------------- #
@@ -2014,6 +2129,7 @@ def maj_effectifs(fichier: Path):
 
 
 SOURCES = [
+    ("ligues_fr", "Championnats de France (basket, hand, Pro D2, hockey)", ligues_fr),
     ("f1", "Formule 1", f1),
     ("biathlon", "Biathlon", biathlon),
     ("ldc", "Ligue des champions", lambda p, d, f: football(p, d, f, "ldc")),
@@ -2053,7 +2169,8 @@ SOURCES = [
     ("esport", "E-sport (CS2, Valorant, Rocket League)", esports),
     ("courses_us", "IndyCar / NASCAR", courses_us),
 ]
-SPORTS_MANUELS = {"ligue3", "rugby", "handball", "cyclisme", "basket", "volley", "pingpong", "badminton",
+SPORTS_MANUELS = {"rugby7", "petanque", "surf", "padel", "boxe", "gym", "escrime", "shorttrack",
+                  "ligue3", "rugby", "handball", "cyclisme", "basket", "volley", "pingpong", "badminton",
                   "natation", "athletisme", "hand_ldc", "ski_alpin", "ski_fond", "saut", "patinage",
                   "wrc", "endurance", "voile", "golf", "flechettes", "formule_e", "snooker", "judo",
                   "course_route", "six_nations", "six_nations_fem", "cyclocross", "dakar", "bobsleigh", "wsbk"}
